@@ -1,0 +1,82 @@
+{
+  "name": "dsh-remote-ssh",
+  "version": "1.0.1",
+  "description": "远程 SSH 工作台：服务器管理、多标签终端（分屏）、远程文件浏览与传输、在线编辑与媒体预览，全部内嵌在 DeepSeek Harness 里。",
+  "type": "module",
+  "main": "./host/index.js",
+  "exports": {
+    ".": "./host/index.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "host",
+    "client",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "docs/DESIGN.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots",
+        "layout"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ssh",
+    "sftp",
+    "ssh-client",
+    "remote",
+    "terminal",
+    "xterm",
+    "remote-development",
+    "server-management",
+    "远程",
+    "终端",
+    "服务器"
+  ],
+  "author": "bobostudio",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/bobostudioPro/dsh-remote-ssh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bobostudioPro/dsh-remote-ssh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bobostudioPro/dsh-remote-ssh/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build-host.mjs && node scripts/build.mjs",
+    "build:host": "node scripts/build-host.mjs",
+    "build:client": "node scripts/build.mjs",
+    "smoke": "node scripts/smoke-host.mjs",
+    "check": "node scripts/check-bundle.mjs",
+    "test:system": "node scripts/check-system.mjs",
+    "mock": "node scripts/serve-mock.mjs"
+  }
+}

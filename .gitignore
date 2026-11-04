@@ -1,0 +1,9 @@
+node_modules/
+.debug-bundle/
+.bundle-check/
+*.log
+*.tgz
+.npmrc
+.env
+.env.*
+*.key

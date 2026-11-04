@@ -1,0 +1,1064 @@
+/* dsh-remote-ssh — 全局样式（Lead 维护）
+   规则：只用 --dsw-alias-* / --dsw-specific-* 主题 token（带 fallback），
+   所有类名以 lssh- 前缀，避免与宿主样式冲突。 */
+
+/* 侧栏入口图标：只决定尺寸与继承色，激活态由宿主按钮自己上色，这里只加粗一档描边。
+   注意：选择器必须只命中 .lssh-panel-icon —— 之前误留了一个 ":root," 前缀，
+   等于把 display:inline-flex / line-height:0 / justify-content:center 施加到 <html> 上，
+   整页布局会被压成一个居中收缩的盒子、背景也不铺满，宿主 UI 全部走样。 */
+.lssh-panel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  color: currentColor;
+}
+
+.lssh-panel-icon.is-active .lssh-ico {
+  stroke-width: 2;
+}
+
+.lssh-root {
+  --lssh-bg: var(--dsw-alias-bg-base, #ffffff);
+  --lssh-layer1: var(--dsw-alias-bg-layer-1, #f7f7f8);
+  --lssh-layer2: var(--dsw-alias-bg-layer-2, #efeff1);
+  --lssh-overlay: var(--dsw-alias-bg-overlay, #ffffff);
+  --lssh-line: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.08));
+  --lssh-line-strong: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));
+  --lssh-brand: var(--dsw-alias-brand-primary, #4f6bff);
+  --lssh-text: var(--dsw-alias-label-primary, #1a1a1c);
+  --lssh-text-2: var(--dsw-alias-label-secondary, #6b6b73);
+  --lssh-error: var(--dsw-alias-state-error-primary, #d64545);
+  --lssh-success: var(--dsw-alias-state-success-primary, #2f9e5f);
+  --lssh-warn: var(--dsw-alias-state-warn-primary, #c8871a);
+  --lssh-idle: var(--dsw-alias-state-idle-primary, #9a9aa3);
+  --lssh-sidebar: var(--dsw-specific-sidebar-fill, var(--lssh-layer1));
+  --lssh-radius: 10px;
+  --lssh-radius-sm: 7px;
+  --lssh-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --lssh-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* ── 面板底座 ───────────────────────────────────────────────────────────── */
+.lssh-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100%;
+  min-width: 0;
+  background: var(--lssh-bg);
+  color: var(--lssh-text);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.lssh-root *,
+.lssh-portal * {
+  box-sizing: border-box;
+}
+
+.lssh-root ::-webkit-scrollbar,
+.lssh-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.lssh-root ::-webkit-scrollbar-thumb,
+.lssh-scroll::-webkit-scrollbar-thumb {
+  background: var(--lssh-line-strong);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.lssh-root ::-webkit-scrollbar-thumb:hover,
+.lssh-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--lssh-idle);
+  background-clip: content-box;
+}
+
+.lssh-ico {
+  flex: none;
+  display: block;
+}
+
+.lssh-muted {
+  color: var(--lssh-text-2);
+}
+
+.lssh-mono {
+  font-family: var(--lssh-mono);
+}
+
+.lssh-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 通用按钮 ───────────────────────────────────────────────────────────── */
+.lssh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--lssh-radius-sm);
+  background: transparent;
+  color: var(--lssh-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+}
+
+.lssh-btn-md {
+  height: 30px;
+  padding: 0 12px;
+}
+
+.lssh-btn-sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.lssh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lssh-btn-ghost:hover:not(:disabled) {
+  background: var(--lssh-layer2);
+}
+
+.lssh-btn-outline {
+  border-color: var(--lssh-line-strong);
+  background: var(--lssh-layer1);
+}
+
+.lssh-btn-outline:hover:not(:disabled) {
+  border-color: var(--lssh-idle);
+}
+
+.lssh-btn-primary {
+  background: var(--lssh-brand);
+  color: #fff;
+}
+
+.lssh-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.lssh-btn-danger {
+  background: var(--lssh-error);
+  color: #fff;
+}
+
+.lssh-btn-danger:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.lssh-btn-soft {
+  background: var(--lssh-layer2);
+}
+
+.lssh-btn-soft:hover:not(:disabled) {
+  background: var(--lssh-line);
+}
+
+.lssh-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--lssh-text-2);
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.lssh-icon-btn:hover:not(:disabled) {
+  background: var(--lssh-layer2);
+  color: var(--lssh-text);
+}
+
+.lssh-icon-btn.is-active {
+  background: var(--lssh-layer2);
+  color: var(--lssh-brand);
+}
+
+.lssh-icon-btn.is-danger:hover {
+  color: var(--lssh-error);
+}
+
+.lssh-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── 表单 ───────────────────────────────────────────────────────────────── */
+.lssh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lssh-field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lssh-text-2);
+}
+
+.lssh-field-hint {
+  font-size: 11.5px;
+  color: var(--lssh-text-2);
+  opacity: 0.9;
+}
+
+.lssh-field-error {
+  font-size: 11.5px;
+  color: var(--lssh-error);
+}
+
+.lssh-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--lssh-line-strong);
+  border-radius: var(--lssh-radius-sm);
+  background: var(--lssh-bg);
+  color: var(--lssh-text);
+  font: inherit;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.lssh-input:focus {
+  border-color: var(--lssh-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-brand) 18%, transparent);
+}
+
+.lssh-input::placeholder {
+  color: var(--lssh-idle);
+}
+
+.lssh-textarea {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.lssh-select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 26px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--lssh-text-2) 50%),
+    linear-gradient(135deg, var(--lssh-text-2) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 13px, calc(100% - 9px) 13px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.lssh-input-wrap {
+  position: relative;
+  display: block;
+}
+
+.lssh-input-wrap .lssh-input {
+  padding-right: 32px;
+}
+
+.lssh-input-eye {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.lssh-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lssh-check input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.lssh-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--lssh-line-strong);
+  border-radius: 4px;
+  background: var(--lssh-bg);
+  color: #fff;
+}
+
+.lssh-check input:checked + .lssh-check-box {
+  background: var(--lssh-brand);
+  border-color: var(--lssh-brand);
+}
+
+.lssh-check.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lssh-check-label {
+  font-size: 12.5px;
+}
+
+/* ── 徽标 / 空态 / 载入 ─────────────────────────────────────────────────── */
+.lssh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--lssh-layer2);
+  color: var(--lssh-text-2);
+  border: 1px solid transparent;
+}
+
+.lssh-badge-success {
+  color: var(--lssh-success);
+  border-color: color-mix(in srgb, var(--lssh-success) 35%, transparent);
+  background: color-mix(in srgb, var(--lssh-success) 12%, transparent);
+}
+
+.lssh-badge-warn {
+  color: var(--lssh-warn);
+  border-color: color-mix(in srgb, var(--lssh-warn) 35%, transparent);
+  background: color-mix(in srgb, var(--lssh-warn) 12%, transparent);
+}
+
+.lssh-badge-error {
+  color: var(--lssh-error);
+  border-color: color-mix(in srgb, var(--lssh-error) 35%, transparent);
+  background: color-mix(in srgb, var(--lssh-error) 12%, transparent);
+}
+
+.lssh-badge-brand {
+  color: var(--lssh-brand);
+  border-color: color-mix(in srgb, var(--lssh-brand) 35%, transparent);
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
+}
+
+.lssh-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 36px 20px;
+  color: var(--lssh-text-2);
+  text-align: center;
+}
+
+.lssh-empty-ico {
+  color: var(--lssh-idle);
+  opacity: 0.8;
+}
+
+.lssh-empty-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lssh-text);
+}
+
+.lssh-empty-hint {
+  font-size: 12px;
+  max-width: 420px;
+}
+
+.lssh-spin {
+  display: inline-block;
+  border: 2px solid var(--lssh-line-strong);
+  border-top-color: var(--lssh-brand);
+  border-radius: 50%;
+  animation: lssh-spin 720ms linear infinite;
+}
+
+@keyframes lssh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lssh-state-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lssh-idle);
+  flex: none;
+}
+
+.lssh-state-dot.is-online {
+  background: var(--lssh-success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-success) 20%, transparent);
+}
+
+.lssh-state-dot.is-retry {
+  background: var(--lssh-warn);
+  animation: lssh-pulse 1.1s ease-in-out infinite;
+}
+
+.lssh-state-dot.is-error {
+  background: var(--lssh-error);
+}
+
+@keyframes lssh-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Modal / Menu / Toast ──────────────────────────────────────────────── */
+.lssh-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(2px);
+}
+
+.lssh-modal {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 64px);
+  border: 1px solid var(--lssh-line-strong);
+  border-radius: 14px;
+  background: var(--lssh-overlay);
+  box-shadow: var(--lssh-shadow);
+  overflow: hidden;
+}
+
+.lssh-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+
+.lssh-modal-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lssh-modal-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--lssh-text-2);
+}
+
+.lssh-modal-body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 16px 14px;
+  overflow: auto;
+}
+
+.lssh-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+}
+
+.lssh-confirm-body {
+  font-size: 13px;
+  color: var(--lssh-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lssh-menu {
+  position: fixed;
+  z-index: 95;
+  padding: 4px;
+  border: 1px solid var(--lssh-line-strong);
+  border-radius: 10px;
+  background: var(--lssh-overlay);
+  box-shadow: var(--lssh-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lssh-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--lssh-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lssh-menu-item:hover:not(.is-disabled) {
+  background: var(--lssh-layer2);
+}
+
+.lssh-menu-item.is-danger {
+  color: var(--lssh-error);
+}
+
+.lssh-menu-item.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lssh-menu-glyph {
+  width: 14px;
+  flex: none;
+}
+
+.lssh-menu-text {
+  flex: 1;
+}
+
+.lssh-menu-hint {
+  color: var(--lssh-text-2);
+  font-size: 11px;
+  font-family: var(--lssh-mono);
+}
+
+.lssh-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--lssh-line);
+}
+
+.lssh-toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.lssh-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 380px;
+  padding: 9px 12px;
+  border: 1px solid var(--lssh-line-strong);
+  border-radius: 10px;
+  background: var(--lssh-overlay);
+  box-shadow: var(--lssh-shadow);
+  font-size: 12.5px;
+  animation: lssh-toast-in 160ms ease-out;
+}
+
+.lssh-toast.is-error {
+  color: var(--lssh-error);
+  border-color: color-mix(in srgb, var(--lssh-error) 45%, var(--lssh-line-strong));
+}
+
+.lssh-toast.is-success {
+  color: var(--lssh-success);
+}
+
+.lssh-toast.is-warn {
+  color: var(--lssh-warn);
+}
+
+@keyframes lssh-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.lssh-crash {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 20px;
+  color: var(--lssh-error);
+}
+
+.lssh-crash-title {
+  font-weight: 600;
+  color: var(--lssh-text);
+}
+
+.lssh-crash-detail {
+  max-width: 100%;
+  max-height: 40vh;
+  overflow: auto;
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--lssh-layer1);
+  color: var(--lssh-text-2);
+  font-family: var(--lssh-mono);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+}
+
+/* ── 工作台骨架（面板头 / 工具条 / 分栏）────────────────────────────────── */
+.lssh-workbench {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.lssh-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  flex: none;
+}
+
+.lssh-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--lssh-line);
+  background: var(--lssh-bg);
+  flex: none;
+}
+
+.lssh-split {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.lssh-split.is-vertical {
+  flex-direction: column;
+}
+
+.lssh-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.lssh-gutter {
+  flex: none;
+  background: var(--lssh-line);
+  transition: background 120ms ease;
+}
+
+.lssh-split:not(.is-vertical) > .lssh-gutter {
+  width: 4px;
+  cursor: col-resize;
+}
+
+.lssh-split.is-vertical > .lssh-gutter {
+  height: 4px;
+  cursor: row-resize;
+}
+
+.lssh-gutter:hover,
+.lssh-gutter.is-dragging {
+  background: var(--lssh-brand);
+}
+
+.lssh-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 4px 6px 0;
+  border-bottom: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  overflow-x: auto;
+  flex: none;
+  scrollbar-width: none;
+}
+
+.lssh-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.lssh-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--lssh-text-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  max-width: 220px;
+  white-space: nowrap;
+}
+
+.lssh-tab:hover {
+  background: var(--lssh-layer2);
+  color: var(--lssh-text);
+}
+
+.lssh-tab.is-active {
+  background: var(--lssh-bg);
+  border-color: var(--lssh-line);
+  color: var(--lssh-text);
+  margin-bottom: -1px;
+}
+
+.lssh-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  opacity: 0.6;
+}
+
+.lssh-tab-close:hover {
+  background: var(--lssh-line-strong);
+  opacity: 1;
+}
+
+/* 终端 */
+.lssh-term-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 6px 8px;
+  background: var(--lssh-bg);
+}
+
+.lssh-term-host .xterm {
+  height: 100%;
+}
+
+.lssh-term-host .xterm-viewport {
+  scrollbar-width: thin;
+}
+
+.lssh-term-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: color-mix(in srgb, var(--lssh-bg) 86%, transparent);
+  backdrop-filter: blur(3px);
+  text-align: center;
+}
+
+/* 断点状态条 */
+.lssh-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--lssh-line);
+  font-size: 12px;
+  flex: none;
+}
+
+.lssh-banner.is-warn {
+  background: color-mix(in srgb, var(--lssh-warn) 12%, var(--lssh-bg));
+  color: var(--lssh-warn);
+}
+
+.lssh-banner.is-error {
+  background: color-mix(in srgb, var(--lssh-error) 12%, var(--lssh-bg));
+  color: var(--lssh-error);
+}
+
+.lssh-banner.is-ok {
+  background: color-mix(in srgb, var(--lssh-success) 10%, var(--lssh-bg));
+  color: var(--lssh-success);
+}
+
+/* ── 文件列表 ───────────────────────────────────────────────────────────── */
+.lssh-files {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.lssh-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--lssh-line);
+  font-size: 12px;
+  overflow-x: auto;
+  flex: none;
+  scrollbar-width: none;
+}
+
+.lssh-crumb {
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--lssh-text-2);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lssh-crumb:hover {
+  background: var(--lssh-layer2);
+  color: var(--lssh-text);
+}
+
+.lssh-crumb.is-drop {
+  border-color: var(--lssh-brand);
+  color: var(--lssh-brand);
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
+}
+
+.lssh-crumb-sep {
+  color: var(--lssh-idle);
+}
+
+.lssh-file-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 88px;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  color: var(--lssh-text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  flex: none;
+  user-select: none;
+}
+
+.lssh-file-head-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lssh-file-head-cell:hover {
+  background: var(--lssh-layer2);
+}
+
+.lssh-file-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  outline: none;
+}
+
+.lssh-file-spacer {
+  position: relative;
+  width: 100%;
+}
+
+.lssh-file-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 88px;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--lssh-text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: default;
+  user-select: none;
+}
+
+.lssh-file-row:hover {
+  background: var(--lssh-layer1);
+}
+
+.lssh-file-row.is-selected {
+  background: color-mix(in srgb, var(--lssh-brand) 14%, transparent);
+}
+
+.lssh-file-row.is-focused {
+  outline: 1px solid color-mix(in srgb, var(--lssh-brand) 55%, transparent);
+  outline-offset: -1px;
+}
+
+.lssh-file-row.is-drop-target {
+  background: color-mix(in srgb, var(--lssh-brand) 22%, transparent);
+  outline: 1px dashed var(--lssh-brand);
+  outline-offset: -1px;
+}
+
+.lssh-file-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.lssh-file-cell.is-num {
+  justify-content: flex-end;
+  color: var(--lssh-text-2);
+  font-family: var(--lssh-mono);
+  font-size: 11.5px;
+  padding-right: 4px;
+}
+
+.lssh-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lssh-file-row.is-dir .lssh-file-name {
+  font-weight: 500;
+}
+
+.lssh-file-ico {
+  flex: none;
+  color: var(--lssh-text-2);
+}
+
+.lssh-file-ico.is-dir {
+  color: var(--lssh-brand);
+}
+
+.lssh-file-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  flex: none;
+}
+
+.lssh-file-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border-top: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  color: var(--lssh-text-2);
+  font-size: 11.5px;
+  flex: none;
+}
+
+/* 传输进度卡片 */
+.lssh-transfers {
+  flex: none;
+  border-top: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  max-height: 168px;
+  overflow: auto;
+}
+
+.lssh-transfer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 84px 26px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.lssh-transfer-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--lssh-line);
+  overflow: hidden;
+}
+
+.lssh-transfer-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--lssh-brand);
+  transition: width 160ms linear;
+}
+
+/* 权限网格 */
+.lssh-chmod-grid {
+  display: grid;
+  grid-template-columns: 110px repeat(3, 54px);
+  gap: 6px 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.lssh-chmod-grid .lssh-chmod-label {
+  justify-self: start;
+  color: var(--lssh-text-2);
+  font-size: 12px;
+}

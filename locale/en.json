@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Remote Servers",
+    "description": "SSH workbench: server list, multi-tab terminals, remote file browser, resumable transfers and in-app editing."
+  },
+  "panel": {
+    "title": "Remote Servers",
+    "subtitle": "SSH workbench"
+  },
+  "actions": {
+    "connect": "Connect",
+    "disconnect": "Disconnect",
+    "reconnect": "Reconnect",
+    "stopRetry": "Stop retrying",
+    "addServer": "Add server",
+    "editServer": "Edit",
+    "deleteServer": "Delete"
+  }
+}

@@ -1,0 +1,256 @@
+/* dsh-remote-ssh — 编辑器面板与媒体预览样式
+ * CodeMirror 的颜色由 editor.js 里的 EditorView.theme（var(--lssh-*)）负责，
+ * 这里只管面板布局、状态栏和媒体预览。
+ */
+
+.lssh-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--lssh-bg);
+  color: var(--lssh-text);
+  font-size: 12.5px;
+}
+
+/* ── 顶部条 ─────────────────────────────────────────────────────────────── */
+.lssh-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 10px;
+  min-height: 30px;
+  border-bottom: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  color: var(--lssh-text-2);
+  flex: none;
+  overflow: hidden;
+}
+
+.lssh-editor-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lssh-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.lssh-editor-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lssh-warn);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lssh-warn) 20%, transparent);
+}
+
+.lssh-editor-path {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  color: var(--lssh-idle);
+  font-family: var(--lssh-mono);
+  font-size: 11px;
+  user-select: text;
+}
+
+.lssh-editor-spacer {
+  flex: 1 1 auto;
+  min-width: 4px;
+}
+
+/* ── 主体 ───────────────────────────────────────────────────────────────── */
+.lssh-editor-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.lssh-editor-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* CodeMirror 填满宿主 */
+.lssh-editor-host .cm-editor {
+  height: 100%;
+  font-family: var(--lssh-mono);
+  font-size: 12.5px;
+  background: var(--lssh-bg);
+}
+
+.lssh-editor-host .cm-editor.cm-focused {
+  outline: none;
+}
+
+.lssh-editor-host .cm-scroller {
+  font-family: var(--lssh-mono);
+  line-height: 1.55;
+  overflow: auto;
+}
+
+.lssh-editor-host .cm-content {
+  padding: 6px 0;
+  caret-color: var(--lssh-brand);
+}
+
+.lssh-editor-host .cm-gutters {
+  background: var(--lssh-layer1);
+  border-right: 1px solid var(--lssh-line);
+  color: var(--lssh-idle);
+}
+
+.lssh-editor-host .cm-activeLine {
+  background: color-mix(in srgb, var(--lssh-brand) 8%, transparent);
+}
+
+.lssh-editor-host .cm-activeLineGutter {
+  background: color-mix(in srgb, var(--lssh-brand) 10%, transparent);
+  color: var(--lssh-text);
+}
+
+.lssh-editor-host .cm-selectionBackground,
+.lssh-editor-host .cm-content ::selection {
+  background: color-mix(in srgb, var(--lssh-brand) 26%, transparent) !important;
+}
+
+/* ── 底部状态栏 ─────────────────────────────────────────────────────────── */
+.lssh-editor-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 10px;
+  border-top: 1px solid var(--lssh-line);
+  background: var(--lssh-layer1);
+  color: var(--lssh-text-2);
+  font-size: 11px;
+  font-family: var(--lssh-mono);
+  flex: none;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lssh-editor-warn {
+  color: var(--lssh-warn);
+}
+
+.lssh-editor-rev {
+  color: var(--lssh-idle);
+}
+
+/* ── 空态 / 下载回退 ────────────────────────────────────────────────────── */
+.lssh-editor-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ── 媒体预览 ───────────────────────────────────────────────────────────── */
+.lssh-media {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px;
+  overflow: auto;
+  background: var(--lssh-bg);
+}
+
+.lssh-media-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--lssh-radius-sm);
+  background:
+    repeating-conic-gradient(var(--lssh-layer2) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+  image-rendering: auto;
+}
+
+.lssh-media-video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--lssh-radius-sm);
+  background: #000;
+}
+
+.lssh-media.is-audio {
+  flex-direction: column;
+  gap: 14px;
+  color: var(--lssh-text-2);
+}
+
+.lssh-media-name {
+  max-width: 80%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lssh-text);
+  font-size: 12.5px;
+}
+
+.lssh-media-audio {
+  width: min(520px, 90%);
+}
+
+.lssh-media-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 24px 16px;
+  color: var(--lssh-text-2);
+  background: var(--lssh-bg);
+  text-align: center;
+}
+
+/* ── 冲突对话框正文 ────────────────────────────────────────────────────── */
+.lssh-editor-conflict {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--lssh-text);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.lssh-editor-conflict p {
+  margin: 0;
+}
+
+.lssh-editor-conflict-meta {
+  color: var(--lssh-text-2);
+  font-family: var(--lssh-mono);
+  font-size: 11.5px;
+}
+
+.lssh-editor-conflict-hint {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lssh-warn) 12%, transparent);
+  color: var(--lssh-warn);
+  font-size: 11.5px;
+}

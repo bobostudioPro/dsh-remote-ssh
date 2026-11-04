@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "远程服务器",
+    "description": "SSH 工作台：服务器列表、多标签终端、远程文件浏览器、可续传传输与在线编辑。"
+  },
+  "panel": {
+    "title": "远程服务器",
+    "subtitle": "SSH 工作台"
+  },
+  "actions": {
+    "connect": "连接",
+    "disconnect": "断开",
+    "reconnect": "重连",
+    "stopRetry": "停止重试",
+    "addServer": "添加服务器",
+    "editServer": "编辑",
+    "deleteServer": "删除"
+  }
+}

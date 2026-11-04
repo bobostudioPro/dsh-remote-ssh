@@ -1,0 +1,814 @@
+// dsh-remote-ssh — 主面板（client-shell）
+// 布局：topbar（全宽） / body = 左远程文件栏（可拖宽、可关） + 右工作台（Workspace）
+// 服务器列表不再是常驻列，改成左侧抽屉（overlay，选中/ESC/点外部自动关）。
+// 事件流只在这里 subscribe 一次，然后分发给子组件：
+//   ssh / hostkey / auth / auth-done / toast  → 本地状态与弹窗
+//   term / term-exit                          → terminal.js 的 emitTermEvent()
+import { createElement as e, useCallback, useEffect, useRef, useState } from './react.js'
+import { Badge, Btn, Empty, Icon, IconBtn, Spinner, injectCss, useToast } from './ui.js'
+import { errorText, report, rpc, subscribe } from './api.js'
+import { AuthDialog, HostKeyDialog, ServersPage, statusMeta } from './servers-page.js'
+import { Workspace } from './workspace.js'
+import { FilesPanel } from './files.js'
+import { emitTermEvent, markServerTerminalsDead } from './terminal.js'
+
+const CSS = `
+.lssh-shell{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;height:100%;overflow:hidden}
+.lssh-body{flex:1;min-height:0;display:flex;overflow:hidden}
+.lssh-files-col{display:flex;flex-direction:column;min-height:0;min-width:0;flex:0 0 auto;overflow:hidden;border-right:1px solid var(--lssh-line);background:var(--lssh-layer1)}
+.lssh-files-gutter{flex:0 0 4px;width:4px;cursor:col-resize;background:transparent;transition:background .12s}
+.lssh-files-gutter:hover,.lssh-files-gutter.is-dragging{background:var(--lssh-brand)}
+.lssh-main-col{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--lssh-bg);position:relative}
+.lssh-drawer{position:absolute;left:0;top:0;bottom:0;width:300px;z-index:30;display:flex;flex-direction:column;min-height:0;background:var(--lssh-layer1);border-right:1px solid var(--lssh-line-strong);box-shadow:var(--lssh-shadow);animation:lssh-drawer-in .14s ease-out}
+@keyframes lssh-drawer-in{from{transform:translateX(-12px);opacity:.4}to{transform:translateX(0);opacity:1}}
+.lssh-drawer-head{display:flex;align-items:center;gap:6px;padding:9px 6px 7px 12px;border-bottom:1px solid var(--lssh-line);flex:0 0 auto;background:var(--lssh-sidebar)}
+.lssh-drawer-title{font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--lssh-text-2);white-space:nowrap;flex:1;min-width:0}
+.lssh-drawer-body{flex:1;min-height:0;overflow:auto}
+.lssh-shell-title{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.lssh-shell-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.lssh-shell-addr{font-family:var(--lssh-mono);font-size:11.5px;color:var(--lssh-text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lssh-shell-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.lssh-topbar-nav{display:flex;align-items:center;gap:2px;flex:0 0 auto;margin-right:2px}
+.lssh-topbar-sep{width:1px;height:16px;background:var(--lssh-line);flex:0 0 auto;margin:0 4px}
+.lssh-shell-fill{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:10px}
+.lssh-shell-banners{flex:0 0 auto;display:flex;flex-direction:column;gap:0}
+.lssh-shell-banner{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;border-bottom:1px solid var(--lssh-line)}
+.lssh-shell-banner.is-error{background:var(--lssh-layer2);color:var(--lssh-error);box-shadow:inset 2px 0 0 var(--lssh-error)}
+.lssh-shell-banner.is-warn{background:var(--lssh-layer2);color:var(--lssh-warn);box-shadow:inset 2px 0 0 var(--lssh-warn)}
+.lssh-shell-banner.is-info{background:var(--lssh-layer1);color:var(--lssh-text-2)}
+.lssh-shell-banner .lssh-shell-banner-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lssh-stage-icon{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:var(--lssh-layer1);border:1px solid var(--lssh-line);color:var(--lssh-text-2)}
+.lssh-stage-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.lssh-stage-title{font-size:14px;font-weight:600}
+.lssh-stage-text{font-size:12px;line-height:1.65;color:var(--lssh-text-2);max-width:460px}
+.lssh-stage-meta{font-family:var(--lssh-mono);font-size:11.5px;color:var(--lssh-text-2);opacity:.85}
+.lssh-stage-actions{display:flex;align-items:center;gap:8px;margin-top:4px}
+`
+
+injectCss('shell-app', CSS)
+
+const SELECTED_KEY = 'dsh-remote-ssh.selected'
+const FILES_WIDTH_KEY = 'dsh-remote-ssh.filesWidth'
+const FILES_WIDTH_DEFAULT = 280
+const FILES_WIDTH_MIN = 220
+const FILES_WIDTH_MAX = 560
+
+function clampWidth(value) {
+  const number = Number(value)
+  if (!Number.isFinite(number)) return FILES_WIDTH_DEFAULT
+  return Math.max(FILES_WIDTH_MIN, Math.min(FILES_WIDTH_MAX, Math.round(number)))
+}
+
+function readStored(key, fallback) {
+  try {
+    const value = window.localStorage.getItem(key)
+    return value == null ? fallback : value
+  } catch (error) {
+    return fallback
+  }
+}
+
+function writeStored(key, value) {
+  try {
+    window.localStorage.setItem(key, value)
+  } catch (error) {
+    /* localStorage 不可用时忽略 */
+  }
+}
+
+function sameState(a, b) {
+  if (a === b) return true
+  if (!a || !b) return false
+  return a.status === b.status && a.since === b.since && a.attempt === b.attempt
+}
+
+// ssh.states 返回的 pendings 形状做兼容处理
+function normalizePendingHost(entry) {
+  if (!entry) return null
+  if (entry.pending) return { serverId: entry.serverId, pending: entry.pending }
+  if (entry.host && entry.algo) return { serverId: entry.serverId, pending: entry }
+  return null
+}
+
+function normalizePendingAuth(entry) {
+  if (!entry) return null
+  if (Array.isArray(entry.prompts) || entry.requestId) {
+    return {
+      serverId: entry.serverId,
+      requestId: entry.requestId,
+      name: entry.name || '',
+      instructions: entry.instructions || '',
+      prompts: entry.prompts || []
+    }
+  }
+  if (entry.request && typeof entry.request === 'object') {
+    return normalizePendingAuth(Object.assign({ serverId: entry.serverId }, entry.request))
+  }
+  return null
+}
+
+function ConnectStage({ server, state, onToast }) {
+  const [busy, setBusy] = useState(false)
+  const status = (state && state.status) || 'disconnected'
+  const meta = statusMeta(status)
+  const running = status === 'connecting' || status === 'authenticating'
+  const retrying = status === 'retrying'
+  const attempt = (state && state.attempt) || 1
+  const maxAttempts = (state && state.maxAttempts) || 6
+
+  const run = useCallback(
+    async (endpoint, verb) => {
+      setBusy(true)
+      try {
+        await rpc(endpoint, { id: server.id })
+        report('app', verb + '请求已发送', { serverId: server.id, endpoint })
+        onToast.info(verb + '…')
+      } catch (error) {
+        report('app', verb + '失败', { serverId: server.id, endpoint, message: errorText(error) })
+        onToast.error(verb + '失败：' + errorText(error))
+      } finally {
+        setBusy(false)
+      }
+    },
+    [server.id, onToast]
+  )
+
+  let text = '点击下方「连接」开始建立 SSH 连接。连接成功后会自动打开终端工作台。'
+  if (running) text = '正在建立到 ' + server.host + ':' + String(server.port || 22) + ' 的连接…'
+  if (status === 'authenticating') text = '正在认证…如果服务器要求交互式认证，会弹窗询问。'
+  if (retrying) {
+    text =
+      '连接中断，正在重试（第 ' +
+      attempt +
+      '/' +
+      maxAttempts +
+      ' 次）' +
+      (state && state.nextRetryAt ? '，下次尝试 ' + new Date(state.nextRetryAt).toLocaleTimeString() : '') +
+      '。'
+  }
+  if (status === 'error') text = '连接失败：' + ((state && state.error && state.error.message) || '未知错误')
+
+  const actions = []
+  if (busy) {
+    actions.push(e(Btn, { key: 'busy', size: 'sm', variant: 'soft', disabled: true }, '处理中…'))
+  } else if (retrying) {
+    actions.push(e(Btn, { key: 'stop', size: 'sm', variant: 'outline', icon: 'stop', onClick: () => run('servers.stopRetry', '停止重试') }, '停止重试'))
+    actions.push(e(Btn, { key: 'rc', size: 'sm', variant: 'ghost', icon: 'retry', onClick: () => run('servers.reconnect', '重新连接') }, '立即重试'))
+  } else if (running) {
+    actions.push(e(Btn, { key: 'cancel', size: 'sm', variant: 'outline', icon: 'stop', onClick: () => run('servers.disconnect', '取消连接') }, '取消'))
+  } else {
+    actions.push(e(Btn, { key: 'conn', size: 'sm', variant: 'primary', icon: 'plug', onClick: () => run('servers.connect', '连接') }, status === 'error' ? '重新连接' : '连接'))
+  }
+
+  return e(
+    'div',
+    { className: 'lssh-shell-fill' },
+    e(
+      'div',
+      { className: 'lssh-stage-icon' },
+      running || retrying ? e(Spinner, { size: 22 }) : e(Icon, { name: server.auth === 'key' ? 'key' : 'server', size: 28 })
+    ),
+    e(
+      'div',
+      { className: 'lssh-stage-head' },
+      e('span', { className: 'lssh-stage-title' }, (server.name || server.host) + ' · ' + meta.label),
+      e(Badge, { tone: meta.tone }, meta.label)
+    ),
+    e('div', { className: 'lssh-stage-text' }, text),
+    e('div', { className: 'lssh-stage-meta' }, server.username + '@' + server.host + ':' + String(server.port || 22)),
+    e('div', { className: 'lssh-stage-actions' }, actions)
+  )
+}
+
+export function App(props) {
+  const toast = useToast()
+  const toastRef = useRef(toast)
+  toastRef.current = toast
+
+  // 宿主通过 entry.js 的 PanelRoot 传入 ctx（inject 已声明 'layout'）。
+  // 极端情况下（被别处复用、ctx 缺失、layout 访问抛错）这里为 null，则隐藏「切换回对话」按钮，绝不抛错。
+  let layoutCtx = null
+  try {
+    layoutCtx = (props && props.ctx && props.ctx.layout) || null
+  } catch (error) {
+    layoutCtx = null
+  }
+  const canSwitchToConversation = !!(layoutCtx && typeof layoutCtx.selectPanel === 'function')
+
+  const [servers, setServers] = useState([])
+  const [states, setStates] = useState({})
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(null)
+  const [selectedId, setSelectedId] = useState(() => readStored(SELECTED_KEY, '') || null)
+  // 服务器列表抽屉：默认打开（首次进入直接看到列表）；已有选中项时收起
+  const [serversOpen, setServersOpen] = useState(true)
+  const [filesOpen, setFilesOpen] = useState(true)
+  const [filesWidth, setFilesWidth] = useState(() => clampWidth(readStored(FILES_WIDTH_KEY, FILES_WIDTH_DEFAULT)))
+  // 文件面板 → 工作台 的「打开文件标签」通道（Workspace 挂载时把自己的 openFileTab 注册进来）
+  const openFileRef = useRef(null)
+  const [sseStatus, setSseStatus] = useState('connecting')
+  const [hostkeyRequest, setHostkeyRequest] = useState(null)
+  const [authRequest, setAuthRequest] = useState(null)
+
+  const mountedRef = useRef(true)
+  const statesRef = useRef({})
+  const serversRef = useRef([])
+  const selectedRef = useRef(selectedId)
+  selectedRef.current = selectedId
+  serversRef.current = servers
+  statesRef.current = states
+
+  const load = useCallback(async (reason) => {
+    report('app', '加载服务器列表', { reason })
+    let listError = null
+    let list = []
+    try {
+      const listValue = await rpc('servers.list')
+      list = (listValue && Array.isArray(listValue.servers) ? listValue.servers : []) || []
+    } catch (error) {
+      listError = error
+    }
+    let stateMap = {}
+    let pendings = null
+    try {
+      const stateValue = await rpc('ssh.states')
+      stateMap = (stateValue && stateValue.states) || {}
+      pendings = (stateValue && stateValue.pendings) || null
+    } catch (error) {
+      report('app', 'ssh.states 读取失败（继续使用事件流）', { message: errorText(error) })
+    }
+    if (!mountedRef.current) return
+    setServers(list)
+    if (!listError) {
+      const mergedStates = Object.assign({}, statesRef.current, stateMap)
+      statesRef.current = mergedStates
+      setStates(mergedStates)
+      setLoading(false)
+      setLoadError(null)
+    } else {
+      setLoading(false)
+      setLoadError(listError)
+      report('app', '服务器列表加载失败', { message: errorText(listError), code: listError && listError.code })
+      toastRef.current.error('服务器列表加载失败：' + errorText(listError))
+    }
+    if (pendings) {
+      const hostEntry = (pendings.hostkeys || [])[0]
+      const authEntry = (pendings.auths || [])[0]
+      const host = normalizePendingHost(hostEntry)
+      const auth = normalizePendingAuth(authEntry)
+      if (host) setHostkeyRequest(host)
+      if (auth) setAuthRequest(auth)
+    }
+    report('app', '服务器列表已就绪', { count: list.length, reason })
+  }, [])
+
+  const loadRef = useRef(load)
+  loadRef.current = load
+
+  // 首次挂载：拉取列表与状态
+  useEffect(() => {
+    mountedRef.current = true
+    load('mount')
+    return () => {
+      mountedRef.current = false
+    }
+  }, [load])
+
+  // 唯一的 SSE 订阅
+  useEffect(() => {
+    let openedBefore = false
+    let refreshTimer = null
+
+    const scheduleListRefresh = () => {
+      if (refreshTimer) return
+      refreshTimer = window.setTimeout(() => {
+        refreshTimer = null
+        if (!mountedRef.current) return
+        rpc('servers.list')
+          .then((value) => {
+            if (!mountedRef.current) return
+            const list = (value && Array.isArray(value.servers) ? value.servers : []) || []
+            setServers(list)
+          })
+          .catch((error) => report('app', '刷新服务器列表失败', { message: errorText(error) }))
+      }, 600)
+    }
+
+    const handleEvent = (event) => {
+      if (!event || typeof event !== 'object' || typeof event.type !== 'string') return
+      switch (event.type) {
+        case 'hello': {
+          report('app', '事件流已建立', { at: event.at })
+          return
+        }
+        case 'ssh': {
+          const serverId = event.serverId
+          const nextState = event.state
+          if (!serverId || !nextState) return
+          const prevState = statesRef.current[serverId]
+          const prevStatus = prevState && prevState.status
+          if (sameState(prevState, nextState)) return
+          const mergedStates = Object.assign({}, statesRef.current, { [serverId]: nextState })
+          statesRef.current = mergedStates
+          setStates(mergedStates)
+          if (prevStatus !== nextState.status) {
+            report('app', 'SSH 状态变化', {
+              serverId,
+              from: prevStatus || null,
+              to: nextState.status,
+              attempt: nextState.attempt,
+              code: nextState.error && nextState.error.code
+            })
+            if (nextState.status === 'connected') {
+              scheduleListRefresh()
+              if (prevStatus && prevStatus !== 'connected') {
+                toastRef.current.success('已连接到服务器')
+              }
+            }
+            if (nextState.status === 'disconnected' || nextState.status === 'error') {
+              markServerTerminalsDead(serverId)
+            }
+            if (nextState.status === 'error' && nextState.error && nextState.error.message) {
+              toastRef.current.error('连接失败：' + nextState.error.message)
+            }
+          }
+          return
+        }
+        case 'hostkey': {
+          const pending = event.pending
+          report('app', pending ? '收到主机指纹确认请求' : '主机指纹确认已结束', {
+            serverId: event.serverId,
+            kind: pending && pending.kind
+          })
+          setHostkeyRequest(pending ? { serverId: event.serverId, pending } : null)
+          return
+        }
+        case 'auth': {
+          report('app', '收到交互式认证请求', {
+            serverId: event.serverId,
+            requestId: event.requestId,
+            promptCount: (event.prompts || []).length
+          })
+          setAuthRequest({
+            serverId: event.serverId,
+            requestId: event.requestId,
+            name: event.name || '',
+            instructions: event.instructions || '',
+            prompts: event.prompts || []
+          })
+          return
+        }
+        case 'auth-done': {
+          report('app', '交互式认证结束', { serverId: event.serverId, requestId: event.requestId, ok: event.ok })
+          setAuthRequest((prev) => (prev && prev.requestId === event.requestId ? null : prev))
+          if (!event.ok) toastRef.current.warn('交互式认证未通过（可能已取消或凭证错误）')
+          return
+        }
+        case 'term':
+        case 'term-exit': {
+          emitTermEvent(event)
+          return
+        }
+        case 'toast': {
+          const level = event.level === 'error' || event.level === 'warn' ? event.level : 'info'
+          toastRef.current.push(level, event.message || '')
+          return
+        }
+        case 'transfer': {
+          // TransfersDock 自行订阅
+          return
+        }
+        default: {
+          report('app', '未处理的事件类型', { type: event.type })
+        }
+      }
+    }
+
+    let off = null
+    try {
+      off = subscribe({
+        onEvent: handleEvent,
+        onStatus: (status) => {
+          if (!mountedRef.current) return
+          setSseStatus(status)
+          report('app', '事件流状态', { status })
+          if (status === 'open') {
+            if (openedBefore) {
+              report('app', '事件流已重连，重新同步状态')
+              loadRef.current('sse-reopen')
+            }
+            openedBefore = true
+          }
+        }
+      })
+    } catch (error) {
+      report('app', '订阅事件流失败', { message: errorText(error) })
+      toastRef.current.error('订阅事件流失败：' + errorText(error))
+    }
+
+    return () => {
+      if (refreshTimer) window.clearTimeout(refreshTimer)
+      if (typeof off === 'function') off()
+    }
+  }, [])
+
+  // 首次列表就绪后决定抽屉初始状态：没有可用选中项 → 抽屉打开
+  const initialDrawerRef = useRef(false)
+  useEffect(() => {
+    if (loading || initialDrawerRef.current) return
+    initialDrawerRef.current = true
+    const hasSelected = !!(selectedId && servers.some((item) => item.id === selectedId))
+    setServersOpen(!hasSelected)
+    report('app', '初始抽屉状态', { open: !hasSelected, servers: servers.length, selected: selectedId || null })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, servers])
+
+  const selectServer = useCallback((server) => {
+    if (!server) return
+    setSelectedId(server.id)
+    writeStored(SELECTED_KEY, server.id)
+    // 选中即收起抽屉：主区直接进入连接/工作台
+    setServersOpen(false)
+    report('app', '选择服务器', { serverId: server.id, name: server.name })
+  }, [])
+
+  const toggleServers = useCallback(() => {
+    setServersOpen((prev) => {
+      const next = !prev
+      report('app', next ? '打开服务器抽屉' : '关闭服务器抽屉')
+      return next
+    })
+  }, [])
+
+  const toggleFiles = useCallback(() => {
+    setFilesOpen((prev) => {
+      const next = !prev
+      report('app', next ? '显示文件面板' : '隐藏文件面板')
+      return next
+    })
+  }, [])
+
+  // 抽屉：ESC 关闭；点抽屉外部关闭（点 topbar 上的开关按钮除外，否则会关掉再打开）
+  const drawerRef = useRef(null)
+  const modalOpen = () => !!(document.querySelector && document.querySelector('.lssh-modal-backdrop'))
+  useEffect(() => {
+    if (!serversOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape' && event.key !== 'Esc') return
+      // 抽屉里的对话框自己处理 ESC，别顺手把抽屉也关了
+      if (modalOpen()) return
+      setServersOpen(false)
+      report('app', 'ESC 关闭服务器抽屉')
+    }
+    const onPointerDown = (event) => {
+      if (modalOpen()) return
+      const target = event.target
+      if (target instanceof Element) {
+        if (target.closest('.lssh-drawer')) return
+        if (target.closest('[data-lssh-drawer-toggle]')) return
+      }
+      setServersOpen(false)
+      report('app', '点击外部关闭服务器抽屉')
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown, true)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown, true)
+    }
+  }, [serversOpen])
+
+  // 文件面板宽度：拖动分割条（rAF 节流），松手持久化，双击恢复 280
+  const filesWidthRef = useRef(filesWidth)
+  filesWidthRef.current = filesWidth
+  const startFilesDrag = useCallback((event) => {
+    if (event.button !== undefined && event.button !== 0) return
+    event.preventDefault()
+    const startX = event.clientX
+    const startWidth = filesWidthRef.current
+    const target = event.currentTarget
+    if (target && target.classList) target.classList.add('is-dragging')
+    let frame = 0
+    let latest = startWidth
+    const apply = () => {
+      frame = 0
+      setFilesWidth(clampWidth(latest))
+    }
+    const onMove = (moveEvent) => {
+      latest = startWidth + (moveEvent.clientX - startX)
+      if (frame) return
+      frame = window.requestAnimationFrame(apply)
+    }
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+      if (frame) window.cancelAnimationFrame(frame)
+      if (target && target.classList) target.classList.remove('is-dragging')
+      writeStored(FILES_WIDTH_KEY, String(filesWidthRef.current))
+      report('app', '调整文件面板宽度', { width: filesWidthRef.current })
+    }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+  }, [])
+
+  const resetFilesWidth = useCallback(() => {
+    setFilesWidth(FILES_WIDTH_DEFAULT)
+    writeStored(FILES_WIDTH_KEY, String(FILES_WIDTH_DEFAULT))
+    report('app', '文件面板宽度已重置', { width: FILES_WIDTH_DEFAULT })
+  }, [])
+
+  // 文件面板点开文件 → 交给工作台开/激活编辑器标签
+  const openFileFromDock = useCallback((file) => {
+    if (!file || !file.path) return
+    const handler = openFileRef.current
+    if (typeof handler !== 'function') {
+      report('app', '打开文件被跳过（工作台未挂载）', { path: file.path })
+      toast.warn('工作台还没就绪，请先连接服务器')
+      return
+    }
+    try {
+      handler(file)
+      report('app', '文件面板请求打开文件', { path: file.path, kind: file.kind || null })
+    } catch (error) {
+      report('app', '打开文件失败', { path: file.path, message: errorText(error) })
+      toast.error('打开文件失败：' + errorText(error))
+    }
+  }, [toast])
+
+  // Workspace 挂载时把它的 openFileTab 注册上来（卸载时传 null）
+  const registerOpenFile = useCallback((handler) => {
+    openFileRef.current = typeof handler === 'function' ? handler : null
+    report('app', typeof handler === 'function' ? '工作台文件标签通道已就绪' : '工作台文件标签通道已注销')
+  }, [])
+
+  const disconnectAndBack = useCallback(
+    async (server) => {
+      if (!server) return
+      try {
+        await rpc('servers.disconnect', { id: server.id })
+        report('app', '已请求断开连接', { serverId: server.id })
+        toast.success('已断开 ' + (server.name || server.host))
+      } catch (error) {
+        report('app', '断开连接失败', { serverId: server.id, message: errorText(error) })
+        toast.error('断开失败：' + errorText(error))
+      }
+      setSelectedId(null)
+      writeStored(SELECTED_KEY, '')
+    },
+    [toast]
+  )
+
+  const refreshClick = useCallback(() => {
+    load('manual')
+  }, [load])
+
+  // 切回对话：不做破坏性操作（不断开连接），只切宿主面板；失败只 toast。
+  const switchToConversation = useCallback(() => {
+    if (!layoutCtx || typeof layoutCtx.selectPanel !== 'function') {
+      report('app', '切换回对话被跳过（ctx.layout 不可用）')
+      toast.warn('当前环境不支持切换回对话')
+      return
+    }
+    try {
+      layoutCtx.selectPanel('conversation')
+      report('app', '已切换回对话面板')
+    } catch (error) {
+      report('app', '切换回对话面板失败', { message: errorText(error) })
+      toast.warn('切换回对话失败：' + errorText(error))
+    }
+  }, [layoutCtx, toast])
+
+  const selected = servers.find((item) => item.id === selectedId) || null
+  const selectedState = (selected && states[selected.id]) || null
+  const selectedMeta = statusMeta(selectedState && selectedState.status)
+  const sseTone = sseStatus === 'open' ? 'success' : sseStatus === 'reconnecting' ? 'warn' : 'error'
+  const sseLabel =
+    sseStatus === 'open' ? '已连接宿主' : sseStatus === 'reconnecting' ? '正在重连宿主…' : sseStatus === 'closed' ? '宿主连接已断开' : '事件流异常'
+
+  const hostkeyNode = hostkeyRequest
+    ? e(HostKeyDialog, {
+        key: 'hostkey-' + hostkeyRequest.serverId,
+        request: hostkeyRequest,
+        serverName: (servers.find((item) => item.id === hostkeyRequest.serverId) || {}).name || '',
+        onDone: () => setHostkeyRequest(null),
+        onToast: toast
+      })
+    : null
+
+  const authNode = authRequest
+    ? e(AuthDialog, {
+        key: 'auth-' + authRequest.requestId,
+        request: authRequest,
+        serverName: (servers.find((item) => item.id === authRequest.serverId) || {}).name || '',
+        onDone: () => setAuthRequest(null),
+        onToast: toast
+      })
+    : null
+
+  const banners = []
+  if (sseStatus === 'reconnecting') {
+    banners.push(
+      e(
+        'div',
+        { key: 'sse-retry', className: 'lssh-shell-banner is-warn' },
+        e(Icon, { name: 'alert', size: 14 }),
+        e('span', { className: 'lssh-shell-banner-text' }, '与宿主的事件流已断开，正在自动重连…')
+      )
+    )
+  } else if (sseStatus === 'closed' || sseStatus === 'error') {
+    banners.push(
+      e(
+        'div',
+        { key: 'sse-closed', className: 'lssh-shell-banner is-error' },
+        e(Icon, { name: 'plugOff', size: 14 }),
+        e('span', { className: 'lssh-shell-banner-text' }, '与宿主的事件流已断开，终端与状态可能不是最新的。'),
+        e(Btn, { size: 'sm', variant: 'ghost', onClick: refreshClick }, '重新同步')
+      )
+    )
+  }
+  if (loadError) {
+    banners.push(
+      e(
+        'div',
+        { key: 'load-error', className: 'lssh-shell-banner is-error' },
+        e(Icon, { name: 'alert', size: 14 }),
+        e('span', { className: 'lssh-shell-banner-text' }, '服务器列表加载失败：' + errorText(loadError)),
+        e(Btn, { size: 'sm', variant: 'ghost', onClick: refreshClick }, '重试')
+      )
+    )
+  }
+
+  let mainBody = null
+  if (loading && !servers.length) {
+    mainBody = e(
+      'div',
+      { className: 'lssh-shell-fill' },
+      e(Spinner, { size: 20 }),
+      e('div', { className: 'lssh-muted' }, '正在读取服务器列表…')
+    )
+  } else if (!servers.length) {
+    mainBody = e(
+      'div',
+      { className: 'lssh-shell-fill' },
+      e(Empty, {
+        icon: 'server',
+        title: '还没有远程服务器',
+        hint: '点击「添加服务器」，填写名称、主机、端口、用户名与认证方式，即可使用终端与远程文件。'
+      }),
+      e(Btn, { variant: 'primary', icon: 'plus', onClick: toggleServers }, '添加服务器')
+    )
+  } else if (!selected) {
+    mainBody = e(
+      'div',
+      { className: 'lssh-shell-fill' },
+      e(Empty, {
+        icon: 'terminal',
+        title: '选择一个服务器开始',
+        hint: '从左侧服务器列表中选择一台并连接。连接成功后这里是终端工作台，左侧可以浏览远程文件。'
+      }),
+      e(Btn, { variant: 'outline', icon: 'server', onClick: toggleServers }, '打开服务器列表')
+    )
+  } else if (
+    (selectedState && selectedState.status === 'connected') ||
+    (selectedState && selectedState.status === 'retrying')
+  ) {
+    // retrying 时保持工作台挂载：终端历史仍在，横幅显示重连进度与「停止重试」
+    mainBody = e(Workspace, { server: selected, state: selectedState, onToast: toast, registerOpenFile })
+  } else {
+    mainBody = e(ConnectStage, { server: selected, state: selectedState, onToast: toast })
+  }
+
+  // 远程文件栏只在对当前服务器有可用会话时出现（浏览远端文件本身就需要 SSH 连接）
+  const canBrowseFiles = !!(selected && selectedState && (selectedState.status === 'connected' || selectedState.status === 'retrying'))
+  const showFiles = filesOpen && canBrowseFiles
+  const filesBadge = filesOpen && !canBrowseFiles ? '（连接服务器后可用）' : ''
+
+  const filesColumn = showFiles
+    ? [
+        e(
+          'div',
+          {
+            key: 'files',
+            className: 'lssh-files-col',
+            style: { width: filesWidth + 'px', flexBasis: filesWidth + 'px', maxWidth: FILES_WIDTH_MAX + 'px' }
+          },
+          e(FilesPanel, {
+            serverId: selected.id,
+            initialPath: undefined,
+            compact: true,
+            onOpenFile: openFileFromDock,
+            onToast: toast
+          })
+        ),
+        e('div', {
+          key: 'gutter',
+          className: 'lssh-files-gutter',
+          title: '拖动调整宽度，双击恢复 ' + FILES_WIDTH_DEFAULT + 'px',
+          onMouseDown: startFilesDrag,
+          onDoubleClick: resetFilesWidth
+        })
+      ]
+    : null
+
+  const drawerNode = serversOpen
+    ? e(
+        'div',
+        { className: 'lssh-drawer', ref: drawerRef },
+        e(
+          'div',
+          { className: 'lssh-drawer-head' },
+          e(Icon, { name: 'server', size: 14 }),
+          e('span', { className: 'lssh-drawer-title' }, '服务器 · ' + servers.length),
+          e(IconBtn, { icon: 'refresh', title: '刷新列表', onClick: refreshClick }),
+          e(IconBtn, { icon: 'close', title: '关闭（ESC）', onClick: () => setServersOpen(false) })
+        ),
+        e(
+          'div',
+          { className: 'lssh-drawer-body' },
+          e(ServersPage, {
+            servers,
+            states,
+            selectedId,
+            loading,
+            error: loadError ? errorText(loadError) : null,
+            onSelect: selectServer,
+            onReload: () => load('reload'),
+            onToast: toast
+          })
+        )
+      )
+    : null
+
+  return e(
+    'div',
+    { className: 'lssh-root' },
+    e(
+      'div',
+      { className: 'lssh-shell' },
+      e(
+        'div',
+        { className: 'lssh-topbar' },
+        e(
+          'div',
+          { className: 'lssh-topbar-nav' },
+          e(IconBtn, {
+            icon: 'server',
+            title: '服务器列表',
+            active: serversOpen,
+            onClick: toggleServers,
+            'data-lssh-drawer-toggle': '1'
+          }),
+          e(IconBtn, {
+            icon: 'folder',
+            title: (filesOpen ? '隐藏文件面板' : '显示文件面板') + filesBadge,
+            active: showFiles,
+            disabled: !canBrowseFiles,
+            onClick: toggleFiles
+          })
+        ),
+        e('span', { className: 'lssh-topbar-sep' }),
+        e(
+          'div',
+          { className: 'lssh-shell-title' },
+          e(Icon, { name: selected ? 'server' : 'panelLeft', size: 15 }),
+          e('span', { className: 'lssh-shell-name' }, selected ? selected.name || selected.host : '远程工作台'),
+          selected
+            ? e(
+                'span',
+                { className: 'lssh-shell-addr' },
+                selected.username + '@' + selected.host + ':' + String(selected.port || 22)
+              )
+            : null,
+          selected ? e(Badge, { tone: selectedMeta.tone }, selectedMeta.label) : null
+        ),
+        e(
+          'div',
+          { className: 'lssh-shell-tools' },
+          e(Badge, { tone: sseTone }, sseLabel),
+          canSwitchToConversation
+            ? e(IconBtn, { icon: 'cols', title: '切换回对话', onClick: switchToConversation })
+            : null,
+          selected
+            ? e(
+                Btn,
+                {
+                  size: 'sm',
+                  variant: 'outline',
+                  icon: 'plugOff',
+                  onClick: () => disconnectAndBack(selected)
+                },
+                '断开并返回列表'
+              )
+            : null
+        )
+      ),
+      banners.length ? e('div', { className: 'lssh-shell-banners' }, banners) : null,
+      e('div', { className: 'lssh-body' }, filesColumn, e('div', { className: 'lssh-main-col' }, mainBody)),
+      drawerNode
+    ),
+    hostkeyNode,
+    authNode
+  )
+}
+
+export default App
