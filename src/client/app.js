@@ -717,8 +717,8 @@ export function App(props) {
         e(
           'div',
           { className: 'lssh-drawer-head' },
-          e(Icon, { name: 'server', size: 14 }),
-          e('span', { className: 'lssh-drawer-title' }, '服务器 · ' + servers.length),
+          // 只保留这一套头部：ServersPage 在抽屉里以 headless 渲染，避免两行「服务器」标题 + 两个 server 图标
+          e('span', { className: 'lssh-drawer-title' }, '服务器' + (servers.length ? ' · ' + servers.length : '')),
           e(IconBtn, { icon: 'refresh', title: '刷新列表', onClick: refreshClick }),
           e(IconBtn, { icon: 'close', title: '关闭（ESC）', onClick: () => setServersOpen(false) })
         ),
@@ -730,6 +730,7 @@ export function App(props) {
             states,
             selectedId,
             loading,
+            headless: true,
             error: loadError ? errorText(loadError) : null,
             onSelect: selectServer,
             onReload: () => load('reload'),
@@ -770,7 +771,7 @@ export function App(props) {
         e(
           'div',
           { className: 'lssh-shell-title' },
-          e(Icon, { name: selected ? 'server' : 'panelLeft', size: 15 }),
+          // 不再放图标：左侧两个导航按钮（服务器 / 文件）已经表达得很清楚，标题里再放图标会显得重复
           e('span', { className: 'lssh-shell-name' }, selected ? selected.name || selected.host : '远程工作台'),
           selected
             ? e(

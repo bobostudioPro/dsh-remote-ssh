@@ -768,13 +768,16 @@
   opacity: 1;
 }
 
-/* 终端 */
+/* 终端
+   底色 / 前景色必须用「终端自己的配色」（terminal.js 内联 --lssh-term-bg / --lssh-term-fg），
+   不能用 --lssh-bg（那是应用底色）：应用是浅色主题时终端仍是深色，用错会露出大片浅灰。 */
 .lssh-term-host {
   position: relative;
   flex: 1;
   min-height: 0;
   padding: 6px 8px;
-  background: var(--lssh-bg);
+  background: var(--lssh-term-bg, var(--lssh-bg));
+  color: var(--lssh-term-fg, var(--lssh-text));
 }
 
 .lssh-term-host .xterm {
@@ -795,10 +798,12 @@
   justify-content: center;
   gap: 10px;
   padding: 24px;
-  background: color-mix(in srgb, var(--lssh-bg) 86%, transparent);
+  background: color-mix(in srgb, var(--lssh-term-bg, var(--lssh-bg)) 86%, transparent);
   backdrop-filter: blur(3px);
   text-align: center;
+  color: var(--lssh-term-fg, var(--lssh-text));
 }
+/* overlay 内部文字配色由 terminal.js 的 injectCss('shell-term') 负责（从 --lssh-term-fg 派生）。 */
 
 /* 断点状态条 */
 .lssh-banner {

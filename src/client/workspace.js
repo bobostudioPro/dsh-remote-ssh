@@ -38,6 +38,12 @@ injectCss(
     '.lssh-tab .lssh-input{height:20px;width:112px;font-size:11.5px;padding:0 4px;}',
     '.lssh-split{flex:1;min-height:0;min-width:0;}',
     '.lssh-pane.is-active-pane .lssh-pane-head{box-shadow:inset 0 -1px 0 var(--lssh-brand);}',
+    // 面板标题条只在多面板时出现（单面板时和标签栏信息重复）
+    '.lssh-pane-head{display:flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 2px 0 8px;border-bottom:1px solid var(--lssh-line);background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:11px;overflow:hidden;white-space:nowrap;}',
+    '.lssh-pane-head .lssh-ico{flex:none;color:var(--lssh-idle);}',
+    '.lssh-pane-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
+    '.lssh-pane.is-active-pane .lssh-pane-head .lssh-ico{color:var(--lssh-brand);}',
+    '.lssh-pane-head .lssh-icon-btn{width:18px;height:18px;}',
     '.lssh-pane-body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;}',
     '.lssh-pane-empty{padding:26px 16px;}',
     '.lssh-quick{position:absolute;right:12px;bottom:56px;width:440px;max-width:calc(100% - 24px);max-height:62%;display:flex;flex-direction:column;border:1px solid var(--lssh-line-strong);border-radius:12px;background:var(--lssh-overlay);box-shadow:var(--lssh-shadow);z-index:20;overflow:hidden;}',
@@ -63,6 +69,56 @@ function normalizeSizes(input) {
   const list = (input || []).map((value) => (Number.isFinite(value) && value > 0 ? value : 1))
   const sum = list.reduce((total, value) => total + value, 0) || 1
   return list.map((value) => value / sum)
+}
+
+/**
+ * 关闭标签 / 面板之后修缮布局，保证「不留空面板」：
+ * 1) 至少一个面板还显示着标签 → 把空面板收掉（按剩余面板的旧比例归一化尺寸）；
+ * 2) 全空了 → 自动新建一个终端标签绑到一个面板上（多面板塌缩成一个），绝不留下 `.lssh-pane-empty`。
+ * 纯函数：不碰 state，便于 closeTab / closePanel 共用同一套收尾逻辑。
+ */
+function repairLayout(options) {
+  const tabs = options.tabs || []
+  const panels = options.panels || []
+  const ratios = options.ratios || []
+  const makeTerminal = options.makeTerminal
+  const activeKey = options.activeKey
+  if (!panels.length) {
+    const tab = makeTerminal()
+    const key = 'p1'
+    return { tabs: tabs.concat(tab), panels: [{ key, tabId: tab.id }], sizes: [1], activeKey: key, repaired: 'empty' }
+  }
+  const tabIds = new Set(tabs.map((tab) => tab.id))
+  const shows = (panel) => !!(panel.tabId && tabIds.has(panel.tabId))
+  const visible = panels.filter(shows)
+  if (visible.length === panels.length) {
+    return { tabs, panels, sizes: normalizeSizes(ratios), activeKey: activeKey || panels[0].key, repaired: null }
+  }
+  if (visible.length > 0) {
+    const kept = panels
+      .map((panel, index) => ({ panel, ratio: ratios[index] || 1 }))
+      .filter((entry) => shows(entry.panel))
+    const nextPanels = kept.map((entry) => entry.panel)
+    const nextActive = nextPanels.some((panel) => panel.key === activeKey) ? activeKey : nextPanels[0].key
+    return {
+      tabs,
+      panels: nextPanels,
+      sizes: normalizeSizes(kept.map((entry) => entry.ratio)),
+      activeKey: nextActive,
+      repaired: 'collapse'
+    }
+  }
+  // 全部为空 → 优先复用还活着的标签，没有就补一个新的终端，只留一个面板
+  const reused = tabs.length ? tabs[0] : null
+  const tab = reused || makeTerminal()
+  const base = panels.find((panel) => panel.key === activeKey) || panels[0]
+  return {
+    tabs: reused ? tabs : tabs.concat(tab),
+    panels: [{ key: base.key, tabId: tab.id }],
+    sizes: [1],
+    activeKey: base.key,
+    repaired: reused ? 'refill-reuse' : 'refill'
+  }
 }
 
 function iconForTab(tab) {
@@ -312,6 +368,16 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
     setActiveKey(key)
   }, [])
 
+  // 一次性提交一整套布局（标签 / 面板 / 比例 / 活动面板）：关闭标签、关闭面板都走这里，
+  // 避免在同一个事件里多次 setState 互相覆盖（例如先 closeTab 再 setPanels 会把刚修好的布局冲掉）。
+  const commitLayout = useCallback((next) => {
+    if (!next) return
+    if (next.tabs) setTabs(next.tabs)
+    if (next.panels) setPanels(next.panels)
+    if (next.sizes && next.sizes.length) setSizes(next.sizes)
+    if ('activeKey' in next) setActiveKey(next.activeKey || null)
+  }, [])
+
   // 初始化：一个终端标签 + 一个面板
   useEffect(() => {
     if (bootedRef.current) return
@@ -345,34 +411,77 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
     [focusActivePanelTab]
   )
 
-  const closeTab = useCallback((tabId) => {
-    const tab = tabsRef.current.find((item) => item.id === tabId)
-    if (tab && tab.kind === 'term') closeTerminalSession(tabId)
-    setTabs((prev) => prev.filter((item) => item.id !== tabId))
-    setPanels((prev) => prev.map((panel) => (panel.tabId === tabId ? { ...panel, tabId: null } : panel)))
-    setPaneStatus((prev) => {
-      if (!(tabId in prev)) return prev
-      const next = { ...prev }
-      delete next[tabId]
-      return next
-    })
-    delete apisRef.current[tabId]
-    registrarCacheRef.current.delete(tabId)
-    report('workspace', '关闭标签', { tabId, kind: tab && tab.kind })
-  }, [])
+  const closeTab = useCallback(
+    (tabId) => {
+      const tab = tabsRef.current.find((item) => item.id === tabId)
+      if (tab && tab.kind === 'term') closeTerminalSession(tabId)
+      setPaneStatus((prev) => {
+        if (!(tabId in prev)) return prev
+        const next = { ...prev }
+        delete next[tabId]
+        return next
+      })
+      delete apisRef.current[tabId]
+      registrarCacheRef.current.delete(tabId)
+
+      const nextTabs = tabsRef.current.filter((item) => item.id !== tabId)
+      const nextPanels = panelsRef.current.map((panel) => (panel.tabId === tabId ? { ...panel, tabId: null } : panel))
+      const next = repairLayout({
+        tabs: nextTabs,
+        panels: nextPanels,
+        ratios: sizesRef.current.slice(),
+        activeKey: activeKeyRef.current,
+        makeTerminal: createTerminalTab
+      })
+      commitLayout(next)
+      report('workspace', '关闭标签', {
+        tabId,
+        kind: tab && tab.kind,
+        tabs: next.tabs.length,
+        panels: next.panels.length,
+        layout: next.repaired || 'unchanged'
+      })
+    },
+    [commitLayout]
+  )
 
   const closePanel = useCallback(
     (panelKey) => {
-      if (panelsRef.current.length <= 1) return
-      const panel = panelsRef.current.find((item) => item.key === panelKey)
-      if (panel && panel.tabId) closeTab(panel.tabId)
-      const rest = panelsRef.current.filter((item) => item.key !== panelKey)
-      setPanels(rest)
-      setSizes(normalizeSizes(rest.map(() => 1)))
-      if (activeKeyRef.current === panelKey) setActiveKey(rest[0] ? rest[0].key : null)
-      report('workspace', '关闭面板', { panelKey, panels: rest.length })
+      const prevPanels = panelsRef.current
+      if (prevPanels.length <= 1) return
+      const panel = prevPanels.find((item) => item.key === panelKey)
+      let nextTabs = tabsRef.current
+      if (panel && panel.tabId) {
+        const closingId = panel.tabId
+        const tab = nextTabs.find((item) => item.id === closingId)
+        if (tab && tab.kind === 'term') closeTerminalSession(closingId)
+        setPaneStatus((prev) => {
+          if (!(closingId in prev)) return prev
+          const next = { ...prev }
+          delete next[closingId]
+          return next
+        })
+        delete apisRef.current[closingId]
+        registrarCacheRef.current.delete(closingId)
+        nextTabs = nextTabs.filter((item) => item.id !== closingId)
+      }
+      const ratios = prevPanels
+        .map((item, index) => ({ key: item.key, ratio: sizesRef.current[index] || 1 }))
+        .filter((entry) => entry.key !== panelKey)
+        .map((entry) => entry.ratio)
+      const rest = prevPanels.filter((item) => item.key !== panelKey)
+      const fallbackKey = rest[0] ? rest[0].key : null
+      const next = repairLayout({
+        tabs: nextTabs,
+        panels: rest,
+        ratios,
+        activeKey: activeKeyRef.current === panelKey ? fallbackKey : activeKeyRef.current,
+        makeTerminal: createTerminalTab
+      })
+      commitLayout(next)
+      report('workspace', '关闭面板', { panelKey, panels: next.panels.length, layout: next.repaired || 'unchanged' })
     },
-    [closeTab]
+    [commitLayout]
   )
 
   const splitPane = useCallback(
@@ -839,7 +948,8 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
                 if (activeKeyRef.current !== panel.key) setActiveKey(panel.key)
               }
             },
-            renderPaneHead(panel),
+            // 单面板时隐藏标题条：它和标签栏显示的是同一个标签，多一行只会显得杂乱
+            panels.length > 1 ? renderPaneHead(panel) : null,
             e('div', { className: 'lssh-pane-body' }, renderPaneBody(panel))
           )
         )

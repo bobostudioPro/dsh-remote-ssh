@@ -249,7 +249,8 @@ function ServerCard({ server, state, selected, onSelect, onAction, onEdit, onRem
 // ── 服务器列表（左侧栏内容）──────────────────────────────────────────────────
 /** props: { servers, states, selectedId, loading, error, onSelect, onReload, onToast } */
 export function ServersPage(props) {
-  const { servers, states, selectedId, loading, error, onSelect, onReload, onToast } = props
+  // headless：嵌在 app.js 的服务器抽屉里时用，头部由抽屉自己渲染（避免两套「服务器 · N」标题）
+  const { servers, states, selectedId, loading, error, onSelect, onReload, onToast, headless } = props
   const [dialog, setDialog] = useState(null)
   const [pendingServerId, setPendingServerId] = useState(null)
   const [confirm, confirmNode] = useConfirm()
@@ -338,13 +339,15 @@ export function ServersPage(props) {
   return e(
     'div',
     { className: 'lssh-side-inner' },
-    e(
-      'div',
-      { className: 'lssh-side-head' },
-      e(Icon, { name: 'server', size: 14 }),
-      e('span', { className: 'lssh-side-title' }, '服务器' + (sorted.length ? ' · ' + sorted.length : '')),
-      e(IconBtn, { icon: 'refresh', title: '刷新列表', onClick: () => onReload && onReload() })
-    ),
+    headless
+      ? null
+      : e(
+          'div',
+          { className: 'lssh-side-head' },
+          e(Icon, { name: 'server', size: 14 }),
+          e('span', { className: 'lssh-side-title' }, '服务器' + (sorted.length ? ' · ' + sorted.length : '')),
+          e(IconBtn, { icon: 'refresh', title: '刷新列表', onClick: () => onReload && onReload() })
+        ),
     error
       ? e(
           'div',

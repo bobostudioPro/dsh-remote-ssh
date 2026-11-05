@@ -39,11 +39,12 @@ injectCss(
     '.lssh-term-search{position:absolute;top:8px;right:18px;z-index:8;display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid var(--lssh-line-strong);border-radius:10px;background:var(--lssh-overlay);box-shadow:var(--lssh-shadow);}',
     '.lssh-term-search .lssh-input{height:26px;width:170px;font-family:var(--lssh-mono);font-size:12px;}',
     '.lssh-term-search-count{min-width:52px;text-align:center;font-family:var(--lssh-mono);font-size:11px;color:var(--lssh-text-2);}',
-    '.lssh-term-overlay .lssh-term-overlay-title{font-size:13px;font-weight:600;color:var(--lssh-text);}',
-    '.lssh-term-overlay .lssh-term-overlay-msg{font-size:12px;color:var(--lssh-text-2);max-width:440px;word-break:break-word;}',
-    '.lssh-term-overlay .lssh-term-overlay-code{font-family:var(--lssh-mono);font-size:11px;color:var(--lssh-error);max-width:520px;word-break:break-all;}',
+    // overlay 盖在「终端自己的底色」上：文字一律从 --lssh-term-fg 派生，不能用应用的 --lssh-text
+    '.lssh-term-overlay .lssh-term-overlay-title{font-size:13px;font-weight:600;color:var(--lssh-term-fg,var(--lssh-text));}',
+    '.lssh-term-overlay .lssh-term-overlay-msg{font-size:12px;color:color-mix(in srgb, var(--lssh-term-fg, var(--lssh-text)) 70%, transparent);max-width:440px;word-break:break-word;}',
+    '.lssh-term-overlay .lssh-term-overlay-code{font-family:var(--lssh-mono);font-size:11px;color:color-mix(in srgb, var(--lssh-term-fg, var(--lssh-text)) 76%, var(--lssh-error));max-width:520px;word-break:break-all;}',
     '.lssh-term-overlay .lssh-term-overlay-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px;}',
-    '.lssh-term-overlay .lssh-term-overlay-ico{color:var(--lssh-idle);}',
+    '.lssh-term-overlay .lssh-term-overlay-ico{color:color-mix(in srgb, var(--lssh-term-fg, var(--lssh-text)) 58%, transparent);}',
     '.lssh-term-overlay.is-warn .lssh-term-overlay-ico{color:var(--lssh-warn);}',
     '.lssh-term-overlay.is-error .lssh-term-overlay-ico{color:var(--lssh-error);}'
   ].join('\n')
@@ -279,14 +280,16 @@ export function TerminalPane(props) {
   const pendingInputRef = useRef('')
   const flushTimerRef = useRef(null)
   const resizeTimerRef = useRef(null)
+  const fitFrameRef = useRef(0)
   const apiRef = useRef(null)
   const openPtyRef = useRef(null)
 
   const [phase, setPhase] = useState('idle')
   const [errorMessage, setErrorMessage] = useState(null)
   const [fontSize, setFontSize] = useState(readStoredFontSize)
-  // 容器底色：xterm 的 theme 只画自己的 canvas，四周留白由宿主元素的 background 兜住
+  // 容器底色/前景色：xterm 的 theme 只画自己的 canvas，四周留白与覆盖层由宿主元素兜住
   const [termBackground, setTermBackground] = useState(() => terminalTheme(appearanceRef.current).background)
+  const [termForeground, setTermForeground] = useState(() => terminalTheme(appearanceRef.current).foreground)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [caseSensitive, setCaseSensitive] = useState(false)
@@ -381,6 +384,23 @@ export function TerminalPane(props) {
       sendResize()
     }, RESIZE_DEBOUNCE_MS)
   }, [sendResize])
+
+  // 尺寸变化的唯一入口：rAF 后再 fit；宿主还没量出尺寸时补两帧重试。
+  // 分屏、拖 gutter、拖文件栏、窗口缩放都会走到这里（ResizeObserver + window.resize + active/fontSize 变化）。
+  const scheduleFit = useCallback(() => {
+    if (fitFrameRef.current) window.cancelAnimationFrame(fitFrameRef.current)
+    let tries = 0
+    const run = () => {
+      fitFrameRef.current = 0
+      if (doFit()) {
+        scheduleResize()
+        return
+      }
+      tries += 1
+      if (tries < 3) fitFrameRef.current = window.requestAnimationFrame(run)
+    }
+    fitFrameRef.current = window.requestAnimationFrame(run)
+  }, [doFit, scheduleResize])
 
   const computeSize = useCallback(() => {
     const term = termRef.current
@@ -770,12 +790,26 @@ export function TerminalPane(props) {
     let observer = null
     try {
       observer = new ResizeObserver(() => {
-        if (doFit()) scheduleResize()
+        scheduleFit()
       })
+      // host 自己被 flex 撑开时也要能触发：祖先分屏/文件栏变化都会改它的尺寸
       observer.observe(host)
+      if (host.parentElement) observer.observe(host.parentElement)
     } catch (error) {
       report('term', 'ResizeObserver 不可用', { message: String((error && error.message) || error) })
     }
+
+    // 兜底：窗口缩放、以及布局在挂载后两帧才稳定（分屏/主题切换/字体加载）时再补一次 fit
+    const onWindowResize = () => scheduleFit()
+    window.addEventListener('resize', onWindowResize)
+    const retryTimers = []
+    ;[60, 180, 400].forEach((delay) => {
+      retryTimers.push(
+        setTimeout(() => {
+          scheduleFit()
+        }, delay)
+      )
+    })
 
     term.attachCustomKeyEventHandler((event) => {
       if (event.type !== 'keydown') return true
@@ -827,6 +861,12 @@ export function TerminalPane(props) {
     return () => {
       disposedRef.current = true
       window.cancelAnimationFrame(frame)
+      if (fitFrameRef.current) {
+        window.cancelAnimationFrame(fitFrameRef.current)
+        fitFrameRef.current = 0
+      }
+      retryTimers.forEach((handle) => clearTimeout(handle))
+      window.removeEventListener('resize', onWindowResize)
       if (flushTimerRef.current) {
         clearTimeout(flushTimerRef.current)
         flushTimerRef.current = null
@@ -899,18 +939,16 @@ export function TerminalPane(props) {
       report('term', '设置字号失败', { message: String((error && error.message) || error) })
     }
     const frame = window.requestAnimationFrame(() => {
-      doFit()
-      scheduleResize()
+      scheduleFit()
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [fontSize, doFit, scheduleResize])
+  }, [fontSize, scheduleFit])
 
   // ── 可见性：切换面板后重新 fit 并聚焦 ────────────────────────────────────
   useEffect(() => {
     if (!isActive) return undefined
     const frame = window.requestAnimationFrame(() => {
-      doFit()
-      scheduleResize()
+      scheduleFit()
       const term = termRef.current
       if (term) {
         try {
@@ -921,7 +959,7 @@ export function TerminalPane(props) {
       }
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [isActive, doFit, scheduleResize])
+  }, [isActive, scheduleFit])
 
   // ── 连接状态变化：重连成功后重开 PTY（保留历史）──────────────────────────
   const status = (state && state.status) || 'disconnected'
@@ -953,6 +991,7 @@ export function TerminalPane(props) {
       const previous = themeRef.current
       themeRef.current = { theme: next, dark }
       setTermBackground(next.background)
+      setTermForeground(next.foreground)
       const term = termRef.current
       if (!term) return
       if (previous && JSON.stringify(previous.theme) === JSON.stringify(next)) return
@@ -1142,7 +1181,7 @@ export function TerminalPane(props) {
   const overlayNode = overlay
     ? e(
         'div',
-        { className: 'lssh-term-overlay is-' + overlay.tone },
+        { className: 'lssh-term-overlay is-' + overlay.tone, style: { color: termForeground } },
         overlay.spinner ? e(Spinner, { size: 18 }) : e('span', { className: 'lssh-term-overlay-ico' }, e(Icon, { name: overlay.icon || 'terminal', size: 24 })),
         e('div', { className: 'lssh-term-overlay-title' }, overlay.title),
         overlay.message ? e('div', { className: 'lssh-term-overlay-msg' }, overlay.message) : null,
@@ -1213,8 +1252,14 @@ export function TerminalPane(props) {
     'div',
     {
       className: 'lssh-term-wrap' + (menuState ? ' is-menu-open' : ''),
-      // 容器底色 = 终端底色：xterm 的 theme 只画自己的 canvas，四周 padding 会露出宿主白底
-      style: { background: termBackground, '--lssh-term-bg': termBackground }
+      // 容器底色/前景色 = 终端自己的配色：xterm 的 theme 只画自己的 canvas，
+      // 四周 padding 与覆盖层要靠这两个变量兜住（styles.css 的 .lssh-term-host/-overlay 也消费它们）
+      style: {
+        background: termBackground,
+        color: termForeground,
+        '--lssh-term-bg': termBackground,
+        '--lssh-term-fg': termForeground
+      }
     },
     e('div', {
       className: 'lssh-term-host',
