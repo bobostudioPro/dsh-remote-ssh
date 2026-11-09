@@ -12,6 +12,7 @@ import {
   fmtBytes,
   baseNameRemote,
   parentRemote,
+  joinRemote,
   downloadUrl,
   uploadUrl
 } from './api.js'
@@ -425,7 +426,7 @@ const CHMOD_GROUPS = [
   { key: 'o', label: '其他 (o)', shift: 0, special: 9, specialChar: 't' }
 ]
 
-function ChmodDialog({ serverId, entries, home, onClose, onDone, onToast }) {
+function ChmodDialog({ serverId, entries, home, onClose, onDone, onToast, onPending, onSettled }) {
   const list = normalizeEntries(entries)
   const first = list[0] || {}
   const [mode, setMode] = useState(() => Number(first.mode || 0) & 0o7777 || 0o644)
@@ -443,21 +444,27 @@ function ChmodDialog({ serverId, entries, home, onClose, onDone, onToast }) {
   const submit = async () => {
     setBusy(true)
     setError('')
+    if (onPending) onPending()
     try {
       const res = await rpc('files.chmod', { serverId, paths: list.map((entry) => entry.path), mode: Number(mode) })
       const failed = res.failed || []
       if (failed.length) {
         setError('部分失败：' + failed.map((item) => (item.path ? item.path + ' ' : '') + (item.message || item.code || '失败')).slice(0, 3).join('；'))
       }
-      emitToast(onToast, failed.length ? 'warn' : 'success', failed.length ? '已修改 ' + (res.changed || []).length + ' 项，' + failed.length + ' 项失败' : '已修改 ' + (res.changed || []).length + ' 项权限')
-      report('file-ops', 'chmod done', { serverId, mode: Number(mode), changed: (res.changed || []).length, failed: failed.length })
-      if (!failed.length) onDone && onDone()
+      const failedPaths = new Set(failed.map((item) => (typeof item === 'string' ? item : item && item.path)).filter(Boolean))
+      const changedPaths = Array.isArray(res.changed)
+        ? res.changed.map((item) => (typeof item === 'string' ? item : item && item.path)).filter(Boolean)
+        : list.map((entry) => entry.path).filter((path) => !failedPaths.has(path))
+      emitToast(onToast, failed.length ? 'warn' : 'success', failed.length ? '已修改 ' + changedPaths.length + ' 项，' + failed.length + ' 项失败' : '已修改 ' + changedPaths.length + ' 项权限')
+      report('file-ops', 'chmod done', { serverId, mode: Number(mode), changed: changedPaths.length, failed: failed.length })
+      if (onDone) onDone({ op: 'chmod', paths: changedPaths, mode: Number(mode), failed: failed.length })
     } catch (err) {
       setError(errorText(err))
       emitToast(onToast, 'error', '修改权限失败：' + errorText(err))
       report('file-ops', 'chmod failed', { code: err && err.code, message: errorText(err) })
     } finally {
       setBusy(false)
+      if (onSettled) onSettled()
     }
   }
 
@@ -554,12 +561,11 @@ function ChmodDialog({ serverId, entries, home, onClose, onDone, onToast }) {
 
 // ── 新建文件夹 / 重命名 对话框 ──────────────────────────────────────────────
 
-function MkdirDialog({ serverId, dir, onClose, onDone, onToast }) {
+function MkdirDialog({ dir, onClose, onSubmit }) {
   const [name, setName] = useState('')
-  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  const submit = async () => {
+  const submit = () => {
     const value = name.trim()
     if (!value) {
       setError('请输入文件夹名称')
@@ -569,20 +575,9 @@ function MkdirDialog({ serverId, dir, onClose, onDone, onToast }) {
       setError('名称不能包含 /')
       return
     }
-    setBusy(true)
     setError('')
-    try {
-      const res = await rpc('files.mkdir', { serverId, dir, name: value })
-      emitToast(onToast, 'success', '已创建 ' + (res.path || value))
-      report('file-ops', 'mkdir done', { serverId, dir, name: value })
-      onDone && onDone()
-    } catch (err) {
-      setError(errorText(err))
-      if (err && err.code === 'fs/exists') emitToast(onToast, 'warn', '同名目录已存在')
-      report('file-ops', 'mkdir failed', { code: err && err.code, message: errorText(err) })
-    } finally {
-      setBusy(false)
-    }
+    // 立即关闭弹窗，创建过程在面板里以「新建中」占位行体现
+    onSubmit(value)
   }
 
   return e(
@@ -596,7 +591,7 @@ function MkdirDialog({ serverId, dir, onClose, onDone, onToast }) {
         Fragment,
         null,
         e(Btn, { onClick: onClose }, '取消'),
-        e(Btn, { variant: 'primary', disabled: busy, onClick: submit }, busy ? '创建中…' : '创建')
+        e(Btn, { variant: 'primary', onClick: submit }, '创建')
       )
     },
     e(
@@ -615,13 +610,12 @@ function MkdirDialog({ serverId, dir, onClose, onDone, onToast }) {
   )
 }
 
-function RenameDialog({ serverId, entry, onClose, onDone, onToast }) {
+function RenameDialog({ entry, onClose, onSubmit }) {
   const target = normalizeEntries(entry)[0] || {}
   const [name, setName] = useState(target.name || '')
-  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  const submit = async () => {
+  const submit = () => {
     const value = name.trim()
     if (!value) {
       setError('请输入新的名称')
@@ -635,19 +629,8 @@ function RenameDialog({ serverId, entry, onClose, onDone, onToast }) {
       onClose()
       return
     }
-    setBusy(true)
     setError('')
-    try {
-      const res = await rpc('files.rename', { serverId, from: target.path, name: value })
-      emitToast(onToast, 'success', '已重命名为 ' + (res.path || value))
-      report('file-ops', 'rename done', { serverId, from: target.path, name: value })
-      onDone && onDone()
-    } catch (err) {
-      setError(err && err.code === 'fs/exists' ? '同名文件或目录已存在' : errorText(err))
-      report('file-ops', 'rename failed', { code: err && err.code, message: errorText(err) })
-    } finally {
-      setBusy(false)
-    }
+    onSubmit(value)
   }
 
   return e(
@@ -661,7 +644,7 @@ function RenameDialog({ serverId, entry, onClose, onDone, onToast }) {
         Fragment,
         null,
         e(Btn, { onClick: onClose }, '取消'),
-        e(Btn, { variant: 'primary', disabled: busy, onClick: submit }, busy ? '保存中…' : '重命名')
+        e(Btn, { variant: 'primary', onClick: submit }, '重命名')
       )
     },
     e(
@@ -704,9 +687,11 @@ export function useFileOps(options) {
   homeRef.current = settings.home
 
   const notify = useCallback((level, message) => emitToast(toastRef.current, level, message), [])
-  const changed = useCallback(() => {
+  // patch: { op:'mkdir'|'rename'|'remove'|'chmod', … } —— 面板据此做增量更新；
+  // 传 null / 不传 表示「本地状态可能不准，请全量重载」。
+  const changed = useCallback((patch) => {
     try {
-      if (changedRef.current) changedRef.current()
+      if (changedRef.current) changedRef.current(patch || null)
     } catch (error) {
       console.warn('[dsh-remote-ssh] onChanged 回调异常', error)
     }
@@ -717,6 +702,22 @@ export function useFileOps(options) {
   const uploadRef = useRef(null)
   const finishTimer = useRef(null)
   const [confirm, confirmNode] = useConfirm()
+
+  // 进行中的操作（行上显示 pending 态）
+  const [pending, setPending] = useState([])
+  const markPending = useCallback((items) => {
+    const list = (Array.isArray(items) ? items : [items]).filter((item) => item && item.path)
+    if (!list.length) return
+    setPending((prev) => {
+      const seen = new Set(prev.map((item) => item.path))
+      return prev.concat(list.filter((item) => !seen.has(item.path)))
+    })
+  }, [])
+  const clearPending = useCallback((paths) => {
+    const drop = new Set((Array.isArray(paths) ? paths : [paths]).filter(Boolean))
+    if (!drop.size) return
+    setPending((prev) => prev.filter((item) => !drop.has(item.path)))
+  }, [])
 
   useEffect(
     () => () => {
@@ -773,6 +774,57 @@ export function useFileOps(options) {
     setDialog({ kind: 'chmod', entries: list })
   }, [serverId, notify])
 
+  // 新建文件夹：提交即关弹窗 + 立刻插「新建中」占位行，成功后本地插入，不重载目录
+  const submitMkdir = useCallback(async (dir, name) => {
+    const target = joinRemote(dir || '/', name)
+    setDialog(null)
+    markPending({ path: target, name, type: 'dir', op: 'mkdir' })
+    try {
+      const res = await rpc('files.mkdir', { serverId, dir, name })
+      const path = res.path || target
+      const entry = {
+        name,
+        path,
+        type: 'dir',
+        size: 0,
+        mtime: Date.now(),
+        mode: 0o755,
+        modeString: 'drwxr-xr-x',
+        uid: null,
+        gid: null,
+        isSymlink: false
+      }
+      changed({ op: 'mkdir', dir, entry })
+      notify('success', '已创建 ' + path)
+      report('file-ops', 'mkdir done', { serverId, dir, name, path })
+    } catch (error) {
+      notify('error', error && error.code === 'fs/exists' ? '同名目录已存在：' + name : '新建文件夹失败：' + errorText(error))
+      report('file-ops', 'mkdir failed', { code: error && error.code, message: errorText(error) })
+    } finally {
+      clearPending(target)
+    }
+  }, [serverId, notify, changed, markPending, clearPending])
+
+  // 重命名：提交即关弹窗，成功后本地替换行
+  const submitRename = useCallback(async (entry, name) => {
+    const from = entry.path
+    const dir = parentRemote(from)
+    setDialog(null)
+    markPending({ path: from, name: entry.name, type: entry.type, op: 'rename' })
+    try {
+      const res = await rpc('files.rename', { serverId, from, name })
+      const path = res.path || joinRemote(dir, name)
+      changed({ op: 'rename', from, dir, entry: { ...entry, name, path } })
+      notify('success', '已重命名为 ' + name)
+      report('file-ops', 'rename done', { serverId, from, name, path })
+    } catch (error) {
+      notify('error', error && error.code === 'fs/exists' ? '同名文件或目录已存在：' + name : '重命名失败：' + errorText(error))
+      report('file-ops', 'rename failed', { code: error && error.code, message: errorText(error) })
+    } finally {
+      clearPending(from)
+    }
+  }, [serverId, notify, changed, markPending, clearPending])
+
   // 删除（二次确认 + 保护 / 与主目录）
   const remove = useCallback(async (entries) => {
     const list = normalizeEntries(entries)
@@ -792,22 +844,31 @@ export function useFileOps(options) {
       (list.length > 8 ? '\n… 其余 ' + (list.length - 8) + ' 项' : '')
     const ok = await confirm({ title, message, danger: true, confirmText: '删除', width: 460 })
     if (!ok) return
+    const paths = list.map((entry) => entry.path)
+    // 立即把行标成 pending，别等 RPC 回来才有反馈
+    markPending(list.map((entry) => ({ path: entry.path, name: entry.name, type: entry.type, op: 'remove' })))
     try {
-      const res = await rpc('files.remove', { serverId, paths: list.map((entry) => entry.path) })
-      const failed = res.failed || []
-      const removed = res.removed || []
+      const res = await rpc('files.remove', { serverId, paths })
+      const failed = Array.isArray(res.failed) ? res.failed : []
+      const failedPaths = new Set(failed.map((item) => (typeof item === 'string' ? item : item && item.path)).filter(Boolean))
+      // res.removed 可能是路径数组，也可能只是数量 —— 两种都兼容
+      const removed = Array.isArray(res.removed)
+        ? res.removed.map((item) => (typeof item === 'string' ? item : item && item.path)).filter(Boolean)
+        : paths.filter((path) => !failedPaths.has(path))
       if (failed.length) {
         notify('warn', '已删除 ' + removed.length + ' 项，' + failed.length + ' 项失败：' + failed.slice(0, 3).map((item) => (item.message || item.code || '失败')).join('；'))
       } else {
         notify('success', '已删除 ' + removed.length + ' 项')
       }
       report('file-ops', 'remove done', { serverId, removed: removed.length, failed: failed.length })
-      changed()
+      changed({ op: 'remove', dir: parentRemote(list[0].path), removed, failed: failed.length })
     } catch (error) {
       notify('error', '删除失败：' + errorText(error))
       report('file-ops', 'remove failed', { code: error && error.code, message: errorText(error) })
+    } finally {
+      clearPending(paths)
     }
-  }, [serverId, notify, confirm, changed])
+  }, [serverId, notify, confirm, changed, markPending, clearPending])
 
   // 批量移动（拖放用）
   const move = useCallback(async (paths, toDir) => {
@@ -823,21 +884,25 @@ export function useFileOps(options) {
       return
     }
     try {
+      markPending(list.map((path) => ({ path, name: baseNameRemote(path), type: 'file', op: 'move' })))
       const res = await rpc('files.move', { serverId, paths: list, toDir })
-      const failed = res.failed || []
-      const moved = res.moved || []
+      const failed = Array.isArray(res.failed) ? res.failed : []
+      const movedCount = Array.isArray(res.moved) ? res.moved.length : Number(res.moved) || 0
       if (failed.length) {
-        notify('warn', '已移动 ' + moved.length + ' 项，' + failed.length + ' 项失败：' + failed.slice(0, 3).map((item) => item.message || item.code || '失败').join('；'))
+        notify('warn', '已移动 ' + movedCount + ' 项，' + failed.length + ' 项失败：' + failed.slice(0, 3).map((item) => item.message || item.code || '失败').join('；'))
       } else {
-        notify('success', '已移动 ' + moved.length + ' 项到 ' + toDir)
+        notify('success', '已移动 ' + movedCount + ' 项到 ' + toDir)
       }
-      report('file-ops', 'move done', { serverId, toDir, moved: moved.length, failed: failed.length })
-      changed()
+      report('file-ops', 'move done', { serverId, toDir, moved: movedCount, failed: failed.length })
+      // 跨目录移动会同时影响源目录与目标目录，这里交给面板全量静默刷新
+      changed(null)
     } catch (error) {
       notify('error', '移动失败：' + errorText(error))
       report('file-ops', 'move failed', { code: error && error.code, message: errorText(error) })
+    } finally {
+      clearPending(list)
     }
-  }, [serverId, notify, changed])
+  }, [serverId, notify, changed, markPending, clearPending])
 
   // 下载
   const download = useCallback(async (entries) => {
@@ -869,6 +934,7 @@ export function useFileOps(options) {
     }
     const targetDir = destDir || '/'
     const totalBytes = files.reduce((sum, item) => sum + (item.size || 0), 0)
+    report('file-ops', 'upload called', { serverId, destDir: targetDir, count: files.length, totalBytes })
     setUploadState({
       phase: 'begin',
       label: '上传到 ' + targetDir,
@@ -889,7 +955,20 @@ export function useFileOps(options) {
         presetRename: true
       })
     } catch (error) {
-      setUploadState(null)
+      // 不能静默：toast + 卡片明确显示失败（而不是一直停在 running）
+      setUploadState({
+        phase: 'failed',
+        label: '上传失败：' + errorText(error),
+        total: files.length,
+        done: 0,
+        failed: files.length,
+        bytes: 0,
+        totalBytes,
+        cancelled: false,
+        renamed: 0
+      })
+      if (finishTimer.current) clearTimeout(finishTimer.current)
+      finishTimer.current = setTimeout(() => setUploadState(null), 8000)
       notify('error', '上传失败：' + errorText(error))
       report('file-ops', 'upload begin failed', { code: error && error.code, message: errorText(error) })
       return
@@ -990,7 +1069,8 @@ export function useFileOps(options) {
     else if (phase === 'failed') notify('warn', '上传结束：成功 ' + done + '，失败 ' + failed)
     else notify('info', '上传已取消：完成 ' + done + '/' + items.length)
     report('file-ops', 'upload finished', { transferId: begin.transferId, done, failed, cancelled })
-    changed()
+    // 只让「目标目录正好是当前目录」的面板静默重拉一次（新文件需要真实 Entry 元数据）
+    changed({ op: 'upload', dir: targetDir })
     if (finishTimer.current) clearTimeout(finishTimer.current)
     finishTimer.current = setTimeout(() => setUploadState(null), 6000)
   }, [serverId, notify, changed])
@@ -1031,25 +1111,15 @@ export function useFileOps(options) {
   const dialogNode =
     dialog && dialog.kind === 'mkdir'
       ? e(MkdirDialog, {
-          serverId,
           dir: dialog.dir,
-          onToast: notify,
           onClose: () => setDialog(null),
-          onDone: () => {
-            setDialog(null)
-            changed()
-          }
+          onSubmit: (name) => submitMkdir(dialog.dir, name)
         })
       : dialog && dialog.kind === 'rename'
         ? e(RenameDialog, {
-            serverId,
             entry: dialog.entry,
-            onToast: notify,
             onClose: () => setDialog(null),
-            onDone: () => {
-              setDialog(null)
-              changed()
-            }
+            onSubmit: (name) => submitRename(dialog.entry, name)
           })
         : dialog && dialog.kind === 'chmod'
           ? e(ChmodDialog, {
@@ -1058,9 +1128,12 @@ export function useFileOps(options) {
               home: homeRef.current,
               onToast: notify,
               onClose: () => setDialog(null),
-              onDone: () => {
+              onPending: () =>
+                markPending(dialog.entries.map((entry) => ({ path: entry.path, name: entry.name, type: entry.type, op: 'chmod' }))),
+              onSettled: () => clearPending(dialog.entries.map((entry) => entry.path)),
+              onDone: (patch) => {
                 setDialog(null)
-                changed()
+                changed(patch)
               }
             })
           : null
@@ -1076,6 +1149,7 @@ export function useFileOps(options) {
     upload,
     uploadDropped,
     cancelUpload,
-    uploadState
+    uploadState,
+    pending
   }
 }

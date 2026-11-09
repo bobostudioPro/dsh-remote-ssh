@@ -5,7 +5,10 @@
 //    组件卸载（切面板 / 换标签）后重新挂载可以复用会话并回放历史（不清屏）。
 //  · 输出：app.js 把 SSE 的 term / term-exit 交给 emitTermEvent()，这里按 terminalId 路由；
 //    即使面板当前未挂载，字节也会写入 transcript，重新挂载后回放。
-//  · 输入：term.onData 攒 12ms 再发一次 ssh.input，避免逐键 RPC。
+//  · 输入：term.onData 立即发 ssh.input（不再攒 12ms 窗口）；同一时刻只允许一个请求在飞，
+//    飞行期间到达的按键继续累积、落地后立刻合并发出，所以快速连打/粘贴不会堆积请求。
+//  · 打字延迟采样：onData 打时间戳 → 同一字符从 SSE 回显写进 xterm 时算差值，
+//    每 20 个样本 report 一次 p50/p95（scope=term-latency）。
 //  · 断线重连（status 回到 connected）后重开 PTY 并保留历史。
 
 import { createElement as e, useCallback, useEffect, useRef, useState } from './react.js'
@@ -27,7 +30,9 @@ const MIN_FONT_SIZE = 10
 const MAX_FONT_SIZE = 24
 const SCROLLBACK = 8000
 const TRANSCRIPT_LIMIT_BYTES = 1600000
-const INPUT_FLUSH_MS = 12
+const INPUT_RPC_TIMEOUT_MS = 15000
+const LATENCY_SAMPLE_CAP = 600
+const LATENCY_REPORT_EVERY = 20
 const RESIZE_DEBOUNCE_MS = 120
 const B64_CHUNK = 0x8000
 
@@ -144,6 +149,45 @@ const sessions = new Map() // paneKey -> { terminalId, serverId, alive, cols, ro
 const paneByTerminalId = new Map() // terminalId -> paneKey
 const transcripts = new Map() // paneKey -> { chunks: Uint8Array[], bytes }
 const termHandlers = new Set()
+
+// ── 打字延迟采样（onData 时间戳 → 同一字符回显写入 xterm 的时间戳）──────────
+const latency = { echo: [], rtt: [] }
+let echoSinceReport = 0
+
+function nowMs() {
+  try {
+    if (typeof performance !== 'undefined' && performance && typeof performance.now === 'function') return performance.now()
+  } catch (error) {
+    /* ignore */
+  }
+  return Date.now()
+}
+
+function pushSample(list, value) {
+  if (!Number.isFinite(value) || value < 0) return
+  list.push(value)
+  if (list.length > LATENCY_SAMPLE_CAP) list.splice(0, list.length - LATENCY_SAMPLE_CAP)
+}
+
+function percentileOf(list, ratio) {
+  if (!list || !list.length) return null
+  const sorted = list.slice().sort((a, b) => a - b)
+  const index = Math.min(sorted.length - 1, Math.max(0, Math.round((sorted.length - 1) * ratio)))
+  return Math.round(sorted[index] * 10) / 10
+}
+
+/** 每 20 个回显样本报一次；p50/p95 分别是「按键→回显」与「输入 RPC 往返」两段。 */
+function reportLatency() {
+  if (!latency.echo.length) return
+  report('term-latency', '终端打字延迟', {
+    p50: percentileOf(latency.echo, 0.5),
+    p95: percentileOf(latency.echo, 0.95),
+    n: latency.echo.length,
+    rttP50: percentileOf(latency.rtt, 0.5),
+    rttP95: percentileOf(latency.rtt, 0.95),
+    input: 'send-immediately'
+  })
+}
 
 function transcriptFor(paneKey) {
   let record = transcripts.get(paneKey)
@@ -278,7 +322,8 @@ export function TerminalPane(props) {
   const exitedRef = useRef(false)
   const disposedRef = useRef(false)
   const pendingInputRef = useRef('')
-  const flushTimerRef = useRef(null)
+  const inputFlightRef = useRef(false)
+  const echoStampsRef = useRef([])
   const resizeTimerRef = useRef(null)
   const fitFrameRef = useRef(0)
   const apiRef = useRef(null)
@@ -317,40 +362,95 @@ export function TerminalPane(props) {
   }, [])
 
   // ── 基础动作 ─────────────────────────────────────────────────────────────
+  // 输入不再攒窗口：onData 立刻发；同一时刻只有一个 ssh.input 在飞，
+  // 飞行期间到达的按键继续留在 pending，落地后马上合并发出（连打/粘贴自动降级为批处理）。
   const flushInput = useCallback(() => {
+    if (inputFlightRef.current) return
     const text = pendingInputRef.current
-    pendingInputRef.current = ''
     if (!text) return
     const session = sessions.get(paneKeyRef.current)
-    if (!session || !session.alive || !session.terminalId) return
+    if (!session || !session.alive || !session.terminalId) {
+      pendingInputRef.current = ''
+      return
+    }
+    pendingInputRef.current = ''
     let bytes = null
     try {
       bytes = new TextEncoder().encode(text)
     } catch (error) {
       return
     }
-    rpc('ssh.input', { terminalId: session.terminalId, data: encodeB64(bytes) }).catch((error) => {
-      report('term', '输入发送失败', {
-        paneKey: paneKeyRef.current,
-        terminalId: session.terminalId,
-        message: errorText(error),
-        code: error && error.code
-      })
-    })
+    const terminalId = session.terminalId
+    const startedAt = nowMs()
+    const settle = () => {
+      inputFlightRef.current = false
+      if (pendingInputRef.current) flushInput()
+    }
+    inputFlightRef.current = true
+    rpc('ssh.input', { terminalId, data: encodeB64(bytes) }, { timeoutMs: INPUT_RPC_TIMEOUT_MS }).then(
+      () => {
+        pushSample(latency.rtt, nowMs() - startedAt)
+        settle()
+      },
+      (error) => {
+        report('term', '输入发送失败', {
+          paneKey: paneKeyRef.current,
+          terminalId,
+          message: errorText(error),
+          code: error && error.code
+        })
+        settle()
+      }
+    )
   }, [])
 
   const queueInput = useCallback(
     (data) => {
       if (!data) return
       pendingInputRef.current += data
-      if (flushTimerRef.current) return
-      flushTimerRef.current = setTimeout(() => {
-        flushTimerRef.current = null
-        flushInput()
-      }, INPUT_FLUSH_MS)
+      flushInput()
     },
     [flushInput]
   )
+
+  // 只为「单次少量、可打印字符」的打字采样记时间戳；粘贴与控制序列不计入
+  const recordTypingStamps = useCallback((data) => {
+    if (!data || data.length > 8) return
+    const stamps = echoStampsRef.current
+    const at = nowMs()
+    for (let i = 0; i < data.length; i += 1) {
+      const code = data.charCodeAt(i)
+      if (code < 32 || code === 127) continue
+      stamps.push({ ch: data[i], t: at })
+    }
+    if (stamps.length > 64) stamps.splice(0, stamps.length - 64)
+  }, [])
+
+  // 回显到达时按字符配对时间戳，算出「按键 → 出现在屏幕上」的延迟
+  const sampleEchoLatency = useCallback((bytes) => {
+    const stamps = echoStampsRef.current
+    if (!stamps.length || !bytes || !bytes.length) return
+    let text = ''
+    try {
+      text = new TextDecoder().decode(bytes)
+    } catch (error) {
+      return
+    }
+    if (!text) return
+    for (let i = 0; i < text.length; i += 1) {
+      const code = text.charCodeAt(i)
+      if (code < 32 || code === 127) continue
+      if (!stamps.length) break
+      if (stamps[0].ch !== text[i]) continue
+      const stamp = stamps.shift()
+      pushSample(latency.echo, nowMs() - stamp.t)
+      echoSinceReport += 1
+      if (echoSinceReport >= LATENCY_REPORT_EVERY) {
+        echoSinceReport = 0
+        reportLatency()
+      }
+    }
+  }, [])
 
   const sendResize = useCallback(() => {
     const term = termRef.current
@@ -756,6 +856,7 @@ export function TerminalPane(props) {
         if (data === '\r' || data === '\n') openPtyRef.current({ force: true })
         return
       }
+      recordTypingStamps(data)
       queueInput(data)
     })
 
@@ -774,6 +875,7 @@ export function TerminalPane(props) {
         } catch (error) {
           report('term', '写入终端失败', { message: String((error && error.message) || error) })
         }
+        sampleEchoLatency(bytes)
         return
       }
       if (event.type === 'term-exit' && event.terminalId === currentId) {
@@ -867,16 +969,18 @@ export function TerminalPane(props) {
       }
       retryTimers.forEach((handle) => clearTimeout(handle))
       window.removeEventListener('resize', onWindowResize)
-      if (flushTimerRef.current) {
-        clearTimeout(flushTimerRef.current)
-        flushTimerRef.current = null
-      }
       if (resizeTimerRef.current) {
         clearTimeout(resizeTimerRef.current)
         resizeTimerRef.current = null
       }
       try {
         flushInput()
+      } catch (error) {
+        /* ignore */
+      }
+      // 面板卸载时再补一条累计延迟，方便用户关标签后从日志里取数
+      try {
+        reportLatency()
       } catch (error) {
         /* ignore */
       }

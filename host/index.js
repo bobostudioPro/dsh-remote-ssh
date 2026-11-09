@@ -1,4 +1,4 @@
-// dsh-remote-ssh 1.0.1 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
+// dsh-remote-ssh 1.0.3 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
 import { createRequire as __dshRemoteSshCreateRequire } from 'node:module';
 import { fileURLToPath as __dshRemoteSshFileURLToPath } from 'node:url';
 import { dirname as __dshRemoteSshDirname } from 'node:path';
@@ -21537,6 +21537,7 @@ function createServers(hub, services) {
       });
       try {
         client.connect(config);
+        if (typeof client.setNoDelay === "function") client.setNoDelay(true);
       } catch (error) {
         failNow(error);
       }
@@ -22369,6 +22370,11 @@ function createSshManager(hub, services) {
       });
       client.on("ready", () => {
         if (!current()) return;
+        try {
+          if (typeof client.setNoDelay === "function") client.setNoDelay(true);
+        } catch (error) {
+          hub.log("warn", "setNoDelay 失败：" + messageOf(error));
+        }
         session.connected = true;
         session.everConnected = true;
         session.retryCount = 0;
@@ -22444,6 +22450,7 @@ function createSshManager(hub, services) {
       });
       try {
         client.connect(config);
+        if (typeof client.setNoDelay === "function") client.setNoDelay(true);
       } catch (error) {
         session.client = null;
         const failure = mapClientError(session, error);
@@ -23519,6 +23526,7 @@ var SEARCH_MAX_SCAN = 3e4;
 var SEARCH_MAX_DEPTH = 12;
 var SEARCH_CONCURRENCY = 4;
 var REMOVE_MAX_DEPTH = 64;
+var REMOVE_CONCURRENCY = 8;
 function sshService(services) {
   const ssh = services && services.ssh;
   if (!ssh || typeof ssh.withSftp !== "function") {
@@ -23572,13 +23580,46 @@ function requireMode(payload) {
   }
   return mode;
 }
-async function runSftp(services, serverId, pathHint, fn) {
+async function runSftp(services, serverId, pathHint, fn, marks) {
   const ssh = sshService(services);
   try {
-    return await ssh.withSftp(serverId, (raw) => fn(wrapSftp(raw)));
+    return await ssh.withSftp(serverId, (raw) => {
+      if (marks) marks.sessionAt = Date.now();
+      return fn(wrapSftp(raw));
+    });
   } catch (error) {
     throw mapFsError(error, pathHint);
   }
+}
+function logTiming(hub, label, started, extra) {
+  const ms = Date.now() - started;
+  hub.log("info", label + " 用时 " + ms + "ms", { ...extra || {}, ms });
+  return ms;
+}
+function createLimiter(max) {
+  let active = 0;
+  const waiting = [];
+  const pump = () => {
+    if (active >= max || waiting.length === 0) return;
+    active += 1;
+    const task = waiting.shift();
+    Promise.resolve().then(task.fn).then(
+      (value) => {
+        active -= 1;
+        task.resolve(value);
+        pump();
+      },
+      (error) => {
+        active -= 1;
+        task.reject(error);
+        pump();
+      }
+    );
+  };
+  return (fn) => new Promise((resolve3, reject) => {
+    waiting.push({ fn, resolve: resolve3, reject });
+    pump();
+  });
 }
 async function resolveHome(services, serverId) {
   const ssh = sshService(services);
@@ -23730,28 +23771,74 @@ function decodeUtf8(buffer) {
 function stripBom(text) {
   return text.charCodeAt(0) === 65279 ? text.slice(1) : text;
 }
-async function removeRecursive(sftp, path3, depth) {
+async function removeTree(sftp, path3, depth, run, stats, errors) {
   if (depth > REMOVE_MAX_DEPTH) {
-    throw fail("fs/forbidden", "目录层级过深，拒绝递归删除", { path: path3 });
-  }
-  const stats = await sftp.lstat(path3);
-  if (!statsIsDir(stats)) {
-    await sftp.unlink(path3);
+    errors.push({ path: path3, error: fail("fs/forbidden", "目录层级过深，拒绝递归删除", { path: path3 }) });
     return;
   }
-  const list = await sftp.list(path3);
-  for (const item of list || []) {
+  let entryStats;
+  try {
+    entryStats = await run(() => sftp.lstat(path3));
+  } catch (error) {
+    if (depth === 0) throw error;
+    errors.push({ path: path3, error });
+    return;
+  }
+  if (!statsIsDir(entryStats)) {
+    try {
+      await run(() => sftp.unlink(path3));
+      stats.entries += 1;
+    } catch (error) {
+      errors.push({ path: path3, error });
+    }
+    return;
+  }
+  let items;
+  try {
+    items = await run(() => sftp.list(path3));
+  } catch (error) {
+    errors.push({ path: path3, error });
+    return;
+  }
+  const errorsBefore = errors.length;
+  const children2 = (items || []).filter((item) => {
     const name2 = item && item.filename;
-    if (!name2 || name2 === "." || name2 === "..") continue;
-    const childPath = joinRemote(path3, name2);
-    const childStats = item.attrs || item;
-    if (statsIsDir(childStats)) {
-      await removeRecursive(sftp, childPath, depth + 1);
-    } else {
-      await sftp.unlink(childPath);
+    return name2 && name2 !== "." && name2 !== "..";
+  });
+  await Promise.all(
+    children2.map(async (item) => {
+      const childPath = joinRemote(path3, item.filename);
+      let childStats = item.attrs || item;
+      if (!childStats || !Number(childStats.mode) || !(Number(childStats.mode) & 61440)) {
+        try {
+          childStats = await run(() => sftp.lstat(childPath));
+        } catch (error) {
+          errors.push({ path: childPath, error });
+          return;
+        }
+      }
+      if (statsIsDir(childStats) && !statsIsLink(childStats)) {
+        const childErrors = [];
+        await removeTree(sftp, childPath, depth + 1, run, stats, childErrors);
+        errors.push(...childErrors);
+        return;
+      }
+      try {
+        await run(() => sftp.unlink(childPath));
+        stats.entries += 1;
+      } catch (error) {
+        errors.push({ path: childPath, error });
+      }
+    })
+  );
+  if (errors.length === errorsBefore) {
+    try {
+      await run(() => sftp.rmdir(path3));
+      stats.entries += 1;
+    } catch (error) {
+      errors.push({ path: path3, error });
     }
   }
-  await sftp.rmdir(path3);
 }
 function protectedReason(path3, home) {
   const normalized = normalizeRemote(path3);
@@ -23766,31 +23853,42 @@ function install7(hub, services) {
     return { home };
   });
   hub.rpc("files.list", async (payload) => {
+    const started = Date.now();
+    const marks = {};
     const serverId = requireServerId2(payload);
     const home = await resolveHome(services, serverId);
     const requested = typeof payload.path === "string" && payload.path.trim() ? payload.path : home;
     const path3 = normalizeRemote(requested);
-    return runSftp(services, serverId, path3, async (sftp) => {
-      const stats = await sftp.stat(path3);
-      if (!statsIsDir(stats)) {
-        throw fail("fs/forbidden", "不是目录：" + path3, { path: path3 });
-      }
-      const list = await sftp.list(path3);
-      const entries = [];
-      for (const item of list || []) {
-        const name2 = item && item.filename;
-        if (!name2 || name2 === "." || name2 === "..") continue;
-        entries.push(buildEntry(name2, joinRemote(path3, name2), item.attrs || item));
-      }
-      await fillLinkTargets(sftp, entries);
-      sortEntries(entries);
-      return {
-        path: path3,
-        parent: path3 === "/" ? null : parentRemote(path3),
-        home,
-        entries
-      };
-    });
+    const result = await runSftp(
+      services,
+      serverId,
+      path3,
+      async (sftp) => {
+        const [stats, list] = await Promise.all([sftp.stat(path3), sftp.list(path3)]);
+        if (!statsIsDir(stats)) {
+          throw fail("fs/forbidden", "不是目录：" + path3, { path: path3 });
+        }
+        const run = createLimiter(8);
+        const entries = await Promise.all((list || []).filter((item) => item && item.filename && item.filename !== "." && item.filename !== "..").map(async (item) => {
+          const entryPath = joinRemote(path3, item.filename);
+          let attrs = item.attrs || item;
+          if (!attrs || !(Number(attrs.mode) & 61440)) attrs = await run(() => sftp.lstat(entryPath));
+          return buildEntry(item.filename, entryPath, attrs);
+        }));
+        await fillLinkTargets(sftp, entries);
+        sortEntries(entries);
+        return {
+          path: path3,
+          parent: path3 === "/" ? null : parentRemote(path3),
+          home,
+          entries
+        };
+      },
+      marks
+    );
+    const queueMs = marks.sessionAt ? marks.sessionAt - started : null;
+    logTiming(hub, "files.list", started, { path: path3, entries: result.entries.length, queueMs });
+    return result;
   });
   hub.rpc("files.stat", async (payload) => {
     const serverId = requireServerId2(payload);
@@ -23803,26 +23901,39 @@ function install7(hub, services) {
     });
   });
   hub.rpc("files.mkdir", async (payload) => {
+    const started = Date.now();
+    const marks = {};
     const serverId = requireServerId2(payload);
     const dir = normalizeRemote(requireString(payload, "dir"));
     const name2 = validateName(requireString(payload, "name"));
     const path3 = joinRemote(dir, name2);
-    await runSftp(services, serverId, path3, async (sftp) => {
-      let existing = null;
-      try {
-        existing = await sftp.stat(path3);
-      } catch (error) {
-        const mapped = mapFsError(error, path3);
-        if (mapped.code !== "fs/not-found") throw mapped;
-      }
-      if (existing) throw fail("fs/exists", "同名文件或目录已存在：" + path3, { path: path3 });
-      await sftp.mkdir(path3, 493);
-      return true;
-    });
-    hub.log("info", "files.mkdir " + path3);
+    await runSftp(
+      services,
+      serverId,
+      path3,
+      async (sftp) => {
+        try {
+          await sftp.mkdir(path3, 493);
+          return true;
+        } catch (error) {
+          const mapped = mapFsError(error, path3);
+          if (mapped.code !== "fs/exists" && mapped.code !== "fs/not-found" && Number(error && error.code) !== 4) throw mapped;
+          let existing = null;
+          try {
+            existing = await sftp.stat(path3);
+          } catch {
+          }
+          if (existing) throw fail("fs/exists", "同名文件或目录已存在：" + path3, { path: path3 });
+          throw mapped;
+        }
+      },
+      marks
+    );
+    logTiming(hub, "files.mkdir", started, { path: path3, queueMs: marks.sessionAt ? marks.sessionAt - started : null });
     return { path: path3 };
   });
   hub.rpc("files.rename", async (payload) => {
+    const started = Date.now();
     const serverId = requireServerId2(payload);
     const from = normalizeRemote(requireString(payload, "from"));
     const name2 = validateName(requireString(payload, "name"));
@@ -23840,45 +23951,54 @@ function install7(hub, services) {
       await sftp.rename(from, target);
       return true;
     });
-    hub.log("info", "files.rename " + from + " → " + target);
+    logTiming(hub, "files.rename", started, { from, to: target });
     return { path: target };
   });
   hub.rpc("files.move", async (payload) => {
+    const started = Date.now();
     const serverId = requireServerId2(payload);
     const paths = requireStringArray(payload, "paths");
     const toDir = normalizeRemote(requireString(payload, "toDir"));
     const moved = [];
     const failed = [];
     await runSftp(services, serverId, toDir, async (sftp) => {
-      for (const rawFrom of paths) {
-        const from = normalizeRemote(rawFrom);
-        const target = joinRemote(toDir, baseNameRemote(from));
-        if (target === from) {
-          moved.push({ from, to: target });
-          continue;
-        }
-        try {
-          let existing = null;
-          try {
-            existing = await sftp.stat(target);
-          } catch (error) {
-            const mapped = mapFsError(error, target);
-            if (mapped.code !== "fs/not-found") throw mapped;
-          }
-          if (existing) throw fail("fs/exists", "目标已存在，移动不会覆盖：" + target, { path: target });
-          await sftp.rename(from, target);
-          moved.push({ from, to: target });
-        } catch (error) {
-          const mapped = mapFsError(error, from);
-          failed.push({ path: from, code: mapped.code, message: mapped.message });
-        }
+      const run = createLimiter(1);
+      const results = await Promise.all(
+        paths.map(
+          (rawFrom) => run(async () => {
+            const from = normalizeRemote(rawFrom);
+            const target = joinRemote(toDir, baseNameRemote(from));
+            if (target === from) return { from, to: target };
+            try {
+              let existing = null;
+              try {
+                existing = await sftp.stat(target);
+              } catch (error) {
+                const mapped = mapFsError(error, target);
+                if (mapped.code !== "fs/not-found") throw mapped;
+              }
+              if (existing) throw fail("fs/exists", "目标已存在，移动不会覆盖：" + target, { path: target });
+              await sftp.rename(from, target);
+              return { from, to: target };
+            } catch (error) {
+              const mapped = mapFsError(error, from);
+              return { error: { path: from, code: mapped.code, message: mapped.message } };
+            }
+          })
+        )
+      );
+      for (const result of results) {
+        if (result && result.error) failed.push(result.error);
+        else if (result) moved.push({ from: result.from, to: result.to });
       }
       return true;
     });
-    if (moved.length) hub.log("info", "files.move " + moved.length + " 项 → " + toDir);
+    logTiming(hub, "files.move", started, { paths: paths.length, moved: moved.length, failed: failed.length });
     return { moved, failed };
   });
   hub.rpc("files.remove", async (payload) => {
+    const started = Date.now();
+    const marks = {};
     const serverId = requireServerId2(payload);
     const paths = requireStringArray(payload, "paths");
     const home = await resolveHome(services, serverId);
@@ -23893,44 +24013,85 @@ function install7(hub, services) {
       }
       safe.push(normalizeRemote(rawPath));
     }
+    let entries = 0;
     if (safe.length) {
-      await runSftp(services, serverId, safe[0], async (sftp) => {
-        for (const path3 of safe) {
-          try {
-            await removeRecursive(sftp, path3, 0);
-            removed.push(path3);
-          } catch (error) {
-            const mapped = mapFsError(error, path3);
-            failed.push({ path: path3, code: mapped.code, message: mapped.message });
+      await runSftp(
+        services,
+        serverId,
+        safe[0],
+        async (sftp) => {
+          const run = createLimiter(REMOVE_CONCURRENCY);
+          for (const path3 of safe) {
+            const stats = { entries: 0 };
+            const errors = [];
+            try {
+              await removeTree(sftp, path3, 0, run, stats, errors);
+            } catch (error) {
+              errors.push({ path: path3, error });
+            }
+            entries += stats.entries;
+            if (errors.length) {
+              const first = errors[0];
+              const mapped = mapFsError(first.error, first.path);
+              failed.push({
+                path: path3,
+                code: mapped.code,
+                message: errors.length > 1 ? mapped.message + "（另有 " + (errors.length - 1) + " 项失败）" : mapped.message
+              });
+            } else {
+              removed.push(path3);
+            }
           }
-        }
-        return true;
-      });
+          return true;
+        },
+        marks
+      );
     }
+    logTiming(hub, "files.remove", started, {
+      paths: paths.length,
+      entries,
+      removed: removed.length,
+      failed: failed.length,
+      queueMs: marks.sessionAt ? marks.sessionAt - started : null
+    });
     if (failed.length) hub.log("warn", "files.remove 失败 " + failed.length + " 项", failed.slice(0, 5));
-    if (removed.length) hub.log("info", "files.remove 已删除 " + removed.length + " 项");
     return { removed, failed };
   });
   hub.rpc("files.chmod", async (payload) => {
+    const started = Date.now();
     const serverId = requireServerId2(payload);
     const paths = requireStringArray(payload, "paths");
     const mode = requireMode(payload);
     const changed = [];
     const failed = [];
     await runSftp(services, serverId, paths[0], async (sftp) => {
-      for (const rawPath of paths) {
-        const path3 = normalizeRemote(rawPath);
-        try {
-          await sftp.chmod(path3, mode);
-          changed.push(path3);
-        } catch (error) {
-          const mapped = mapFsError(error, path3);
-          failed.push({ path: path3, code: mapped.code, message: mapped.message });
-        }
+      const run = createLimiter(REMOVE_CONCURRENCY);
+      const results = await Promise.all(
+        paths.map(
+          (rawPath) => run(async () => {
+            const path3 = normalizeRemote(rawPath);
+            try {
+              await sftp.chmod(path3, mode);
+              return { path: path3 };
+            } catch (error) {
+              const mapped = mapFsError(error, path3);
+              return { error: { path: path3, code: mapped.code, message: mapped.message } };
+            }
+          })
+        )
+      );
+      for (const result of results) {
+        if (result && result.error) failed.push(result.error);
+        else if (result) changed.push(result.path);
       }
       return true;
     });
-    if (changed.length) hub.log("info", "files.chmod " + changed.length + " 项 → " + mode.toString(8));
+    logTiming(hub, "files.chmod", started, {
+      paths: paths.length,
+      changed: changed.length,
+      failed: failed.length,
+      mode: "0o" + mode.toString(8)
+    });
     return { changed, failed };
   });
   hub.rpc("files.search", async (payload) => {
@@ -24927,12 +25088,32 @@ async function uploadItem(transfer, item, req, res) {
       } catch {
       }
     } else {
-      sendRpcFailure(
+      sendHttpFailure(
         res,
         itemCancelled ? { code: "transfer/unknown", message: "传输已取消", details: { transferId: transfer.id, index: item.index } } : failure
       );
     }
   }
+}
+var HTTP_STATUS_BY_CODE = {
+  "input/invalid": 400,
+  "transfer/unknown": 404,
+  "transfer/limit": 429,
+  "ssh/not-connected": 503,
+  "ssh/timeout": 504,
+  "ssh/connect-failed": 502,
+  "fs/not-found": 404,
+  "fs/exists": 409,
+  "fs/conflict": 409,
+  "fs/forbidden": 403,
+  "fs/too-large": 413,
+  "dialog/failed": 500,
+  internal: 500
+};
+function sendHttpFailure(res, failure) {
+  const code = failure && failure.code;
+  const status = HTTP_STATUS_BY_CODE[code] || 500;
+  sendJson(res, status, { ok: false, error: failure });
 }
 async function handleUpload(req, res) {
   if (req.method === "OPTIONS") {
@@ -24954,8 +25135,10 @@ async function handleUpload(req, res) {
   try {
     transfer = getTransfer(url.searchParams.get("t"), "上传");
     if (transfer.kind !== "upload") throw fail("transfer/unknown", "该传输不是上传任务", { transferId: transfer.id });
-    const index = Number(url.searchParams.get("i"));
-    if (!Number.isInteger(index) || index < 0) throw fail("input/invalid", "上传缺少有效的 i 参数");
+    const indexText = url.searchParams.get("i");
+    if (indexText === null || !/^(0|[1-9]\d*)$/.test(indexText)) throw fail("input/invalid", "上传缺少有效的 i 参数");
+    const index = Number(indexText);
+    if (!Number.isSafeInteger(index)) throw fail("input/invalid", "上传缺少有效的 i 参数");
     item = findItem(transfer, index);
     if (transfer.status !== "running") {
       throw fail("transfer/unknown", "传输已结束（" + transfer.status + "），请重试后再上传", { transferId: transfer.id });
@@ -24969,7 +25152,7 @@ async function handleUpload(req, res) {
       req.resume();
     } catch {
     }
-    sendRpcFailure(res, toFailure(error));
+    sendHttpFailure(res, toFailure(error));
     return;
   }
   await uploadItem(transfer, item, req, res);
@@ -25102,7 +25285,7 @@ async function downloadItem(transfer, item, req, res) {
       } catch {
       }
     } else {
-      sendRpcFailure(
+      sendHttpFailure(
         res,
         itemCancelled ? { code: "transfer/unknown", message: "传输已取消", details: { transferId: transfer.id, index: item.index } } : failure
       );
@@ -25138,7 +25321,7 @@ async function handleDownload(req, res) {
     if (item.status === "done") throw fail("transfer/unknown", "该文件已经下载完成", { transferId: transfer.id, index });
     if (item.status === "active") throw fail("transfer/unknown", "该文件正在下载中", { transferId: transfer.id, index });
   } catch (error) {
-    sendRpcFailure(res, toFailure(error));
+    sendHttpFailure(res, toFailure(error));
     return;
   }
   await downloadItem(transfer, item, req, res);
@@ -25209,7 +25392,11 @@ function install9(hub, services) {
           throw fail("fs/forbidden", "上传目标不是目录：" + destDir, { path: destDir });
         }
         for (const raw of entries) {
-          const relPath = sanitizeRelativePath(raw && raw.relPath);
+          const suppliedPath = raw && raw.relPath;
+          if (typeof suppliedPath !== "string" || !suppliedPath || suppliedPath.startsWith("/") || /[\u0000-\u001f\\]/.test(suppliedPath) || suppliedPath.split("/").some((part) => !part || part === "." || part === "..")) {
+            throw fail("input/invalid", "上传路径无效", { relPath: suppliedPath });
+          }
+          const relPath = sanitizeRelativePath(suppliedPath);
           const baseName = baseNameRemote(relPath);
           if (!baseName) throw fail("input/invalid", "上传项缺少文件名：" + relPath);
           let remotePath = joinRemote(destDir, relPath);

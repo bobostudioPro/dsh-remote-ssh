@@ -20,13 +20,26 @@ import {
   normalizeRemote,
   baseNameRemote
 } from './api.js'
-import { useFileOps, emitToast } from './file-ops.js'
+import { useFileOps, emitToast, modeString as buildModeString } from './file-ops.js'
 import filesCss from './styles-files.css'
 
 injectCss('files', filesCss)
 
 const ROW_HEIGHT = 28
 const ROW_HEIGHT_COMPACT = 26
+const PENDING_LABELS = { mkdir: '新建中…', rename: '重命名中…', remove: '删除中…', chmod: '改权限中…', move: '移动中…' }
+const pendingLabel = (op) => PENDING_LABELS[op] || '处理中…'
+// display:none 的 input 在部分 Chromium/Electron 组合下会被忽略 click()，
+// 改成「视觉隐藏但仍在文档流里」
+const HIDDEN_INPUT_STYLE = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  opacity: 0,
+  pointerEvents: 'none',
+  left: '-9999px',
+  top: 0
+}
 // 通过拼接避免构建产物里出现过长的字面量键名
 const PH_KEY = 'place' + 'holder'
 const OVERSCAN = 8
@@ -100,8 +113,101 @@ export function FilesPanel(props) {
   const dirInputRef = useRef(null)
   const pendingDirRef = useRef('')
 
-  const refresh = useCallback(() => setReloadKey((key) => key + 1), [])
-  const ops = useFileOps({ serverId, home: view.home, onToast: notify, onChanged: refresh })
+  const silentRef = useRef(false)
+  const refresh = useCallback(() => {
+    silentRef.current = false
+    setReloadKey((key) => key + 1)
+  }, [])
+  // 静默刷新：不显示 loading 态、不清空当前列表（操作后本地状态可能不准时的兜底）
+  const refreshSilent = useCallback(() => {
+    silentRef.current = true
+    setReloadKey((key) => key + 1)
+  }, [])
+
+  // 文件操作的增量结果 → 就地改本地列表，避免整目录 files.list（每条目一次 lstat）
+  const applyOpsChange = useCallback(
+    (patch) => {
+      if (!patch || !patch.op) {
+        refreshSilent()
+        return
+      }
+      setView((prev) => {
+        const entries = prev.entries || []
+        if (patch.op === 'mkdir') {
+          if (patch.dir !== prev.path || !patch.entry) return prev
+          if (entries.some((entry) => entry.path === patch.entry.path)) return prev
+          return { ...prev, entries: entries.concat([patch.entry]) }
+        }
+        if (patch.op === 'rename') {
+          if (!patch.from || !patch.entry || patch.dir !== prev.path) return prev
+          let hit = false
+          const next = entries.map((entry) => {
+            if (entry.path !== patch.from) return entry
+            hit = true
+            return patch.entry
+          })
+          return hit ? { ...prev, entries: next } : prev
+        }
+        if (patch.op === 'remove') {
+          const removed = new Set(patch.removed || [])
+          if (!removed.size) return prev
+          return { ...prev, entries: entries.filter((entry) => !removed.has(entry.path)) }
+        }
+        if (patch.op === 'chmod') {
+          const targets = new Set(patch.paths || [])
+          if (!targets.size || typeof patch.mode !== 'number') return prev
+          return {
+            ...prev,
+            entries: entries.map((entry) =>
+              targets.has(entry.path) ? { ...entry, mode: patch.mode, modeString: buildModeString(patch.mode, entryIsDir(entry)) } : entry
+            )
+          }
+        }
+        return prev
+      })
+      setSearch((prev) => {
+        if (!prev.active) return prev
+        if (patch.op === 'remove') {
+          const removed = new Set(patch.removed || [])
+          return { ...prev, results: prev.results.filter((entry) => !removed.has(entry.path)) }
+        }
+        if (patch.op === 'rename') return { ...prev, results: prev.results.map((entry) => entry.path === patch.from ? patch.entry : entry) }
+        if (patch.op === 'chmod') {
+          const paths = new Set(patch.paths || [])
+          return { ...prev, results: prev.results.map((entry) => paths.has(entry.path) ? { ...entry, mode: patch.mode, modeString: buildModeString(patch.mode, entryIsDir(entry)) } : entry) }
+        }
+        return prev
+      })
+      if (patch.op === 'rename' && patch.from && patch.entry) {
+        const from = patch.from
+        const to = patch.entry.path
+        const remap = (path) => (path === from ? to : path)
+        setSelected((prev) => {
+          const next = prev.map(remap)
+          selectedRef.current = next
+          return next
+        })
+        setFocusPath((prev) => remap(prev))
+        setAnchorPath((prev) => remap(prev))
+      }
+      if (patch.op === 'remove') {
+        const removed = new Set(patch.removed || [])
+        if (removed.size) {
+          setSelected((prev) => {
+            const next = prev.filter((path) => !removed.has(path))
+            selectedRef.current = next
+            return next
+          })
+          setFocusPath((prev) => (removed.has(prev) ? null : prev))
+        }
+      }
+      // 部分失败 / 上传（需要真实 Entry 元数据）/ 跨目录移动 → 静默重拉一次
+      if (patch.reload || (patch.failed && patch.failed > 0) || (patch.op === 'upload' && patch.dir === view.path)) refreshSilent()
+    },
+    [refreshSilent, view.path]
+  )
+
+  const ops = useFileOps({ serverId, home: view.home, onToast: notify, onChanged: applyOpsChange })
 
   // 选择 / 焦点 / 锚点 的即时副本（右键菜单与拖拽在 setState 之前就要读）
   const selectedRef = useRef(selected)
@@ -142,7 +248,9 @@ export function FilesPanel(props) {
     const controller = new AbortController()
     const load = async () => {
       let target = dir
-      setView((prev) => ({ ...prev, loading: true, error: null }))
+      const silent = silentRef.current
+      silentRef.current = false
+      if (!silent) setView((prev) => ({ ...prev, loading: true, error: null }))
       try {
         if (!target) {
           const homeRes = await rpc('files.home', { serverId }, { signal: controller.signal })
@@ -172,7 +280,8 @@ export function FilesPanel(props) {
           code: error && error.code,
           message: errorText(error)
         })
-        setView((prev) => ({ loading: false, error: errorText(error), path: target, parent: parentRemote(target), home: prev.home, entries: [] }))
+        // 失败时保留上一次的列表（绝不白屏），错误用横幅告知
+        setView((prev) => ({ ...prev, loading: false, error: errorText(error), path: target || prev.path, parent: parentRemote(target || prev.path), entries: prev.path === target ? prev.entries : [] }))
       }
     }
     load()
@@ -197,7 +306,21 @@ export function FilesPanel(props) {
     return () => window.removeEventListener('resize', measure)
   }, [])
 
-  const source = search.active ? search.results : view.entries
+  // 进行中的操作（用于行上的 pending 态：半透明 + 转圈 + 标签）
+  const pendingMap = useMemo(() => {
+    const map = new Map()
+    for (const item of ops.pending || []) if (item && item.path) map.set(item.path, item)
+    return map
+  }, [ops.pending])
+
+  const source = useMemo(() => {
+    const base = search.active ? search.results : view.entries
+    if (search.active) return base
+    const ghosts = (ops.pending || [])
+      .filter((item) => item && item.op === 'mkdir' && parentRemote(item.path) === view.path && base.every((entry) => entry.path !== item.path))
+      .map((item) => ({ name: item.name, path: item.path, type: 'dir', size: 0, mtime: 0, mode: 0o755, isSymlink: false }))
+    return ghosts.length ? base.concat(ghosts) : base
+  }, [search.active, search.results, view.entries, view.path, ops.pending])
 
   const rows = useMemo(() => {
     const keyword = filter.trim().toLowerCase()
@@ -339,6 +462,10 @@ export function FilesPanel(props) {
   const openEntry = useCallback(
     (entry) => {
       if (!entry) return
+      if (pendingMap.has(entry.path)) {
+        notify('info', pendingLabel(pendingMap.get(entry.path).op))
+        return
+      }
       if (entryIsDir(entry)) {
         navigate(entry.path)
         return
@@ -356,7 +483,7 @@ export function FilesPanel(props) {
         notify('error', '打开文件失败：' + errorText(error))
       }
     },
-    [navigate, notify]
+    [navigate, notify, pendingMap]
   )
 
   const runSearch = useCallback(async () => {
@@ -702,26 +829,57 @@ export function FilesPanel(props) {
     return items
   }
 
+  // 打开系统文件选择框：优先 showPicker()，不可用/抛错时回退 click()
+  const openPicker = (input, kind) => {
+    if (!input) {
+      notify('error', '上传控件未就绪，请重试')
+      report('files', '上传选择框打开失败', { kind, message: 'input ref 为空' })
+      return
+    }
+    try {
+      if (typeof input.showPicker === 'function') input.showPicker()
+      else input.click()
+      report('files', '上传选择框已打开', { kind })
+    } catch (error) {
+      try {
+        input.click()
+        report('files', '上传选择框已打开（showPicker 回退 click）', { kind, name: error && error.name })
+      } catch (fallbackError) {
+        notify('error', '无法打开文件选择框：' + errorText(fallbackError))
+        report('files', '上传选择框打开失败', { kind, message: errorText(fallbackError) })
+      }
+    }
+  }
+
   const pickFiles = (targetDir) => {
     pendingDirRef.current = targetDir || view.path
-    if (fileInputRef.current) fileInputRef.current.click()
+    report('files', '上传菜单点击', { kind: 'files', path: pendingDirRef.current || '' })
+    openPicker(fileInputRef.current, 'files')
   }
 
   const pickFolder = (targetDir) => {
     pendingDirRef.current = targetDir || view.path
-    if (dirInputRef.current) dirInputRef.current.click()
+    report('files', '上传菜单点击', { kind: 'folder', path: pendingDirRef.current || '' })
+    openPicker(dirInputRef.current, 'folder')
   }
 
   const onFilesPicked = (event) => {
-    const picked = event.target.files
+    const input = event.target
+    // ⚠️ input.files 是 live 的 FileList：必须先拷成数组，再清空 value，
+    // 否则清空后 picked.length === 0，会静默什么都不做（原「上传没反应」的根因之一）
+    const picked = input && input.files ? Array.from(input.files) : []
     const dest = pendingDirRef.current || view.path
     try {
-      event.target.value = ''
+      if (input) input.value = ''
     } catch (error) {
       /* ignore */
     }
-    if (!picked || !picked.length) return
-    ops.upload(Array.from(picked), dest)
+    report('files', '选择了文件', { count: picked.length, hasFiles: picked.length > 0, dest })
+    if (!picked.length) {
+      notify('info', '没有选择文件')
+      return
+    }
+    ops.upload(picked, dest)
   }
 
   const onDownload = () => {
@@ -950,11 +1108,13 @@ export function FilesPanel(props) {
     const isDir = entryIsDir(entry)
     const isSelected = selectedSet.has(entry.path)
     const isFocused = focusPath === entry.path
+    const pendingInfo = pendingMap.get(entry.path) || null
     const className = [
       'lssh-file-row',
       isDir ? 'is-dir' : '',
       isSelected ? 'is-selected' : '',
       isFocused ? 'is-focused' : '',
+      pendingInfo ? 'is-pending' : '',
       dropTarget === entry.path ? 'is-drop-target' : ''
     ]
       .filter(Boolean)
@@ -967,8 +1127,8 @@ export function FilesPanel(props) {
         style: { top: index * rowHeight + 'px', height: rowHeight + 'px' },
         role: 'row',
         'data-path': entry.path,
-        draggable: true,
-        title: entry.path + (entry.linkTarget ? ' → ' + entry.linkTarget : ''),
+        draggable: !pendingInfo,
+        title: entry.path + (entry.linkTarget ? ' → ' + entry.linkTarget : '') + (pendingInfo ? '（' + pendingLabel(pendingInfo.op) + '）' : ''),
         onMouseDown: (event) => onRowMouseDown(event, entry, index),
         // 窄栏里单击文件即交给上层开编辑器 tab（预览式）；Ctrl/Shift 点击仍然只做多选
         onClick: compact && !isDir
@@ -995,8 +1155,11 @@ export function FilesPanel(props) {
       e(
         'div',
         { className: 'lssh-file-cell' },
-        e('span', { className: 'lssh-file-ico' + (isDir ? ' is-dir' : '') }, e(Icon, { name: fileIconName(isDir ? 'dir' : fileKind(entry)), size: 15 })),
+        pendingInfo
+          ? e('span', { className: 'lssh-file-ico is-pending-ico' }, e(Spinner, { size: 12 }))
+          : e('span', { className: 'lssh-file-ico' + (isDir ? ' is-dir' : '') }, e(Icon, { name: fileIconName(isDir ? 'dir' : fileKind(entry)), size: 15 })),
         e('span', { className: 'lssh-file-name' }, entry.name || baseNameRemote(entry.path)),
+        pendingInfo ? e('span', { className: 'lssh-file-pending-label' }, pendingLabel(pendingInfo.op)) : null,
         entry.isSymlink ? e(Icon, { name: 'link', size: 11, className: 'lssh-file-link-arrow' }) : null
       ),
       e('div', { className: 'lssh-file-cell is-num' }, isDir ? '—' : fmtBytes(entry.size)),
@@ -1218,21 +1381,25 @@ export function FilesPanel(props) {
     ),
     menuNode,
     ops.dialogNode,
-    // 隐藏的文件输入
+    // 隐藏的文件输入（视觉隐藏，但仍在文档流里，避免 click() 被忽略）
     e('input', {
       ref: fileInputRef,
       type: 'file',
       multiple: true,
-      style: { display: 'none' },
+      tabIndex: -1,
+      'aria-hidden': true,
+      style: HIDDEN_INPUT_STYLE,
       onChange: onFilesPicked
     }),
     e('input', {
       ref: dirInputRef,
       type: 'file',
       multiple: true,
+      tabIndex: -1,
+      'aria-hidden': true,
       webkitdirectory: '',
       directory: '',
-      style: { display: 'none' },
+      style: HIDDEN_INPUT_STYLE,
       onChange: onFilesPicked
     })
   )

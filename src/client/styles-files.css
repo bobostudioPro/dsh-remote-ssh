@@ -675,3 +675,27 @@
   padding: 4px 8px;
   font-size: 11px;
 }
+
+/* ── 操作进行中（pending）：半透明 + 转圈 + 状态词 ───────────────────────── */
+.lssh-file-row.is-pending {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.lssh-file-row.is-pending .lssh-file-name {
+  font-style: italic;
+}
+
+.lssh-file-ico.is-pending-ico {
+  display: inline-flex;
+  align-items: center;
+  color: var(--lssh-brand);
+}
+
+.lssh-file-pending-label {
+  flex: none;
+  margin-left: 2px;
+  color: var(--lssh-brand);
+  font-size: 10.5px;
+  white-space: nowrap;
+}

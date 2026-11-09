@@ -7,7 +7,7 @@
 import { createElement as e, useCallback, useEffect, useRef, useState } from './react.js'
 import { Badge, Btn, Empty, Icon, IconBtn, Spinner, injectCss, useToast } from './ui.js'
 import { errorText, report, rpc, subscribe } from './api.js'
-import { AuthDialog, HostKeyDialog, ServersPage, statusMeta } from './servers-page.js'
+import { AuthDialog, HostKeyDialog, ServerDialog, ServersPage, statusMeta } from './servers-page.js'
 import { Workspace } from './workspace.js'
 import { FilesPanel } from './files.js'
 import { emitTermEvent, markServerTerminalsDead } from './terminal.js'
@@ -209,6 +209,8 @@ export function App(props) {
   const [sseStatus, setSseStatus] = useState('connecting')
   const [hostkeyRequest, setHostkeyRequest] = useState(null)
   const [authRequest, setAuthRequest] = useState(null)
+  // 首页空态直接弹「新建服务器」对话框（不等用户先进抽屉再点添加）
+  const [createOpen, setCreateOpen] = useState(false)
 
   const mountedRef = useRef(true)
   const statesRef = useRef({})
@@ -423,13 +425,67 @@ export function App(props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, servers])
 
+  // 选中即连接：除非会话已经在连/已连/重试中，否则自动发起 servers.connect。
+  // 失败只 toast，不阻断选中（首次 TOFU 指纹弹窗、缺少凭据的 input/invalid 都走既有流程）。
   const selectServer = useCallback((server) => {
     if (!server) return
     setSelectedId(server.id)
     writeStored(SELECTED_KEY, server.id)
     // 选中即收起抽屉：主区直接进入连接/工作台
     setServersOpen(false)
-    report('app', '选择服务器', { serverId: server.id, name: server.name })
+    const current = (statesRef.current && statesRef.current[server.id]) || {}
+    const status = current.status || 'disconnected'
+    const busy = status === 'connected' || status === 'connecting' || status === 'authenticating' || status === 'retrying'
+    report('app', '选择服务器', { serverId: server.id, name: server.name, status, autoConnect: !busy })
+    if (busy) return
+    // 先在本地判断凭据是否齐全，省掉一次必然失败的往返（仍允许用户手动连接）
+    const missingPassword = server.auth !== 'key' && !server.passwordSet
+    const missingKey = server.auth === 'key' && !server.keyPath && !server.hasStoredKey
+    if (missingPassword || missingKey) {
+      report('app', '自动连接被跳过（凭据未填写）', {
+        serverId: server.id,
+        auth: server.auth,
+        missingPassword,
+        missingKey
+      })
+      toastRef.current.warn(
+        '「' + (server.name || server.host) + '」还没有保存' + (missingKey ? '私钥路径' : '密码') + '，请先编辑服务器补全认证信息'
+      )
+      return
+    }
+    // 乐观置为 connecting，UI 立刻进入连接中（随后 SSE 的 ssh 事件会校正）
+    const connectingStates = Object.assign({}, statesRef.current)
+    connectingStates[server.id] = Object.assign({}, connectingStates[server.id] || {}, {
+      status: 'connecting',
+      since: Date.now()
+    })
+    statesRef.current = connectingStates
+    setStates(connectingStates)
+    rpc('servers.connect', { id: server.id }).then(
+      (value) => {
+        report('app', '已发起自动连接', { serverId: server.id, state: value && value.state && value.state.status })
+      },
+      (error) => {
+        report('app', '自动连接失败', { serverId: server.id, message: errorText(error), code: error && error.code })
+        toastRef.current.error('连接「' + (server.name || server.host) + '」失败：' + errorText(error))
+        if (!statesRef.current[server.id]) return
+        const failedStates = Object.assign({}, statesRef.current)
+        failedStates[server.id] = Object.assign({}, failedStates[server.id], {
+          status: 'error',
+          since: Date.now(),
+          error: { code: (error && error.code) || 'internal', message: errorText(error) }
+        })
+        statesRef.current = failedStates
+        setStates(failedStates)
+      }
+    )
+  }, [])
+
+  // 空态里的主按钮：开抽屉 + 直接弹新建对话框
+  const openCreateServer = useCallback(() => {
+    setServersOpen(true)
+    setCreateOpen(true)
+    report('app', '首页打开新建服务器对话框')
   }, [])
 
   const toggleServers = useCallback(() => {
@@ -605,6 +661,23 @@ export function App(props) {
       })
     : null
 
+  // 首页「添加服务器」直接弹出的新建对话框（保存后立即选中 → 自动连接）
+  const createNode = createOpen
+    ? e(ServerDialog, {
+        key: 'create-server',
+        mode: 'create',
+        server: null,
+        onClose: () => setCreateOpen(false),
+        onSaved: (saved) => {
+          setCreateOpen(false)
+          report('app', '新建服务器成功', { serverId: saved && saved.id, name: saved && saved.name })
+          load('created')
+          if (saved) selectServer(saved)
+        },
+        onToast: toast
+      })
+    : null
+
   const banners = []
   if (sseStatus === 'reconnecting') {
     banners.push(
@@ -655,7 +728,9 @@ export function App(props) {
         title: '还没有远程服务器',
         hint: '点击「添加服务器」，填写名称、主机、端口、用户名与认证方式，即可使用终端与远程文件。'
       }),
-      e(Btn, { variant: 'primary', icon: 'plus', onClick: toggleServers }, '添加服务器')
+      // 首页就能直接新建，不用先进抽屉
+      e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
+      e(Btn, { variant: 'ghost', icon: 'server', onClick: toggleServers }, '打开服务器列表')
     )
   } else if (!selected) {
     mainBody = e(
@@ -664,8 +739,9 @@ export function App(props) {
       e(Empty, {
         icon: 'terminal',
         title: '选择一个服务器开始',
-        hint: '从左侧服务器列表中选择一台并连接。连接成功后这里是终端工作台，左侧可以浏览远程文件。'
+        hint: '从左下「服务器」里点一台即可直接连接。连接成功后这里是终端工作台，左侧可以浏览远程文件。'
       }),
+      e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
       e(Btn, { variant: 'outline', icon: 'server', onClick: toggleServers }, '打开服务器列表')
     )
   } else if (
@@ -808,7 +884,8 @@ export function App(props) {
       drawerNode
     ),
     hostkeyNode,
-    authNode
+    authNode,
+    createNode
   )
 }
 
