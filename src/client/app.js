@@ -31,6 +31,8 @@ const CSS = `
 .lssh-topbar-nav{display:flex;align-items:center;gap:2px;flex:0 0 auto;margin-right:2px}
 .lssh-topbar-sep{width:1px;height:16px;background:var(--lssh-line);flex:0 0 auto;margin:0 4px}
 .lssh-shell-fill{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:10px}
+.lssh-empty-actions{display:grid;gap:8px;width:200px;max-width:100%;justify-items:stretch;margin-top:2px}
+.lssh-empty-actions>*{width:100%;justify-content:center}
 .lssh-shell-banners{flex:0 0 auto;display:flex;flex-direction:column;gap:0}
 .lssh-shell-banner{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12px;border-bottom:1px solid var(--lssh-line)}
 .lssh-shell-banner.is-error{background:var(--lssh-layer2);color:var(--lssh-error);box-shadow:inset 2px 0 0 var(--lssh-error)}
@@ -728,9 +730,13 @@ export function App(props) {
         title: '还没有远程服务器',
         hint: '点击「添加服务器」，填写名称、主机、端口、用户名与认证方式，即可使用终端与远程文件。'
       }),
-      // 首页就能直接新建，不用先进抽屉
-      e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
-      e(Btn, { variant: 'ghost', icon: 'server', onClick: toggleServers }, '打开服务器列表')
+      // 首页就能直接新建，不用先进抽屉；两个按钮等宽
+      e(
+        'div',
+        { className: 'lssh-empty-actions' },
+        e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
+        e(Btn, { variant: 'ghost', icon: 'server', onClick: toggleServers }, '打开服务器列表')
+      )
     )
   } else if (!selected) {
     mainBody = e(
@@ -741,8 +747,12 @@ export function App(props) {
         title: '选择一个服务器开始',
         hint: '从左下「服务器」里点一台即可直接连接。连接成功后这里是终端工作台，左侧可以浏览远程文件。'
       }),
-      e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
-      e(Btn, { variant: 'outline', icon: 'server', onClick: toggleServers }, '打开服务器列表')
+      e(
+        'div',
+        { className: 'lssh-empty-actions' },
+        e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
+        e(Btn, { variant: 'outline', icon: 'server', onClick: toggleServers }, '打开服务器列表')
+      )
     )
   } else if (
     (selectedState && selectedState.status === 'connected') ||
