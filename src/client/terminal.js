@@ -35,6 +35,8 @@ const LATENCY_SAMPLE_CAP = 600
 const LATENCY_REPORT_EVERY = 20
 const RESIZE_DEBOUNCE_MS = 120
 const B64_CHUNK = 0x8000
+// 多行粘贴提示条：只提示、不执行；超时视为「只粘贴不回车」并自动收起
+const PASTE_NOTICE_TTL_MS = 8000
 
 injectCss(
   'shell-term',
@@ -51,7 +53,14 @@ injectCss(
     '.lssh-term-overlay .lssh-term-overlay-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px;}',
     '.lssh-term-overlay .lssh-term-overlay-ico{color:color-mix(in srgb, var(--lssh-term-fg, var(--lssh-text)) 58%, transparent);}',
     '.lssh-term-overlay.is-warn .lssh-term-overlay-ico{color:var(--lssh-warn);}',
-    '.lssh-term-overlay.is-error .lssh-term-overlay-ico{color:var(--lssh-error);}'
+    '.lssh-term-overlay.is-error .lssh-term-overlay-ico{color:var(--lssh-error);}',
+    // 多行粘贴提示条：贴在终端上沿，不抢焦点、不改变终端尺寸（绝对定位，不触发 fit）
+    '.lssh-term-paste-bar{position:absolute;left:10px;right:10px;top:8px;z-index:7;display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid color-mix(in srgb, var(--lssh-term-fg, var(--lssh-text)) 24%, transparent);border-radius:8px;background:color-mix(in srgb, var(--lssh-term-bg, #111111) 80%, var(--lssh-term-fg, #ffffff));box-shadow:var(--lssh-shadow);color:var(--lssh-term-fg, var(--lssh-text));font-size:12px;}',
+    '.lssh-term-paste-bar .lssh-term-paste-ico{color:color-mix(in srgb, var(--lssh-term-fg, var(--lssh-text)) 62%, transparent);flex-shrink:0;}',
+    '.lssh-term-paste-bar .lssh-term-paste-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--lssh-term-fg, var(--lssh-text));}',
+    '.lssh-term-paste-bar .lssh-term-paste-actions{display:flex;gap:6px;flex-shrink:0;}',
+    // 提示条出现时把搜索条让到下面，两者都在终端上沿
+    '.lssh-term-wrap.is-paste-notice .lssh-term-search{top:48px;}'
   ].join('\n')
 )
 
@@ -70,6 +79,26 @@ function readStoredFontSize() {
     /* localStorage 不可用（隐私模式）时忽略 */
   }
   return DEFAULT_FONT_SIZE
+}
+
+/**
+ * 粘贴内容规范化（所有粘贴入口共用）：
+ * 1. 统一换行（\r\n / \r → \n）；
+ * 2. **剥掉末尾所有换行** —— 这是本次需求的核心理由：从网页/聊天里复制来的命令
+ *    往往自带结尾换行，直接写进终端就等于替用户按了回车（危险 + 「想看清楚再执行」做不到）；
+ * 3. 返回行数/字符数/被剥掉的换行数，供提示条与打点使用。
+ */
+function normalizePasteText(raw) {
+  const source = typeof raw === 'string' ? raw : ''
+  if (!source) return { text: '', lines: 0, chars: 0, stripped: 0 }
+  const unified = source.replace(/\r\n?/g, '\n')
+  const text = unified.replace(/\n+$/, '')
+  return {
+    text,
+    lines: text ? text.split('\n').length : 0,
+    chars: text.length,
+    stripped: unified.length - text.length
+  }
 }
 
 export function encodeB64(bytes) {
@@ -328,6 +357,13 @@ export function TerminalPane(props) {
   const fitFrameRef = useRef(0)
   const apiRef = useRef(null)
   const openPtyRef = useRef(null)
+  // 粘贴相关的跨 effect 引用：原生 paste 监听只在挂载时注册一次，回调必须永远指向最新的闭包
+  const pasteTextRef = useRef(null)
+  const pasteFromClipboardRef = useRef(null)
+  const pasteNoticeRef = useRef(null)
+  // Ctrl+V 的时间戳：该组合键放行给浏览器原生 paste 事件，但 xterm 会先自己发一个 \x16，
+  // 在 onData 里按时间戳把它吞掉（否则远端会多一个 ^V）。
+  const ctrlVAtRef = useRef(0)
 
   const [phase, setPhase] = useState('idle')
   const [errorMessage, setErrorMessage] = useState(null)
@@ -339,6 +375,9 @@ export function TerminalPane(props) {
   const [searchTerm, setSearchTerm] = useState('')
   const [caseSensitive, setCaseSensitive] = useState(false)
   const [searchResult, setSearchResult] = useState(null)
+  // 多行粘贴提示条：{ lines, chars, at }；只提示，绝不自动回车
+  const [pasteNotice, setPasteNotice] = useState(null)
+  pasteNoticeRef.current = pasteNotice
   const [menuState, openMenu, closeMenu, menuNode] = useMenu()
 
   const pushToast = useCallback((level, message) => {
@@ -629,19 +668,134 @@ export function TerminalPane(props) {
     }
   }, [pushToast])
 
-  const pasteFromClipboard = useCallback(async () => {
+  // ── 粘贴（唯一入口）────────────────────────────────────────────────────────
+  // 四个入口（Ctrl+V / Ctrl+Shift+V / 右键「粘贴」 / Shift+Insert / 中键）全部汇到 pasteText，
+  // 保证「默认不自动执行」这条规则只有一处实现。
+  const focusTerm = useCallback(() => {
+    const term = termRef.current
+    if (!term) return
     try {
-      const text = await navigator.clipboard.readText()
-      if (!text) {
-        pushToast('info', '剪贴板为空')
+      term.focus()
+    } catch (error) {
+      /* ignore */
+    }
+  }, [])
+
+  // 右键菜单、提示条按钮点击后焦点会落在按钮/body 上，此时按 Enter 终端收不到 \r
+  // （用户说的「粘贴完回车操作不了」）。所有点击交互收尾都要在下一帧把焦点交还终端。
+  const restoreFocus = useCallback(() => {
+    if (typeof window === 'undefined') return
+    window.requestAnimationFrame(() => focusTerm())
+  }, [focusTerm])
+
+  const dismissPasteNotice = useCallback(() => {
+    setPasteNotice(null)
+    restoreFocus()
+  }, [restoreFocus])
+
+  const pasteAndEnter = useCallback(() => {
+    const notice = pasteNoticeRef.current
+    setPasteNotice(null)
+    if (notice && notice.lines > 0) {
+      // 文本早在上一步就写进输入缓冲了，这里只补一个回车，走和真实按键完全相同的输入通道
+      queueInput('\r')
+      report('term', '粘贴后回车', {
+        paneKey: paneKeyRef.current,
+        lines: notice.lines,
+        chars: notice.chars,
+        autoEnter: true
+      })
+      pushToast('info', '已回车执行')
+    }
+    restoreFocus()
+  }, [queueInput, pushToast, restoreFocus])
+
+  const pasteText = useCallback(
+    (raw, source) => {
+      const term = termRef.current
+      if (!term) return false
+      const normalized = normalizePasteText(raw)
+      setPasteNotice(null)
+      if (!normalized.text) {
+        pushToast('info', '剪贴板里只有空行，已忽略')
+        restoreFocus()
+        return false
+      }
+      try {
+        // 走 xterm 自己的写入通道：远端开启 2004（bracketed paste）时由 xterm 负责包转义序列，
+        // 不要自己拼 \x1b[200~，也不直接调 ssh.input（那条路会绕过 xterm 的输入模式）。
+        term.paste(normalized.text)
+      } catch (error) {
+        pushToast('error', '粘贴失败：' + errorText(error))
+        restoreFocus()
+        return false
+      }
+      report('term', '粘贴', {
+        paneKey: paneKeyRef.current,
+        source: source || 'unknown',
+        lines: normalized.lines,
+        chars: normalized.chars,
+        strippedNewlines: normalized.stripped,
+        autoEnter: false
+      })
+      if (normalized.lines > 1) {
+        // 多行：文本已经落进输入缓冲（安全，没有执行），再给一个明确的「要不要回车」选择
+        setPasteNotice({ lines: normalized.lines, chars: normalized.chars, at: Date.now() })
+      } else {
+        pushToast('info', '已粘贴（按 Enter 执行）')
+      }
+      restoreFocus()
+      return true
+    },
+    [pushToast, restoreFocus]
+  )
+
+  const pasteFromClipboard = useCallback(
+    async (source) => {
+      if (!termRef.current) return
+      let text = ''
+      try {
+        text = await navigator.clipboard.readText()
+      } catch (error) {
+        // 中键在 Windows 上通常没有「粘贴」语义，读不到就算了，别弹提示打扰
+        if (source !== 'middle-click') pushToast('warn', '无法读取剪贴板（浏览器权限），请按 Ctrl+Shift+V 打开系统粘贴菜单')
+        restoreFocus()
         return
       }
-      const term = termRef.current
-      if (term) term.paste(text)
-    } catch (error) {
-      pushToast('warn', '无法读取剪贴板，请用 Ctrl+Shift+V 或系统粘贴')
-    }
-  }, [pushToast])
+      if (!text) {
+        pushToast('info', '剪贴板为空')
+        restoreFocus()
+        return
+      }
+      pasteText(text, source || 'clipboard')
+    },
+    [pasteText, pushToast, restoreFocus]
+  )
+
+  pasteTextRef.current = pasteText
+  pasteFromClipboardRef.current = pasteFromClipboard
+
+  // 菜单关掉后把焦点还给终端（Esc / 点外面 / 选中菜单项三条路径都会走到这里）
+  const menuWasOpenRef = useRef(false)
+  useEffect(() => {
+    if (menuWasOpenRef.current && !menuState) restoreFocus()
+    menuWasOpenRef.current = !!menuState
+  }, [menuState, restoreFocus])
+
+  // 提示条超时：按「只粘贴、不回车」处理（绝不自动执行）
+  useEffect(() => {
+    if (!pasteNotice) return undefined
+    const timer = setTimeout(() => {
+      setPasteNotice(null)
+      report('term', '粘贴提示超时，未执行', {
+        paneKey: paneKeyRef.current,
+        lines: pasteNotice.lines,
+        chars: pasteNotice.chars,
+        autoEnter: false
+      })
+    }, PASTE_NOTICE_TTL_MS)
+    return () => clearTimeout(timer)
+  }, [pasteNotice])
 
   const openSearchBar = useCallback(() => {
     setSearchOpen(true)
@@ -852,6 +1006,13 @@ export function TerminalPane(props) {
     }
 
     const dataSub = term.onData((data) => {
+      // Ctrl+V 被我们放行给浏览器原生 paste：xterm 抢先发出的 \x16 在这里丢掉
+      if (data === '\x16' && ctrlVAtRef.current && nowMs() - ctrlVAtRef.current < 1000) {
+        ctrlVAtRef.current = 0
+        return
+      }
+      // 用户自己按了回车 → 提示条已经过期（粘贴内容里有 \n 但没有 \r，所以粘贴本身不会误清）
+      if (data.indexOf('\r') >= 0 && pasteNoticeRef.current) setPasteNotice(null)
       if (exitedRef.current) {
         if (data === '\r' || data === '\n') openPtyRef.current({ force: true })
         return
@@ -913,30 +1074,86 @@ export function TerminalPane(props) {
       )
     })
 
+    // 浏览器原生粘贴（Ctrl+V / Shift+Insert / 系统菜单的「粘贴」）统一在这里截获：
+    // xterm 自己那套会把尾部换行原样送进去 = 替用户按回车，正是这次要改掉的行为。
+    // 放在 host 上以「捕获」阶段监听，先于 xterm 的 textarea 处理。
+    const onPasteEvent = (event) => {
+      let text = ''
+      try {
+        const data = event.clipboardData
+        text = data ? data.getData('text/plain') || data.getData('text') || '' : ''
+      } catch (error) {
+        text = ''
+      }
+      event.preventDefault()
+      event.stopPropagation()
+      if (text) {
+        if (pasteTextRef.current) pasteTextRef.current(text, 'event')
+      } else if (pasteFromClipboardRef.current) {
+        // 有些浏览器（或跨域剪贴板）在 paste 事件里拿不到内容，退回异步读取
+        void pasteFromClipboardRef.current('event-empty')
+      }
+    }
+    host.addEventListener('paste', onPasteEvent, true)
+
+    // 中键粘贴（Linux primary selection 习惯）；Windows 上同时挡掉自动滚动
+    const onAuxClick = (event) => {
+      if (event.button !== 1) return
+      event.preventDefault()
+      if (pasteFromClipboardRef.current) void pasteFromClipboardRef.current('middle-click')
+    }
+    host.addEventListener('auxclick', onAuxClick)
+
     term.attachCustomKeyEventHandler((event) => {
       if (event.type !== 'keydown') return true
-      const ctrl = event.ctrlKey || event.metaKey
-      if (!ctrl || !event.shiftKey) return true
       const key = event.key
-      if (key === '+' || key === '=' || key === 'Add') {
-        adjustFont(1)
-        return false
-      }
-      if (key === '-' || key === '_' || key === 'Subtract') {
-        adjustFont(-1)
-        return false
-      }
-      if (key === 'F' || key === 'f') {
-        setSearchOpen(true)
-        return false
-      }
-      if (key === 'C' || key === 'c') {
-        void copySelection()
-        return false
-      }
-      if (key === 'V' || key === 'v') {
-        void pasteFromClipboard()
-        return false
+      const ctrl = event.ctrlKey || event.metaKey
+      const shift = event.shiftKey
+
+      // Shift+Insert：Unix 习惯的粘贴，放行给浏览器原生 paste 事件（上面已截获并规范化）
+      if (shift && key === 'Insert') return true
+
+      if (ctrl) {
+        // Ctrl+Insert：复制
+        if (!shift && key === 'Insert') {
+          void copySelection()
+          return false
+        }
+        // Ctrl+C：有选中 → 复制并吞掉；无选中 → 放行（保持 SIGINT）
+        if (!shift && (key === 'c' || key === 'C')) {
+          const current = termRef.current
+          const hasSelection = !!(current && current.hasSelection && current.hasSelection())
+          if (!hasSelection) return true
+          void copySelection()
+          return false
+        }
+        if (shift && (key === 'C' || key === 'c')) {
+          void copySelection()
+          return false
+        }
+        // Ctrl+V：放行给浏览器原生 paste 事件（比 readText 可靠，也不需要剪贴板权限）；
+        // xterm 自己会先发一个 \x16，用时间戳在 onData 里吞掉
+        if (!shift && (key === 'v' || key === 'V')) {
+          ctrlVAtRef.current = nowMs()
+          return true
+        }
+        // Ctrl+Shift+V：显式读剪贴板（部分浏览器把它当「纯文本粘贴」的备用快捷键）
+        if (shift && (key === 'V' || key === 'v')) {
+          if (pasteFromClipboardRef.current) void pasteFromClipboardRef.current('shortcut')
+          return false
+        }
+        if (shift && (key === '+' || key === '=' || key === 'Add')) {
+          adjustFont(1)
+          return false
+        }
+        if (shift && (key === '-' || key === '_' || key === 'Subtract')) {
+          adjustFont(-1)
+          return false
+        }
+        if (shift && (key === 'F' || key === 'f')) {
+          setSearchOpen(true)
+          return false
+        }
       }
       return true
     })
@@ -969,6 +1186,8 @@ export function TerminalPane(props) {
       }
       retryTimers.forEach((handle) => clearTimeout(handle))
       window.removeEventListener('resize', onWindowResize)
+      host.removeEventListener('paste', onPasteEvent, true)
+      host.removeEventListener('auxclick', onAuxClick)
       if (resizeTimerRef.current) {
         clearTimeout(resizeTimerRef.current)
         resizeTimerRef.current = null
@@ -1191,8 +1410,8 @@ export function TerminalPane(props) {
     const hasSelection = !!(term && term.hasSelection && term.hasSelection())
     openMenu(event, () =>
       [
-        { id: 'copy', label: '复制', icon: 'copy', disabled: !hasSelection, onClick: () => void copySelection() },
-        { id: 'paste', label: '粘贴', icon: 'paste', onClick: () => void pasteFromClipboard() },
+        { id: 'copy', label: '复制', icon: 'copy', hint: 'Ctrl+Shift+C', disabled: !hasSelection, onClick: () => { void copySelection(); restoreFocus() } },
+        { id: 'paste', label: '粘贴', icon: 'paste', hint: 'Ctrl+V', onClick: () => void pasteFromClipboard('context-menu') },
         {
           id: 'selectAll',
           label: '全选',
@@ -1203,6 +1422,7 @@ export function TerminalPane(props) {
             } catch (error) {
               /* ignore */
             }
+            restoreFocus()
           }
         },
         { separator: true },
@@ -1217,11 +1437,12 @@ export function TerminalPane(props) {
             } catch (error) {
               /* ignore */
             }
+            restoreFocus()
           }
         },
         { separator: true },
-        { id: 'fontUp', label: '增大字号', icon: 'plus', hint: 'Ctrl+Shift++', onClick: () => adjustFont(1) },
-        { id: 'fontDown', label: '减小字号', icon: 'minus', hint: 'Ctrl+Shift+-', onClick: () => adjustFont(-1) }
+        { id: 'fontUp', label: '增大字号', icon: 'plus', hint: 'Ctrl+Shift++', onClick: () => { adjustFont(1); restoreFocus() } },
+        { id: 'fontDown', label: '减小字号', icon: 'minus', hint: 'Ctrl+Shift+-', onClick: () => { adjustFont(-1); restoreFocus() } }
       ].filter(Boolean)
     )
   }
@@ -1325,7 +1546,7 @@ export function TerminalPane(props) {
         e(Input, {
           autoFocus: true,
           value: searchTerm,
-          PasswordInput: '搜索终端内容…',
+          placeholder: '搜索终端内容…',
           onInput: (value) => setSearchTerm(value),
           onKeyDown: (event) => {
             if (event.key === 'Enter') {
@@ -1352,10 +1573,31 @@ export function TerminalPane(props) {
       )
     : null
 
+  // 多行粘贴提示条：不阻塞、不抢焦点、不自动执行 —— 文本已经贴进输入缓冲，
+  // 这里只提供「补一个回车」或「收起」两个动作；8 秒不动就按「只粘贴」处理。
+  const pasteNoticeNode = pasteNotice
+    ? e(
+        'div',
+        {
+          className: 'lssh-term-paste-bar',
+          onMouseDown: (event) => event.preventDefault(),
+          onContextMenu: (event) => event.preventDefault()
+        },
+        e('span', { className: 'lssh-term-paste-ico' }, e(Icon, { name: 'paste', size: 14 })),
+        e('span', { className: 'lssh-term-paste-text' }, '将粘贴 ' + pasteNotice.lines + ' 行，不会自动执行'),
+        e(
+          'div',
+          { className: 'lssh-term-paste-actions' },
+          e(Btn, { size: 'sm', variant: 'primary', icon: 'check', onClick: pasteAndEnter }, '粘贴并回车'),
+          e(Btn, { size: 'sm', variant: 'outline', icon: 'close', onClick: dismissPasteNotice }, '取消')
+        )
+      )
+    : null
+
   return e(
     'div',
     {
-      className: 'lssh-term-wrap' + (menuState ? ' is-menu-open' : ''),
+      className: 'lssh-term-wrap' + (menuState ? ' is-menu-open' : '') + (pasteNotice ? ' is-paste-notice' : ''),
       // 容器底色/前景色 = 终端自己的配色：xterm 的 theme 只画自己的 canvas，
       // 四周 padding 与覆盖层要靠这两个变量兜住（styles.css 的 .lssh-term-host/-overlay 也消费它们）
       style: {
@@ -1371,6 +1613,7 @@ export function TerminalPane(props) {
       onContextMenu: handleContextMenu,
       style: { background: termBackground }
     }),
+    pasteNoticeNode,
     searchBar,
     overlayNode,
     menuNode

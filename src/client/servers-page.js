@@ -677,23 +677,23 @@ export function ServerDialog(props) {
         e(Field, { label: '名称', error: errors.name }, e(Input, {
           value: form.name,
           autoFocus: true,
-          PasswordInput: '例如：生产数据库',
+          placeholder: '例如：生产数据库',
           onInput: (value) => patch({ name: value })
         })),
         e(Field, { label: '用户名', error: errors.username }, e(Input, {
           value: form.username,
-          PasswordInput: 'root',
+          placeholder: 'root',
           onInput: (value) => patch({ username: value })
         })),
         e(Field, { label: '主机地址', error: errors.host }, e(Input, {
           value: form.host,
-          PasswordInput: 'example.com 或 192.168.1.10',
+          placeholder: 'example.com 或 192.168.1.10',
           onInput: (value) => patch({ host: value })
         })),
         e(Field, { label: '端口', error: errors.port }, e(Input, {
           value: form.port,
           type: 'number',
-          PasswordInput: '22',
+          placeholder: '22',
           onInput: (value) => patch({ port: value })
         })),
         e(
@@ -716,7 +716,7 @@ export function ServerDialog(props) {
               e(PasswordInput, {
                 value: form.password,
                 autoComplete: 'new-password',
-                PasswordInput: isEdit && server && server.passwordSet ? '已保存，留空不修改' : '登录密码',
+                placeholder: isEdit && server && server.passwordSet ? '已保存，留空不修改' : '登录密码',
                 onChange: (value) => patch({ password: value })
               })
             )
@@ -730,7 +730,7 @@ export function ServerDialog(props) {
                 { className: 'lssh-key-row' },
                 e(Input, {
                   value: form.keyPath,
-                  PasswordInput: '~/.ssh/id_ed25519',
+                  placeholder: '~/.ssh/id_ed25519',
                   onInput: (value) => patch({ keyPath: value })
                 }),
                 e(
@@ -753,7 +753,7 @@ export function ServerDialog(props) {
               e(Textarea, {
                 value: form.privateKeyText,
                 rows: 5,
-                PasswordInput: '-----BEGIN OPENSSH PRIVATE KEY-----',
+                placeholder: '-----BEGIN OPENSSH PRIVATE KEY-----',
                 onChange: (value) => patch({ privateKeyText: value })
               })
             )
@@ -769,7 +769,7 @@ export function ServerDialog(props) {
               e(PasswordInput, {
                 value: form.passphrase,
                 autoComplete: 'new-password',
-                PasswordInput: isEdit && server && server.passphraseSet ? '已保存，留空不修改' : '私钥口令（可选）',
+                placeholder: isEdit && server && server.passphraseSet ? '已保存，留空不修改' : '私钥口令（可选）',
                 onChange: (value) => patch({ passphrase: value })
               })
             )

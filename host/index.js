@@ -1,4 +1,4 @@
-// dsh-remote-ssh 1.0.4 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
+// dsh-remote-ssh 1.0.5 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
 import { createRequire as __dshRemoteSshCreateRequire } from 'node:module';
 import { fileURLToPath as __dshRemoteSshFileURLToPath } from 'node:url';
 import { dirname as __dshRemoteSshDirname } from 'node:path';

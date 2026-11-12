@@ -29,6 +29,24 @@ const ROW_HEIGHT = 28
 const ROW_HEIGHT_COMPACT = 26
 const PENDING_LABELS = { mkdir: '新建中…', rename: '重命名中…', remove: '删除中…', chmod: '改权限中…', move: '移动中…' }
 const pendingLabel = (op) => PENDING_LABELS[op] || '处理中…'
+
+// ── 自动刷新（可单元测试的纯逻辑）────────────────────────────────────────────
+/** 目录的「签名」：mtime + size 任一变化都视为内容可能变了 */
+export const dirSignature = (entry) => (entry ? String(entry.mtime) + ':' + String(entry.size) : '')
+/** 上传/下载进行中的 phase（这些状态下不要轮询，避免和乐观更新打架） */
+const BUSY_UPLOAD_PHASES = { begin: true, queued: true, uploading: true, running: true }
+/**
+ * 本轮是否应该去 stat 目录：
+ * 页面不可见、有 pending 操作、上传进行中、或刚操作完不到 1.5s → 跳过。
+ */
+export function shouldCheckDir(input) {
+  const options = input || {}
+  if (options.hidden) return false
+  if (Number(options.pendingCount) > 0) return false
+  if (options.uploadPhase && BUSY_UPLOAD_PHASES[options.uploadPhase]) return false
+  if (typeof options.lastOpAt === 'number' && options.now - options.lastOpAt < 1500) return false
+  return true
+}
 // display:none 的 input 在部分 Chromium/Electron 组合下会被忽略 click()，
 // 改成「视觉隐藏但仍在文档流里」
 const HIDDEN_INPUT_STYLE = {
@@ -124,6 +142,12 @@ export function FilesPanel(props) {
     setReloadKey((key) => key + 1)
   }, [])
 
+  // 自动刷新用的状态：目录 stat 基线 / 最近操作时间 / 本轮刷新是否打「变化」日志
+  const statBaseRef = useRef(null)
+  const lastOpAtRef = useRef(0)
+  const lastStatErrorAtRef = useRef(0)
+  const reportRefreshRef = useRef(false)
+
   // 文件操作的增量结果 → 就地改本地列表，避免整目录 files.list（每条目一次 lstat）
   const applyOpsChange = useCallback(
     (patch) => {
@@ -131,6 +155,8 @@ export function FilesPanel(props) {
         refreshSilent()
         return
       }
+      // 本地增量已生效：重置 stat 基线，避免轮询为我们自己的改动多做一次 list
+      statBaseRef.current = null
       setView((prev) => {
         const entries = prev.entries || []
         if (patch.op === 'mkdir') {
@@ -209,6 +235,17 @@ export function FilesPanel(props) {
 
   const ops = useFileOps({ serverId, home: view.home, onToast: notify, onChanged: applyOpsChange })
 
+  // 自动刷新用的即时副本（file-ops 的回调里读最新值，避免闭包过期）
+  const opsRef = useRef(ops)
+  opsRef.current = ops
+  const viewRef = useRef(view)
+  viewRef.current = view
+
+  // 有操作在跑（pending 行 / 上传中）或刚跑完 1.5s 内，轮询让路，避免和乐观更新打架
+  useEffect(() => {
+    lastOpAtRef.current = Date.now()
+  }, [ops.pending, ops.uploadState])
+
   // 选择 / 焦点 / 锚点 的即时副本（右键菜单与拖拽在 setState 之前就要读）
   const selectedRef = useRef(selected)
   selectedRef.current = selected
@@ -262,6 +299,7 @@ export function FilesPanel(props) {
         const res = await rpc('files.list', { serverId, path: target }, { signal: controller.signal })
         if (!alive) return
         const entries = Array.isArray(res.entries) ? res.entries : []
+        const prevEntries = viewRef.current.entries || []
         setView({
           loading: false,
           error: null,
@@ -270,6 +308,26 @@ export function FilesPanel(props) {
           home: res.home || target,
           entries
         })
+        const nextPaths = new Set(entries.map((entry) => entry.path))
+        // 选中 / 焦点按 path 重新映射：已删除的项自然消失，其余保持不变
+        setSelected((prev) => {
+          const kept = prev.filter((path) => nextPaths.has(path))
+          if (kept.length === prev.length) return prev
+          selectedRef.current = kept
+          return kept
+        })
+        setFocusPath((prev) => (prev && nextPaths.has(prev) ? prev : null))
+        setAnchorPath((prev) => (prev && nextPaths.has(prev) ? prev : null))
+        if (reportRefreshRef.current) {
+          reportRefreshRef.current = false
+          const prevPaths = new Set(prevEntries.map((entry) => entry.path))
+          const nextPaths = new Set(entries.map((entry) => entry.path))
+          report('files', '检测到目录变化，已自动刷新', {
+            path: res.path || target,
+            added: entries.filter((entry) => !prevPaths.has(entry.path)).length,
+            removed: prevEntries.filter((entry) => !nextPaths.has(entry.path)).length
+          })
+        }
         report('files', 'list ok', { serverId, path: res.path || target, count: entries.length })
       } catch (error) {
         if (!alive) return
@@ -290,6 +348,85 @@ export function FilesPanel(props) {
       controller.abort()
     }
   }, [serverId, dir, reloadKey])
+
+  // 远程目录自动刷新：每 3s 只 stat 目录自身（1 个请求），mtime/size 变化才静默重列。
+  // 另在窗口获得焦点 / 页面重新可见时（≥1s 节流）多检查一次。
+  useEffect(() => {
+    if (!serverId || !view.path) return undefined
+    const targetPath = view.path
+    let disposed = false
+    let inFlight = false
+    // 切目录 → 重置基线，绝不拿上一个目录的 mtime 比较
+    statBaseRef.current = null
+    reportRefreshRef.current = false
+
+    const opsBusy = () => {
+      const current = opsRef.current || {}
+      const phase = current.uploadState && current.uploadState.phase
+      return !shouldCheckDir({
+        now: Date.now(),
+        lastOpAt: lastOpAtRef.current,
+        pendingCount: Array.isArray(current.pending) ? current.pending.length : 0,
+        uploadPhase: phase || ''
+      })
+    }
+
+    const check = async (reason, force) => {
+      if (disposed || inFlight) return
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
+      // force 只用于建立基线：纯 stat，不刷新，操作中也安全
+      if (!force && opsBusy()) return
+      inFlight = true
+      try {
+        const res = await rpc('files.stat', { serverId, path: targetPath })
+        if (disposed) return
+        const entry = res && res.entry
+        if (!entry) return
+        const signature = dirSignature(entry)
+        if (statBaseRef.current === null) {
+          statBaseRef.current = signature
+          return
+        }
+        if (statBaseRef.current === signature) return
+        statBaseRef.current = signature
+        reportRefreshRef.current = true
+        refreshSilent()
+        report('files', '目录 stat 变化，触发静默刷新', { path: targetPath, reason })
+      } catch (error) {
+        if (error && error.code === 'ABORTED') return
+        const now = Date.now()
+        if (now - lastStatErrorAtRef.current > 30000) {
+          lastStatErrorAtRef.current = now
+          report('files', '目录 stat 检查失败', { path: targetPath, code: error && error.code, message: errorText(error) })
+        }
+      } finally {
+        inFlight = false
+      }
+    }
+
+    // 进入目录先建立基线（即使刚操作过也读一次，避免漏掉基线）
+    check('enter', true)
+    const timer = setInterval(() => check('poll'), 3000)
+    let lastWakeAt = 0
+    const wake = (reason) => {
+      const now = Date.now()
+      if (now - lastWakeAt < 1000) return
+      lastWakeAt = now
+      check(reason)
+    }
+    const onFocus = () => wake('window-focus')
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') wake('visibility')
+    }
+    window.addEventListener('focus', onFocus)
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      disposed = true
+      clearInterval(timer)
+      window.removeEventListener('focus', onFocus)
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [serverId, view.path, refreshSilent])
 
   // 虚拟滚动需要容器高度
   useEffect(() => {

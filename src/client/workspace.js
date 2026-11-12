@@ -265,7 +265,7 @@ function QuickCommands({ serverId, onInsert, onToast, onClose }) {
       e(Textarea, {
         value: draft,
         rows: 2,
-        PasswordInput: '例如：tail -f /var/log/nginx/error.log',
+        placeholder: '例如：tail -f /var/log/nginx/error.log',
         onChange: setDraft
       }),
       e(
@@ -273,7 +273,7 @@ function QuickCommands({ serverId, onInsert, onToast, onClose }) {
         { className: 'lssh-quick-row' },
         e('div', { style: { flex: 1, minWidth: 0 } }, e(Input, {
           value: label,
-          PasswordInput: '备注（可选）',
+          placeholder: '备注（可选）',
           onInput: setLabel
         })),
         e(Btn, {
