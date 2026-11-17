@@ -7790,7 +7790,7 @@ var require_agent = __commonJS({
     var { Duplex } = __require("stream");
     var { resolve: resolve3 } = __require("path");
     var { readFile: readFile2 } = __require("fs");
-    var { execFile, spawn: spawn2 } = __require("child_process");
+    var { execFile, spawn: spawn3 } = __require("child_process");
     var { isParsedKey, parseKey } = require_keyParser();
     var {
       makeBufferParser,
@@ -7967,7 +7967,7 @@ var require_agent = __commonJS({
             return cb(new Error("Unexpected multiple agent requests"));
           this.buffer = null;
           let error;
-          const proc = this.proc = spawn2(EXEPATH, [data.length]);
+          const proc = this.proc = spawn3(EXEPATH, [data.length]);
           proc.stdout.on("data", (data2) => {
             this.push(data2);
           });
@@ -26189,8 +26189,10 @@ __export(popout_exports, {
   ifNoneMatchHit: () => ifNoneMatchHit2,
   install: () => install11,
   loadDiskAsset: () => loadDiskAsset,
+  openInSystemBrowser: () => openInSystemBrowser,
   popoutInternals: () => popoutInternals
 });
+import { spawn as spawn2 } from "node:child_process";
 import { createHash as createHash5 } from "node:crypto";
 import { promises as fs3 } from "node:fs";
 import { join as join7 } from "node:path";
@@ -26203,6 +26205,20 @@ var CONTENT_TYPE_HTML = "text/html; charset=utf-8";
 var CONTENT_TYPE_JS = "application/javascript; charset=utf-8";
 var CONTENT_TYPE_CSS = "text/css; charset=utf-8";
 var MISSING_MESSAGE = "popout 资源缺失，请重新安装插件";
+function openInSystemBrowser(url) {
+  const platform2 = process.platform;
+  const options = { detached: true, stdio: "ignore", windowsHide: true };
+  let child;
+  if (platform2 === "win32") {
+    child = spawn2("cmd.exe", ["/c", "start", "", url], options);
+  } else if (platform2 === "darwin") {
+    child = spawn2("open", [url], options);
+  } else {
+    child = spawn2("xdg-open", [url], options);
+  }
+  if (child && typeof child.unref === "function") child.unref();
+  return child;
+}
 var PKG_ROOT = fileURLToPath(new URL("..", import.meta.url));
 var POPOUT_HTML = [
   '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">',
@@ -26336,6 +26352,17 @@ function install11(hub, services) {
   hub.route("exact", POPOUT_PATH, handler);
   hub.route("exact", POPOUT_JS_PATH, handler);
   hub.route("exact", POPOUT_CSS_PATH, handler);
+  hub.rpc("popout.open", async (payload) => {
+    const id2 = String(payload && payload.id || "").trim();
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(id2)) {
+      throw hub.fail("input/invalid", "服务器 id 不合法", { id: id2 });
+    }
+    const origin = String(hub.ctx.webServer.getOrigin() || "").replace(/\/+$/, "");
+    const url = origin + POPOUT_PATH + "?server=" + encodeURIComponent(id2);
+    openInSystemBrowser(url);
+    hub.log("info", "用系统浏览器打开独立窗口", { url });
+    return { ok: true, url };
+  });
   hub.log(
     "info",
     "popout 模块就绪（GET " + POPOUT_PATH + "、" + POPOUT_JS_PATH + "、" + POPOUT_CSS_PATH + "）"

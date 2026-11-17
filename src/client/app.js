@@ -679,7 +679,17 @@ export function App(props) {
         report('app', '打开独立窗口异常', { serverId: server.id, message: errorText(error) })
       }
       report('app', '打开独立窗口', { serverId: server.id, blocked: !win })
-      if (!win) toast.warn('浏览器拦截了弹出窗口，请允许本站弹窗后重试')
+      if (win) return
+      // 宿主内嵌浏览器常把 window.open 拦掉：改由宿主用系统默认浏览器打开同一个 URL。
+      rpc('popout.open', { id: server.id })
+        .then((result) => {
+          report('app', '宿主打开独立窗口', { serverId: server.id, url: result && result.url })
+          toast.info('已在系统浏览器打开独立窗口')
+        })
+        .catch((error) => {
+          report('app', '宿主打开独立窗口失败', { serverId: server.id, message: errorText(error) })
+          toast.warn('无法打开独立窗口：' + errorText(error))
+        })
     },
     [toast]
   )
@@ -1006,11 +1016,11 @@ export function App(props) {
           e(Badge, { tone: sseTone }, sseLabel),
           // 独立窗口里没有「对话面板」可切，按钮直接不渲染
           canSwitchToConversation && !standalone
-            ? e(IconBtn, { icon: 'cols', title: '切换回对话', onClick: switchToConversation })
+            ? e(IconBtn, { icon: 'conversation', title: '切换回对话', onClick: switchToConversation })
             : null,
           selected && !standalone
             ? e(IconBtn, {
-                icon: 'cols',
+                icon: 'popout',
                 title: '在独立窗口打开',
                 onClick: () => openPopout(selected)
               })
