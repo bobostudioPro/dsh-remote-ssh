@@ -36,7 +36,7 @@ hub.rpc = (endpoint, handler) => {
 }
 hub.emit = (event) => events.push(event)
 
-const MODULES = ['store', 'secrets', 'servers', 'quick', 'ssh', 'sftp', 'files', 'dialog', 'transfers', 'media']
+const MODULES = ['store', 'secrets', 'servers', 'quick', 'ssh', 'sftp', 'files', 'dialog', 'transfers', 'media', 'popout']
 const services = hub.services
 const failures = []
 

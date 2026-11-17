@@ -21,6 +21,7 @@ import * as modFiles from './lib/files.js'
 import * as modDialog from './lib/dialog.js'
 import * as modTransfers from './lib/transfers.js'
 import * as modMedia from './lib/media.js'
+import * as modPopout from './lib/popout.js'
 import * as modSystem from './lib/system.js'
 
 export const name = 'dsh-remote-ssh'
@@ -38,6 +39,7 @@ const MODULES = [
   ['dialog', modDialog],
   ['transfers', modTransfers],
   ['media', modMedia],
+  ['popout', modPopout],
   ['system', modSystem],
 ]
 

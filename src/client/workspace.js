@@ -71,6 +71,92 @@ function normalizeSizes(input) {
   return list.map((value) => value / sum)
 }
 
+// ── 布局持久化（按 serverId）─────────────────────────────────────────────────
+// 面板卸载（切到对话面板、切服务器、独立窗口关掉）会让 tabs/panels 这些组件 state 丢掉；
+// 终端 PTY 与输出历史在 terminal.js 的模块级 sessions/transcripts 里本就不丢，
+// 所以只要把「标签 + 面板 + 比例 + 活动面板」按 serverId 存起来，重新挂载就能接着用。
+// 终端标签的 id 同时就是 paneKey（terminal.js 用它找会话），因此恢复 id 即恢复原 PTY 视图。
+const LAYOUT_PREFIX = 'dsh-remote-ssh.layout.'
+const LAYOUT_WRITE_DELAY_MS = 600
+
+function layoutStorageKey(serverId) {
+  return LAYOUT_PREFIX + String(serverId || 'unknown')
+}
+
+function readLayout(serverId) {
+  try {
+    const raw = window.localStorage.getItem(layoutStorageKey(serverId))
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return parsed && typeof parsed === 'object' ? parsed : null
+  } catch (error) {
+    return null
+  }
+}
+
+function writeLayout(serverId, snapshot) {
+  try {
+    window.localStorage.setItem(layoutStorageKey(serverId), JSON.stringify(snapshot))
+    return true
+  } catch (error) {
+    // localStorage 不可用 / 配额满：布局就不持久化，不影响使用
+    return false
+  }
+}
+
+/**
+ * 把 localStorage 里的布局还原成能直接用的 state：
+ * 1) 结构清洗：丢掉形状不对的标签/面板、去重、file 标签必须有 path；
+ * 2) 语义校验：交给 repairLayout()（面板必须显示着存在的标签，否则收掉空面板或补一个新终端）。
+ * 返回 null 表示这份存档不可用，调用方回落默认布局。
+ */
+function restoreLayout(raw, makeTerminal) {
+  if (!raw || typeof raw !== 'object') return null
+  const tabIds = new Set()
+  const tabs = []
+  for (const item of Array.isArray(raw.tabs) ? raw.tabs : []) {
+    if (!item || typeof item !== 'object') continue
+    const id = typeof item.id === 'string' && item.id ? item.id : null
+    if (!id || tabIds.has(id)) continue
+    const kind = item.kind === 'file' ? 'file' : 'term'
+    if (kind === 'file' && (typeof item.path !== 'string' || !item.path)) continue
+    tabIds.add(id)
+    if (kind === 'term') {
+      tabs.push({ id, kind, title: typeof item.title === 'string' && item.title ? item.title : '终端', paneKey: id })
+    } else {
+      tabs.push({
+        id,
+        kind,
+        title: typeof item.title === 'string' && item.title ? item.title : item.path,
+        path: item.path,
+        fileKind: typeof item.fileKind === 'string' ? item.fileKind : null
+      })
+    }
+  }
+  if (!tabs.length) return null
+  const panelKeys = new Set()
+  const panels = []
+  ;(Array.isArray(raw.panels) ? raw.panels : []).forEach((item, index) => {
+    if (!item || typeof item !== 'object') return
+    const key = typeof item.key === 'string' && item.key ? item.key : 'p' + (index + 1)
+    if (panelKeys.has(key)) return
+    panelKeys.add(key)
+    const tabId = typeof item.tabId === 'string' && tabIds.has(item.tabId) ? item.tabId : null
+    panels.push({ key, tabId })
+  })
+  const ratios = Array.isArray(raw.ratios) ? raw.ratios : Array.isArray(raw.sizes) ? raw.sizes : []
+  const activeKey = typeof raw.activeKey === 'string' ? raw.activeKey : null
+  const fixed = repairLayout({ tabs, panels, ratios, activeKey, makeTerminal })
+  return {
+    tabs: fixed.tabs,
+    panels: fixed.panels,
+    sizes: fixed.sizes,
+    activeKey: fixed.activeKey,
+    direction: raw.direction === 'column' ? 'column' : 'row',
+    repaired: fixed.repaired
+  }
+}
+
 /**
  * 关闭标签 / 面板之后修缮布局，保证「不留空面板」：
  * 1) 至少一个面板还显示着标签 → 把空面板收掉（按剩余面板的旧比例归一化尺寸）；
@@ -378,19 +464,100 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
     if ('activeKey' in next) setActiveKey(next.activeKey || null)
   }, [])
 
-  // 初始化：一个终端标签 + 一个面板
+  // 初始化：优先恢复这台服务器上次的布局（终端标签的 id 就是 paneKey，能直接接回原 PTY 的历史输出），
+  // 没有存档或存档不可用才开一个终端 + 一个面板。
+  const persistTimerRef = useRef(0)
+  const pendingLayoutRef = useRef(null)
   useEffect(() => {
     if (bootedRef.current) return
     bootedRef.current = true
-    const tab = createTerminalTab()
-    const panelKey = nextPanelKey()
-    setTabs([tab])
-    setPanels([{ key: panelKey, tabId: tab.id }])
-    setActiveKey(panelKey)
-    setSizes([1])
-    report('workspace', '工作台已初始化', { serverId, tabId: tab.id, panelKey })
+    const stored = readLayout(serverId)
+    const restored = restoreLayout(stored, createTerminalTab)
+    let next = restored
+    if (!next) {
+      const tab = createTerminalTab()
+      const panelKey = nextPanelKey()
+      next = {
+        tabs: [tab],
+        panels: [{ key: panelKey, tabId: tab.id }],
+        sizes: [1],
+        activeKey: panelKey,
+        direction: 'row'
+      }
+    }
+    // 自增计数器推到存档已用编号之后，避免新建标签/面板时撞号（id 形如 t12-ab3df / p3）
+    let termTabs = 0
+    next.tabs.forEach((tab) => {
+      const tabMatch = /^t(\d+)-/.exec(tab.id || '')
+      if (tabMatch) tabSeqRef.current = Math.max(tabSeqRef.current, Number(tabMatch[1]) || 0)
+      if (tab.kind === 'term') {
+        termTabs += 1
+        const titleMatch = /(\d+)\s*$/.exec(tab.title || '')
+        if (titleMatch) termCountRef.current = Math.max(termCountRef.current, Number(titleMatch[1]) || 0)
+      }
+    })
+    termCountRef.current = Math.max(termCountRef.current, termTabs)
+    next.panels.forEach((panel) => {
+      const panelMatch = /^p(\d+)$/.exec(panel.key || '')
+      if (panelMatch) panelSeqRef.current = Math.max(panelSeqRef.current, Number(panelMatch[1]) || 0)
+    })
+    setTabs(next.tabs)
+    setPanels(next.panels)
+    setActiveKey(next.activeKey)
+    setSizes(next.sizes)
+    setDirection(next.direction || 'row')
+    report('workspace', restored ? '恢复上次布局' : '工作台已初始化', {
+      serverId,
+      restored: !!restored,
+      repaired: restored ? restored.repaired : null,
+      tabs: next.tabs.length,
+      panels: next.panels.length,
+      activeKey: next.activeKey
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // 布局写回 localStorage：节流 ≥600ms（拖动 gutter / 连续开标签时不做无谓写入）
+  useEffect(() => {
+    if (!bootedRef.current) return
+    if (!panels.length) return
+    pendingLayoutRef.current = {
+      tabs: tabs.map((tab) => ({
+        id: tab.id,
+        kind: tab.kind,
+        title: tab.title,
+        path: tab.path,
+        fileKind: tab.fileKind
+      })),
+      panels: panels.map((panel) => ({ key: panel.key, tabId: panel.tabId })),
+      ratios: sizes,
+      activeKey,
+      direction
+    }
+    if (persistTimerRef.current) return
+    persistTimerRef.current = window.setTimeout(() => {
+      persistTimerRef.current = 0
+      const snapshot = pendingLayoutRef.current
+      if (!snapshot) return
+      writeLayout(serverId, snapshot)
+    }, LAYOUT_WRITE_DELAY_MS)
+  }, [tabs, panels, sizes, activeKey, direction, serverId])
+
+  // 卸载（切到对话面板 / 切服务器 / 独立窗口关闭）前把最后一份布局落盘
+  useEffect(() => {
+    return () => {
+      if (persistTimerRef.current) {
+        window.clearTimeout(persistTimerRef.current)
+        persistTimerRef.current = 0
+      }
+      const snapshot = pendingLayoutRef.current
+      if (!snapshot) return
+      if (writeLayout(serverId, snapshot)) {
+        report('workspace', '布局已保存', { serverId, tabs: snapshot.tabs.length, panels: snapshot.panels.length })
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [serverId])
 
   const addTerminalTab = useCallback(() => {
     const tab = createTerminalTab()

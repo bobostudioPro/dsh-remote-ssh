@@ -2,7 +2,7 @@
 // 产出 client/client.js：CJS 包在 window.__ModuleLoader__.load({ id, factory }) 里。
 // 依赖（xterm / codemirror / esbuild）装在 ../dsh-remote-ssh-build/node_modules，不进插件包。
 
-import { readFileSync, mkdirSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -91,5 +91,41 @@ for (const [file, bytes] of rows) {
 }
 if (!size) {
   console.error('[build] 产物为空')
+  process.exit(1)
+}
+
+// ── 独立窗口（popout）────────────────────────────────────────────────────────
+// 另一个文档里没有宿主的 React / ModuleLoader，所以打 IIFE 并把 react + react-dom 一起打进去。
+const popoutOut = join(root, 'client', 'popout.js')
+const popoutResult = await build({
+  entryPoints: [join(root, 'src', 'client', 'popout.js')],
+  outfile: popoutOut,
+  bundle: true,
+  format: 'iife',
+  platform: 'browser',
+  target: ['chrome110'],
+  loader: { '.css': 'text' },
+  nodePaths: [join(buildRoot, 'node_modules')],
+  define: { 'process.env.NODE_ENV': '"production"' },
+  banner: { js: '// ' + pkg.name + ' ' + pkg.version + ' — 独立窗口（由 scripts/build.mjs 生成，请勿手改）' },
+  legalComments: 'none',
+  minify: true,
+  sourcemap: false,
+  charset: 'utf8',
+  logLevel: 'warning'
+})
+
+// popout 是独立文档，可以写 html/body 级样式（不会注入宿主 UI）。
+const popoutCss = `/* ${pkg.name} ${pkg.version} — 独立窗口基础样式（生成物，请勿手改） */
+html, body { margin: 0; padding: 0; height: 100%; background: #111318; color: #c6ccd8; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif; font-size: 13px; overflow: hidden; }
+#root { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+`
+writeFileSync(join(root, 'client', 'popout.css'), popoutCss, 'utf8')
+
+const popoutSize = statSync(popoutOut).size
+console.log('[build] ' + pkg.name + ' -> client/popout.js  ' + (popoutSize / 1024).toFixed(1) + ' KiB')
+if (!popoutSize) {
+  console.error('[build] popout 产物为空')
   process.exit(1)
 }

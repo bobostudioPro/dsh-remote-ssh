@@ -101,7 +101,7 @@ for (let i = 0; i < 100; i += 1) {
   }
 }
 check('宿主模块装配完成（servers.list 可用）', ready)
-check('注册 5 条 HTTP 路由', routes.length === 5, routes.map((item) => item.path).join(' '))
+check('注册 8 条 HTTP 路由', routes.length === 8, routes.map((item) => item.path).join(' '))
 
 // MOCK_EXTERNAL=1 表示连外部已启动的假服务器（scripts/serve-mock.mjs），
 // 避免 bundled ssh2 与源码 ssh2 同时存在于一个进程里互相干扰。

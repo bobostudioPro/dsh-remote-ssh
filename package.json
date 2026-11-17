@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-ssh",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "远程 SSH 工作台：服务器管理、多标签终端（分屏）、远程文件浏览与传输、在线编辑与媒体预览，全部内嵌在 DeepSeek Harness 里。",
   "type": "module",
   "main": "./host/index.js",

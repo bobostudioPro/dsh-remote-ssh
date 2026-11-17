@@ -89,18 +89,28 @@
 
 - [ ] 面板右上角「切换回对话」按钮能回到 Conversation；「断开并返回列表」只断开当前服务器并回到服务器列表。
 
+## 9b. 独立窗口与布局恢复（1.1.0）
+
+- [ ] 选一台已连接的服务器，点顶栏 `⊞`（提示「在独立窗口打开」）→ 新窗口加载出完整工作台（左侧文件面板 + 右侧终端），标题是「服务器名 · 远程 SSH」。
+- [ ] 独立窗口里没有服务器抽屉、没有「切回对话」，右上角按钮是「关闭窗口」；关掉后主窗口工作台还在。
+- [ ] 主窗口切到对话再切回来：终端**不重连**（不出现「正在连接」），滚动历史还在，标签页/分屏结构/比例保持原样。
+- [ ] 在服务器 A 开两个标签、分屏、拖动比例 → 切到服务器 B 再切回 A：布局与比例原样恢复。
+- [ ] 关掉浏览器后重新打开 DSH 面板：选中上次那台服务器会自动恢复会话（宿主会话仍在则只切视图，否则重连一次）。
+- [ ] 若服务器已被删除后再进独立窗口的链接，显示「找不到这台服务器」空态而不是白屏。
+
 ## 10. 自动化测试（本轮已全部跑通，可随时重跑）
 
 | 脚本 | 覆盖 | 断言 | 命令 |
 | --- | --- | --- | --- |
-| `scripts\smoke-host.mjs` | 10 个宿主模块装配、43 个端点、5 条 HTTP 路由、错误码形状 | 43 端点 + 5 路由 | `node scripts\smoke-host.mjs` |
+| `scripts\smoke-host.mjs` | 11 个宿主模块装配、43 个端点、8 条 HTTP 路由、错误码形状 | 43 端点 + 8 路由 | `node scripts\smoke-host.mjs` |
 | `dsh-remote-ssh-scratch\host-core\smoke.mjs` | store 原子写/损坏恢复、secrets 往返、servers CRUD、quick、ssh 连接失败路径 | 64 | `node dsh-remote-ssh-scratch\host-core\smoke.mjs` |
 | `dsh-remote-ssh-scratch\host-core\e2e.mjs` | 真 `ssh2.Server`：TOFU（new/changed/拒绝/remember）、三种认证、home/exec、终端读写 resize、断线重连 6 次退避 + 终端沿用、错误密码不重试 | 57 | `node dsh-remote-ssh-scratch\host-core\e2e.mjs` |
 | `dsh-remote-ssh-scratch\host-core\e2e-fs.mjs` | 真 `ssh2.Server` + 内存 VFS + 真 HTTP：files.*（列表/读/乐观锁冲突/mkdir/rename/move/chmod/search/remove/根目录禁止）、上传落盘与同名自动重命名、单文件下载、目录下载逐项、媒体 200/206/416/后缀 Range/33MB 直读 | 65 | `node dsh-remote-ssh-scratch\host-core\e2e-fs.mjs` |
 | `dsh-remote-ssh-scratch\host-files\smoke.mjs` | 本地 fs 假装远端：媒体 ETag/Range/缓存、上传批量与并发、取消/重试/暂停、冲突 details、断线中止 | 86 | `node dsh-remote-ssh-scratch\host-files\smoke.mjs` |
 | `dsh-remote-ssh-scratch\host-files\dialog-check.mjs` | 原生对话框脚本化的编码/超时/参数（不弹窗） | 16 | `node dsh-remote-ssh-scratch\host-files\dialog-check.mjs` |
 
-| `scripts\integration.mjs` | 全链路集成（假 ctx 装配 10 模块 + 真 http server + 真 ssh2 服务器）：TOFU 新建/锁定/变化拒绝、终端输入输出、files.* 全量、上传下载落盘、媒体 200/206、同源 403、断开后调用报错 | 30 | `node scripts\integration.mjs` |
+| `scripts\integration.mjs` | 全链路集成（假 ctx 装配 11 模块 + 真 http server + 真 ssh2 服务器）：TOFU 新建/锁定/变化拒绝、终端输入输出、files.* 全量、上传下载落盘、媒体 200/206、同源 403、断开后调用报错 | 30 | `node scripts\integration.mjs` |
+| `dsh-remote-ssh-scratch\host-files\popout-check.mjs` | popout 路由：HTML/JS/CSS 200 + 类型、ETag/304/`If-None-Match`、HEAD、405+Allow、资源缺失 503、缓存失效、6 条路径穿越全部 503 | 59 | `node dsh-remote-ssh-scratch\host-files\popout-check.mjs` |
 | `scripts\mock-ssh-server.mjs` | 假 SSH 服务器自身可用性（三种认证、shell/exec、SFTP 全操作、系统信息探针） | 6 | `node scripts\mock-ssh-server.mjs` |
 | `scripts\check-system.mjs` | `lib/system.js` 解析器：Linux df/`/proc` 全量、macOS 无 `/proc` 降级、空输出、带空格挂载名、0 容量、重复挂载 | 17 | `node scripts\check-system.mjs` |
 | `scripts\check-bundle.mjs` | 发布包宿主 bundle 自检（真 harness 路由 + 假 SSH）：`servers.test`、TOFU、`ssh.home`、`files.*`、`system.stats` | 14 | `node scripts\check-bundle.mjs` |

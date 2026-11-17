@@ -1,4 +1,4 @@
-// dsh-remote-ssh 1.0.5 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
+// dsh-remote-ssh 1.1.0 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
 import { createRequire as __dshRemoteSshCreateRequire } from 'node:module';
 import { fileURLToPath as __dshRemoteSshFileURLToPath } from 'node:url';
 import { dirname as __dshRemoteSshDirname } from 'node:path';
@@ -6548,7 +6548,7 @@ var require_keyParser = __commonJS({
     var {
       createDecipheriv: createDecipheriv2,
       createECDH,
-      createHash: createHash5,
+      createHash: createHash6,
       createHmac,
       createSign,
       createVerify,
@@ -7236,11 +7236,11 @@ ${formatted}-----END ${type} KEY-----`;
                 );
               }
               const ivSlice = bufferSlice(cipherIV, 0, 8);
-              let cipherKey = createHash5("md5").update(passphrase).update(ivSlice).digest();
+              let cipherKey = createHash6("md5").update(passphrase).update(ivSlice).digest();
               while (cipherKey.length < encInfo.keyLen) {
                 cipherKey = combineBuffers(
                   cipherKey,
-                  createHash5("md5").update(cipherKey).update(passphrase).update(ivSlice).digest()
+                  createHash6("md5").update(cipherKey).update(passphrase).update(ivSlice).digest()
                 );
               }
               if (cipherKey.length > encInfo.keyLen)
@@ -7405,8 +7405,8 @@ ${formatted}-----END ${type} KEY-----`;
         if (encrypted) {
           const encInfo = CIPHER_INFO[cipherName];
           let cipherKey = combineBuffers(
-            createHash5("sha1").update(PPK_PP1).update(passphrase).digest(),
-            createHash5("sha1").update(PPK_PP2).update(passphrase).digest()
+            createHash6("sha1").update(PPK_PP1).update(passphrase).digest(),
+            createHash6("sha1").update(PPK_PP2).update(passphrase).digest()
           );
           if (cipherKey.length > encInfo.keyLen)
             cipherKey = bufferSlice(cipherKey, 0, encInfo.keyLen);
@@ -7446,7 +7446,7 @@ ${formatted}-----END ${type} KEY-----`;
           passphrase = EMPTY_PASSPHRASE;
         const calcMAC = createHmac(
           "sha1",
-          createHash5("sha1").update("putty-private-key-file-mac-key").update(passphrase).digest()
+          createHash6("sha1").update("putty-private-key-file-mac-key").update(passphrase).digest()
         ).update(macData).digest("hex");
         if (calcMAC !== mac) {
           if (encrypted) {
@@ -7573,14 +7573,14 @@ ${formatted}-----END ${type} KEY-----`;
         let comment = "";
         while (m = RE_HEADER.exec(body)) {
           const headerName = m[1];
-          const headerValue = m[2].replace(RE_HEADER_ENDS, "");
-          if (headerValue.length > 1024) {
+          const headerValue2 = m[2].replace(RE_HEADER_ENDS, "");
+          if (headerValue2.length > 1024) {
             RE_HEADER.lastIndex = 0;
             return new Error("Malformed RFC4716 public key");
           }
           dataStart = RE_HEADER.lastIndex;
           if (headerName.toLowerCase() === "comment") {
-            comment = headerValue;
+            comment = headerValue2;
             if (comment.length > 1 && comment.charCodeAt(0) === 34 && comment.charCodeAt(comment.length - 1) === 34) {
               comment = comment.slice(1, -1);
             }
@@ -9768,7 +9768,7 @@ var require_kex = __commonJS({
       createDiffieHellman,
       createDiffieHellmanGroup,
       createECDH,
-      createHash: createHash5,
+      createHash: createHash6,
       createPublicKey,
       diffieHellman,
       generateKeyPairSync,
@@ -10194,7 +10194,7 @@ var require_kex = __commonJS({
               DISCONNECT_REASON.KEY_EXCHANGE_FAILED
             );
           }
-          const hash = createHash5(this.hashName);
+          const hash = createHash6(this.hashName);
           hashString(hash, isServer ? this._remoteIdentRaw : this._identRaw);
           hashString(hash, isServer ? this._identRaw : this._remoteIdentRaw);
           hashString(hash, isServer ? this._remoteKexinit : this._kexinit);
@@ -11202,9 +11202,9 @@ var require_kex = __commonJS({
     function generateKEXVal(len, hashName, secret, exchangeHash, sessionID, char) {
       let ret;
       if (len) {
-        let digest = createHash5(hashName).update(secret).update(exchangeHash).update(char).update(sessionID).digest();
+        let digest = createHash6(hashName).update(secret).update(exchangeHash).update(char).update(sessionID).digest();
         while (digest.length < len) {
-          const chunk = createHash5(hashName).update(secret).update(exchangeHash).update(digest).digest();
+          const chunk = createHash6(hashName).update(secret).update(exchangeHash).update(digest).digest();
           const extended = Buffer.allocUnsafe(digest.length + chunk.length);
           extended.set(digest, 0);
           extended.set(chunk, digest.length);
@@ -13069,8 +13069,8 @@ var require_SFTP = __commonJS({
   "node_modules/.pnpm/ssh2@1.17.0/node_modules/ssh2/lib/protocol/SFTP.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events");
-    var fs3 = __require("fs");
-    var { constants } = fs3;
+    var fs4 = __require("fs");
+    var { constants } = fs4;
     var {
       Readable: ReadableStream,
       Writable: WritableStream
@@ -13499,12 +13499,12 @@ var require_SFTP = __commonJS({
       fastGet(remotePath, localPath, opts, cb) {
         if (this.server)
           throw new Error("Client-only method called in server mode");
-        fastXfer(this, fs3, remotePath, localPath, opts, cb);
+        fastXfer(this, fs4, remotePath, localPath, opts, cb);
       }
       fastPut(localPath, remotePath, opts, cb) {
         if (this.server)
           throw new Error("Client-only method called in server mode");
-        fastXfer(fs3, this, localPath, remotePath, opts, cb);
+        fastXfer(fs4, this, localPath, remotePath, opts, cb);
       }
       readFile(path3, options, callback_) {
         if (this.server)
@@ -14765,13 +14765,13 @@ var require_SFTP = __commonJS({
             if (--left === 0)
               cb(err);
           };
-          if (srcHandle && (src === fs3 || src.outgoing.state === "open"))
+          if (srcHandle && (src === fs4 || src.outgoing.state === "open"))
             ++left;
-          if (dstHandle && (dst === fs3 || dst.outgoing.state === "open"))
+          if (dstHandle && (dst === fs4 || dst.outgoing.state === "open"))
             ++left;
-          if (srcHandle && (src === fs3 || src.outgoing.state === "open"))
+          if (srcHandle && (src === fs4 || src.outgoing.state === "open"))
             src.close(srcHandle, cbfinal);
-          if (dstHandle && (dst === fs3 || dst.outgoing.state === "open"))
+          if (dstHandle && (dst === fs4 || dst.outgoing.state === "open"))
             dst.close(dstHandle, cbfinal);
         } else {
           cb(err);
@@ -14787,7 +14787,7 @@ var require_SFTP = __commonJS({
           tryStat(null, { size: fileSize });
         function tryStat(err2, attrs) {
           if (err2) {
-            if (src !== fs3) {
+            if (src !== fs4) {
               src.stat(srcPath, (err_, attrs_) => {
                 if (err_)
                   return onerror(err2);
@@ -16639,7 +16639,7 @@ var require_client = __commonJS({
   "node_modules/.pnpm/ssh2@1.17.0/node_modules/ssh2/lib/client.js"(exports, module) {
     "use strict";
     var {
-      createHash: createHash5,
+      createHash: createHash6,
       getHashes,
       randomFillSync
     } = __require("crypto");
@@ -16861,7 +16861,7 @@ var require_client = __commonJS({
           }
           hostVerifier = (key, verify) => {
             if (hashAlgo)
-              key = createHash5(hashAlgo).update(key).digest("hex");
+              key = createHash6(hashAlgo).update(key).digest("hex");
             const ret = hashCb(key, verify);
             if (ret !== void 0)
               verify(ret);
@@ -20164,7 +20164,7 @@ var require_lib2 = __commonJS({
 // index.js
 import { copyFileSync, existsSync as existsSync2, mkdirSync as mkdirSync4, readdirSync } from "node:fs";
 import { homedir as homedir3 } from "node:os";
-import { join as join7, resolve as resolve2 } from "node:path";
+import { join as join8, resolve as resolve2 } from "node:path";
 
 // lib/hub.js
 import { appendFileSync, mkdirSync } from "node:fs";
@@ -20562,7 +20562,7 @@ function cloneFallback(fallback) {
 }
 function createStore(hub) {
   const dir = hub.dataDir;
-  const cache = /* @__PURE__ */ new Map();
+  const cache2 = /* @__PURE__ */ new Map();
   const watchers = /* @__PURE__ */ new Map();
   let tmpSeq2 = 0;
   try {
@@ -20597,7 +20597,7 @@ function createStore(hub) {
     const spec = specFor(name2);
     const file = fileOf(spec);
     const stat2 = statOf(file);
-    const cached = cache.get(spec.key);
+    const cached = cache2.get(spec.key);
     if (cached) {
       if (!stat2 && !cached.persisted) return cached.value;
       if (stat2 && cached.persisted && cached.mtimeMs === stat2.mtimeMs && cached.size === stat2.size) {
@@ -20606,7 +20606,7 @@ function createStore(hub) {
     }
     if (!stat2) {
       const value = fallbackOf(spec, fallback);
-      cache.set(spec.key, { value, mtimeMs: 0, size: 0, persisted: false });
+      cache2.set(spec.key, { value, mtimeMs: 0, size: 0, persisted: false });
       return value;
     }
     let text;
@@ -20615,7 +20615,7 @@ function createStore(hub) {
     } catch (error) {
       hub.log("error", "store 读取失败：" + file + " — " + String(error && error.message || error));
       const value = fallbackOf(spec, fallback);
-      cache.set(spec.key, { value, mtimeMs: 0, size: 0, persisted: false });
+      cache2.set(spec.key, { value, mtimeMs: 0, size: 0, persisted: false });
       return value;
     }
     let parsed;
@@ -20628,11 +20628,11 @@ function createStore(hub) {
       } catch {
       }
       const value = fallbackOf(spec, fallback);
-      cache.set(spec.key, { value, mtimeMs: 0, size: 0, persisted: false });
+      cache2.set(spec.key, { value, mtimeMs: 0, size: 0, persisted: false });
       notify(spec.key, value);
       return value;
     }
-    cache.set(spec.key, { value: parsed, mtimeMs: stat2.mtimeMs, size: stat2.size, persisted: true });
+    cache2.set(spec.key, { value: parsed, mtimeMs: stat2.mtimeMs, size: stat2.size, persisted: true });
     return parsed;
   };
   const write = (name2, value) => {
@@ -20647,7 +20647,7 @@ function createStore(hub) {
       writeFileSync(tmp, JSON.stringify(snapshot, null, 2), "utf8");
       renameSync(tmp, file);
       const stat2 = statOf(file);
-      cache.set(spec.key, {
+      cache2.set(spec.key, {
         value: snapshot,
         mtimeMs: stat2 ? stat2.mtimeMs : 0,
         size: stat2 ? stat2.size : 0,
@@ -20661,7 +20661,7 @@ function createStore(hub) {
         } catch {
         }
       }
-      cache.set(spec.key, { value: snapshot, mtimeMs: 0, size: 0, persisted: false });
+      cache2.set(spec.key, { value: snapshot, mtimeMs: 0, size: 0, persisted: false });
       hub.log("error", "store 写入失败：" + file + " — " + String(error && error.message || error));
     }
     notify(spec.key, snapshot);
@@ -20694,7 +20694,7 @@ function createStore(hub) {
   };
   const remove = (name2) => {
     const spec = specFor(name2);
-    cache.delete(spec.key);
+    cache2.delete(spec.key);
     try {
       unlinkSync(fileOf(spec));
     } catch {
@@ -26179,11 +26179,184 @@ function install10(hub, services) {
   hub.log("info", "media 模块就绪（GET " + MEDIA_PATH + "，缓存 " + Math.round(CACHE_MAX_BYTES / 1024 / 1024) + "MB LRU）");
 }
 
+// lib/popout.js
+var popout_exports = {};
+__export(popout_exports, {
+  POPOUT_CSS_PATH: () => POPOUT_CSS_PATH,
+  POPOUT_JS_PATH: () => POPOUT_JS_PATH,
+  POPOUT_PATH: () => POPOUT_PATH,
+  createPopoutHandler: () => createPopoutHandler,
+  ifNoneMatchHit: () => ifNoneMatchHit2,
+  install: () => install11,
+  loadDiskAsset: () => loadDiskAsset,
+  popoutInternals: () => popoutInternals
+});
+import { createHash as createHash5 } from "node:crypto";
+import { promises as fs3 } from "node:fs";
+import { join as join7 } from "node:path";
+import { fileURLToPath } from "node:url";
+var ROUTE_PREFIX4 = "/dsh-remote-ssh";
+var POPOUT_PATH = ROUTE_PREFIX4 + "/popout";
+var POPOUT_JS_PATH = ROUTE_PREFIX4 + "/popout.js";
+var POPOUT_CSS_PATH = ROUTE_PREFIX4 + "/popout.css";
+var CONTENT_TYPE_HTML = "text/html; charset=utf-8";
+var CONTENT_TYPE_JS = "application/javascript; charset=utf-8";
+var CONTENT_TYPE_CSS = "text/css; charset=utf-8";
+var MISSING_MESSAGE = "popout 资源缺失，请重新安装插件";
+var PKG_ROOT = fileURLToPath(new URL("..", import.meta.url));
+var POPOUT_HTML = [
+  '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">',
+  '<meta name="viewport" content="width=device-width,initial-scale=1">',
+  "<title>DSH 远程工作台</title>",
+  '<link rel="stylesheet" href="' + POPOUT_CSS_PATH + '">',
+  '</head><body><div id="root"></div>',
+  '<script src="' + POPOUT_JS_PATH + '"></script></body></html>'
+].join("\n");
+var ASSETS = /* @__PURE__ */ new Map([
+  [POPOUT_PATH, { file: null, contentType: CONTENT_TYPE_HTML }],
+  [POPOUT_JS_PATH, { file: "client/popout.js", contentType: CONTENT_TYPE_JS }],
+  [POPOUT_CSS_PATH, { file: "client/popout.css", contentType: CONTENT_TYPE_CSS }]
+]);
+var HTML_ETAG = '"' + Buffer.byteLength(POPOUT_HTML).toString(16) + "-" + createHash5("sha1").update(POPOUT_HTML).digest("hex").slice(0, 12) + '"';
+var cache = /* @__PURE__ */ new Map();
+function headerValue(req, name2) {
+  const headers = req && req.headers || {};
+  const value = headers[name2];
+  if (Array.isArray(value)) return value.join(", ");
+  return typeof value === "string" ? value : "";
+}
+function ifNoneMatchHit2(req, etag) {
+  const header = headerValue(req, "if-none-match");
+  if (!header) return false;
+  return header.split(",").map((part) => part.trim()).some((part) => part === "*" || part === etag || part === "W/" + etag);
+}
+function missResponse(res) {
+  sendJson(
+    res,
+    503,
+    { ok: false, error: { code: "popout/missing", message: MISSING_MESSAGE } },
+    { "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" }
+  );
+}
+function sendAsset(req, res, asset) {
+  if (ifNoneMatchHit2(req, asset.etag)) {
+    res.writeHead(304, { ETag: asset.etag, "Cache-Control": "no-cache" });
+    res.end();
+    return;
+  }
+  res.writeHead(200, {
+    "Content-Type": asset.contentType,
+    "Content-Length": String(asset.bytes.length),
+    ETag: asset.etag,
+    "Cache-Control": "no-cache",
+    "X-Content-Type-Options": "nosniff"
+  });
+  if (req.method === "HEAD") {
+    res.end();
+    return;
+  }
+  res.end(asset.bytes);
+}
+async function loadDiskAsset(pkgRoot, urlPath, spec) {
+  const cached = cache.get(urlPath);
+  const absolute = join7(pkgRoot, ...String(spec.file).split("/"));
+  const stats = await fs3.stat(absolute);
+  const mtimeMs = Math.round(stats.mtimeMs);
+  const size = stats.size;
+  if (cached && cached.mtimeMs === mtimeMs && cached.size === size) return cached;
+  const bytes = await fs3.readFile(absolute);
+  const asset = {
+    bytes,
+    contentType: spec.contentType,
+    etag: '"' + size + "-" + mtimeMs + '"',
+    mtimeMs,
+    size
+  };
+  cache.set(urlPath, asset);
+  return asset;
+}
+function createPopoutHandler(hub, options = {}) {
+  const pkgRoot = typeof options.pkgRoot === "string" && options.pkgRoot ? options.pkgRoot : PKG_ROOT;
+  return async function handlePopout(req, res) {
+    const method = req && req.method || "GET";
+    if (method !== "GET" && method !== "HEAD") {
+      const body = JSON.stringify({
+        ok: false,
+        error: { code: "input/invalid", message: "只支持 GET/HEAD 请求" }
+      });
+      res.writeHead(405, {
+        Allow: "GET, HEAD",
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": String(Buffer.byteLength(body)),
+        "Cache-Control": "no-cache",
+        "X-Content-Type-Options": "nosniff"
+      });
+      res.end(body);
+      return;
+    }
+    const urlPath = String(req && req.url || "").split("?")[0];
+    const spec = ASSETS.get(urlPath);
+    if (!spec) {
+      missResponse(res);
+      return;
+    }
+    try {
+      if (spec.file === null) {
+        sendAsset(req, res, {
+          bytes: Buffer.from(POPOUT_HTML, "utf8"),
+          contentType: spec.contentType,
+          etag: HTML_ETAG
+        });
+        return;
+      }
+      const asset = await loadDiskAsset(pkgRoot, urlPath, spec);
+      sendAsset(req, res, asset);
+    } catch (error) {
+      const code = error && error.code ? error.code : "";
+      const message = error && error.message ? error.message : String(error);
+      if (hub && typeof hub.log === "function") {
+        hub.log(
+          "warn",
+          code === "ENOENT" ? "popout 资源缺失：" + urlPath + "（" + message + "）" : "popout 资源读取失败：" + urlPath + "（" + message + "）"
+        );
+      }
+      if (!res.headersSent) {
+        missResponse(res);
+        return;
+      }
+      try {
+        res.end();
+      } catch {
+      }
+    }
+  };
+}
+function install11(hub, services) {
+  const handler = createPopoutHandler(hub);
+  hub.route("exact", POPOUT_PATH, handler);
+  hub.route("exact", POPOUT_JS_PATH, handler);
+  hub.route("exact", POPOUT_CSS_PATH, handler);
+  hub.log(
+    "info",
+    "popout 模块就绪（GET " + POPOUT_PATH + "、" + POPOUT_JS_PATH + "、" + POPOUT_CSS_PATH + "）"
+  );
+}
+var popoutInternals = {
+  ASSETS,
+  PKG_ROOT,
+  POPOUT_HTML,
+  HTML_ETAG,
+  cache,
+  createPopoutHandler,
+  loadDiskAsset,
+  ifNoneMatchHit: ifNoneMatchHit2
+};
+
 // lib/system.js
 var system_exports = {};
 __export(system_exports, {
   createSystem: () => createSystem,
-  install: () => install11,
+  install: () => install12,
   parseDf: () => parseDf,
   parseLoadavg: () => parseLoadavg,
   parseMeminfo: () => parseMeminfo,
@@ -26222,11 +26395,11 @@ function roundPercent(value) {
   return Math.max(0, Math.min(100, Math.round(value * 10) / 10));
 }
 function kindOf(filesystem) {
-  const fs3 = String(filesystem || "");
-  if (fs3 === "tmpfs" || fs3 === "devtmpfs" || fs3 === "ramfs") return "tmpfs";
-  if (fs3 === "overlay" || fs3.startsWith("overlay")) return "overlay";
-  if (fs3.startsWith("/dev/")) return "block";
-  if (fs3 === "none" || fs3 === "udev" || fs3 === "efivarfs" || fs3 === "shm" || fs3 === "proc" || fs3 === "sysfs") return "virtual";
+  const fs4 = String(filesystem || "");
+  if (fs4 === "tmpfs" || fs4 === "devtmpfs" || fs4 === "ramfs") return "tmpfs";
+  if (fs4 === "overlay" || fs4.startsWith("overlay")) return "overlay";
+  if (fs4.startsWith("/dev/")) return "block";
+  if (fs4 === "none" || fs4 === "udev" || fs4 === "efivarfs" || fs4 === "shm" || fs4 === "proc" || fs4 === "sysfs") return "virtual";
   return "other";
 }
 function parseDf(text) {
@@ -26328,7 +26501,7 @@ function parseStats(stdout, serverId) {
   };
 }
 function createSystem(hub, services) {
-  const cache = /* @__PURE__ */ new Map();
+  const cache2 = /* @__PURE__ */ new Map();
   const ssh = () => {
     const value = hub.services.ssh;
     if (!value) throw hub.fail("internal", "SSH 模块未就绪，无法读取系统信息");
@@ -26338,7 +26511,7 @@ function createSystem(hub, services) {
     const serverId = payload && typeof payload.serverId === "string" ? payload.serverId.trim() : "";
     if (!serverId) throw hub.fail("input/invalid", "缺少 serverId");
     const fresh = payload && payload.fresh === true;
-    const hit = cache.get(serverId);
+    const hit = cache2.get(serverId);
     if (!fresh && hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.value;
     const result = await ssh().exec(serverId, PROBE);
     const stdout = result && typeof result.stdout === "string" ? result.stdout : "";
@@ -26349,18 +26522,18 @@ function createSystem(hub, services) {
       });
     }
     const value = parseStats(stdout, serverId);
-    cache.set(serverId, { at: Date.now(), value });
+    cache2.set(serverId, { at: Date.now(), value });
     return value;
   };
   const drop = (payload) => {
     const serverId = payload && typeof payload.serverId === "string" ? payload.serverId.trim() : "";
-    if (serverId) cache.delete(serverId);
-    else cache.clear();
+    if (serverId) cache2.delete(serverId);
+    else cache2.clear();
     return { ok: true };
   };
   return { stats, drop };
 }
-function install11(hub, services) {
+function install12(hub, services) {
   const system = createSystem(hub, services);
   services.system = system;
   hub.rpc("system.stats", (payload) => system.stats(payload || {}));
@@ -26381,29 +26554,30 @@ var MODULES = [
   ["dialog", dialog_exports],
   ["transfers", transfers_exports],
   ["media", media_exports],
+  ["popout", popout_exports],
   ["system", system_exports]
 ];
 var LEGACY_DIR_NAME = "lumina-ssh";
 function dshHomeDir() {
-  return process.env.DSH_HOME || join7(homedir3(), ".dsh");
+  return process.env.DSH_HOME || join8(homedir3(), ".dsh");
 }
 function resolveDataDir(config) {
   const configured = config && config.dataDir;
   if (configured) return resolve2(String(configured));
-  return join7(dshHomeDir(), "dsh-remote-ssh");
+  return join8(dshHomeDir(), "dsh-remote-ssh");
 }
 function migrateLegacyData(dataDir) {
   try {
-    const legacy = join7(dshHomeDir(), LEGACY_DIR_NAME);
+    const legacy = join8(dshHomeDir(), LEGACY_DIR_NAME);
     if (resolve2(legacy) === resolve2(dataDir)) return;
     if (!existsSync2(legacy)) return;
-    if (existsSync2(join7(dataDir, "ssh-servers.json"))) return;
+    if (existsSync2(join8(dataDir, "ssh-servers.json"))) return;
     let copied = 0;
     for (const entry of readdirSync(legacy, { withFileTypes: true })) {
       if (!entry.isFile()) continue;
       const name2 = entry.name;
       if (!/\.(json|key)$/i.test(name2) && name2 !== ".key") continue;
-      copyFileSync(join7(legacy, name2), join7(dataDir, name2));
+      copyFileSync(join8(legacy, name2), join8(dataDir, name2));
       copied += 1;
     }
     if (copied > 0) console.log("[dsh-remote-ssh] 已从旧数据目录迁移 " + copied + " 个文件：" + legacy);

@@ -187,6 +187,14 @@ export function App(props) {
   const toastRef = useRef(toast)
   toastRef.current = toast
 
+  // 独立窗口（popout）：宿主用 /dsh-remote-ssh/popout?server=<id> 打开一个新页面，
+  // 由 popout.js 渲染 <App standalone popoutServerId={id} />。此时不显示服务器列表/抽屉，
+  // 也不写 SELECTED_KEY（别污染主窗口的选择）。
+  const standalone = !!(props && props.standalone)
+  const popoutServerId = (props && props.popoutServerId) || null
+  const standaloneRef = useRef(standalone)
+  standaloneRef.current = standalone
+
   // 宿主通过 entry.js 的 PanelRoot 传入 ctx（inject 已声明 'layout'）。
   // 极端情况下（被别处复用、ctx 缺失、layout 访问抛错）这里为 null，则隐藏「切换回对话」按钮，绝不抛错。
   let layoutCtx = null
@@ -201,7 +209,9 @@ export function App(props) {
   const [states, setStates] = useState({})
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(null)
-  const [selectedId, setSelectedId] = useState(() => readStored(SELECTED_KEY, '') || null)
+  const [selectedId, setSelectedId] = useState(() =>
+    standalone ? popoutServerId : readStored(SELECTED_KEY, '') || null
+  )
   // 服务器列表抽屉：默认打开（首次进入直接看到列表）；已有选中项时收起
   const [serversOpen, setServersOpen] = useState(true)
   const [filesOpen, setFilesOpen] = useState(true)
@@ -429,17 +439,19 @@ export function App(props) {
 
   // 选中即连接：除非会话已经在连/已连/重试中，否则自动发起 servers.connect。
   // 失败只 toast，不阻断选中（首次 TOFU 指纹弹窗、缺少凭据的 input/invalid 都走既有流程）。
-  const selectServer = useCallback((server) => {
-    if (!server) return
-    setSelectedId(server.id)
-    writeStored(SELECTED_KEY, server.id)
-    // 选中即收起抽屉：主区直接进入连接/工作台
-    setServersOpen(false)
+  // 「切走再切回」的自动恢复也走这里（reason === 'resume'）：宿主进程里的 SSH 会话可能已被回收，
+  // 所以挂载后如果本地记着的服务器不是 connected，就重新发一次 servers.connect。
+  const connectNow = useCallback((server, reason) => {
+    if (!server) return false
     const current = (statesRef.current && statesRef.current[server.id]) || {}
     const status = current.status || 'disconnected'
     const busy = status === 'connected' || status === 'connecting' || status === 'authenticating' || status === 'retrying'
-    report('app', '选择服务器', { serverId: server.id, name: server.name, status, autoConnect: !busy })
-    if (busy) return
+    report(
+      'app',
+      reason === 'resume' ? '恢复会话：自动重连' : '选择服务器',
+      { serverId: server.id, name: server.name, status, autoConnect: !busy, reason }
+    )
+    if (busy) return false
     // 先在本地判断凭据是否齐全，省掉一次必然失败的往返（仍允许用户手动连接）
     const missingPassword = server.auth !== 'key' && !server.passwordSet
     const missingKey = server.auth === 'key' && !server.keyPath && !server.hasStoredKey
@@ -453,7 +465,7 @@ export function App(props) {
       toastRef.current.warn(
         '「' + (server.name || server.host) + '」还没有保存' + (missingKey ? '私钥路径' : '密码') + '，请先编辑服务器补全认证信息'
       )
-      return
+      return false
     }
     // 乐观置为 connecting，UI 立刻进入连接中（随后 SSE 的 ssh 事件会校正）
     const connectingStates = Object.assign({}, statesRef.current)
@@ -481,7 +493,45 @@ export function App(props) {
         setStates(failedStates)
       }
     )
+    return true
   }, [])
+
+  // 记住选中的服务器：独立窗口（standalone）不写，避免把 popout 的服务器写回主窗口。
+  const rememberSelected = useCallback((id) => {
+    if (standaloneRef.current) return
+    writeStored(SELECTED_KEY, id == null ? '' : id)
+  }, [])
+
+  // 选择服务器 = 记住选择 + 收起抽屉 + 立刻连接
+  const selectServer = useCallback(
+    (server) => {
+      if (!server) return
+      setSelectedId(server.id)
+      rememberSelected(server.id)
+      // 选中即收起抽屉：主区直接进入连接/工作台
+      setServersOpen(false)
+      connectNow(server, 'select')
+    },
+    [connectNow, rememberSelected]
+  )
+
+  // 切走再切回：selectedId 还在（localStorage 恢复的，或 popout 指定的），但会话没连上 → 自动重连一次。
+  // 每个 selectedId 在本次挂载只尝试一次，失败不循环（SSE 会给出 error 状态，用户可手动重试）。
+  const autoConnectRef = useRef(null)
+  useEffect(() => {
+    if (loading || !selectedId) return
+    if (autoConnectRef.current === selectedId) return
+    const server = servers.find((item) => item.id === selectedId)
+    if (!server) return
+    const current = (statesRef.current && statesRef.current[selectedId]) || {}
+    const status = current.status || 'disconnected'
+    autoConnectRef.current = selectedId
+    if (status === 'connected' || status === 'connecting' || status === 'authenticating' || status === 'retrying') {
+      report('app', '恢复会话：连接仍在，无需重连', { serverId: selectedId, status })
+      return
+    }
+    connectNow(server, 'resume')
+  }, [loading, servers, selectedId, connectNow])
 
   // 空态里的主按钮：开抽屉 + 直接弹新建对话框
   const openCreateServer = useCallback(() => {
@@ -611,10 +661,46 @@ export function App(props) {
         toast.error('断开失败：' + errorText(error))
       }
       setSelectedId(null)
-      writeStored(SELECTED_KEY, '')
+      rememberSelected(null)
+    },
+    [rememberSelected, toast]
+  )
+
+  // 独立窗口（popout）：把当前服务器搬到新窗口，主窗口不动、连接不断
+  const openPopout = useCallback(
+    (server) => {
+      if (!server) return
+      const url = '/dsh-remote-ssh/popout?server=' + encodeURIComponent(server.id)
+      let win = null
+      try {
+        win = window.open(url, 'lss-pop-' + server.id, 'width=1280,height=900,menubar=no,toolbar=no')
+      } catch (error) {
+        win = null
+        report('app', '打开独立窗口异常', { serverId: server.id, message: errorText(error) })
+      }
+      report('app', '打开独立窗口', { serverId: server.id, blocked: !win })
+      if (!win) toast.warn('浏览器拦截了弹出窗口，请允许本站弹窗后重试')
     },
     [toast]
   )
+
+  // 独立窗口里的「关闭窗口」：只关窗口不断开连接（连接属于宿主进程）。
+  // 直接手输 URL 打开的标签页不允许脚本关闭，这时退回提示。
+  const closeWindow = useCallback(() => {
+    report('app', '独立窗口：请求关闭')
+    try {
+      window.close()
+    } catch (error) {
+      report('app', '独立窗口关闭被拒绝', { message: errorText(error) })
+    }
+    window.setTimeout(() => {
+      try {
+        if (!document.hidden) toast.warn('浏览器阻止了自动关闭，请手动关闭此标签页')
+      } catch (error) {
+        /* ignore */
+      }
+    }, 400)
+  }, [toast])
 
   const refreshClick = useCallback(() => {
     load('manual')
@@ -639,6 +725,26 @@ export function App(props) {
   const selected = servers.find((item) => item.id === selectedId) || null
   const selectedState = (selected && states[selected.id]) || null
   const selectedMeta = statusMeta(selectedState && selectedState.status)
+
+  // 独立窗口：把服务器名写进标签页标题，任务栏里好区分（普通面板不动宿主标题）
+  useEffect(() => {
+    if (!standalone) return undefined
+    const name = selected ? selected.name || selected.host : '远程服务器'
+    let previous = ''
+    try {
+      previous = document.title
+      document.title = name + ' · 远程 SSH'
+    } catch (error) {
+      /* 无 document 的环境直接忽略 */
+    }
+    return () => {
+      try {
+        document.title = previous
+      } catch (error) {
+        /* ignore */
+      }
+    }
+  }, [standalone, selected])
   const sseTone = sseStatus === 'open' ? 'success' : sseStatus === 'reconnecting' ? 'warn' : 'error'
   const sseLabel =
     sseStatus === 'open' ? '已连接宿主' : sseStatus === 'reconnecting' ? '正在重连宿主…' : sseStatus === 'closed' ? '宿主连接已断开' : '事件流异常'
@@ -714,7 +820,23 @@ export function App(props) {
   }
 
   let mainBody = null
-  if (loading && !servers.length) {
+  if (standalone && !selected && !loading) {
+    // 独立窗口只服务一台服务器：找不到就别给「选择服务器」的空态（这里没有列表）
+    mainBody = e(
+      'div',
+      { className: 'lssh-shell-fill' },
+      e(Empty, {
+        icon: 'server',
+        title: '找不到这台服务器',
+        hint: '它可能已被删除。关闭此窗口，回主窗口重新选择服务器。'
+      }),
+      e(
+        'div',
+        { className: 'lssh-empty-actions' },
+        e(Btn, { variant: 'outline', icon: 'close', onClick: closeWindow }, '关闭窗口')
+      )
+    )
+  } else if (loading && !servers.length) {
     mainBody = e(
       'div',
       { className: 'lssh-shell-fill' },
@@ -759,7 +881,14 @@ export function App(props) {
     (selectedState && selectedState.status === 'retrying')
   ) {
     // retrying 时保持工作台挂载：终端历史仍在，横幅显示重连进度与「停止重试」
-    mainBody = e(Workspace, { server: selected, state: selectedState, onToast: toast, registerOpenFile })
+    // key=serverId：切换服务器（或独立窗口打开另一台）时重建工作台，避免上一台的标签串台
+    mainBody = e(Workspace, {
+      key: selected.id,
+      server: selected,
+      state: selectedState,
+      onToast: toast,
+      registerOpenFile
+    })
   } else {
     mainBody = e(ConnectStage, { server: selected, state: selectedState, onToast: toast })
   }
@@ -796,7 +925,7 @@ export function App(props) {
       ]
     : null
 
-  const drawerNode = serversOpen
+  const drawerNode = serversOpen && !standalone
     ? e(
         'div',
         { className: 'lssh-drawer', ref: drawerRef },
@@ -838,13 +967,16 @@ export function App(props) {
         e(
           'div',
           { className: 'lssh-topbar-nav' },
-          e(IconBtn, {
-            icon: 'server',
-            title: '服务器列表',
-            active: serversOpen,
-            onClick: toggleServers,
-            'data-lssh-drawer-toggle': '1'
-          }),
+          // 独立窗口没有服务器列表：这颗按钮整颗不渲染
+          standalone
+            ? null
+            : e(IconBtn, {
+                icon: 'server',
+                title: '服务器列表',
+                active: serversOpen,
+                onClick: toggleServers,
+                'data-lssh-drawer-toggle': '1'
+              }),
           e(IconBtn, {
             icon: 'folder',
             title: (filesOpen ? '隐藏文件面板' : '显示文件面板') + filesBadge,
@@ -872,21 +1004,35 @@ export function App(props) {
           'div',
           { className: 'lssh-shell-tools' },
           e(Badge, { tone: sseTone }, sseLabel),
-          canSwitchToConversation
+          // 独立窗口里没有「对话面板」可切，按钮直接不渲染
+          canSwitchToConversation && !standalone
             ? e(IconBtn, { icon: 'cols', title: '切换回对话', onClick: switchToConversation })
             : null,
-          selected
+          selected && !standalone
+            ? e(IconBtn, {
+                icon: 'cols',
+                title: '在独立窗口打开',
+                onClick: () => openPopout(selected)
+              })
+            : null,
+          standalone
             ? e(
                 Btn,
-                {
-                  size: 'sm',
-                  variant: 'outline',
-                  icon: 'plugOff',
-                  onClick: () => disconnectAndBack(selected)
-                },
-                '断开并返回列表'
+                { size: 'sm', variant: 'outline', icon: 'close', onClick: closeWindow },
+                '关闭窗口'
               )
-            : null
+            : selected
+              ? e(
+                  Btn,
+                  {
+                    size: 'sm',
+                    variant: 'outline',
+                    icon: 'plugOff',
+                    onClick: () => disconnectAndBack(selected)
+                  },
+                  '断开并返回列表'
+                )
+              : null
         )
       ),
       banners.length ? e('div', { className: 'lssh-shell-banners' }, banners) : null,

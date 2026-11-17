@@ -193,7 +193,23 @@ LC_ALL=C sh -c 'echo "@@uname"; uname -s; uname -r; uname -n;
 - 文件面板：虚拟滚动（只渲染窗口内行）、Ctrl/Shift 多选、表头排序、即时过滤 + 回车递归搜索、拖放到目录行/面包屑移动；compact 下单击文件即开编辑器 tab（Ctrl/Shift 单击只多选）。
 - 编辑器：CodeMirror6 + 按文件名识别约 30 类语言 + 快捷键 + 冲突三选一（>1MB 关闭语法高亮，>5MB 不自动载入）；媒体用 `<img>/<video>/<audio>` 直连 `media` 路由。
 - 因为无法在开发机上看渲染结果，**所有关键路径写 `report()` 信标** → `<dataDir>/logs/client.log`，配合 `Boundary` 错误边界与可见横幅，避免静默白屏。
-- 因为无法在开发机上看渲染结果，**所有关键路径写 `report()` 信标** → `<dataDir>/logs/client.log`，配合 `Boundary` 错误边界与可见横幅，避免静默白屏。
+
+### 独立窗口（popout）与布局持久化（1.1.0）
+
+```
+主窗口  ── window.open('/dsh-remote-ssh/popout?server=<id>', 'lss-pop-<id>') ──▶  独立浏览器窗口
+                                                                                 （同一个 Host、同一条 SSE 之上的第二个客户端）
+宿主：GET /dsh-remote-ssh/popout      → 内联 HTML 外壳（#root + <link>/<script>）
+      GET /dsh-remote-ssh/popout.js   → client/popout.js（IIFE，自带 React 18 + xterm + CodeMirror）
+      GET /dsh-remote-ssh/popout.css  → 独立文档的基础样式（html/body/#root 另起一套，不受主应用 CSS 影响）
+```
+
+- 独立窗口渲染同一个 `<App standalone popoutServerId>`：不读也不写 `localStorage: …selected`，不渲染服务器抽屉 / 「切回对话」，「断开并返回列表」变成「关闭窗口」。
+- 两个窗口对同一 `serverId` 各自持有标签页与 PTY（宿主侧 `openShell` 各开一个），互不影响；`hub.emit` 本来就是向所有 SSE 连接广播，无需改动。
+- 布局持久化：`localStorage['dsh-remote-ssh.layout.<serverId>'] = {tabs,panels,ratios,activeKey,direction}`，600ms 节流写入、卸载强制 flush；读取时先结构清洗再交给 `repairLayout()` 做语义校验（空面板收掉、全空补终端），校验失败回落「一个新终端 + 一个面板」。
+- 终端标签的 `id` 就是 paneKey，恢复后能接回 `terminal.js` 模块级 `sessions` 里同一个 PTY 并回放 transcript，所以「切走再切回」「弹到独立窗口」都不丢滚动历史。
+- 会话恢复：面板挂载后若 `ssh.states` 显示 `connected` 则只切视图、不发 `servers.connect`；否则自动重连一次（`autoConnectRef` 保证每个 `selectedId` 每挂载只试一次，失败不循环）。
+- 缓存：host 侧 `lib/popout.js` 用 `stat(mtimeMs+size)` 校验的内存缓存复用 1.8MB 的 popout 包，`ETag` 命中直接 304；资源缺失返回 503 而不是 404。
 
 ## 8. 性能与配额
 

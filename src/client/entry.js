@@ -16,7 +16,7 @@ import { report } from './api.js'
 const STYLE_ID = 'dsh-remote-ssh-style'
 const CSS = String(xtermCss || '') + '\n' + String(appCss || '')
 
-function injectStyles() {
+export function injectStyles() {
   try {
     const existing = document.getElementById(STYLE_ID)
     if (existing && existing.textContent === CSS) return
@@ -39,12 +39,16 @@ function PanelIcon(props) {
   )
 }
 
-function PanelRoot({ ctx }) {
+export function PanelRoot({ ctx, standalone, popoutServerId }) {
   React.useEffect(() => {
-    report('panel', '主面板已渲染')
-    return () => report('panel', '主面板已卸载')
-  }, [])
-  return e(Boundary, null, e(ToastProvider, null, e(App, { ctx })))
+    report('panel', standalone ? '独立窗口面板已渲染' : '主面板已渲染')
+    return () => report('panel', standalone ? '独立窗口面板已卸载' : '主面板已卸载')
+  }, [standalone])
+  return e(
+    Boundary,
+    null,
+    e(ToastProvider, null, e(App, { ctx: ctx || null, standalone: !!standalone, popoutServerId: popoutServerId || null }))
+  )
 }
 
 export const name = 'dsh-remote-ssh'

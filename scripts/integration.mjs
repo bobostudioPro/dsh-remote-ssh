@@ -111,7 +111,7 @@ hub.emit = (event) => {
   origEmit(event) // 同时保留真实 SSE 广播路径（无连接时是空操作）
 }
 
-const MODULES = ['store', 'secrets', 'servers', 'quick', 'ssh', 'sftp', 'files', 'dialog', 'transfers', 'media']
+const MODULES = ['store', 'secrets', 'servers', 'quick', 'ssh', 'sftp', 'files', 'dialog', 'transfers', 'media', 'popout']
 const services = hub.services
 for (const name of MODULES) {
   const mod = await import('../lib/' + name + '.js')
