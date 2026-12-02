@@ -18,6 +18,7 @@ import {
   baseNameRemote
 } from './api.js'
 import { downloadEntries, emitToast } from './file-ops.js'
+import { languageExtensionOrEmpty } from './lang-extension.js'
 import { useAppearance, editorThemeName, MODES, MODE_LABELS } from './appearance.js'
 import { EditorState, Compartment } from '@codemirror/state'
 import {
@@ -220,6 +221,10 @@ export function languageForPath(path) {
   const key = languageKeyForPath(path)
   return key ? cachedLanguage(key) : null
 }
+
+// Compartment 只接受扩展，不收 null：null 会被 CodeMirror 当作扩展对象去读 .extension，
+// 直接抛 “Cannot read properties of null (reading 'extension')” 并让整个面板渲染失败。
+// 识别不出语法（如无扩展名的 Caddyfile）时用空扩展，编辑器按纯文本打开。
 
 /** 语言名（底栏展示用）；识别不了返回 null。 */
 export function languageLabelForPath(path) {
@@ -553,7 +558,7 @@ export function EditorPane(props) {
             })
             if (update.docChanged) setDirty(state.doc.toString() !== savedContentRef.current)
           }),
-          languageCompartment.of(languageExtension),
+          languageCompartment.of(languageExtensionOrEmpty(languageExtension)),
           themeCompartment.of(themeExtension(dark))
         ]
       })
@@ -603,7 +608,7 @@ export function EditorPane(props) {
     const compartment = langRef.current
     if (!view || !compartment) return
     try {
-      view.dispatch({ effects: compartment.reconfigure(highlightOff ? null : languageForPath(path)) })
+      view.dispatch({ effects: compartment.reconfigure(languageExtensionOrEmpty(highlightOff ? null : languageForPath(path))) })
       report('editor', 'language reconfigured', { path, language: highlightOff ? 'off(too-large)' : languageLabel || 'plain' })
     } catch (error) {
       report('editor', 'language reconfigure failed', { path, message: errorText(error) })

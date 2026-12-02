@@ -162,7 +162,7 @@ hub.now()  hub.newId(prefix)  hub.streamCount()  hub.services
 ```
 
 ### 6.4 上传 / 下载 / 传输（host-files）
-| `transfer.beginUpload` | `{ serverId, destDir, entries:[{relPath, size}], presetRename?:true }` | `{ transferId, items:[{index,relPath,name,remotePath,renamed:boolean}], maxFiles }` |
+| `transfer.beginUpload` | `{ serverId, destDir, entries:[{relPath, size}], presetRename?:true, checkConflicts?:true }` | `{ transferId, items:[{index,relPath,name,remotePath,renamed:boolean}], maxFiles }`; with `checkConflicts:true` and collisions, returns `{ conflicts:[{relPath,name,remotePath}], destDir }` without creating a transfer |
 | `transfer.cancel` | `{ transferId, index? }` | `{ ok:true }` |
 | `transfer.beginDownload` | `{ serverId, paths:string[], kind:'files'\|'folder' }` | `{ transferId, items:[{index,name,relPath,size}], total, totalBytes }` |
 | `transfer.list` | — | `{ transfers: TransferSnapshot[] }` |
@@ -247,6 +247,7 @@ export function downloadUrl({ transferId, index })
 export function uploadUrl({ transferId, index })
 export function fmtBytes(n), fmtRate(n), fmtDuration(ms), fmtTime(ts), fmtAbsTime(ts), fmtMtime(ts)
 export function joinRemote(dir, name), parentRemote(path), baseNameRemote(path), splitRemote(path), normalizeRemote(path)
+export function expandRemoteHome(value, home), resolveRemoteInput(value, base, home), completionTarget(value, base, home), matchDirSuggestions(entries, prefix, limit?)
 export function fileKind(entry) -> 'dir'|'image'|'video'|'audio'|'archive'|'text'|'binary'
 export function fileIconName(kind), fileExt(name), errorText(err)
 

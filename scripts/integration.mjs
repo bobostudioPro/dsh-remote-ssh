@@ -505,7 +505,48 @@ try {
   const uploadBody = 'abcde'
   const upPath = MOCK_HOME + '/up.txt'
 
-  await step('7.1', 'transfer.beginUpload', async () => {
+  await step('7.1', 'transfer.beginUpload 同名预检不创建任务', async () => {
+    const { value } = await rpcOk('transfer.beginUpload', {
+      serverId: created.serverId,
+      destDir: MOCK_HOME,
+      entries: [{ relPath: 'hello.txt', size: Buffer.byteLength(uploadBody) }],
+      checkConflicts: true
+    })
+    expect(Array.isArray(value.conflicts) && value.conflicts.length === 1, '返回 1 个冲突', show(value))
+    expect(value.conflicts[0].name === 'hello.txt', '冲突名为 hello.txt', show(value.conflicts))
+    expect(!value.transferId, '预检不创建 transfer', show(value))
+    return 'conflict=' + value.conflicts[0].name
+  })
+
+  await step('7.1b', 'transfer.beginUpload 不覆盖时自动命名', async () => {
+    const { value } = await rpcOk('transfer.beginUpload', {
+      serverId: created.serverId,
+      destDir: MOCK_HOME,
+      entries: [{ relPath: 'hello.txt', size: Buffer.byteLength(uploadBody) }],
+      presetRename: true
+    })
+    expect(value.items[0].name === 'hello (1).txt', '自动命名为 hello (1).txt', show(value))
+    expect(value.items[0].renamed === true, 'renamed=true', show(value.items[0]))
+    const cancelled = await rpcOk('transfer.cancel', { transferId: value.transferId })
+    expect(cancelled.res && cancelled.res.json && cancelled.res.json.ok === true, '预检上传任务可取消', show(cancelled.value))
+    return 'name=' + value.items[0].name
+  })
+
+  await step('7.1c', 'transfer.beginUpload 覆盖时保留原路径', async () => {
+    const { value } = await rpcOk('transfer.beginUpload', {
+      serverId: created.serverId,
+      destDir: MOCK_HOME,
+      entries: [{ relPath: 'hello.txt', size: Buffer.byteLength(uploadBody) }],
+      presetRename: false
+    })
+    expect(value.items[0].name === 'hello.txt', '覆盖保留原名', show(value))
+    expect(value.items[0].renamed === false, 'renamed=false', show(value.items[0]))
+    const cancelled = await rpcOk('transfer.cancel', { transferId: value.transferId })
+    expect(cancelled.res && cancelled.res.json && cancelled.res.json.ok === true, '覆盖任务可取消', show(cancelled.value))
+    return 'name=' + value.items[0].name
+  })
+
+  await step('7.2', 'transfer.beginUpload 无冲突创建任务', async () => {
     const { value } = await rpcOk('transfer.beginUpload', {
       serverId: created.serverId,
       destDir: MOCK_HOME,
