@@ -311,6 +311,42 @@ export function normalizeRemote(path) {
   return (absolute ? '/' : '') + out.join('/') || (absolute ? '/' : '.')
 }
 
+export function expandRemoteHome(value, home) {
+  const raw = String(value || '').trim()
+  const base = String(home || '').trim()
+  if (!base || (raw !== '~' && !raw.startsWith('~/'))) return raw
+  return raw === '~' ? base : joinRemote(base, raw.slice(2))
+}
+
+export function resolveRemoteInput(value, base, home) {
+  const raw = expandRemoteHome(value, home)
+  if (!raw) return normalizeRemote(base || '/')
+  if (raw.startsWith('/')) return normalizeRemote(raw)
+  return normalizeRemote(joinRemote(base || '/', raw))
+}
+
+export function completionTarget(value, base, home) {
+  const source = String(value || '').trim()
+  const raw = expandRemoteHome(source, home)
+  if (source === '/') return { listingPath: '/', prefix: '' }
+  if (source === '~') return { listingPath: normalizeRemote(home || base || '/'), prefix: '' }
+  const slash = raw.lastIndexOf('/')
+  const trailing = raw.endsWith('/')
+  const dirRaw = trailing ? raw.slice(0, -1) : slash >= 0 ? raw.slice(0, slash) : ''
+  const prefix = trailing ? '' : slash >= 0 ? raw.slice(slash + 1) : raw
+  const listingPath = dirRaw ? resolveRemoteInput(dirRaw, base, home) : normalizeRemote(base || '/')
+  return { listingPath, prefix }
+}
+
+export function matchDirSuggestions(entries, prefix, limit = 8) {
+  const needle = String(prefix || '').toLocaleLowerCase()
+  return (Array.isArray(entries) ? entries : [])
+    .filter((entry) => entry && entry.type === 'dir' && String(entry.name || '').toLocaleLowerCase().startsWith(needle))
+    .sort((left, right) => String(left.name || '').localeCompare(String(right.name || ''), 'zh-Hans-CN', { numeric: true, sensitivity: 'base' }))
+    .slice(0, Math.max(0, Number(limit) || 0))
+    .map((entry) => ({ name: entry.name || baseNameRemote(entry.path), path: entry.path }))
+}
+
 // ── 文件类型判断 ───────────────────────────────────────────────────────────
 const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'svg', 'ico', 'avif']
 const VIDEO_EXT = ['mp4', 'webm', 'mov', 'mkv', 'm4v', 'ogv', 'avi']
@@ -323,6 +359,7 @@ const TEXT_EXT = [
   'vim', 'gitignore', 'dockerfile', 'makefile', 'gradle', 'lock', 'csv', 'tsv', 'log', 'diff', 'patch', 'tex',
   'proto', 'graphql', 'gql', 'nginx', 'service', 'desktop', 'editorconfig', 'prettierrc', 'eslintrc', 'babelrc'
 ]
+const TEXT_NAMES = ['caddyfile']
 const ARCHIVE_EXT = ['zip', 'tar', 'gz', 'tgz', 'bz2', 'xz', '7z', 'rar', 'zst']
 
 export function fileExt(name) {
@@ -337,11 +374,12 @@ export function fileKind(entry) {
   if (!entry) return 'binary'
   if (entry.type === 'dir' || entry.isDirectory) return 'dir'
   const ext = fileExt(entry.name || entry.path)
+  const name = baseNameRemote(entry.name || entry.path).toLowerCase()
   if (IMAGE_EXT.includes(ext)) return 'image'
   if (VIDEO_EXT.includes(ext)) return 'video'
   if (AUDIO_EXT.includes(ext)) return 'audio'
   if (ARCHIVE_EXT.includes(ext)) return 'archive'
-  if (TEXT_EXT.includes(ext)) return 'text'
+  if (TEXT_EXT.includes(ext) || TEXT_NAMES.includes(name)) return 'text'
   const type = String(entry.contentType || '')
   if (type.startsWith('image/')) return 'image'
   if (type.startsWith('video/')) return 'video'

@@ -18,7 +18,10 @@ import {
   splitRemote,
   parentRemote,
   normalizeRemote,
-  baseNameRemote
+  baseNameRemote,
+  completionTarget,
+  resolveRemoteInput,
+  matchDirSuggestions
 } from './api.js'
 import { useFileOps, emitToast, modeString as buildModeString } from './file-ops.js'
 import filesCss from './styles-files.css'
@@ -124,8 +127,13 @@ export function FilesPanel(props) {
   const [bodyHeight, setBodyHeight] = useState(0)
   const [dropTarget, setDropTarget] = useState(null)
   const [externalOver, setExternalOver] = useState(false)
+  const [pathEdit, setPathEdit] = useState(null)
+  const [pathSuggest, setPathSuggest] = useState({ items: [], index: -1, loading: false, error: null })
   const [menuState, openMenu, closeMenu, menuNode] = useMenu()
   const bodyRef = useRef(null)
+  const pathInputRef = useRef(null)
+  const pathEditRef = useRef(null)
+  const pathSuggestCacheRef = useRef({ path: '', entries: [] })
   const dragPathsRef = useRef([])
   const fileInputRef = useRef(null)
   const dirInputRef = useRef(null)
@@ -263,6 +271,7 @@ export function FilesPanel(props) {
   // serverId / initialPath 变化 → 清空面板状态
   useEffect(() => {
     setDir(initialPath ? normalizeRemote(initialPath) : '')
+    setPathEdit(null)
     setSelected([])
     setFocusPath(null)
     setAnchorPath(null)
@@ -575,6 +584,112 @@ export function FilesPanel(props) {
     setScrollTop(0)
     if (bodyRef.current) bodyRef.current.scrollTop = 0
   }, [])
+
+  const finishPathEdit = useCallback((focusBody = true) => {
+    setPathEdit(null)
+    setPathSuggest({ items: [], index: -1, loading: false, error: null })
+    pathSuggestCacheRef.current = { path: '', entries: [] }
+    if (focusBody) requestAnimationFrame(() => bodyRef.current && bodyRef.current.focus())
+  }, [])
+
+  const beginPathEdit = useCallback(() => {
+    if (!serverId) return
+    const value = view.path || dir || '/'
+    setPathEdit({ value })
+    setPathSuggest({ items: [], index: -1, loading: false, error: null })
+    requestAnimationFrame(() => {
+      const input = pathInputRef.current
+      if (!input) return
+      input.focus()
+      input.select()
+    })
+  }, [dir, serverId, view.path])
+
+  const submitPath = useCallback((raw, suggestion) => {
+    const current = normalizeRemote(view.path || dir || '/')
+    const next = suggestion ? suggestion.path : resolveRemoteInput(raw, current, view.home || '')
+    finishPathEdit(false)
+    if (next !== current) navigate(next)
+    requestAnimationFrame(() => bodyRef.current && bodyRef.current.focus())
+  }, [dir, finishPathEdit, navigate, view.home, view.path])
+
+  const acceptPathSuggestion = useCallback((suggestion, append) => {
+    if (!suggestion) return
+    if (append) {
+      const value = suggestion.path === '/' ? '/' : suggestion.path + '/'
+      setPathEdit((prev) => (prev ? { ...prev, value } : prev))
+      setPathSuggest((prev) => ({ ...prev, index: -1 }))
+      requestAnimationFrame(() => {
+        const input = pathInputRef.current
+        if (input) {
+          input.focus()
+          input.setSelectionRange(input.value.length, input.value.length)
+        }
+      })
+      return
+    }
+    submitPath('', suggestion)
+  }, [submitPath])
+
+  useEffect(() => {
+    if (!pathEdit) return undefined
+    const value = pathEdit.value
+    const base = view.path || dir || '/'
+    const target = completionTarget(value, base, view.home || '')
+    const cached = pathSuggestCacheRef.current
+    let timer = null
+    let controller = null
+    let alive = true
+    const update = (entries, error, loading) => {
+      if (!alive) return
+      setPathSuggest((prev) => ({
+        ...prev,
+        items: error ? [] : matchDirSuggestions(entries, target.prefix),
+        index: -1,
+        loading: !!loading,
+        error: error || null
+      }))
+    }
+    if (!serverId) {
+      update([], null, false)
+      return undefined
+    }
+    if (target.listingPath === view.path) {
+      pathSuggestCacheRef.current = { path: target.listingPath, entries: view.entries || [] }
+      update(view.entries || [], null, false)
+      return undefined
+    }
+    if (cached.path === target.listingPath) {
+      update(cached.entries, null, false)
+      return undefined
+    }
+    update([], null, true)
+    timer = setTimeout(async () => {
+      controller = new AbortController()
+      try {
+        const result = await rpc('files.list', { serverId, path: target.listingPath }, { signal: controller.signal, timeoutMs: 15000 })
+        if (!alive) return
+        const entries = Array.isArray(result && result.entries) ? result.entries : []
+        pathSuggestCacheRef.current = { path: target.listingPath, entries }
+        update(entries, null, false)
+      } catch (error) {
+        if (!alive || (error && error.code === 'ABORTED')) return
+        report('files', 'path-suggest failed', { serverId, path: target.listingPath, message: errorText(error) })
+        update([], '无法读取该目录', false)
+      }
+    }, 220)
+    return () => {
+      alive = false
+      if (timer) clearTimeout(timer)
+      if (controller) controller.abort()
+    }
+  }, [dir, pathEdit, serverId, view.entries, view.home, view.path])
+
+  useEffect(() => {
+    if (pathEdit) return undefined
+    pathSuggestCacheRef.current = { path: '', entries: [] }
+    return undefined
+  }, [pathEdit, serverId])
 
   const goUp = useCallback(() => {
     navigate(parentRemote(view.path || dir || '/'))
@@ -1195,6 +1310,47 @@ export function FilesPanel(props) {
     }
   }
 
+  const onPathKeyDown = (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      setPathSuggest((prev) => {
+        if (!prev.items.length) return prev
+        const delta = event.key === 'ArrowDown' ? 1 : -1
+        const index = prev.index < 0 ? (delta > 0 ? 0 : prev.items.length - 1) : (prev.index + delta + prev.items.length) % prev.items.length
+        return { ...prev, index }
+      })
+      return
+    }
+    if (event.key === 'Tab') {
+      const suggestion = pathSuggest.items[pathSuggest.index >= 0 ? pathSuggest.index : 0]
+      if (suggestion) {
+        event.preventDefault()
+        acceptPathSuggestion(suggestion, true)
+      }
+      return
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      const suggestion = pathSuggest.index >= 0 ? pathSuggest.items[pathSuggest.index] : null
+      if (suggestion) acceptPathSuggestion(suggestion, false)
+      else submitPath(pathEdit ? pathEdit.value : '')
+      return
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      finishPathEdit()
+    }
+  }
+
+  const onFilesKeyDown = (event) => {
+    if (pathEdit) return
+    if ((event.ctrlKey || event.metaKey) && (event.key === 'l' || event.key === 'L')) {
+      event.preventDefault()
+      beginPathEdit()
+    }
+  }
+
   // ── 渲染 ─────────────────────────────────────────────────────────────────
   const crumbs = useMemo(() => splitRemote(view.path || dir || '/'), [view.path, dir])
   // 窄栏里路径从左边压缩：中间的段折成 “…”（可点击回到该层，也可作为拖放目标），末两段始终可见
@@ -1354,7 +1510,7 @@ export function FilesPanel(props) {
 
   return e(
     'div',
-    { className: 'lssh-files' + (compact ? ' is-compact' : '') },
+    { className: 'lssh-files' + (compact ? ' is-compact' : ''), onKeyDown: onFilesKeyDown },
     // 工具栏（compact：上一级 / 刷新 / 新建 留在条上，其余进 … 菜单）
     compact
       ? e(
@@ -1401,43 +1557,92 @@ export function FilesPanel(props) {
     // 面包屑
     e(
       'div',
-      { className: 'lssh-crumbs' },
-      crumbItems.map((crumb, index) =>
-        e(
-          Fragment,
-          { key: crumb.key },
-          index > 0 ? e(Icon, { name: 'chevronRight', size: 11, className: 'lssh-crumb-sep' }) : null,
-          e(
-            'button',
-            {
-              type: 'button',
-              className:
-                'lssh-crumb' +
-                (index === crumbItems.length - 1 ? ' is-current' : '') +
-                (crumb.ellipsis ? ' is-ellipsis' : '') +
-                (dropTarget === crumb.path ? ' is-drop' : ''),
-              title: (crumb.ellipsis ? '中间层级：' : '') + '点击进入 ' + crumb.path + '（拖动文件到此处可移动）',
-              onClick: () => navigate(crumb.path),
-              onDragOver: (event) => {
-                if (!isInternalDrag(event)) return
-                event.preventDefault()
-                event.stopPropagation()
-                event.dataTransfer.dropEffect = 'move'
-                setDropTarget(crumb.path)
-              },
-              onDragLeave: () => setDropTarget((prev) => (prev === crumb.path ? null : prev)),
-              onDrop: (event) => onCrumbDrop(event, crumb.path)
-            },
-            crumb.label
+      { className: 'lssh-crumbs' + (pathEdit ? ' is-editing' : ''), ref: pathEditRef },
+      pathEdit
+        ? e(
+            Fragment,
+            null,
+            e('input', {
+              ref: pathInputRef,
+              className: 'lssh-crumbs-input',
+              value: pathEdit.value,
+              spellCheck: false,
+              'aria-label': '远程路径',
+              onChange: (event) => setPathEdit((prev) => (prev ? { ...prev, value: event.target.value } : prev)),
+              onKeyDown: onPathKeyDown,
+              onBlur: (event) => {
+                const related = event.relatedTarget
+                if (related && pathEditRef.current && pathEditRef.current.contains(related)) return
+                setTimeout(() => {
+                  if (!pathEditRef.current || !pathEditRef.current.contains(document.activeElement)) finishPathEdit()
+                }, 0)
+              }
+            }),
+            e(IconBtn, { icon: 'check', title: '进入路径 (Enter)', onMouseDown: (event) => event.preventDefault(), onClick: () => submitPath(pathEdit.value) }),
+            e(IconBtn, { icon: 'close', title: '取消 (Esc)', onMouseDown: (event) => event.preventDefault(), onClick: () => finishPathEdit() }),
+            pathSuggest.loading || pathSuggest.items.length || pathSuggest.error
+              ? e(
+                  'div',
+                  { className: 'lssh-path-suggest', role: 'listbox', 'aria-label': '目录建议' },
+                  pathSuggest.loading ? e('div', { className: 'lssh-path-suggest-hint' }, e(Spinner, { size: 12 }), '读取目录…') : null,
+                  pathSuggest.items.map((item, index) =>
+                    e(
+                      'button',
+                      {
+                        type: 'button',
+                        key: item.path,
+                        className: 'lssh-path-suggest-item' + (index === pathSuggest.index ? ' is-active' : ''),
+                        role: 'option',
+                        'aria-selected': index === pathSuggest.index,
+                        onMouseEnter: () => setPathSuggest((prev) => ({ ...prev, index })),
+                        onMouseDown: (event) => event.preventDefault(),
+                        onClick: () => acceptPathSuggestion(item, false)
+                      },
+                      e(Icon, { name: 'folder', size: 13 }),
+                      e('span', null, item.name)
+                    )
+                  ),
+                  pathSuggest.error ? e('div', { className: 'lssh-path-suggest-hint is-error' }, pathSuggest.error) : null
+                )
+              : null
           )
-        )
-      ),
-      compact
-        ? null
         : e(
-            'span',
-            { className: 'lssh-crumbs-path', title: view.path || '' },
-            view.path || ''
+            Fragment,
+            null,
+            crumbItems.map((crumb, index) =>
+              e(
+                Fragment,
+                { key: crumb.key },
+                index > 0 ? e(Icon, { name: 'chevronRight', size: 11, className: 'lssh-crumb-sep' }) : null,
+                e(
+                  'button',
+                  {
+                    type: 'button',
+                    className:
+                      'lssh-crumb' +
+                      (index === crumbItems.length - 1 ? ' is-current' : '') +
+                      (crumb.ellipsis ? ' is-ellipsis' : '') +
+                      (dropTarget === crumb.path ? ' is-drop' : ''),
+                    title: (crumb.ellipsis ? '中间层级：' : '') + '点击进入 ' + crumb.path + '（拖动文件到此处可移动）',
+                    onClick: () => navigate(crumb.path),
+                    onDragOver: (event) => {
+                      if (!isInternalDrag(event)) return
+                      event.preventDefault()
+                      event.stopPropagation()
+                      event.dataTransfer.dropEffect = 'move'
+                      setDropTarget(crumb.path)
+                    },
+                    onDragLeave: () => setDropTarget((prev) => (prev === crumb.path ? null : prev)),
+                    onDrop: (event) => onCrumbDrop(event, crumb.path)
+                  },
+                  crumb.label
+                )
+              )
+            ),
+            compact
+              ? null
+              : e('button', { type: 'button', className: 'lssh-crumbs-path', title: '编辑路径 (Ctrl/Cmd+L)', onClick: beginPathEdit }, view.path || ''),
+            e(IconBtn, { icon: 'edit', title: '编辑路径 (Ctrl/Cmd+L)', onClick: beginPathEdit, disabled: !serverId })
           )
     ),
     // 过滤 / 搜索

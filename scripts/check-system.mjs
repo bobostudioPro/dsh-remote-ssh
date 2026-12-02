@@ -7,9 +7,45 @@
 
 import assert from 'node:assert/strict'
 import { parseDf, parseLoadavg, parseMeminfo, parseStats, parseUptime } from '../lib/system.js'
+import { completionTarget, fileKind, matchDirSuggestions, resolveRemoteInput } from '../src/client/api.js'
+import { languageExtensionOrEmpty } from '../src/client/lang-extension.js'
 
 let passed = 0
 const failures = []
+
+test('无扩展名的文本配置文件', () => {
+  assert.equal(fileKind({ name: 'Caddyfile', type: 'file' }), 'text')
+})
+
+test('识别不出语法时 Compartment 收到空扩展而不是 null', () => {
+  // 无扩展名文本（Caddyfile）没有语法映射：null 直接进 Compartment 会让 CodeMirror
+  // 在 flatten 时读 null.extension，整个远程服务器面板渲染失败。
+  assert.deepEqual(languageExtensionOrEmpty(null), [])
+  assert.deepEqual(languageExtensionOrEmpty(undefined), [])
+  const extension = { fake: 'extension' }
+  assert.equal(languageExtensionOrEmpty(extension), extension)
+})
+
+test('共享目录路径解析与补全', () => {
+  assert.equal(resolveRemoteInput('../logs//today', '/home/tester/work', '/home/tester'), '/home/tester/logs/today')
+  assert.equal(resolveRemoteInput('~/src', '/tmp', '/home/tester'), '/home/tester/src')
+  assert.equal(resolveRemoteInput('', '/home/tester/work', '/home/tester'), '/home/tester/work')
+  assert.deepEqual(completionTarget('/', '/tmp', '/home/tester'), { listingPath: '/', prefix: '' })
+  assert.deepEqual(completionTarget('~', '/tmp', '/home/tester'), { listingPath: '/home/tester', prefix: '' })
+  assert.deepEqual(completionTarget('/home/te', '/tmp', '/home/tester'), { listingPath: '/home', prefix: 'te' })
+  assert.deepEqual(completionTarget('child/', '/home/tester', '/home/tester'), { listingPath: '/home/tester/child', prefix: '' })
+  const entries = [
+    { name: 'zeta', path: '/zeta', type: 'dir' },
+    { name: 'alpha', path: '/alpha', type: 'dir' },
+    { name: 'alpha.txt', path: '/alpha.txt', type: 'file' },
+    { name: 'alink', path: '/alink', type: 'link' }
+  ]
+  assert.deepEqual(matchDirSuggestions(entries, 'AL').map((item) => item.name), ['alpha'])
+  const many = Array.from({ length: 12 }, (_, index) => ({ name: 'dir' + index, path: '/dir' + index, type: 'dir' }))
+  assert.equal(matchDirSuggestions(many, 'dir').length, 8)
+  assert.deepEqual(matchDirSuggestions(entries, '').map((item) => item.name), ['alpha', 'zeta'])
+})
+
 function test(name, fn) {
   try {
     fn()

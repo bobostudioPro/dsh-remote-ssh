@@ -35,7 +35,7 @@
 
 .lssh-crumbs-path {
   margin-left: auto;
-  padding: 0 4px;
+  padding: 2px 4px;
   min-width: 0;
   max-width: 45%;
   overflow: hidden;
@@ -48,6 +48,85 @@
   font-size: 11px;
   flex: 0 1 auto;
   user-select: text;
+  border: 0;
+  background: transparent;
+  cursor: text;
+}
+
+.lssh-crumbs-path:hover {
+  color: var(--lssh-text);
+  background: var(--lssh-layer2);
+}
+
+.lssh-crumbs.is-editing {
+  position: relative;
+  overflow: visible;
+  z-index: 10;
+  min-height: 36px;
+}
+
+.lssh-crumbs-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--lssh-brand);
+  border-radius: 6px;
+  background: var(--lssh-bg);
+  color: var(--lssh-text);
+  font: 12px var(--lssh-mono);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-brand) 16%, transparent);
+}
+
+.lssh-path-suggest {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 8px;
+  right: 8px;
+  z-index: 20;
+  max-height: min(220px, 40vh);
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--lssh-line-strong);
+  border-radius: 7px;
+  background: var(--lssh-overlay);
+  box-shadow: var(--lssh-shadow);
+}
+
+.lssh-path-suggest-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--lssh-text-2);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lssh-path-suggest-item:hover,
+.lssh-path-suggest-item.is-active {
+  background: var(--lssh-layer2);
+  color: var(--lssh-text);
+}
+
+.lssh-path-suggest-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  color: var(--lssh-text-2);
+  font-size: 11.5px;
+}
+
+.lssh-path-suggest-hint.is-error {
+  color: var(--lssh-error);
 }
 
 /* 过滤 / 搜索行 */
@@ -586,6 +665,16 @@
   overflow: hidden;
   padding: 5px 6px;
   gap: 0;
+}
+
+.lssh-files.is-compact .lssh-crumbs.is-editing {
+  overflow: visible;
+  padding: 5px 6px;
+}
+
+.lssh-files.is-compact .lssh-crumbs.is-editing .lssh-crumbs-input {
+  height: 24px;
+  font-size: 11px;
 }
 
 .lssh-files.is-compact .lssh-crumb {

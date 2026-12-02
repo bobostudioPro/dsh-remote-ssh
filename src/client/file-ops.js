@@ -952,8 +952,25 @@ export function useFileOps(options) {
         serverId,
         destDir: targetDir,
         entries: files.map((item) => ({ relPath: item.relPath, size: item.size })),
-        presetRename: true
+        checkConflicts: true
       })
+      if (Array.isArray(begin && begin.conflicts) && begin.conflicts.length) {
+        const names = begin.conflicts.map((item) => item.name || item.relPath).slice(0, 4)
+        const suffix = begin.conflicts.length > names.length ? ' 等 ' + begin.conflicts.length + ' 个文件' : ''
+        const overwrite = await confirm({
+          title: '发现同名文件',
+          message: '目标目录已有：' + names.join('、') + suffix + '。选择“覆盖”将替换远端文件；取消则保留原文件并自动命名上传。',
+          confirmText: '覆盖',
+          cancelText: '不覆盖（自动命名）',
+          width: 480
+        })
+        begin = await rpc('transfer.beginUpload', {
+          serverId,
+          destDir: targetDir,
+          entries: files.map((item) => ({ relPath: item.relPath, size: item.size })),
+          presetRename: !overwrite
+        })
+      }
     } catch (error) {
       // 不能静默：toast + 卡片明确显示失败（而不是一直停在 running）
       setUploadState({
@@ -1073,7 +1090,7 @@ export function useFileOps(options) {
     changed({ op: 'upload', dir: targetDir })
     if (finishTimer.current) clearTimeout(finishTimer.current)
     finishTimer.current = setTimeout(() => setUploadState(null), 6000)
-  }, [serverId, notify, changed])
+  }, [serverId, notify, changed, confirm])
 
   const uploadDropped = useCallback(async (dataTransfer, destDir) => {
     try {
