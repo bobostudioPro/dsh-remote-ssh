@@ -1,4 +1,4 @@
-// dsh-remote-ssh 1.1.0 — 由 scripts/build.mjs 生成，请勿手改。
+// dsh-remote-ssh 1.2.0 — 由 scripts/build.mjs 生成，请勿手改。
 window.__ModuleLoader__.load({
   id: "dsh-remote-ssh",
   factory: function (require) {
