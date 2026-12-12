@@ -24197,7 +24197,18 @@ function install7(hub, services) {
         });
       }
       const buffer = await sftp.readFile(path3, maxBytes);
-      const content = stripBom(decodeUtf8(buffer));
+      if (buffer.includes(0)) {
+        throw fail("fs/binary", "二进制文件，不支持在线预览，请下载到本地打开", { path: path3, size: buffer.length });
+      }
+      const decoded = decodeUtf8(buffer);
+      if (decoded.length > 0) {
+        let replacements = 0;
+        for (let i = 0; i < decoded.length; i += 1) if (decoded.charCodeAt(i) === 0xfffd) replacements += 1;
+        if (replacements / decoded.length > 0.1) {
+          throw fail("fs/binary", "二进制文件，不支持在线预览，请下载到本地打开", { path: path3, size: buffer.length });
+        }
+      }
+      const content = stripBom(decoded);
       const mtime = toMs(stats.mtime);
       return {
         content,
