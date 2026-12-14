@@ -4,7 +4,9 @@
 // 事件流只在这里 subscribe 一次，然后分发给子组件：
 //   ssh / hostkey / auth / auth-done / toast  → 本地状态与弹窗
 //   term / term-exit                          → terminal.js 的 emitTermEvent()
-import { createElement as e, useCallback, useEffect, useRef, useState } from './react.js'
+import { createElement as e, Fragment, useCallback, useEffect, useRef, useState } from './react.js'
+import { Landscape } from './landscape.js'
+import { MODES, MODE_LABELS, useAppearance } from './appearance.js'
 import { Badge, Btn, Empty, Icon, IconBtn, Spinner, injectCss, useToast } from './ui.js'
 import { errorText, report, rpc, subscribe } from './api.js'
 import { AuthDialog, HostKeyDialog, ServerDialog, ServersPage, statusMeta } from './servers-page.js'
@@ -173,7 +175,7 @@ function ConnectStage({ server, state, onToast }) {
     e(
       'div',
       { className: 'lssh-stage-head' },
-      e('span', { className: 'lssh-stage-title' }, (server.name || server.host) + ' · ' + meta.label),
+      e('span', { className: 'lssh-stage-title' }, server.name || server.host),
       e(Badge, { tone: meta.tone }, meta.label)
     ),
     e('div', { className: 'lssh-stage-text' }, text),
@@ -212,18 +214,19 @@ export function App(props) {
   const [selectedId, setSelectedId] = useState(() =>
     standalone ? popoutServerId : readStored(SELECTED_KEY, '') || null
   )
-  // 服务器列表抽屉：默认打开（首次进入直接看到列表）；已有选中项时收起
-  const [serversOpen, setServersOpen] = useState(true)
-  const [filesOpen, setFilesOpen] = useState(true)
+  const [theme, setTheme] = useAppearance()
+  const nextTheme = MODES[(MODES.indexOf(theme) + 1) % MODES.length]
+  const [serversOpen, setServersOpen] = useState(false)
+  const [filesPinned, setFilesPinned] = useState(true)
+  const [filesOverlay, setFilesOverlay] = useState(false)
+  const filesOpen = props.narrow ? filesOverlay : filesPinned
+  const setFilesOpen = props.narrow ? setFilesOverlay : setFilesPinned
   const [filesWidth, setFilesWidth] = useState(() => clampWidth(readStored(FILES_WIDTH_KEY, FILES_WIDTH_DEFAULT)))
   // 文件面板 → 工作台 的「打开文件标签」通道（Workspace 挂载时把自己的 openFileTab 注册进来）
   const openFileRef = useRef(null)
   const [sseStatus, setSseStatus] = useState('connecting')
   const [hostkeyRequest, setHostkeyRequest] = useState(null)
   const [authRequest, setAuthRequest] = useState(null)
-  // 首页空态直接弹「新建服务器」对话框（不等用户先进抽屉再点添加）
-  const [createOpen, setCreateOpen] = useState(false)
-
   const mountedRef = useRef(true)
   const statesRef = useRef({})
   const serversRef = useRef([])
@@ -335,9 +338,7 @@ export function App(props) {
             })
             if (nextState.status === 'connected') {
               scheduleListRefresh()
-              if (prevStatus && prevStatus !== 'connected') {
-                toastRef.current.success('已连接到服务器')
-              }
+              if (prevStatus === 'retrying') toastRef.current.success('已重新连接')
             }
             if (nextState.status === 'disconnected' || nextState.status === 'error') {
               markServerTerminalsDead(serverId)
@@ -426,17 +427,6 @@ export function App(props) {
     }
   }, [])
 
-  // 首次列表就绪后决定抽屉初始状态：没有可用选中项 → 抽屉打开
-  const initialDrawerRef = useRef(false)
-  useEffect(() => {
-    if (loading || initialDrawerRef.current) return
-    initialDrawerRef.current = true
-    const hasSelected = !!(selectedId && servers.some((item) => item.id === selectedId))
-    setServersOpen(!hasSelected)
-    report('app', '初始抽屉状态', { open: !hasSelected, servers: servers.length, selected: selectedId || null })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, servers])
-
   // 选中即连接：除非会话已经在连/已连/重试中，否则自动发起 servers.connect。
   // 失败只 toast，不阻断选中（首次 TOFU 指纹弹窗、缺少凭据的 input/invalid 都走既有流程）。
   // 「切走再切回」的自动恢复也走这里（reason === 'resume'）：宿主进程里的 SSH 会话可能已被回收，
@@ -510,6 +500,7 @@ export function App(props) {
       rememberSelected(server.id)
       // 选中即收起抽屉：主区直接进入连接/工作台
       setServersOpen(false)
+      setFilesOverlay(false)
       connectNow(server, 'select')
     },
     [connectNow, rememberSelected]
@@ -533,13 +524,6 @@ export function App(props) {
     connectNow(server, 'resume')
   }, [loading, servers, selectedId, connectNow])
 
-  // 空态里的主按钮：开抽屉 + 直接弹新建对话框
-  const openCreateServer = useCallback(() => {
-    setServersOpen(true)
-    setCreateOpen(true)
-    report('app', '首页打开新建服务器对话框')
-  }, [])
-
   const toggleServers = useCallback(() => {
     setServersOpen((prev) => {
       const next = !prev
@@ -554,7 +538,7 @@ export function App(props) {
       report('app', next ? '显示文件面板' : '隐藏文件面板')
       return next
     })
-  }, [])
+  }, [setFilesOpen])
 
   // 抽屉：ESC 关闭；点抽屉外部关闭（点 topbar 上的开关按钮除外，否则会关掉再打开）
   const drawerRef = useRef(null)
@@ -636,6 +620,7 @@ export function App(props) {
     }
     try {
       handler(file)
+      setFilesOverlay(false)
       report('app', '文件面板请求打开文件', { path: file.path, kind: file.kind || null })
     } catch (error) {
       report('app', '打开文件失败', { path: file.path, message: errorText(error) })
@@ -755,9 +740,9 @@ export function App(props) {
       }
     }
   }, [standalone, selected])
-  const sseTone = sseStatus === 'open' ? 'success' : sseStatus === 'reconnecting' ? 'warn' : 'error'
+  const sseTone = sseStatus === 'open' ? 'success' : sseStatus === 'closed' ? 'error' : 'warn'
   const sseLabel =
-    sseStatus === 'open' ? '已连接宿主' : sseStatus === 'reconnecting' ? '正在重连宿主…' : sseStatus === 'closed' ? '宿主连接已断开' : '事件流异常'
+    sseStatus === 'open' ? '已连接宿主' : sseStatus === 'reconnecting' ? '正在重连宿主…' : sseStatus === 'closed' ? '宿主连接已断开' : '正在连接宿主…'
 
   const hostkeyNode = hostkeyRequest
     ? e(HostKeyDialog, {
@@ -775,23 +760,6 @@ export function App(props) {
         request: authRequest,
         serverName: (servers.find((item) => item.id === authRequest.serverId) || {}).name || '',
         onDone: () => setAuthRequest(null),
-        onToast: toast
-      })
-    : null
-
-  // 首页「添加服务器」直接弹出的新建对话框（保存后立即选中 → 自动连接）
-  const createNode = createOpen
-    ? e(ServerDialog, {
-        key: 'create-server',
-        mode: 'create',
-        server: null,
-        onClose: () => setCreateOpen(false),
-        onSaved: (saved) => {
-          setCreateOpen(false)
-          report('app', '新建服务器成功', { serverId: saved && saved.id, name: saved && saved.name })
-          load('created')
-          if (saved) selectServer(saved)
-        },
         onToast: toast
       })
     : null
@@ -829,6 +797,7 @@ export function App(props) {
     )
   }
 
+  const home = !standalone && !selected
   let mainBody = null
   if (standalone && !selected && !loading) {
     // 独立窗口只服务一台服务器：找不到就别给「选择服务器」的空态（这里没有列表）
@@ -853,37 +822,28 @@ export function App(props) {
       e(Spinner, { size: 20 }),
       e('div', { className: 'lssh-muted' }, '正在读取服务器列表…')
     )
-  } else if (!servers.length) {
-    mainBody = e(
-      'div',
-      { className: 'lssh-shell-fill' },
-      e(Empty, {
-        icon: 'server',
-        title: '还没有远程服务器',
-        hint: '点击「添加服务器」，填写名称、主机、端口、用户名与认证方式，即可使用终端与远程文件。'
-      }),
-      // 首页就能直接新建，不用先进抽屉；两个按钮等宽
-      e(
-        'div',
-        { className: 'lssh-empty-actions' },
-        e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
-        e(Btn, { variant: 'ghost', icon: 'server', onClick: toggleServers }, '打开服务器列表')
-      )
-    )
-  } else if (!selected) {
-    mainBody = e(
-      'div',
-      { className: 'lssh-shell-fill' },
-      e(Empty, {
-        icon: 'terminal',
-        title: '选择一个服务器开始',
-        hint: '从左下「服务器」里点一台即可直接连接。连接成功后这里是终端工作台，左侧可以浏览远程文件。'
-      }),
-      e(
-        'div',
-        { className: 'lssh-empty-actions' },
-        e(Btn, { variant: 'primary', icon: 'plus', onClick: openCreateServer }, '添加服务器'),
-        e(Btn, { variant: 'outline', icon: 'server', onClick: toggleServers }, '打开服务器列表')
+  } else if (home) {
+    mainBody = e('div', { className: 'lssh-home lssh-scroll' },
+      e('div', { className: 'lssh-home-inner' },
+        e('div', { className: 'lssh-hero' },
+          e(Landscape),
+          e('div', { className: 'lssh-hero-copy' },
+            e('h1', null, '远程工作台'),
+            e('p', null, servers.length ? '选择服务器，打开终端与远程文件。' : '连接第一台服务器，打开终端与远程文件。')
+          )
+        ),
+        servers.length || loadError
+          ? e(ServersPage, {
+              servers, states, loading,
+              onSelect: selectServer, onReload: () => load('reload'), onToast: toast
+            })
+          : e(ServerDialog, {
+              inline: true, mode: 'create', onToast: toast,
+              onSaved: (saved) => {
+                load('created')
+                if (saved) selectServer(saved)
+              }
+            })
       )
     )
   } else if (
@@ -915,7 +875,7 @@ export function App(props) {
           {
             key: 'files',
             className: 'lssh-files-col',
-            style: { width: filesWidth + 'px', flexBasis: filesWidth + 'px', maxWidth: FILES_WIDTH_MAX + 'px' }
+            style: { width: filesWidth + 'px', flexBasis: filesWidth + 'px' }
           },
           e(FilesPanel, {
             serverId: selected.id,
@@ -935,7 +895,7 @@ export function App(props) {
       ]
     : null
 
-  const drawerNode = serversOpen && !standalone
+  const drawerNode = serversOpen && selected && !standalone
     ? e(
         'div',
         { className: 'lssh-drawer', ref: drawerRef },
@@ -966,15 +926,18 @@ export function App(props) {
     : null
 
   return e(
-    'div',
-    { className: 'lssh-root' },
+    Fragment,
+    null,
     e(
       'div',
       { className: 'lssh-shell' },
       e(
         'div',
-        { className: 'lssh-topbar' },
-        e(
+        { className: 'lssh-topbar' + (home ? ' is-home' : '') },
+        home ? e('div', { className: 'lssh-wordmark' },
+          e('span', { className: 'lssh-logo' }, e(Icon, { name: 'prompt', size: 20 })),
+          'Remote SSH'
+        ) : e(
           'div',
           { className: 'lssh-topbar-nav' },
           // 独立窗口没有服务器列表：这颗按钮整颗不渲染
@@ -995,12 +958,12 @@ export function App(props) {
             onClick: toggleFiles
           })
         ),
-        e('span', { className: 'lssh-topbar-sep' }),
+        !home && e('span', { className: 'lssh-topbar-sep' }),
         e(
           'div',
           { className: 'lssh-shell-title' },
           // 不再放图标：左侧两个导航按钮（服务器 / 文件）已经表达得很清楚，标题里再放图标会显得重复
-          e('span', { className: 'lssh-shell-name' }, selected ? selected.name || selected.host : '远程工作台'),
+          e('span', { className: 'lssh-shell-name' }, selected ? selected.name || selected.host : ''),
           selected
             ? e(
                 'span',
@@ -1013,7 +976,16 @@ export function App(props) {
         e(
           'div',
           { className: 'lssh-shell-tools' },
-          e(Badge, { tone: sseTone }, sseLabel),
+          e('span', { className: 'lssh-host-state is-' + sseTone, title: sseLabel },
+            e('span', { className: 'lssh-state-dot' }),
+            e('span', null, sseLabel)
+          ),
+          e('span', { className: 'lssh-topbar-sep' }),
+          e(IconBtn, {
+            icon: theme === 'dark' ? 'moon' : theme === 'light' ? 'sun' : 'desktop',
+            title: '外观 · ' + MODE_LABELS[theme] + '（切换至' + MODE_LABELS[nextTheme] + '）',
+            onClick: () => setTheme(nextTheme)
+          }),
           // 独立窗口里没有「对话面板」可切，按钮直接不渲染
           canSwitchToConversation && !standalone
             ? e(IconBtn, { icon: 'conversation', title: '切换回对话', onClick: switchToConversation })
@@ -1037,21 +1009,23 @@ export function App(props) {
                   {
                     size: 'sm',
                     variant: 'outline',
+                    className: 'lssh-disconnect',
+                    title: '断开并返回列表',
+                    'aria-label': '断开并返回列表',
                     icon: 'plugOff',
                     onClick: () => disconnectAndBack(selected)
                   },
-                  '断开并返回列表'
+                  '断开连接'
                 )
               : null
         )
       ),
       banners.length ? e('div', { className: 'lssh-shell-banners' }, banners) : null,
-      e('div', { className: 'lssh-body' }, filesColumn, e('div', { className: 'lssh-main-col' }, mainBody)),
+      e('div', { className: 'lssh-body' }, filesColumn, e('div', { className: 'lssh-main-col', onPointerDown: filesOverlay ? () => setFilesOverlay(false) : undefined }, mainBody)),
       drawerNode
     ),
     hostkeyNode,
-    authNode,
-    createNode
+    authNode
   )
 }
 

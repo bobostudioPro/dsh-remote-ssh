@@ -5,7 +5,7 @@
 //
 //   dark   深色（默认，Terminal Night —— 近黑底 + One Dark 调色板）
 //   light  浅色
-//   follow 跟随应用（旧行为：探测宿主 --lssh-bg 的亮度）
+//   follow 跟随应用（旧行为：探测宿主 --dsw-alias-bg-base 的亮度）
 //
 // 选择存在 localStorage；同一标签页内通过 subscribe() 广播，终端与编辑器会同步换色。
 
@@ -23,10 +23,10 @@ export const MODE_LABELS = {
 
 /** 深色调色板：近黑底（不用纯黑，避免和明亮文字形成硬边），ANSI 16 色取 One Dark 血统。 */
 export const DARK_PALETTE = {
-  background: '#17191f',
-  foreground: '#c6ccd8',
-  cursor: '#7aa2f7',
-  cursorAccent: '#17191f',
+  background: '#10121d',
+  foreground: '#d8ddef',
+  cursor: '#ffac79',
+  cursorAccent: '#10121d',
   selectionBackground: 'rgba(122, 162, 247, 0.28)',
   selectionForeground: undefined,
   black: '#22242b',
@@ -100,7 +100,7 @@ function luminance(rgb) {
   return 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2])
 }
 
-/** 读宿主当前的 --lssh-bg（探针解析，因为 getComputedStyle 不会保留 var()）。 */
+/** 读宿主当前的 --dsw-alias-bg-base（探针解析，因为 getComputedStyle 不会保留 var()）。 */
 function probeHostBackground() {
   let holder = null
   try {
@@ -108,9 +108,10 @@ function probeHostBackground() {
     holder.setAttribute('aria-hidden', 'true')
     holder.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;'
     const probe = document.createElement('span')
-    probe.style.cssText = 'background-color:var(--lssh-bg, #ffffff)'
+    probe.style.cssText = 'background-color:var(--dsw-alias-bg-base, #ffffff)'
     holder.appendChild(probe)
-    document.body.appendChild(holder)
+    const root = document.querySelector('.lssh-root') || document.body
+    root.appendChild(holder)
     return parseColor(window.getComputedStyle(probe).backgroundColor)
   } catch {
     return null

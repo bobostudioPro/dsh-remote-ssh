@@ -4,12 +4,14 @@
 多服务器管理、多标签终端（可分屏）、左侧远程文件浏览器、上传下载、在线编辑与图片/视频/音频预览。
 
 > 会话、文件、传输全部走本机 `ssh2`，密码与私钥加密后只存在本机，不经过任何第三方服务器。
-> 界面用 DSH 自己的主题 token 绘制，亮暗跟随宿主。
+> 默认使用深色外观。点击顶栏的外观按钮，可在深色、浅色和跟随应用之间切换。
 
 [![dsh-plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](#安装)
 [![node](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](#环境要求)
 
 ---
+
+![Remote SSH 首次连接界面](./docs/first-connection.png)
 
 ## 安装
 
@@ -41,20 +43,19 @@ dsh plugin --profile desktop add dsh-remote-ssh
 | 窗口 | 顶栏可把工作台**弹到独立浏览器窗口**（一边看 DSH 回答一边操作远程）；主窗口切走再切回不重连，工作区布局（标签、分屏、比例）按服务器自动恢复 |
 | 磁盘 | 底部「磁盘」面板实时显示每个挂载点的已用/可用/总量与占用条（≥85% 黄、≥95% 红）、内存与交换、负载、运行时长、系统与主机名；状态条胶囊显示根分区占用率，默认 5s 自动刷新 |
 
-### 界面
+### 从首页到工作台
 
-```
-┌ [服务器▾] [文件▸]  名称  user@host:port  ●已连接            [断开并返回列表] ┐
-├──────────────────┬───────────────────────────────────────────────────────┤
-│ 远程文件 280px   │ [终端 1] [终端 2] [notes.md]       +  ⊞  ⧉  ⟳           │
-│ 面包屑 / 工具条  ├───────────────────────────────────────────────────────┤
-│ 名称        大小 │ 终端（xterm）或编辑器                                  │
-├──────────────────┴───────────────────────────────────────────────────────┤
-│ 共 9 项              Ctrl+Shift+F 搜索 · 字号 13px · 磁盘 36% · 主题：深色 │
-└──────────────────────────────────────────────────────────────────────────┘
-```
+首次使用时，在首页填写连接信息，选择认证方式。点击「测试连接」可以先检查地址与凭据。保存并连接后，首次访问该主机时请核对指纹。
 
-- 服务器列表是**抽屉**：点状态条左侧按钮打开，`ESC` / 点外面 / 选中一台自动收起；未选服务器时默认打开。
+已有服务器会按最近连接时间排列。输入名称、主机地址或用户名即可筛选，点击卡片打开会话。
+
+![服务器列表和搜索](./docs/servers.png)
+
+连接后，顶栏左侧的服务器按钮会打开切换抽屉。按 Esc、点抽屉外部或选中另一台主机均可收起。下图使用本地模拟 SSH 服务，展示终端、Markdown 编辑器和磁盘面板。
+
+![终端与编辑器分屏](./docs/workspace.png)
+
+- 窗口宽度小于 560 像素时，点击文件夹按钮可临时展开文件栏，打开文件后会自动收起。
 - 文件面板只在已连接（或重连中）时出现；窄栏下只保留「名称 / 大小」两列，其余操作收进 `…` 菜单；**单击文件**在右侧开编辑器标签页（`Ctrl/Shift` 单击只多选）。
 - 顶栏「在独立窗口打开」把工作台弹到独立窗口（内嵌浏览器拦截弹窗时会自动改用系统默认浏览器打开）；独立窗口可拖到另一块屏幕，关掉后主窗口的工作区仍在。
 
@@ -107,15 +108,16 @@ dsh plugin --profile desktop add dsh-remote-ssh
 构建依赖装在插件目录之外，避免污染运行时依赖：
 
 ```bash
-mkdir dsh-remote-ssh-build && cd dsh-remote-ssh-build
-pnpm init && pnpm add -D esbuild @xterm/xterm @xterm/addon-fit @xterm/addon-search @xterm/addon-webgl \
+mkdir ../dsh-remote-ssh-build && cd ../dsh-remote-ssh-build
+pnpm init && pnpm add -D esbuild react@18 react-dom@18 ssh2 @xterm/xterm @xterm/addon-fit @xterm/addon-search @xterm/addon-webgl \
   @codemirror/state @codemirror/view @codemirror/commands @codemirror/language @codemirror/theme-one-dark \
   @codemirror/legacy-modes @codemirror/lang-{javascript,python,html,css,json,markdown,xml,sql,cpp,java,rust,go,php}
 
-cd ..            # 回到插件目录
+cd -                # 回到插件目录
 npm run build    # 宿主 → host/index.js（含 ssh2），客户端 → client/client.js
-npm run smoke    # 宿主离线冒烟：装配 10 个模块、检查 43 个端点
-npm run check    # 发布包自检：真 http + 假 SSH 服务器，11 项全链路
+npm install --no-save --ignore-scripts --no-package-lock ssh2  # 本地模拟服务与测试使用
+npm run smoke    # 宿主离线冒烟检查
+npm run check    # 发布包自检：真 http + 假 SSH 服务器，14 项全链路
 ```
 
 `host/index.js` 与 `client/client.js` 都是**提交进仓库的构建产物**（用户装包时不需要构建）。
