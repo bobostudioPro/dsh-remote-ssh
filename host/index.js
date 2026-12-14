@@ -1,4 +1,4 @@
-// dsh-remote-ssh 1.2.0 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
+// dsh-remote-ssh 1.3.0 — 宿主 bundle，由 scripts/build-host.mjs 生成，请勿手改。
 import { createRequire as __dshRemoteSshCreateRequire } from 'node:module';
 import { fileURLToPath as __dshRemoteSshFileURLToPath } from 'node:url';
 import { dirname as __dshRemoteSshDirname } from 'node:path';
@@ -18,7 +18,11 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
 var __commonJS = (cb, mod) => function __require2() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __export = (target, all) => {
   for (var name2 in all)
@@ -6568,11 +6572,11 @@ var require_keyParser = __commonJS({
       readUInt32BE,
       writeUInt32BE
     } = require_utils();
-    var SYM_HASH_ALGO = Symbol("Hash Algorithm");
-    var SYM_PRIV_PEM = Symbol("Private key PEM");
-    var SYM_PUB_PEM = Symbol("Public key PEM");
-    var SYM_PUB_SSH = Symbol("Public key SSH");
-    var SYM_DECRYPTED = Symbol("Decrypted Key");
+    var SYM_HASH_ALGO = /* @__PURE__ */ Symbol("Hash Algorithm");
+    var SYM_PRIV_PEM = /* @__PURE__ */ Symbol("Private key PEM");
+    var SYM_PUB_PEM = /* @__PURE__ */ Symbol("Public key PEM");
+    var SYM_PUB_SSH = /* @__PURE__ */ Symbol("Public key SSH");
+    var SYM_DECRYPTED = /* @__PURE__ */ Symbol("Decrypted Key");
     var CIPHER_INFO_OPENSSL = /* @__PURE__ */ Object.create(null);
     {
       const keys = Object.keys(CIPHER_INFO);
@@ -8117,9 +8121,9 @@ var require_agent = __commonJS({
         }
         return ret;
       }
-      const SYM_TYPE = Symbol("Inbound Request Type");
-      const SYM_RESP = Symbol("Inbound Request Response");
-      const SYM_CTX = Symbol("Inbound Request Context");
+      const SYM_TYPE = /* @__PURE__ */ Symbol("Inbound Request Type");
+      const SYM_RESP = /* @__PURE__ */ Symbol("Inbound Request Response");
+      const SYM_CTX = /* @__PURE__ */ Symbol("Inbound Request Context");
       class AgentInboundRequest {
         constructor(type, ctx) {
           this[SYM_TYPE] = type;
@@ -8167,12 +8171,12 @@ var require_agent = __commonJS({
       function onEnd() {
         this[SYM_ENDED] = true;
       }
-      const SYM_REQS = Symbol("Requests");
-      const SYM_MODE = Symbol("Agent Protocol Role");
-      const SYM_BUFFER = Symbol("Agent Protocol Buffer");
-      const SYM_MSGLEN = Symbol("Agent Protocol Current Message Length");
-      const SYM_CLOSED = Symbol("Agent Protocol Closed");
-      const SYM_ENDED = Symbol("Agent Protocol Ended");
+      const SYM_REQS = /* @__PURE__ */ Symbol("Requests");
+      const SYM_MODE = /* @__PURE__ */ Symbol("Agent Protocol Role");
+      const SYM_BUFFER = /* @__PURE__ */ Symbol("Agent Protocol Buffer");
+      const SYM_MSGLEN = /* @__PURE__ */ Symbol("Agent Protocol Current Message Length");
+      const SYM_CLOSED = /* @__PURE__ */ Symbol("Agent Protocol Closed");
+      const SYM_ENDED = /* @__PURE__ */ Symbol("Agent Protocol Ended");
       return class AgentProtocol extends Duplex {
         /*
             Notes:
@@ -8513,10 +8517,10 @@ var require_agent = __commonJS({
         }
       };
     })();
-    var SYM_AGENT = Symbol("Agent");
-    var SYM_AGENT_KEYS = Symbol("Agent Keys");
-    var SYM_AGENT_KEYS_IDX = Symbol("Agent Keys Index");
-    var SYM_AGENT_CBS = Symbol("Agent Init Callbacks");
+    var SYM_AGENT = /* @__PURE__ */ Symbol("Agent");
+    var SYM_AGENT_KEYS = /* @__PURE__ */ Symbol("Agent Keys");
+    var SYM_AGENT_KEYS_IDX = /* @__PURE__ */ Symbol("Agent Keys Index");
+    var SYM_AGENT_CBS = /* @__PURE__ */ Symbol("Agent Init Callbacks");
     var AgentContext = class {
       constructor(agent) {
         if (typeof agent === "string")
@@ -24203,7 +24207,7 @@ function install7(hub, services) {
       const decoded = decodeUtf8(buffer);
       if (decoded.length > 0) {
         let replacements = 0;
-        for (let i = 0; i < decoded.length; i += 1) if (decoded.charCodeAt(i) === 0xfffd) replacements += 1;
+        for (let i = 0; i < decoded.length; i += 1) if (decoded.charCodeAt(i) === 65533) replacements += 1;
         if (replacements / decoded.length > 0.1) {
           throw fail("fs/binary", "二进制文件，不支持在线预览，请下载到本地打开", { path: path3, size: buffer.length });
         }
@@ -25387,10 +25391,8 @@ function install9(hub, services) {
       });
     }
     const presetRename = payload && payload.presetRename === true;
-    const checkConflicts = payload && payload.checkConflicts === true;
     const taken = /* @__PURE__ */ new Set();
     const planned = [];
-    const conflicts = [];
     await withStreamSftp(
       services,
       serverId,
@@ -25414,8 +25416,6 @@ function install9(hub, services) {
           if (!baseName) throw fail("input/invalid", "上传项缺少文件名：" + relPath);
           let remotePath = joinRemote(destDir, relPath);
           let renamed = false;
-          const exists = checkConflicts || presetRename ? await remoteExists(sftp, remotePath) : false;
-          if (exists && checkConflicts) conflicts.push({ relPath, name: baseNameRemote(remotePath), remotePath });
           if (presetRename) {
             const unique = await uniqueRemotePath(sftp, remotePath, taken);
             renamed = unique !== remotePath;
@@ -25433,9 +25433,6 @@ function install9(hub, services) {
       },
       destDir
     );
-    if (checkConflicts && conflicts.length) {
-      return { conflicts, destDir };
-    }
     const transfer = createTransfer({
       id: hub.newId("upl"),
       kind: "upload",
