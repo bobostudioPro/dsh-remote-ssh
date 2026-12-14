@@ -460,7 +460,8 @@ export function EditorPane(props) {
     themeRef.current = themeCompartment
     const languageCompartment = new Compartment()
     langRef.current = languageCompartment
-    const languageExtension = highlightOff ? null : languageForPath(path)
+    // CodeMirror 不接受 null 作为扩展；识别不了的语言用空数组表示「纯文本」
+    const languageExtension = (highlightOff ? null : languageForPath(path)) || []
     const view = new EditorView({
       parent: host,
       state: EditorState.create({
@@ -529,7 +530,7 @@ export function EditorPane(props) {
     const compartment = langRef.current
     if (!view || !compartment) return
     try {
-      view.dispatch({ effects: compartment.reconfigure(highlightOff ? null : languageForPath(path)) })
+      view.dispatch({ effects: compartment.reconfigure((highlightOff ? null : languageForPath(path)) || []) })
       report('editor', 'language reconfigured', { path, language: highlightOff ? 'off(too-large)' : languageLabel || 'plain' })
     } catch (error) {
       report('editor', 'language reconfigure failed', { path, message: errorText(error) })

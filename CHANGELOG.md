@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 1.3.1 — 2026-12-14
+
+**修复**
+
+- 打开无法识别语法的文件（纯文本、authorized_keys、known_hosts 等无扩展名文件）时，远程服务器面板渲染失败并报 `Cannot read properties of null (reading 'extension')`：识别不了语言时改用空扩展，按纯文本显示
+
+---
+
 ## 1.3.0 — 2026-12-14
 
 **全新视觉**

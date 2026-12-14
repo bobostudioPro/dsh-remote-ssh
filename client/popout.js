@@ -1,4 +1,4 @@
-// dsh-remote-ssh 1.3.0 — 独立窗口（由 scripts/build.mjs 生成，请勿手改）
+// dsh-remote-ssh 1.3.1 — 独立窗口（由 scripts/build.mjs 生成，请勿手改）
 (()=>{var h3=Object.create;var KP=Object.defineProperty;var u3=Object.getOwnPropertyDescriptor;var d3=Object.getOwnPropertyNames;var f3=Object.getPrototypeOf,p3=Object.prototype.hasOwnProperty;var Fa=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(i){throw e=0,i}};var m3=(t,e,i,r)=>{if(e&&typeof e=="object"||typeof e=="function")for(let s of d3(e))!p3.call(t,s)&&s!==i&&KP(t,s,{get:()=>e[s],enumerable:!(r=u3(e,s))||r.enumerable});return t};var g3=(t,e,i)=>(i=t!=null?h3(f3(t)):{},m3(e||!t||!t.__esModule?KP(i,"default",{value:t,enumerable:!0}):i,t));var cw=Fa(at=>{"use strict";var Ac=Symbol.for("react.element"),Q3=Symbol.for("react.portal"),$3=Symbol.for("react.fragment"),S3=Symbol.for("react.strict_mode"),_3=Symbol.for("react.profiler"),v3=Symbol.for("react.provider"),y3=Symbol.for("react.context"),P3=Symbol.for("react.forward_ref"),w3=Symbol.for("react.suspense"),x3=Symbol.for("react.memo"),b3=Symbol.for("react.lazy"),JP=Symbol.iterator;function k3(t){return t===null||typeof t!="object"?null:(t=JP&&t[JP]||t["@@iterator"],typeof t=="function"?t:null)}var iw={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},rw=Object.assign,sw={};function eO(t,e,i){this.props=t,this.context=e,this.refs=sw,this.updater=i||iw}eO.prototype.isReactComponent={};eO.prototype.setState=function(t,e){if(typeof t!="object"&&typeof t!="function"&&t!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,t,e,"setState")};eO.prototype.forceUpdate=function(t){this.updater.enqueueForceUpdate(this,t,"forceUpdate")};function nw(){}nw.prototype=eO.prototype;function Jg(t,e,i){this.props=t,this.context=e,this.refs=sw,this.updater=i||iw}var eQ=Jg.prototype=new nw;eQ.constructor=Jg;rw(eQ,eO.prototype);eQ.isPureReactComponent=!0;var ew=Array.isArray,ow=Object.prototype.hasOwnProperty,tQ={current:null},aw={key:!0,ref:!0,__self:!0,__source:!0};function lw(t,e,i){var r,s={},n=null,o=null;if(e!=null)for(r in e.ref!==void 0&&(o=e.ref),e.key!==void 0&&(n=""+e.key),e)ow.call(e,r)&&!aw.hasOwnProperty(r)&&(s[r]=e[r]);var a=arguments.length-2;if(a===1)s.children=i;else if(1<a){for(var l=Array(a),O=0;O<a;O++)l[O]=arguments[O+2];s.children=l}if(t&&t.defaultProps)for(r in a=t.defaultProps,a)s[r]===void 0&&(s[r]=a[r]);return{$$typeof:Ac,type:t,key:n,ref:o,props:s,_owner:tQ.current}}function X3(t,e){return{$$typeof:Ac,type:t.type,key:e,ref:t.ref,props:t.props,_owner:t._owner}}function iQ(t){return typeof t=="object"&&t!==null&&t.$$typeof===Ac}function T3(t){var e={"=":"=0",":":"=2"};return"$"+t.replace(/[=:]/g,function(i){return e[i]})}var tw=/\/+/g;function Kg(t,e){return typeof t=="object"&&t!==null&&t.key!=null?T3(""+t.key):e.toString(36)}function vd(t,e,i,r,s){var n=typeof t;(n==="undefined"||n==="boolean")&&(t=null);var o=!1;if(t===null)o=!0;else switch(n){case"string":case"number":o=!0;break;case"object":switch(t.$$typeof){case Ac:case Q3:o=!0}}if(o)return o=t,s=s(o),t=r===""?"."+Kg(o,0):r,ew(s)?(i="",t!=null&&(i=t.replace(tw,"$&/")+"/"),vd(s,e,i,"",function(O){return O})):s!=null&&(iQ(s)&&(s=X3(s,i+(!s.key||o&&o.key===s.key?"":(""+s.key).replace(tw,"$&/")+"/")+t)),e.push(s)),1;if(o=0,r=r===""?".":r+":",ew(t))for(var a=0;a<t.length;a++){n=t[a];var l=r+Kg(n,a);o+=vd(n,e,i,l,s)}else if(l=k3(t),typeof l=="function")for(t=l.call(t),a=0;!(n=t.next()).done;)n=n.value,l=r+Kg(n,a++),o+=vd(n,e,i,l,s);else if(n==="object")throw e=String(t),Error("Objects are not valid as a React child (found: "+(e==="[object Object]"?"object with keys {"+Object.keys(t).join(", ")+"}":e)+"). If you meant to render a collection of children, use an array instead.");return o}function _d(t,e,i){if(t==null)return t;var r=[],s=0;return vd(t,r,"","",function(n){return e.call(i,n,s++)}),r}function R3(t){if(t._status===-1){var e=t._result;e=e(),e.then(function(i){(t._status===0||t._status===-1)&&(t._status=1,t._result=i)},function(i){(t._status===0||t._status===-1)&&(t._status=2,t._result=i)}),t._status===-1&&(t._status=0,t._result=e)}if(t._status===1)return t._result.default;throw t._result}var Qr={current:null},yd={transition:null},C3={ReactCurrentDispatcher:Qr,ReactCurrentBatchConfig:yd,ReactCurrentOwner:tQ};function Ow(){throw Error("act(...) is not supported in production builds of React.")}at.Children={map:_d,forEach:function(t,e,i){_d(t,function(){e.apply(this,arguments)},i)},count:function(t){var e=0;return _d(t,function(){e++}),e},toArray:function(t){return _d(t,function(e){return e})||[]},only:function(t){if(!iQ(t))throw Error("React.Children.only expected to receive a single React element child.");return t}};at.Component=eO;at.Fragment=$3;at.Profiler=_3;at.PureComponent=Jg;at.StrictMode=S3;at.Suspense=w3;at.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=C3;at.act=Ow;at.cloneElement=function(t,e,i){if(t==null)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+t+".");var r=rw({},t.props),s=t.key,n=t.ref,o=t._owner;if(e!=null){if(e.ref!==void 0&&(n=e.ref,o=tQ.current),e.key!==void 0&&(s=""+e.key),t.type&&t.type.defaultProps)var a=t.type.defaultProps;for(l in e)ow.call(e,l)&&!aw.hasOwnProperty(l)&&(r[l]=e[l]===void 0&&a!==void 0?a[l]:e[l])}var l=arguments.length-2;if(l===1)r.children=i;else if(1<l){a=Array(l);for(var O=0;O<l;O++)a[O]=arguments[O+2];r.children=a}return{$$typeof:Ac,type:t.type,key:s,ref:n,props:r,_owner:o}};at.createContext=function(t){return t={$$typeof:y3,_currentValue:t,_currentValue2:t,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},t.Provider={$$typeof:v3,_context:t},t.Consumer=t};at.createElement=lw;at.createFactory=function(t){var e=lw.bind(null,t);return e.type=t,e};at.createRef=function(){return{current:null}};at.forwardRef=function(t){return{$$typeof:P3,render:t}};at.isValidElement=iQ;at.lazy=function(t){return{$$typeof:b3,_payload:{_status:-1,_result:t},_init:R3}};at.memo=function(t,e){return{$$typeof:x3,type:t,compare:e===void 0?null:e}};at.startTransition=function(t){var e=yd.transition;yd.transition={};try{t()}finally{yd.transition=e}};at.unstable_act=Ow;at.useCallback=function(t,e){return Qr.current.useCallback(t,e)};at.useContext=function(t){return Qr.current.useContext(t)};at.useDebugValue=function(){};at.useDeferredValue=function(t){return Qr.current.useDeferredValue(t)};at.useEffect=function(t,e){return Qr.current.useEffect(t,e)};at.useId=function(){return Qr.current.useId()};at.useImperativeHandle=function(t,e,i){return Qr.current.useImperativeHandle(t,e,i)};at.useInsertionEffect=function(t,e){return Qr.current.useInsertionEffect(t,e)};at.useLayoutEffect=function(t,e){return Qr.current.useLayoutEffect(t,e)};at.useMemo=function(t,e){return Qr.current.useMemo(t,e)};at.useReducer=function(t,e,i){return Qr.current.useReducer(t,e,i)};at.useRef=function(t){return Qr.current.useRef(t)};at.useState=function(t){return Qr.current.useState(t)};at.useSyncExternalStore=function(t,e,i){return Qr.current.useSyncExternalStore(t,e,i)};at.useTransition=function(){return Qr.current.useTransition()};at.version="18.3.1"});var rQ=Fa((lne,hw)=>{"use strict";hw.exports=cw()});var ww=Fa(Ct=>{"use strict";function aQ(t,e){var i=t.length;t.push(e);e:for(;0<i;){var r=i-1>>>1,s=t[r];if(0<wd(s,e))t[r]=e,t[i]=s,i=r;else break e}}function Fs(t){return t.length===0?null:t[0]}function bd(t){if(t.length===0)return null;var e=t[0],i=t.pop();if(i!==e){t[0]=i;e:for(var r=0,s=t.length,n=s>>>1;r<n;){var o=2*(r+1)-1,a=t[o],l=o+1,O=t[l];if(0>wd(a,i))l<s&&0>wd(O,a)?(t[r]=O,t[l]=i,r=l):(t[r]=a,t[o]=i,r=o);else if(l<s&&0>wd(O,i))t[r]=O,t[l]=i,r=l;else break e}}return e}function wd(t,e){var i=t.sortIndex-e.sortIndex;return i!==0?i:t.id-e.id}typeof performance=="object"&&typeof performance.now=="function"?(mw=performance,Ct.unstable_now=function(){return mw.now()}):(sQ=Date,gw=sQ.now(),Ct.unstable_now=function(){return sQ.now()-gw});var mw,sQ,gw,$n=[],Io=[],z3=1,vs=null,nr=3,kd=!1,Ha=!1,Dc=!1,Sw=typeof setTimeout=="function"?setTimeout:null,_w=typeof clearTimeout=="function"?clearTimeout:null,Qw=typeof setImmediate<"u"?setImmediate:null;typeof navigator<"u"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function lQ(t){for(var e=Fs(Io);e!==null;){if(e.callback===null)bd(Io);else if(e.startTime<=t)bd(Io),e.sortIndex=e.expirationTime,aQ($n,e);else break;e=Fs(Io)}}function OQ(t){if(Dc=!1,lQ(t),!Ha)if(Fs($n)!==null)Ha=!0,hQ(cQ);else{var e=Fs(Io);e!==null&&uQ(OQ,e.startTime-t)}}function cQ(t,e){Ha=!1,Dc&&(Dc=!1,_w(Gc),Gc=-1),kd=!0;var i=nr;try{for(lQ(e),vs=Fs($n);vs!==null&&(!(vs.expirationTime>e)||t&&!Pw());){var r=vs.callback;if(typeof r=="function"){vs.callback=null,nr=vs.priorityLevel;var s=r(vs.expirationTime<=e);e=Ct.unstable_now(),typeof s=="function"?vs.callback=s:vs===Fs($n)&&bd($n),lQ(e)}else bd($n);vs=Fs($n)}if(vs!==null)var n=!0;else{var o=Fs(Io);o!==null&&uQ(OQ,o.startTime-e),n=!1}return n}finally{vs=null,nr=i,kd=!1}}var Xd=!1,xd=null,Gc=-1,vw=5,yw=-1;function Pw(){return!(Ct.unstable_now()-yw<vw)}function nQ(){if(xd!==null){var t=Ct.unstable_now();yw=t;var e=!0;try{e=xd(!0,t)}finally{e?Mc():(Xd=!1,xd=null)}}else Xd=!1}var Mc;typeof Qw=="function"?Mc=function(){Qw(nQ)}:typeof MessageChannel<"u"?(oQ=new MessageChannel,$w=oQ.port2,oQ.port1.onmessage=nQ,Mc=function(){$w.postMessage(null)}):Mc=function(){Sw(nQ,0)};var oQ,$w;function hQ(t){xd=t,Xd||(Xd=!0,Mc())}function uQ(t,e){Gc=Sw(function(){t(Ct.unstable_now())},e)}Ct.unstable_IdlePriority=5;Ct.unstable_ImmediatePriority=1;Ct.unstable_LowPriority=4;Ct.unstable_NormalPriority=3;Ct.unstable_Profiling=null;Ct.unstable_UserBlockingPriority=2;Ct.unstable_cancelCallback=function(t){t.callback=null};Ct.unstable_continueExecution=function(){Ha||kd||(Ha=!0,hQ(cQ))};Ct.unstable_forceFrameRate=function(t){0>t||125<t?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):vw=0<t?Math.floor(1e3/t):5};Ct.unstable_getCurrentPriorityLevel=function(){return nr};Ct.unstable_getFirstCallbackNode=function(){return Fs($n)};Ct.unstable_next=function(t){switch(nr){case 1:case 2:case 3:var e=3;break;default:e=nr}var i=nr;nr=e;try{return t()}finally{nr=i}};Ct.unstable_pauseExecution=function(){};Ct.unstable_requestPaint=function(){};Ct.unstable_runWithPriority=function(t,e){switch(t){case 1:case 2:case 3:case 4:case 5:break;default:t=3}var i=nr;nr=t;try{return e()}finally{nr=i}};Ct.unstable_scheduleCallback=function(t,e,i){var r=Ct.unstable_now();switch(typeof i=="object"&&i!==null?(i=i.delay,i=typeof i=="number"&&0<i?r+i:r):i=r,t){case 1:var s=-1;break;case 2:s=250;break;case 5:s=1073741823;break;case 4:s=1e4;break;default:s=5e3}return s=i+s,t={id:z3++,callback:e,priorityLevel:t,startTime:i,expirationTime:s,sortIndex:-1},i>r?(t.sortIndex=i,aQ(Io,t),Fs($n)===null&&t===Fs(Io)&&(Dc?(_w(Gc),Gc=-1):Dc=!0,uQ(OQ,i-r))):(t.sortIndex=s,aQ($n,t),Ha||kd||(Ha=!0,hQ(cQ))),t};Ct.unstable_shouldYield=Pw;Ct.unstable_wrapCallback=function(t){var e=nr;return function(){var i=nr;nr=e;try{return t.apply(this,arguments)}finally{nr=i}}}});var bw=Fa((hne,xw)=>{"use strict";xw.exports=ww()});var Rk=Fa(ss=>{"use strict";var Z3=rQ(),is=bw();function Oe(t){for(var e="https://reactjs.org/docs/error-decoder.html?invariant="+t,i=1;i<arguments.length;i++)e+="&args[]="+encodeURIComponent(arguments[i]);return"Minified React error #"+t+"; visit "+e+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var Zx=new Set,fh={};function cl(t,e){_O(t,e),_O(t+"Capture",e)}function _O(t,e){for(fh[t]=e,t=0;t<e.length;t++)Zx.add(e[t])}var so=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),UQ=Object.prototype.hasOwnProperty,U3=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,kw={},Xw={};function Y3(t){return UQ.call(Xw,t)?!0:UQ.call(kw,t)?!1:U3.test(t)?Xw[t]=!0:(kw[t]=!0,!1)}function q3(t,e,i,r){if(i!==null&&i.type===0)return!1;switch(typeof e){case"function":case"symbol":return!0;case"boolean":return r?!1:i!==null?!i.acceptsBooleans:(t=t.toLowerCase().slice(0,5),t!=="data-"&&t!=="aria-");default:return!1}}function V3(t,e,i,r){if(e===null||typeof e>"u"||q3(t,e,i,r))return!0;if(r)return!1;if(i!==null)switch(i.type){case 3:return!e;case 4:return e===!1;case 5:return isNaN(e);case 6:return isNaN(e)||1>e}return!1}function _r(t,e,i,r,s,n,o){this.acceptsBooleans=e===2||e===3||e===4,this.attributeName=r,this.attributeNamespace=s,this.mustUseProperty=i,this.propertyName=t,this.type=e,this.sanitizeURL=n,this.removeEmptyString=o}var Bi={};"children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(t){Bi[t]=new _r(t,0,!1,t,null,!1,!1)});[["acceptCharset","accept-charset"],["className","class"],["htmlFor","for"],["httpEquiv","http-equiv"]].forEach(function(t){var e=t[0];Bi[e]=new _r(e,1,!1,t[1],null,!1,!1)});["contentEditable","draggable","spellCheck","value"].forEach(function(t){Bi[t]=new _r(t,2,!1,t.toLowerCase(),null,!1,!1)});["autoReverse","externalResourcesRequired","focusable","preserveAlpha"].forEach(function(t){Bi[t]=new _r(t,2,!1,t,null,!1,!1)});"allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(t){Bi[t]=new _r(t,3,!1,t.toLowerCase(),null,!1,!1)});["checked","multiple","muted","selected"].forEach(function(t){Bi[t]=new _r(t,3,!0,t,null,!1,!1)});["capture","download"].forEach(function(t){Bi[t]=new _r(t,4,!1,t,null,!1,!1)});["cols","rows","size","span"].forEach(function(t){Bi[t]=new _r(t,6,!1,t,null,!1,!1)});["rowSpan","start"].forEach(function(t){Bi[t]=new _r(t,5,!1,t.toLowerCase(),null,!1,!1)});var b$=/[\-:]([a-z])/g;function k$(t){return t[1].toUpperCase()}"accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(t){var e=t.replace(b$,k$);Bi[e]=new _r(e,1,!1,t,null,!1,!1)});"xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(t){var e=t.replace(b$,k$);Bi[e]=new _r(e,1,!1,t,"http://www.w3.org/1999/xlink",!1,!1)});["xml:base","xml:lang","xml:space"].forEach(function(t){var e=t.replace(b$,k$);Bi[e]=new _r(e,1,!1,t,"http://www.w3.org/XML/1998/namespace",!1,!1)});["tabIndex","crossOrigin"].forEach(function(t){Bi[t]=new _r(t,1,!1,t.toLowerCase(),null,!1,!1)});Bi.xlinkHref=new _r("xlinkHref",1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1);["src","href","action","formAction"].forEach(function(t){Bi[t]=new _r(t,1,!1,t.toLowerCase(),null,!0,!0)});function X$(t,e,i,r){var s=Bi.hasOwnProperty(e)?Bi[e]:null;(s!==null?s.type!==0:r||!(2<e.length)||e[0]!=="o"&&e[0]!=="O"||e[1]!=="n"&&e[1]!=="N")&&(V3(e,i,s,r)&&(i=null),r||s===null?Y3(e)&&(i===null?t.removeAttribute(e):t.setAttribute(e,""+i)):s.mustUseProperty?t[s.propertyName]=i===null?s.type===3?!1:"":i:(e=s.attributeName,r=s.attributeNamespace,i===null?t.removeAttribute(e):(s=s.type,i=s===3||s===4&&i===!0?"":""+i,r?t.setAttributeNS(r,e,i):t.setAttribute(e,i))))}var lo=Z3.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED,Td=Symbol.for("react.element"),rO=Symbol.for("react.portal"),sO=Symbol.for("react.fragment"),T$=Symbol.for("react.strict_mode"),YQ=Symbol.for("react.profiler"),Ux=Symbol.for("react.provider"),Yx=Symbol.for("react.context"),R$=Symbol.for("react.forward_ref"),qQ=Symbol.for("react.suspense"),VQ=Symbol.for("react.suspense_list"),C$=Symbol.for("react.memo"),Bo=Symbol.for("react.lazy"),qx=Symbol.for("react.offscreen"),Tw=Symbol.iterator;function Ic(t){return t===null||typeof t!="object"?null:(t=Tw&&t[Tw]||t["@@iterator"],typeof t=="function"?t:null)}var Bt=Object.assign,dQ;function th(t){if(dQ===void 0)try{throw Error()}catch(i){var e=i.stack.trim().match(/\n( *(at )?)/);dQ=e&&e[1]||""}return`
 `+dQ+t}var fQ=!1;function pQ(t,e){if(!t||fQ)return"";fQ=!0;var i=Error.prepareStackTrace;Error.prepareStackTrace=void 0;try{if(e)if(e=function(){throw Error()},Object.defineProperty(e.prototype,"props",{set:function(){throw Error()}}),typeof Reflect=="object"&&Reflect.construct){try{Reflect.construct(e,[])}catch(O){var r=O}Reflect.construct(t,[],e)}else{try{e.call()}catch(O){r=O}t.call(e.prototype)}else{try{throw Error()}catch(O){r=O}t()}}catch(O){if(O&&r&&typeof O.stack=="string"){for(var s=O.stack.split(`
 `),n=r.stack.split(`
@@ -6,1503 +6,1503 @@
 `+s[o].replace(" at new "," at ");return t.displayName&&l.includes("<anonymous>")&&(l=l.replace("<anonymous>",t.displayName)),l}while(1<=o&&0<=a);break}}}finally{fQ=!1,Error.prepareStackTrace=i}return(t=t?t.displayName||t.name:"")?th(t):""}function E3(t){switch(t.tag){case 5:return th(t.type);case 16:return th("Lazy");case 13:return th("Suspense");case 19:return th("SuspenseList");case 0:case 2:case 15:return t=pQ(t.type,!1),t;case 11:return t=pQ(t.type.render,!1),t;case 1:return t=pQ(t.type,!0),t;default:return""}}function EQ(t){if(t==null)return null;if(typeof t=="function")return t.displayName||t.name||null;if(typeof t=="string")return t;switch(t){case sO:return"Fragment";case rO:return"Portal";case YQ:return"Profiler";case T$:return"StrictMode";case qQ:return"Suspense";case VQ:return"SuspenseList"}if(typeof t=="object")switch(t.$$typeof){case Yx:return(t.displayName||"Context")+".Consumer";case Ux:return(t._context.displayName||"Context")+".Provider";case R$:var e=t.render;return t=t.displayName,t||(t=e.displayName||e.name||"",t=t!==""?"ForwardRef("+t+")":"ForwardRef"),t;case C$:return e=t.displayName||null,e!==null?e:EQ(t.type)||"Memo";case Bo:e=t._payload,t=t._init;try{return EQ(t(e))}catch{}}return null}function j3(t){var e=t.type;switch(t.tag){case 24:return"Cache";case 9:return(e.displayName||"Context")+".Consumer";case 10:return(e._context.displayName||"Context")+".Provider";case 18:return"DehydratedFragment";case 11:return t=e.render,t=t.displayName||t.name||"",e.displayName||(t!==""?"ForwardRef("+t+")":"ForwardRef");case 7:return"Fragment";case 5:return e;case 4:return"Portal";case 3:return"Root";case 6:return"Text";case 16:return EQ(e);case 8:return e===T$?"StrictMode":"Mode";case 22:return"Offscreen";case 12:return"Profiler";case 21:return"Scope";case 13:return"Suspense";case 19:return"SuspenseList";case 25:return"TracingMarker";case 1:case 0:case 17:case 2:case 14:case 15:if(typeof e=="function")return e.displayName||e.name||null;if(typeof e=="string")return e}return null}function Oa(t){switch(typeof t){case"boolean":case"number":case"string":case"undefined":return t;case"object":return t;default:return""}}function Vx(t){var e=t.type;return(t=t.nodeName)&&t.toLowerCase()==="input"&&(e==="checkbox"||e==="radio")}function W3(t){var e=Vx(t)?"checked":"value",i=Object.getOwnPropertyDescriptor(t.constructor.prototype,e),r=""+t[e];if(!t.hasOwnProperty(e)&&typeof i<"u"&&typeof i.get=="function"&&typeof i.set=="function"){var s=i.get,n=i.set;return Object.defineProperty(t,e,{configurable:!0,get:function(){return s.call(this)},set:function(o){r=""+o,n.call(this,o)}}),Object.defineProperty(t,e,{enumerable:i.enumerable}),{getValue:function(){return r},setValue:function(o){r=""+o},stopTracking:function(){t._valueTracker=null,delete t[e]}}}}function Rd(t){t._valueTracker||(t._valueTracker=W3(t))}function Ex(t){if(!t)return!1;var e=t._valueTracker;if(!e)return!0;var i=e.getValue(),r="";return t&&(r=Vx(t)?t.checked?"true":"false":t.value),t=r,t!==i?(e.setValue(t),!0):!1}function of(t){if(t=t||(typeof document<"u"?document:void 0),typeof t>"u")return null;try{return t.activeElement||t.body}catch{return t.body}}function jQ(t,e){var i=e.checked;return Bt({},e,{defaultChecked:void 0,defaultValue:void 0,value:void 0,checked:i??t._wrapperState.initialChecked})}function Rw(t,e){var i=e.defaultValue==null?"":e.defaultValue,r=e.checked!=null?e.checked:e.defaultChecked;i=Oa(e.value!=null?e.value:i),t._wrapperState={initialChecked:r,initialValue:i,controlled:e.type==="checkbox"||e.type==="radio"?e.checked!=null:e.value!=null}}function jx(t,e){e=e.checked,e!=null&&X$(t,"checked",e,!1)}function WQ(t,e){jx(t,e);var i=Oa(e.value),r=e.type;if(i!=null)r==="number"?(i===0&&t.value===""||t.value!=i)&&(t.value=""+i):t.value!==""+i&&(t.value=""+i);else if(r==="submit"||r==="reset"){t.removeAttribute("value");return}e.hasOwnProperty("value")?LQ(t,e.type,i):e.hasOwnProperty("defaultValue")&&LQ(t,e.type,Oa(e.defaultValue)),e.checked==null&&e.defaultChecked!=null&&(t.defaultChecked=!!e.defaultChecked)}function Cw(t,e,i){if(e.hasOwnProperty("value")||e.hasOwnProperty("defaultValue")){var r=e.type;if(!(r!=="submit"&&r!=="reset"||e.value!==void 0&&e.value!==null))return;e=""+t._wrapperState.initialValue,i||e===t.value||(t.value=e),t.defaultValue=e}i=t.name,i!==""&&(t.name=""),t.defaultChecked=!!t._wrapperState.initialChecked,i!==""&&(t.name=i)}function LQ(t,e,i){(e!=="number"||of(t.ownerDocument)!==t)&&(i==null?t.defaultValue=""+t._wrapperState.initialValue:t.defaultValue!==""+i&&(t.defaultValue=""+i))}var ih=Array.isArray;function pO(t,e,i,r){if(t=t.options,e){e={};for(var s=0;s<i.length;s++)e["$"+i[s]]=!0;for(i=0;i<t.length;i++)s=e.hasOwnProperty("$"+t[i].value),t[i].selected!==s&&(t[i].selected=s),s&&r&&(t[i].defaultSelected=!0)}else{for(i=""+Oa(i),e=null,s=0;s<t.length;s++){if(t[s].value===i){t[s].selected=!0,r&&(t[s].defaultSelected=!0);return}e!==null||t[s].disabled||(e=t[s])}e!==null&&(e.selected=!0)}}function AQ(t,e){if(e.dangerouslySetInnerHTML!=null)throw Error(Oe(91));return Bt({},e,{value:void 0,defaultValue:void 0,children:""+t._wrapperState.initialValue})}function zw(t,e){var i=e.value;if(i==null){if(i=e.children,e=e.defaultValue,i!=null){if(e!=null)throw Error(Oe(92));if(ih(i)){if(1<i.length)throw Error(Oe(93));i=i[0]}e=i}e==null&&(e=""),i=e}t._wrapperState={initialValue:Oa(i)}}function Wx(t,e){var i=Oa(e.value),r=Oa(e.defaultValue);i!=null&&(i=""+i,i!==t.value&&(t.value=i),e.defaultValue==null&&t.defaultValue!==i&&(t.defaultValue=i)),r!=null&&(t.defaultValue=""+r)}function Zw(t){var e=t.textContent;e===t._wrapperState.initialValue&&e!==""&&e!==null&&(t.value=e)}function Lx(t){switch(t){case"svg":return"http://www.w3.org/2000/svg";case"math":return"http://www.w3.org/1998/Math/MathML";default:return"http://www.w3.org/1999/xhtml"}}function MQ(t,e){return t==null||t==="http://www.w3.org/1999/xhtml"?Lx(e):t==="http://www.w3.org/2000/svg"&&e==="foreignObject"?"http://www.w3.org/1999/xhtml":t}var Cd,Ax=(function(t){return typeof MSApp<"u"&&MSApp.execUnsafeLocalFunction?function(e,i,r,s){MSApp.execUnsafeLocalFunction(function(){return t(e,i,r,s)})}:t})(function(t,e){if(t.namespaceURI!=="http://www.w3.org/2000/svg"||"innerHTML"in t)t.innerHTML=e;else{for(Cd=Cd||document.createElement("div"),Cd.innerHTML="<svg>"+e.valueOf().toString()+"</svg>",e=Cd.firstChild;t.firstChild;)t.removeChild(t.firstChild);for(;e.firstChild;)t.appendChild(e.firstChild)}});function ph(t,e){if(e){var i=t.firstChild;if(i&&i===t.lastChild&&i.nodeType===3){i.nodeValue=e;return}}t.textContent=e}var nh={animationIterationCount:!0,aspectRatio:!0,borderImageOutset:!0,borderImageSlice:!0,borderImageWidth:!0,boxFlex:!0,boxFlexGroup:!0,boxOrdinalGroup:!0,columnCount:!0,columns:!0,flex:!0,flexGrow:!0,flexPositive:!0,flexShrink:!0,flexNegative:!0,flexOrder:!0,gridArea:!0,gridRow:!0,gridRowEnd:!0,gridRowSpan:!0,gridRowStart:!0,gridColumn:!0,gridColumnEnd:!0,gridColumnSpan:!0,gridColumnStart:!0,fontWeight:!0,lineClamp:!0,lineHeight:!0,opacity:!0,order:!0,orphans:!0,tabSize:!0,widows:!0,zIndex:!0,zoom:!0,fillOpacity:!0,floodOpacity:!0,stopOpacity:!0,strokeDasharray:!0,strokeDashoffset:!0,strokeMiterlimit:!0,strokeOpacity:!0,strokeWidth:!0},L3=["Webkit","ms","Moz","O"];Object.keys(nh).forEach(function(t){L3.forEach(function(e){e=e+t.charAt(0).toUpperCase()+t.substring(1),nh[e]=nh[t]})});function Mx(t,e,i){return e==null||typeof e=="boolean"||e===""?"":i||typeof e!="number"||e===0||nh.hasOwnProperty(t)&&nh[t]?(""+e).trim():e+"px"}function Dx(t,e){t=t.style;for(var i in e)if(e.hasOwnProperty(i)){var r=i.indexOf("--")===0,s=Mx(i,e[i],r);i==="float"&&(i="cssFloat"),r?t.setProperty(i,s):t[i]=s}}var A3=Bt({menuitem:!0},{area:!0,base:!0,br:!0,col:!0,embed:!0,hr:!0,img:!0,input:!0,keygen:!0,link:!0,meta:!0,param:!0,source:!0,track:!0,wbr:!0});function DQ(t,e){if(e){if(A3[t]&&(e.children!=null||e.dangerouslySetInnerHTML!=null))throw Error(Oe(137,t));if(e.dangerouslySetInnerHTML!=null){if(e.children!=null)throw Error(Oe(60));if(typeof e.dangerouslySetInnerHTML!="object"||!("__html"in e.dangerouslySetInnerHTML))throw Error(Oe(61))}if(e.style!=null&&typeof e.style!="object")throw Error(Oe(62))}}function GQ(t,e){if(t.indexOf("-")===-1)return typeof e.is=="string";switch(t){case"annotation-xml":case"color-profile":case"font-face":case"font-face-src":case"font-face-uri":case"font-face-format":case"font-face-name":case"missing-glyph":return!1;default:return!0}}var IQ=null;function z$(t){return t=t.target||t.srcElement||window,t.correspondingUseElement&&(t=t.correspondingUseElement),t.nodeType===3?t.parentNode:t}var NQ=null,mO=null,gO=null;function Uw(t){if(t=zh(t)){if(typeof NQ!="function")throw Error(Oe(280));var e=t.stateNode;e&&(e=Zf(e),NQ(t.stateNode,t.type,e))}}function Gx(t){mO?gO?gO.push(t):gO=[t]:mO=t}function Ix(){if(mO){var t=mO,e=gO;if(gO=mO=null,Uw(t),e)for(t=0;t<e.length;t++)Uw(e[t])}}function Nx(t,e){return t(e)}function Bx(){}var mQ=!1;function Fx(t,e,i){if(mQ)return t(e,i);mQ=!0;try{return Nx(t,e,i)}finally{mQ=!1,(mO!==null||gO!==null)&&(Bx(),Ix())}}function mh(t,e){var i=t.stateNode;if(i===null)return null;var r=Zf(i);if(r===null)return null;i=r[e];e:switch(e){case"onClick":case"onClickCapture":case"onDoubleClick":case"onDoubleClickCapture":case"onMouseDown":case"onMouseDownCapture":case"onMouseMove":case"onMouseMoveCapture":case"onMouseUp":case"onMouseUpCapture":case"onMouseEnter":(r=!r.disabled)||(t=t.type,r=!(t==="button"||t==="input"||t==="select"||t==="textarea")),t=!r;break e;default:t=!1}if(t)return null;if(i&&typeof i!="function")throw Error(Oe(231,e,typeof i));return i}var BQ=!1;if(so)try{tO={},Object.defineProperty(tO,"passive",{get:function(){BQ=!0}}),window.addEventListener("test",tO,tO),window.removeEventListener("test",tO,tO)}catch{BQ=!1}var tO;function M3(t,e,i,r,s,n,o,a,l){var O=Array.prototype.slice.call(arguments,3);try{e.apply(i,O)}catch(c){this.onError(c)}}var oh=!1,af=null,lf=!1,FQ=null,D3={onError:function(t){oh=!0,af=t}};function G3(t,e,i,r,s,n,o,a,l){oh=!1,af=null,M3.apply(D3,arguments)}function I3(t,e,i,r,s,n,o,a,l){if(G3.apply(this,arguments),oh){if(oh){var O=af;oh=!1,af=null}else throw Error(Oe(198));lf||(lf=!0,FQ=O)}}function hl(t){var e=t,i=t;if(t.alternate)for(;e.return;)e=e.return;else{t=e;do e=t,(e.flags&4098)!==0&&(i=e.return),t=e.return;while(t)}return e.tag===3?i:null}function Hx(t){if(t.tag===13){var e=t.memoizedState;if(e===null&&(t=t.alternate,t!==null&&(e=t.memoizedState)),e!==null)return e.dehydrated}return null}function Yw(t){if(hl(t)!==t)throw Error(Oe(188))}function N3(t){var e=t.alternate;if(!e){if(e=hl(t),e===null)throw Error(Oe(188));return e!==t?null:t}for(var i=t,r=e;;){var s=i.return;if(s===null)break;var n=s.alternate;if(n===null){if(r=s.return,r!==null){i=r;continue}break}if(s.child===n.child){for(n=s.child;n;){if(n===i)return Yw(s),t;if(n===r)return Yw(s),e;n=n.sibling}throw Error(Oe(188))}if(i.return!==r.return)i=s,r=n;else{for(var o=!1,a=s.child;a;){if(a===i){o=!0,i=s,r=n;break}if(a===r){o=!0,r=s,i=n;break}a=a.sibling}if(!o){for(a=n.child;a;){if(a===i){o=!0,i=n,r=s;break}if(a===r){o=!0,r=n,i=s;break}a=a.sibling}if(!o)throw Error(Oe(189))}}if(i.alternate!==r)throw Error(Oe(190))}if(i.tag!==3)throw Error(Oe(188));return i.stateNode.current===i?t:e}function Kx(t){return t=N3(t),t!==null?Jx(t):null}function Jx(t){if(t.tag===5||t.tag===6)return t;for(t=t.child;t!==null;){var e=Jx(t);if(e!==null)return e;t=t.sibling}return null}var eb=is.unstable_scheduleCallback,qw=is.unstable_cancelCallback,B3=is.unstable_shouldYield,F3=is.unstable_requestPaint,li=is.unstable_now,H3=is.unstable_getCurrentPriorityLevel,Z$=is.unstable_ImmediatePriority,tb=is.unstable_UserBlockingPriority,Of=is.unstable_NormalPriority,K3=is.unstable_LowPriority,ib=is.unstable_IdlePriority,Tf=null,yn=null;function J3(t){if(yn&&typeof yn.onCommitFiberRoot=="function")try{yn.onCommitFiberRoot(Tf,t,void 0,(t.current.flags&128)===128)}catch{}}var tn=Math.clz32?Math.clz32:i6,e6=Math.log,t6=Math.LN2;function i6(t){return t>>>=0,t===0?32:31-(e6(t)/t6|0)|0}var zd=64,Zd=4194304;function rh(t){switch(t&-t){case 1:return 1;case 2:return 2;case 4:return 4;case 8:return 8;case 16:return 16;case 32:return 32;case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:return t&4194240;case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:return t&130023424;case 134217728:return 134217728;case 268435456:return 268435456;case 536870912:return 536870912;case 1073741824:return 1073741824;default:return t}}function cf(t,e){var i=t.pendingLanes;if(i===0)return 0;var r=0,s=t.suspendedLanes,n=t.pingedLanes,o=i&268435455;if(o!==0){var a=o&~s;a!==0?r=rh(a):(n&=o,n!==0&&(r=rh(n)))}else o=i&~s,o!==0?r=rh(o):n!==0&&(r=rh(n));if(r===0)return 0;if(e!==0&&e!==r&&(e&s)===0&&(s=r&-r,n=e&-e,s>=n||s===16&&(n&4194240)!==0))return e;if((r&4)!==0&&(r|=i&16),e=t.entangledLanes,e!==0)for(t=t.entanglements,e&=r;0<e;)i=31-tn(e),s=1<<i,r|=t[i],e&=~s;return r}function r6(t,e){switch(t){case 1:case 2:case 4:return e+250;case 8:case 16:case 32:case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:return e+5e3;case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:return-1;case 134217728:case 268435456:case 536870912:case 1073741824:return-1;default:return-1}}function s6(t,e){for(var i=t.suspendedLanes,r=t.pingedLanes,s=t.expirationTimes,n=t.pendingLanes;0<n;){var o=31-tn(n),a=1<<o,l=s[o];l===-1?((a&i)===0||(a&r)!==0)&&(s[o]=r6(a,e)):l<=e&&(t.expiredLanes|=a),n&=~a}}function HQ(t){return t=t.pendingLanes&-1073741825,t!==0?t:t&1073741824?1073741824:0}function rb(){var t=zd;return zd<<=1,(zd&4194240)===0&&(zd=64),t}function gQ(t){for(var e=[],i=0;31>i;i++)e.push(t);return e}function Rh(t,e,i){t.pendingLanes|=e,e!==536870912&&(t.suspendedLanes=0,t.pingedLanes=0),t=t.eventTimes,e=31-tn(e),t[e]=i}function n6(t,e){var i=t.pendingLanes&~e;t.pendingLanes=e,t.suspendedLanes=0,t.pingedLanes=0,t.expiredLanes&=e,t.mutableReadLanes&=e,t.entangledLanes&=e,e=t.entanglements;var r=t.eventTimes;for(t=t.expirationTimes;0<i;){var s=31-tn(i),n=1<<s;e[s]=0,r[s]=-1,t[s]=-1,i&=~n}}function U$(t,e){var i=t.entangledLanes|=e;for(t=t.entanglements;i;){var r=31-tn(i),s=1<<r;s&e|t[r]&e&&(t[r]|=e),i&=~s}}var Qt=0;function sb(t){return t&=-t,1<t?4<t?(t&268435455)!==0?16:536870912:4:1}var nb,Y$,ob,ab,lb,KQ=!1,Ud=[],ta=null,ia=null,ra=null,gh=new Map,Qh=new Map,Ho=[],o6="mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset submit".split(" ");function Vw(t,e){switch(t){case"focusin":case"focusout":ta=null;break;case"dragenter":case"dragleave":ia=null;break;case"mouseover":case"mouseout":ra=null;break;case"pointerover":case"pointerout":gh.delete(e.pointerId);break;case"gotpointercapture":case"lostpointercapture":Qh.delete(e.pointerId)}}function Nc(t,e,i,r,s,n){return t===null||t.nativeEvent!==n?(t={blockedOn:e,domEventName:i,eventSystemFlags:r,nativeEvent:n,targetContainers:[s]},e!==null&&(e=zh(e),e!==null&&Y$(e)),t):(t.eventSystemFlags|=r,e=t.targetContainers,s!==null&&e.indexOf(s)===-1&&e.push(s),t)}function a6(t,e,i,r,s){switch(e){case"focusin":return ta=Nc(ta,t,e,i,r,s),!0;case"dragenter":return ia=Nc(ia,t,e,i,r,s),!0;case"mouseover":return ra=Nc(ra,t,e,i,r,s),!0;case"pointerover":var n=s.pointerId;return gh.set(n,Nc(gh.get(n)||null,t,e,i,r,s)),!0;case"gotpointercapture":return n=s.pointerId,Qh.set(n,Nc(Qh.get(n)||null,t,e,i,r,s)),!0}return!1}function Ob(t){var e=el(t.target);if(e!==null){var i=hl(e);if(i!==null){if(e=i.tag,e===13){if(e=Hx(i),e!==null){t.blockedOn=e,lb(t.priority,function(){ob(i)});return}}else if(e===3&&i.stateNode.current.memoizedState.isDehydrated){t.blockedOn=i.tag===3?i.stateNode.containerInfo:null;return}}}t.blockedOn=null}function Bd(t){if(t.blockedOn!==null)return!1;for(var e=t.targetContainers;0<e.length;){var i=JQ(t.domEventName,t.eventSystemFlags,e[0],t.nativeEvent);if(i===null){i=t.nativeEvent;var r=new i.constructor(i.type,i);IQ=r,i.target.dispatchEvent(r),IQ=null}else return e=zh(i),e!==null&&Y$(e),t.blockedOn=i,!1;e.shift()}return!0}function Ew(t,e,i){Bd(t)&&i.delete(e)}function l6(){KQ=!1,ta!==null&&Bd(ta)&&(ta=null),ia!==null&&Bd(ia)&&(ia=null),ra!==null&&Bd(ra)&&(ra=null),gh.forEach(Ew),Qh.forEach(Ew)}function Bc(t,e){t.blockedOn===e&&(t.blockedOn=null,KQ||(KQ=!0,is.unstable_scheduleCallback(is.unstable_NormalPriority,l6)))}function $h(t){function e(s){return Bc(s,t)}if(0<Ud.length){Bc(Ud[0],t);for(var i=1;i<Ud.length;i++){var r=Ud[i];r.blockedOn===t&&(r.blockedOn=null)}}for(ta!==null&&Bc(ta,t),ia!==null&&Bc(ia,t),ra!==null&&Bc(ra,t),gh.forEach(e),Qh.forEach(e),i=0;i<Ho.length;i++)r=Ho[i],r.blockedOn===t&&(r.blockedOn=null);for(;0<Ho.length&&(i=Ho[0],i.blockedOn===null);)Ob(i),i.blockedOn===null&&Ho.shift()}var QO=lo.ReactCurrentBatchConfig,hf=!0;function O6(t,e,i,r){var s=Qt,n=QO.transition;QO.transition=null;try{Qt=1,q$(t,e,i,r)}finally{Qt=s,QO.transition=n}}function c6(t,e,i,r){var s=Qt,n=QO.transition;QO.transition=null;try{Qt=4,q$(t,e,i,r)}finally{Qt=s,QO.transition=n}}function q$(t,e,i,r){if(hf){var s=JQ(t,e,i,r);if(s===null)PQ(t,e,r,uf,i),Vw(t,r);else if(a6(s,t,e,i,r))r.stopPropagation();else if(Vw(t,r),e&4&&-1<o6.indexOf(t)){for(;s!==null;){var n=zh(s);if(n!==null&&nb(n),n=JQ(t,e,i,r),n===null&&PQ(t,e,r,uf,i),n===s)break;s=n}s!==null&&r.stopPropagation()}else PQ(t,e,r,null,i)}}var uf=null;function JQ(t,e,i,r){if(uf=null,t=z$(r),t=el(t),t!==null)if(e=hl(t),e===null)t=null;else if(i=e.tag,i===13){if(t=Hx(e),t!==null)return t;t=null}else if(i===3){if(e.stateNode.current.memoizedState.isDehydrated)return e.tag===3?e.stateNode.containerInfo:null;t=null}else e!==t&&(t=null);return uf=t,null}function cb(t){switch(t){case"cancel":case"click":case"close":case"contextmenu":case"copy":case"cut":case"auxclick":case"dblclick":case"dragend":case"dragstart":case"drop":case"focusin":case"focusout":case"input":case"invalid":case"keydown":case"keypress":case"keyup":case"mousedown":case"mouseup":case"paste":case"pause":case"play":case"pointercancel":case"pointerdown":case"pointerup":case"ratechange":case"reset":case"resize":case"seeked":case"submit":case"touchcancel":case"touchend":case"touchstart":case"volumechange":case"change":case"selectionchange":case"textInput":case"compositionstart":case"compositionend":case"compositionupdate":case"beforeblur":case"afterblur":case"beforeinput":case"blur":case"fullscreenchange":case"focus":case"hashchange":case"popstate":case"select":case"selectstart":return 1;case"drag":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"mousemove":case"mouseout":case"mouseover":case"pointermove":case"pointerout":case"pointerover":case"scroll":case"toggle":case"touchmove":case"wheel":case"mouseenter":case"mouseleave":case"pointerenter":case"pointerleave":return 4;case"message":switch(H3()){case Z$:return 1;case tb:return 4;case Of:case K3:return 16;case ib:return 536870912;default:return 16}default:return 16}}var Jo=null,V$=null,Fd=null;function hb(){if(Fd)return Fd;var t,e=V$,i=e.length,r,s="value"in Jo?Jo.value:Jo.textContent,n=s.length;for(t=0;t<i&&e[t]===s[t];t++);var o=i-t;for(r=1;r<=o&&e[i-r]===s[n-r];r++);return Fd=s.slice(t,1<r?1-r:void 0)}function Hd(t){var e=t.keyCode;return"charCode"in t?(t=t.charCode,t===0&&e===13&&(t=13)):t=e,t===10&&(t=13),32<=t||t===13?t:0}function Yd(){return!0}function jw(){return!1}function rs(t){function e(i,r,s,n,o){this._reactName=i,this._targetInst=s,this.type=r,this.nativeEvent=n,this.target=o,this.currentTarget=null;for(var a in t)t.hasOwnProperty(a)&&(i=t[a],this[a]=i?i(n):n[a]);return this.isDefaultPrevented=(n.defaultPrevented!=null?n.defaultPrevented:n.returnValue===!1)?Yd:jw,this.isPropagationStopped=jw,this}return Bt(e.prototype,{preventDefault:function(){this.defaultPrevented=!0;var i=this.nativeEvent;i&&(i.preventDefault?i.preventDefault():typeof i.returnValue!="unknown"&&(i.returnValue=!1),this.isDefaultPrevented=Yd)},stopPropagation:function(){var i=this.nativeEvent;i&&(i.stopPropagation?i.stopPropagation():typeof i.cancelBubble!="unknown"&&(i.cancelBubble=!0),this.isPropagationStopped=Yd)},persist:function(){},isPersistent:Yd}),e}var kO={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(t){return t.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},E$=rs(kO),Ch=Bt({},kO,{view:0,detail:0}),h6=rs(Ch),QQ,$Q,Fc,Rf=Bt({},Ch,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:j$,button:0,buttons:0,relatedTarget:function(t){return t.relatedTarget===void 0?t.fromElement===t.srcElement?t.toElement:t.fromElement:t.relatedTarget},movementX:function(t){return"movementX"in t?t.movementX:(t!==Fc&&(Fc&&t.type==="mousemove"?(QQ=t.screenX-Fc.screenX,$Q=t.screenY-Fc.screenY):$Q=QQ=0,Fc=t),QQ)},movementY:function(t){return"movementY"in t?t.movementY:$Q}}),Ww=rs(Rf),u6=Bt({},Rf,{dataTransfer:0}),d6=rs(u6),f6=Bt({},Ch,{relatedTarget:0}),SQ=rs(f6),p6=Bt({},kO,{animationName:0,elapsedTime:0,pseudoElement:0}),m6=rs(p6),g6=Bt({},kO,{clipboardData:function(t){return"clipboardData"in t?t.clipboardData:window.clipboardData}}),Q6=rs(g6),$6=Bt({},kO,{data:0}),Lw=rs($6),S6={Esc:"Escape",Spacebar:" ",Left:"ArrowLeft",Up:"ArrowUp",Right:"ArrowRight",Down:"ArrowDown",Del:"Delete",Win:"OS",Menu:"ContextMenu",Apps:"ContextMenu",Scroll:"ScrollLock",MozPrintableKey:"Unidentified"},_6={8:"Backspace",9:"Tab",12:"Clear",13:"Enter",16:"Shift",17:"Control",18:"Alt",19:"Pause",20:"CapsLock",27:"Escape",32:" ",33:"PageUp",34:"PageDown",35:"End",36:"Home",37:"ArrowLeft",38:"ArrowUp",39:"ArrowRight",40:"ArrowDown",45:"Insert",46:"Delete",112:"F1",113:"F2",114:"F3",115:"F4",116:"F5",117:"F6",118:"F7",119:"F8",120:"F9",121:"F10",122:"F11",123:"F12",144:"NumLock",145:"ScrollLock",224:"Meta"},v6={Alt:"altKey",Control:"ctrlKey",Meta:"metaKey",Shift:"shiftKey"};function y6(t){var e=this.nativeEvent;return e.getModifierState?e.getModifierState(t):(t=v6[t])?!!e[t]:!1}function j$(){return y6}var P6=Bt({},Ch,{key:function(t){if(t.key){var e=S6[t.key]||t.key;if(e!=="Unidentified")return e}return t.type==="keypress"?(t=Hd(t),t===13?"Enter":String.fromCharCode(t)):t.type==="keydown"||t.type==="keyup"?_6[t.keyCode]||"Unidentified":""},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,repeat:0,locale:0,getModifierState:j$,charCode:function(t){return t.type==="keypress"?Hd(t):0},keyCode:function(t){return t.type==="keydown"||t.type==="keyup"?t.keyCode:0},which:function(t){return t.type==="keypress"?Hd(t):t.type==="keydown"||t.type==="keyup"?t.keyCode:0}}),w6=rs(P6),x6=Bt({},Rf,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0}),Aw=rs(x6),b6=Bt({},Ch,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,ctrlKey:0,shiftKey:0,getModifierState:j$}),k6=rs(b6),X6=Bt({},kO,{propertyName:0,elapsedTime:0,pseudoElement:0}),T6=rs(X6),R6=Bt({},Rf,{deltaX:function(t){return"deltaX"in t?t.deltaX:"wheelDeltaX"in t?-t.wheelDeltaX:0},deltaY:function(t){return"deltaY"in t?t.deltaY:"wheelDeltaY"in t?-t.wheelDeltaY:"wheelDelta"in t?-t.wheelDelta:0},deltaZ:0,deltaMode:0}),C6=rs(R6),z6=[9,13,27,32],W$=so&&"CompositionEvent"in window,ah=null;so&&"documentMode"in document&&(ah=document.documentMode);var Z6=so&&"TextEvent"in window&&!ah,ub=so&&(!W$||ah&&8<ah&&11>=ah),Mw=" ",Dw=!1;function db(t,e){switch(t){case"keyup":return z6.indexOf(e.keyCode)!==-1;case"keydown":return e.keyCode!==229;case"keypress":case"mousedown":case"focusout":return!0;default:return!1}}function fb(t){return t=t.detail,typeof t=="object"&&"data"in t?t.data:null}var nO=!1;function U6(t,e){switch(t){case"compositionend":return fb(e);case"keypress":return e.which!==32?null:(Dw=!0,Mw);case"textInput":return t=e.data,t===Mw&&Dw?null:t;default:return null}}function Y6(t,e){if(nO)return t==="compositionend"||!W$&&db(t,e)?(t=hb(),Fd=V$=Jo=null,nO=!1,t):null;switch(t){case"paste":return null;case"keypress":if(!(e.ctrlKey||e.altKey||e.metaKey)||e.ctrlKey&&e.altKey){if(e.char&&1<e.char.length)return e.char;if(e.which)return String.fromCharCode(e.which)}return null;case"compositionend":return ub&&e.locale!=="ko"?null:e.data;default:return null}}var q6={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0};function Gw(t){var e=t&&t.nodeName&&t.nodeName.toLowerCase();return e==="input"?!!q6[t.type]:e==="textarea"}function pb(t,e,i,r){Gx(r),e=df(e,"onChange"),0<e.length&&(i=new E$("onChange","change",null,i,r),t.push({event:i,listeners:e}))}var lh=null,Sh=null;function V6(t){xb(t,0)}function Cf(t){var e=lO(t);if(Ex(e))return t}function E6(t,e){if(t==="change")return e}var mb=!1;so&&(so?(Vd="oninput"in document,Vd||(_Q=document.createElement("div"),_Q.setAttribute("oninput","return;"),Vd=typeof _Q.oninput=="function"),qd=Vd):qd=!1,mb=qd&&(!document.documentMode||9<document.documentMode));var qd,Vd,_Q;function Iw(){lh&&(lh.detachEvent("onpropertychange",gb),Sh=lh=null)}function gb(t){if(t.propertyName==="value"&&Cf(Sh)){var e=[];pb(e,Sh,t,z$(t)),Fx(V6,e)}}function j6(t,e,i){t==="focusin"?(Iw(),lh=e,Sh=i,lh.attachEvent("onpropertychange",gb)):t==="focusout"&&Iw()}function W6(t){if(t==="selectionchange"||t==="keyup"||t==="keydown")return Cf(Sh)}function L6(t,e){if(t==="click")return Cf(e)}function A6(t,e){if(t==="input"||t==="change")return Cf(e)}function M6(t,e){return t===e&&(t!==0||1/t===1/e)||t!==t&&e!==e}var sn=typeof Object.is=="function"?Object.is:M6;function _h(t,e){if(sn(t,e))return!0;if(typeof t!="object"||t===null||typeof e!="object"||e===null)return!1;var i=Object.keys(t),r=Object.keys(e);if(i.length!==r.length)return!1;for(r=0;r<i.length;r++){var s=i[r];if(!UQ.call(e,s)||!sn(t[s],e[s]))return!1}return!0}function Nw(t){for(;t&&t.firstChild;)t=t.firstChild;return t}function Bw(t,e){var i=Nw(t);t=0;for(var r;i;){if(i.nodeType===3){if(r=t+i.textContent.length,t<=e&&r>=e)return{node:i,offset:e-t};t=r}e:{for(;i;){if(i.nextSibling){i=i.nextSibling;break e}i=i.parentNode}i=void 0}i=Nw(i)}}function Qb(t,e){return t&&e?t===e?!0:t&&t.nodeType===3?!1:e&&e.nodeType===3?Qb(t,e.parentNode):"contains"in t?t.contains(e):t.compareDocumentPosition?!!(t.compareDocumentPosition(e)&16):!1:!1}function $b(){for(var t=window,e=of();e instanceof t.HTMLIFrameElement;){try{var i=typeof e.contentWindow.location.href=="string"}catch{i=!1}if(i)t=e.contentWindow;else break;e=of(t.document)}return e}function L$(t){var e=t&&t.nodeName&&t.nodeName.toLowerCase();return e&&(e==="input"&&(t.type==="text"||t.type==="search"||t.type==="tel"||t.type==="url"||t.type==="password")||e==="textarea"||t.contentEditable==="true")}function D6(t){var e=$b(),i=t.focusedElem,r=t.selectionRange;if(e!==i&&i&&i.ownerDocument&&Qb(i.ownerDocument.documentElement,i)){if(r!==null&&L$(i)){if(e=r.start,t=r.end,t===void 0&&(t=e),"selectionStart"in i)i.selectionStart=e,i.selectionEnd=Math.min(t,i.value.length);else if(t=(e=i.ownerDocument||document)&&e.defaultView||window,t.getSelection){t=t.getSelection();var s=i.textContent.length,n=Math.min(r.start,s);r=r.end===void 0?n:Math.min(r.end,s),!t.extend&&n>r&&(s=r,r=n,n=s),s=Bw(i,n);var o=Bw(i,r);s&&o&&(t.rangeCount!==1||t.anchorNode!==s.node||t.anchorOffset!==s.offset||t.focusNode!==o.node||t.focusOffset!==o.offset)&&(e=e.createRange(),e.setStart(s.node,s.offset),t.removeAllRanges(),n>r?(t.addRange(e),t.extend(o.node,o.offset)):(e.setEnd(o.node,o.offset),t.addRange(e)))}}for(e=[],t=i;t=t.parentNode;)t.nodeType===1&&e.push({element:t,left:t.scrollLeft,top:t.scrollTop});for(typeof i.focus=="function"&&i.focus(),i=0;i<e.length;i++)t=e[i],t.element.scrollLeft=t.left,t.element.scrollTop=t.top}}var G6=so&&"documentMode"in document&&11>=document.documentMode,oO=null,e$=null,Oh=null,t$=!1;function Fw(t,e,i){var r=i.window===i?i.document:i.nodeType===9?i:i.ownerDocument;t$||oO==null||oO!==of(r)||(r=oO,"selectionStart"in r&&L$(r)?r={start:r.selectionStart,end:r.selectionEnd}:(r=(r.ownerDocument&&r.ownerDocument.defaultView||window).getSelection(),r={anchorNode:r.anchorNode,anchorOffset:r.anchorOffset,focusNode:r.focusNode,focusOffset:r.focusOffset}),Oh&&_h(Oh,r)||(Oh=r,r=df(e$,"onSelect"),0<r.length&&(e=new E$("onSelect","select",null,e,i),t.push({event:e,listeners:r}),e.target=oO)))}function Ed(t,e){var i={};return i[t.toLowerCase()]=e.toLowerCase(),i["Webkit"+t]="webkit"+e,i["Moz"+t]="moz"+e,i}var aO={animationend:Ed("Animation","AnimationEnd"),animationiteration:Ed("Animation","AnimationIteration"),animationstart:Ed("Animation","AnimationStart"),transitionend:Ed("Transition","TransitionEnd")},vQ={},Sb={};so&&(Sb=document.createElement("div").style,"AnimationEvent"in window||(delete aO.animationend.animation,delete aO.animationiteration.animation,delete aO.animationstart.animation),"TransitionEvent"in window||delete aO.transitionend.transition);function zf(t){if(vQ[t])return vQ[t];if(!aO[t])return t;var e=aO[t],i;for(i in e)if(e.hasOwnProperty(i)&&i in Sb)return vQ[t]=e[i];return t}var _b=zf("animationend"),vb=zf("animationiteration"),yb=zf("animationstart"),Pb=zf("transitionend"),wb=new Map,Hw="abort auxClick cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");function ha(t,e){wb.set(t,e),cl(e,[t])}for(jd=0;jd<Hw.length;jd++)Wd=Hw[jd],Kw=Wd.toLowerCase(),Jw=Wd[0].toUpperCase()+Wd.slice(1),ha(Kw,"on"+Jw);var Wd,Kw,Jw,jd;ha(_b,"onAnimationEnd");ha(vb,"onAnimationIteration");ha(yb,"onAnimationStart");ha("dblclick","onDoubleClick");ha("focusin","onFocus");ha("focusout","onBlur");ha(Pb,"onTransitionEnd");_O("onMouseEnter",["mouseout","mouseover"]);_O("onMouseLeave",["mouseout","mouseover"]);_O("onPointerEnter",["pointerout","pointerover"]);_O("onPointerLeave",["pointerout","pointerover"]);cl("onChange","change click focusin focusout input keydown keyup selectionchange".split(" "));cl("onSelect","focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" "));cl("onBeforeInput",["compositionend","keypress","textInput","paste"]);cl("onCompositionEnd","compositionend focusout keydown keypress keyup mousedown".split(" "));cl("onCompositionStart","compositionstart focusout keydown keypress keyup mousedown".split(" "));cl("onCompositionUpdate","compositionupdate focusout keydown keypress keyup mousedown".split(" "));var sh="abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "),I6=new Set("cancel close invalid load scroll toggle".split(" ").concat(sh));function ex(t,e,i){var r=t.type||"unknown-event";t.currentTarget=i,I3(r,e,void 0,t),t.currentTarget=null}function xb(t,e){e=(e&4)!==0;for(var i=0;i<t.length;i++){var r=t[i],s=r.event;r=r.listeners;e:{var n=void 0;if(e)for(var o=r.length-1;0<=o;o--){var a=r[o],l=a.instance,O=a.currentTarget;if(a=a.listener,l!==n&&s.isPropagationStopped())break e;ex(s,a,O),n=l}else for(o=0;o<r.length;o++){if(a=r[o],l=a.instance,O=a.currentTarget,a=a.listener,l!==n&&s.isPropagationStopped())break e;ex(s,a,O),n=l}}}if(lf)throw t=FQ,lf=!1,FQ=null,t}function Et(t,e){var i=e[o$];i===void 0&&(i=e[o$]=new Set);var r=t+"__bubble";i.has(r)||(bb(e,t,2,!1),i.add(r))}function yQ(t,e,i){var r=0;e&&(r|=4),bb(i,t,r,e)}var Ld="_reactListening"+Math.random().toString(36).slice(2);function vh(t){if(!t[Ld]){t[Ld]=!0,Zx.forEach(function(i){i!=="selectionchange"&&(I6.has(i)||yQ(i,!1,t),yQ(i,!0,t))});var e=t.nodeType===9?t:t.ownerDocument;e===null||e[Ld]||(e[Ld]=!0,yQ("selectionchange",!1,e))}}function bb(t,e,i,r){switch(cb(e)){case 1:var s=O6;break;case 4:s=c6;break;default:s=q$}i=s.bind(null,e,i,t),s=void 0,!BQ||e!=="touchstart"&&e!=="touchmove"&&e!=="wheel"||(s=!0),r?s!==void 0?t.addEventListener(e,i,{capture:!0,passive:s}):t.addEventListener(e,i,!0):s!==void 0?t.addEventListener(e,i,{passive:s}):t.addEventListener(e,i,!1)}function PQ(t,e,i,r,s){var n=r;if((e&1)===0&&(e&2)===0&&r!==null)e:for(;;){if(r===null)return;var o=r.tag;if(o===3||o===4){var a=r.stateNode.containerInfo;if(a===s||a.nodeType===8&&a.parentNode===s)break;if(o===4)for(o=r.return;o!==null;){var l=o.tag;if((l===3||l===4)&&(l=o.stateNode.containerInfo,l===s||l.nodeType===8&&l.parentNode===s))return;o=o.return}for(;a!==null;){if(o=el(a),o===null)return;if(l=o.tag,l===5||l===6){r=n=o;continue e}a=a.parentNode}}r=r.return}Fx(function(){var O=n,c=z$(i),h=[];e:{var u=wb.get(t);if(u!==void 0){var d=E$,f=t;switch(t){case"keypress":if(Hd(i)===0)break e;case"keydown":case"keyup":d=w6;break;case"focusin":f="focus",d=SQ;break;case"focusout":f="blur",d=SQ;break;case"beforeblur":case"afterblur":d=SQ;break;case"click":if(i.button===2)break e;case"auxclick":case"dblclick":case"mousedown":case"mousemove":case"mouseup":case"mouseout":case"mouseover":case"contextmenu":d=Ww;break;case"drag":case"dragend":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"dragstart":case"drop":d=d6;break;case"touchcancel":case"touchend":case"touchmove":case"touchstart":d=k6;break;case _b:case vb:case yb:d=m6;break;case Pb:d=T6;break;case"scroll":d=h6;break;case"wheel":d=C6;break;case"copy":case"cut":case"paste":d=Q6;break;case"gotpointercapture":case"lostpointercapture":case"pointercancel":case"pointerdown":case"pointermove":case"pointerout":case"pointerover":case"pointerup":d=Aw}var p=(e&4)!==0,$=!p&&t==="scroll",g=p?u!==null?u+"Capture":null:u;p=[];for(var Q=O,S;Q!==null;){S=Q;var v=S.stateNode;if(S.tag===5&&v!==null&&(S=v,g!==null&&(v=mh(Q,g),v!=null&&p.push(yh(Q,v,S)))),$)break;Q=Q.return}0<p.length&&(u=new d(u,f,null,i,c),h.push({event:u,listeners:p}))}}if((e&7)===0){e:{if(u=t==="mouseover"||t==="pointerover",d=t==="mouseout"||t==="pointerout",u&&i!==IQ&&(f=i.relatedTarget||i.fromElement)&&(el(f)||f[no]))break e;if((d||u)&&(u=c.window===c?c:(u=c.ownerDocument)?u.defaultView||u.parentWindow:window,d?(f=i.relatedTarget||i.toElement,d=O,f=f?el(f):null,f!==null&&($=hl(f),f!==$||f.tag!==5&&f.tag!==6)&&(f=null)):(d=null,f=O),d!==f)){if(p=Ww,v="onMouseLeave",g="onMouseEnter",Q="mouse",(t==="pointerout"||t==="pointerover")&&(p=Aw,v="onPointerLeave",g="onPointerEnter",Q="pointer"),$=d==null?u:lO(d),S=f==null?u:lO(f),u=new p(v,Q+"leave",d,i,c),u.target=$,u.relatedTarget=S,v=null,el(c)===O&&(p=new p(g,Q+"enter",f,i,c),p.target=S,p.relatedTarget=$,v=p),$=v,d&&f)t:{for(p=d,g=f,Q=0,S=p;S;S=iO(S))Q++;for(S=0,v=g;v;v=iO(v))S++;for(;0<Q-S;)p=iO(p),Q--;for(;0<S-Q;)g=iO(g),S--;for(;Q--;){if(p===g||g!==null&&p===g.alternate)break t;p=iO(p),g=iO(g)}p=null}else p=null;d!==null&&tx(h,u,d,p,!1),f!==null&&$!==null&&tx(h,$,f,p,!0)}}e:{if(u=O?lO(O):window,d=u.nodeName&&u.nodeName.toLowerCase(),d==="select"||d==="input"&&u.type==="file")var X=E6;else if(Gw(u))if(mb)X=A6;else{X=W6;var x=j6}else(d=u.nodeName)&&d.toLowerCase()==="input"&&(u.type==="checkbox"||u.type==="radio")&&(X=L6);if(X&&(X=X(t,O))){pb(h,X,i,c);break e}x&&x(t,u,O),t==="focusout"&&(x=u._wrapperState)&&x.controlled&&u.type==="number"&&LQ(u,"number",u.value)}switch(x=O?lO(O):window,t){case"focusin":(Gw(x)||x.contentEditable==="true")&&(oO=x,e$=O,Oh=null);break;case"focusout":Oh=e$=oO=null;break;case"mousedown":t$=!0;break;case"contextmenu":case"mouseup":case"dragend":t$=!1,Fw(h,i,c);break;case"selectionchange":if(G6)break;case"keydown":case"keyup":Fw(h,i,c)}var Z;if(W$)e:{switch(t){case"compositionstart":var U="onCompositionStart";break e;case"compositionend":U="onCompositionEnd";break e;case"compositionupdate":U="onCompositionUpdate";break e}U=void 0}else nO?db(t,i)&&(U="onCompositionEnd"):t==="keydown"&&i.keyCode===229&&(U="onCompositionStart");U&&(ub&&i.locale!=="ko"&&(nO||U!=="onCompositionStart"?U==="onCompositionEnd"&&nO&&(Z=hb()):(Jo=c,V$="value"in Jo?Jo.value:Jo.textContent,nO=!0)),x=df(O,U),0<x.length&&(U=new Lw(U,t,null,i,c),h.push({event:U,listeners:x}),Z?U.data=Z:(Z=fb(i),Z!==null&&(U.data=Z)))),(Z=Z6?U6(t,i):Y6(t,i))&&(O=df(O,"onBeforeInput"),0<O.length&&(c=new Lw("onBeforeInput","beforeinput",null,i,c),h.push({event:c,listeners:O}),c.data=Z))}xb(h,e)})}function yh(t,e,i){return{instance:t,listener:e,currentTarget:i}}function df(t,e){for(var i=e+"Capture",r=[];t!==null;){var s=t,n=s.stateNode;s.tag===5&&n!==null&&(s=n,n=mh(t,i),n!=null&&r.unshift(yh(t,n,s)),n=mh(t,e),n!=null&&r.push(yh(t,n,s))),t=t.return}return r}function iO(t){if(t===null)return null;do t=t.return;while(t&&t.tag!==5);return t||null}function tx(t,e,i,r,s){for(var n=e._reactName,o=[];i!==null&&i!==r;){var a=i,l=a.alternate,O=a.stateNode;if(l!==null&&l===r)break;a.tag===5&&O!==null&&(a=O,s?(l=mh(i,n),l!=null&&o.unshift(yh(i,l,a))):s||(l=mh(i,n),l!=null&&o.push(yh(i,l,a)))),i=i.return}o.length!==0&&t.push({event:e,listeners:o})}var N6=/\r\n?/g,B6=/\u0000|\uFFFD/g;function ix(t){return(typeof t=="string"?t:""+t).replace(N6,`
 `).replace(B6,"")}function Ad(t,e,i){if(e=ix(e),ix(t)!==e&&i)throw Error(Oe(425))}function ff(){}var i$=null,r$=null;function s$(t,e){return t==="textarea"||t==="noscript"||typeof e.children=="string"||typeof e.children=="number"||typeof e.dangerouslySetInnerHTML=="object"&&e.dangerouslySetInnerHTML!==null&&e.dangerouslySetInnerHTML.__html!=null}var n$=typeof setTimeout=="function"?setTimeout:void 0,F6=typeof clearTimeout=="function"?clearTimeout:void 0,rx=typeof Promise=="function"?Promise:void 0,H6=typeof queueMicrotask=="function"?queueMicrotask:typeof rx<"u"?function(t){return rx.resolve(null).then(t).catch(K6)}:n$;function K6(t){setTimeout(function(){throw t})}function wQ(t,e){var i=e,r=0;do{var s=i.nextSibling;if(t.removeChild(i),s&&s.nodeType===8)if(i=s.data,i==="/$"){if(r===0){t.removeChild(s),$h(e);return}r--}else i!=="$"&&i!=="$?"&&i!=="$!"||r++;i=s}while(i);$h(e)}function sa(t){for(;t!=null;t=t.nextSibling){var e=t.nodeType;if(e===1||e===3)break;if(e===8){if(e=t.data,e==="$"||e==="$!"||e==="$?")break;if(e==="/$")return null}}return t}function sx(t){t=t.previousSibling;for(var e=0;t;){if(t.nodeType===8){var i=t.data;if(i==="$"||i==="$!"||i==="$?"){if(e===0)return t;e--}else i==="/$"&&e++}t=t.previousSibling}return null}var XO=Math.random().toString(36).slice(2),vn="__reactFiber$"+XO,Ph="__reactProps$"+XO,no="__reactContainer$"+XO,o$="__reactEvents$"+XO,J6="__reactListeners$"+XO,eE="__reactHandles$"+XO;function el(t){var e=t[vn];if(e)return e;for(var i=t.parentNode;i;){if(e=i[no]||i[vn]){if(i=e.alternate,e.child!==null||i!==null&&i.child!==null)for(t=sx(t);t!==null;){if(i=t[vn])return i;t=sx(t)}return e}t=i,i=t.parentNode}return null}function zh(t){return t=t[vn]||t[no],!t||t.tag!==5&&t.tag!==6&&t.tag!==13&&t.tag!==3?null:t}function lO(t){if(t.tag===5||t.tag===6)return t.stateNode;throw Error(Oe(33))}function Zf(t){return t[Ph]||null}var a$=[],OO=-1;function ua(t){return{current:t}}function jt(t){0>OO||(t.current=a$[OO],a$[OO]=null,OO--)}function zt(t,e){OO++,a$[OO]=t.current,t.current=e}var ca={},Or=ua(ca),Er=ua(!1),nl=ca;function vO(t,e){var i=t.type.contextTypes;if(!i)return ca;var r=t.stateNode;if(r&&r.__reactInternalMemoizedUnmaskedChildContext===e)return r.__reactInternalMemoizedMaskedChildContext;var s={},n;for(n in i)s[n]=e[n];return r&&(t=t.stateNode,t.__reactInternalMemoizedUnmaskedChildContext=e,t.__reactInternalMemoizedMaskedChildContext=s),s}function jr(t){return t=t.childContextTypes,t!=null}function pf(){jt(Er),jt(Or)}function nx(t,e,i){if(Or.current!==ca)throw Error(Oe(168));zt(Or,e),zt(Er,i)}function kb(t,e,i){var r=t.stateNode;if(e=e.childContextTypes,typeof r.getChildContext!="function")return i;r=r.getChildContext();for(var s in r)if(!(s in e))throw Error(Oe(108,j3(t)||"Unknown",s));return Bt({},i,r)}function mf(t){return t=(t=t.stateNode)&&t.__reactInternalMemoizedMergedChildContext||ca,nl=Or.current,zt(Or,t),zt(Er,Er.current),!0}function ox(t,e,i){var r=t.stateNode;if(!r)throw Error(Oe(169));i?(t=kb(t,e,nl),r.__reactInternalMemoizedMergedChildContext=t,jt(Er),jt(Or),zt(Or,t)):jt(Er),zt(Er,i)}var eo=null,Uf=!1,xQ=!1;function Xb(t){eo===null?eo=[t]:eo.push(t)}function tE(t){Uf=!0,Xb(t)}function da(){if(!xQ&&eo!==null){xQ=!0;var t=0,e=Qt;try{var i=eo;for(Qt=1;t<i.length;t++){var r=i[t];do r=r(!0);while(r!==null)}eo=null,Uf=!1}catch(s){throw eo!==null&&(eo=eo.slice(t+1)),eb(Z$,da),s}finally{Qt=e,xQ=!1}}return null}var cO=[],hO=0,gf=null,Qf=0,ys=[],Ps=0,ol=null,to=1,io="";function Ka(t,e){cO[hO++]=Qf,cO[hO++]=gf,gf=t,Qf=e}function Tb(t,e,i){ys[Ps++]=to,ys[Ps++]=io,ys[Ps++]=ol,ol=t;var r=to;t=io;var s=32-tn(r)-1;r&=~(1<<s),i+=1;var n=32-tn(e)+s;if(30<n){var o=s-s%5;n=(r&(1<<o)-1).toString(32),r>>=o,s-=o,to=1<<32-tn(e)+s|i<<s|r,io=n+t}else to=1<<n|i<<s|r,io=t}function A$(t){t.return!==null&&(Ka(t,1),Tb(t,1,0))}function M$(t){for(;t===gf;)gf=cO[--hO],cO[hO]=null,Qf=cO[--hO],cO[hO]=null;for(;t===ol;)ol=ys[--Ps],ys[Ps]=null,io=ys[--Ps],ys[Ps]=null,to=ys[--Ps],ys[Ps]=null}var ts=null,es=null,Dt=!1,en=null;function Rb(t,e){var i=ws(5,null,null,0);i.elementType="DELETED",i.stateNode=e,i.return=t,e=t.deletions,e===null?(t.deletions=[i],t.flags|=16):e.push(i)}function ax(t,e){switch(t.tag){case 5:var i=t.type;return e=e.nodeType!==1||i.toLowerCase()!==e.nodeName.toLowerCase()?null:e,e!==null?(t.stateNode=e,ts=t,es=sa(e.firstChild),!0):!1;case 6:return e=t.pendingProps===""||e.nodeType!==3?null:e,e!==null?(t.stateNode=e,ts=t,es=null,!0):!1;case 13:return e=e.nodeType!==8?null:e,e!==null?(i=ol!==null?{id:to,overflow:io}:null,t.memoizedState={dehydrated:e,treeContext:i,retryLane:1073741824},i=ws(18,null,null,0),i.stateNode=e,i.return=t,t.child=i,ts=t,es=null,!0):!1;default:return!1}}function l$(t){return(t.mode&1)!==0&&(t.flags&128)===0}function O$(t){if(Dt){var e=es;if(e){var i=e;if(!ax(t,e)){if(l$(t))throw Error(Oe(418));e=sa(i.nextSibling);var r=ts;e&&ax(t,e)?Rb(r,i):(t.flags=t.flags&-4097|2,Dt=!1,ts=t)}}else{if(l$(t))throw Error(Oe(418));t.flags=t.flags&-4097|2,Dt=!1,ts=t}}}function lx(t){for(t=t.return;t!==null&&t.tag!==5&&t.tag!==3&&t.tag!==13;)t=t.return;ts=t}function Md(t){if(t!==ts)return!1;if(!Dt)return lx(t),Dt=!0,!1;var e;if((e=t.tag!==3)&&!(e=t.tag!==5)&&(e=t.type,e=e!=="head"&&e!=="body"&&!s$(t.type,t.memoizedProps)),e&&(e=es)){if(l$(t))throw Cb(),Error(Oe(418));for(;e;)Rb(t,e),e=sa(e.nextSibling)}if(lx(t),t.tag===13){if(t=t.memoizedState,t=t!==null?t.dehydrated:null,!t)throw Error(Oe(317));e:{for(t=t.nextSibling,e=0;t;){if(t.nodeType===8){var i=t.data;if(i==="/$"){if(e===0){es=sa(t.nextSibling);break e}e--}else i!=="$"&&i!=="$!"&&i!=="$?"||e++}t=t.nextSibling}es=null}}else es=ts?sa(t.stateNode.nextSibling):null;return!0}function Cb(){for(var t=es;t;)t=sa(t.nextSibling)}function yO(){es=ts=null,Dt=!1}function D$(t){en===null?en=[t]:en.push(t)}var iE=lo.ReactCurrentBatchConfig;function Hc(t,e,i){if(t=i.ref,t!==null&&typeof t!="function"&&typeof t!="object"){if(i._owner){if(i=i._owner,i){if(i.tag!==1)throw Error(Oe(309));var r=i.stateNode}if(!r)throw Error(Oe(147,t));var s=r,n=""+t;return e!==null&&e.ref!==null&&typeof e.ref=="function"&&e.ref._stringRef===n?e.ref:(e=function(o){var a=s.refs;o===null?delete a[n]:a[n]=o},e._stringRef=n,e)}if(typeof t!="string")throw Error(Oe(284));if(!i._owner)throw Error(Oe(290,t))}return t}function Dd(t,e){throw t=Object.prototype.toString.call(e),Error(Oe(31,t==="[object Object]"?"object with keys {"+Object.keys(e).join(", ")+"}":t))}function Ox(t){var e=t._init;return e(t._payload)}function zb(t){function e(g,Q){if(t){var S=g.deletions;S===null?(g.deletions=[Q],g.flags|=16):S.push(Q)}}function i(g,Q){if(!t)return null;for(;Q!==null;)e(g,Q),Q=Q.sibling;return null}function r(g,Q){for(g=new Map;Q!==null;)Q.key!==null?g.set(Q.key,Q):g.set(Q.index,Q),Q=Q.sibling;return g}function s(g,Q){return g=la(g,Q),g.index=0,g.sibling=null,g}function n(g,Q,S){return g.index=S,t?(S=g.alternate,S!==null?(S=S.index,S<Q?(g.flags|=2,Q):S):(g.flags|=2,Q)):(g.flags|=1048576,Q)}function o(g){return t&&g.alternate===null&&(g.flags|=2),g}function a(g,Q,S,v){return Q===null||Q.tag!==6?(Q=zQ(S,g.mode,v),Q.return=g,Q):(Q=s(Q,S),Q.return=g,Q)}function l(g,Q,S,v){var X=S.type;return X===sO?c(g,Q,S.props.children,v,S.key):Q!==null&&(Q.elementType===X||typeof X=="object"&&X!==null&&X.$$typeof===Bo&&Ox(X)===Q.type)?(v=s(Q,S.props),v.ref=Hc(g,Q,S),v.return=g,v):(v=nf(S.type,S.key,S.props,null,g.mode,v),v.ref=Hc(g,Q,S),v.return=g,v)}function O(g,Q,S,v){return Q===null||Q.tag!==4||Q.stateNode.containerInfo!==S.containerInfo||Q.stateNode.implementation!==S.implementation?(Q=ZQ(S,g.mode,v),Q.return=g,Q):(Q=s(Q,S.children||[]),Q.return=g,Q)}function c(g,Q,S,v,X){return Q===null||Q.tag!==7?(Q=sl(S,g.mode,v,X),Q.return=g,Q):(Q=s(Q,S),Q.return=g,Q)}function h(g,Q,S){if(typeof Q=="string"&&Q!==""||typeof Q=="number")return Q=zQ(""+Q,g.mode,S),Q.return=g,Q;if(typeof Q=="object"&&Q!==null){switch(Q.$$typeof){case Td:return S=nf(Q.type,Q.key,Q.props,null,g.mode,S),S.ref=Hc(g,null,Q),S.return=g,S;case rO:return Q=ZQ(Q,g.mode,S),Q.return=g,Q;case Bo:var v=Q._init;return h(g,v(Q._payload),S)}if(ih(Q)||Ic(Q))return Q=sl(Q,g.mode,S,null),Q.return=g,Q;Dd(g,Q)}return null}function u(g,Q,S,v){var X=Q!==null?Q.key:null;if(typeof S=="string"&&S!==""||typeof S=="number")return X!==null?null:a(g,Q,""+S,v);if(typeof S=="object"&&S!==null){switch(S.$$typeof){case Td:return S.key===X?l(g,Q,S,v):null;case rO:return S.key===X?O(g,Q,S,v):null;case Bo:return X=S._init,u(g,Q,X(S._payload),v)}if(ih(S)||Ic(S))return X!==null?null:c(g,Q,S,v,null);Dd(g,S)}return null}function d(g,Q,S,v,X){if(typeof v=="string"&&v!==""||typeof v=="number")return g=g.get(S)||null,a(Q,g,""+v,X);if(typeof v=="object"&&v!==null){switch(v.$$typeof){case Td:return g=g.get(v.key===null?S:v.key)||null,l(Q,g,v,X);case rO:return g=g.get(v.key===null?S:v.key)||null,O(Q,g,v,X);case Bo:var x=v._init;return d(g,Q,S,x(v._payload),X)}if(ih(v)||Ic(v))return g=g.get(S)||null,c(Q,g,v,X,null);Dd(Q,v)}return null}function f(g,Q,S,v){for(var X=null,x=null,Z=Q,U=Q=0,L=null;Z!==null&&U<S.length;U++){Z.index>U?(L=Z,Z=null):L=Z.sibling;var N=u(g,Z,S[U],v);if(N===null){Z===null&&(Z=L);break}t&&Z&&N.alternate===null&&e(g,Z),Q=n(N,Q,U),x===null?X=N:x.sibling=N,x=N,Z=L}if(U===S.length)return i(g,Z),Dt&&Ka(g,U),X;if(Z===null){for(;U<S.length;U++)Z=h(g,S[U],v),Z!==null&&(Q=n(Z,Q,U),x===null?X=Z:x.sibling=Z,x=Z);return Dt&&Ka(g,U),X}for(Z=r(g,Z);U<S.length;U++)L=d(Z,g,U,S[U],v),L!==null&&(t&&L.alternate!==null&&Z.delete(L.key===null?U:L.key),Q=n(L,Q,U),x===null?X=L:x.sibling=L,x=L);return t&&Z.forEach(function(A){return e(g,A)}),Dt&&Ka(g,U),X}function p(g,Q,S,v){var X=Ic(S);if(typeof X!="function")throw Error(Oe(150));if(S=X.call(S),S==null)throw Error(Oe(151));for(var x=X=null,Z=Q,U=Q=0,L=null,N=S.next();Z!==null&&!N.done;U++,N=S.next()){Z.index>U?(L=Z,Z=null):L=Z.sibling;var A=u(g,Z,N.value,v);if(A===null){Z===null&&(Z=L);break}t&&Z&&A.alternate===null&&e(g,Z),Q=n(A,Q,U),x===null?X=A:x.sibling=A,x=A,Z=L}if(N.done)return i(g,Z),Dt&&Ka(g,U),X;if(Z===null){for(;!N.done;U++,N=S.next())N=h(g,N.value,v),N!==null&&(Q=n(N,Q,U),x===null?X=N:x.sibling=N,x=N);return Dt&&Ka(g,U),X}for(Z=r(g,Z);!N.done;U++,N=S.next())N=d(Z,g,U,N.value,v),N!==null&&(t&&N.alternate!==null&&Z.delete(N.key===null?U:N.key),Q=n(N,Q,U),x===null?X=N:x.sibling=N,x=N);return t&&Z.forEach(function(G){return e(g,G)}),Dt&&Ka(g,U),X}function $(g,Q,S,v){if(typeof S=="object"&&S!==null&&S.type===sO&&S.key===null&&(S=S.props.children),typeof S=="object"&&S!==null){switch(S.$$typeof){case Td:e:{for(var X=S.key,x=Q;x!==null;){if(x.key===X){if(X=S.type,X===sO){if(x.tag===7){i(g,x.sibling),Q=s(x,S.props.children),Q.return=g,g=Q;break e}}else if(x.elementType===X||typeof X=="object"&&X!==null&&X.$$typeof===Bo&&Ox(X)===x.type){i(g,x.sibling),Q=s(x,S.props),Q.ref=Hc(g,x,S),Q.return=g,g=Q;break e}i(g,x);break}else e(g,x);x=x.sibling}S.type===sO?(Q=sl(S.props.children,g.mode,v,S.key),Q.return=g,g=Q):(v=nf(S.type,S.key,S.props,null,g.mode,v),v.ref=Hc(g,Q,S),v.return=g,g=v)}return o(g);case rO:e:{for(x=S.key;Q!==null;){if(Q.key===x)if(Q.tag===4&&Q.stateNode.containerInfo===S.containerInfo&&Q.stateNode.implementation===S.implementation){i(g,Q.sibling),Q=s(Q,S.children||[]),Q.return=g,g=Q;break e}else{i(g,Q);break}else e(g,Q);Q=Q.sibling}Q=ZQ(S,g.mode,v),Q.return=g,g=Q}return o(g);case Bo:return x=S._init,$(g,Q,x(S._payload),v)}if(ih(S))return f(g,Q,S,v);if(Ic(S))return p(g,Q,S,v);Dd(g,S)}return typeof S=="string"&&S!==""||typeof S=="number"?(S=""+S,Q!==null&&Q.tag===6?(i(g,Q.sibling),Q=s(Q,S),Q.return=g,g=Q):(i(g,Q),Q=zQ(S,g.mode,v),Q.return=g,g=Q),o(g)):i(g,Q)}return $}var PO=zb(!0),Zb=zb(!1),$f=ua(null),Sf=null,uO=null,G$=null;function I$(){G$=uO=Sf=null}function N$(t){var e=$f.current;jt($f),t._currentValue=e}function c$(t,e,i){for(;t!==null;){var r=t.alternate;if((t.childLanes&e)!==e?(t.childLanes|=e,r!==null&&(r.childLanes|=e)):r!==null&&(r.childLanes&e)!==e&&(r.childLanes|=e),t===i)break;t=t.return}}function $O(t,e){Sf=t,G$=uO=null,t=t.dependencies,t!==null&&t.firstContext!==null&&((t.lanes&e)!==0&&(Vr=!0),t.firstContext=null)}function bs(t){var e=t._currentValue;if(G$!==t)if(t={context:t,memoizedValue:e,next:null},uO===null){if(Sf===null)throw Error(Oe(308));uO=t,Sf.dependencies={lanes:0,firstContext:t}}else uO=uO.next=t;return e}var tl=null;function B$(t){tl===null?tl=[t]:tl.push(t)}function Ub(t,e,i,r){var s=e.interleaved;return s===null?(i.next=i,B$(e)):(i.next=s.next,s.next=i),e.interleaved=i,oo(t,r)}function oo(t,e){t.lanes|=e;var i=t.alternate;for(i!==null&&(i.lanes|=e),i=t,t=t.return;t!==null;)t.childLanes|=e,i=t.alternate,i!==null&&(i.childLanes|=e),i=t,t=t.return;return i.tag===3?i.stateNode:null}var Fo=!1;function F$(t){t.updateQueue={baseState:t.memoizedState,firstBaseUpdate:null,lastBaseUpdate:null,shared:{pending:null,interleaved:null,lanes:0},effects:null}}function Yb(t,e){t=t.updateQueue,e.updateQueue===t&&(e.updateQueue={baseState:t.baseState,firstBaseUpdate:t.firstBaseUpdate,lastBaseUpdate:t.lastBaseUpdate,shared:t.shared,effects:t.effects})}function ro(t,e){return{eventTime:t,lane:e,tag:0,payload:null,callback:null,next:null}}function na(t,e,i){var r=t.updateQueue;if(r===null)return null;if(r=r.shared,(ut&2)!==0){var s=r.pending;return s===null?e.next=e:(e.next=s.next,s.next=e),r.pending=e,oo(t,i)}return s=r.interleaved,s===null?(e.next=e,B$(r)):(e.next=s.next,s.next=e),r.interleaved=e,oo(t,i)}function Kd(t,e,i){if(e=e.updateQueue,e!==null&&(e=e.shared,(i&4194240)!==0)){var r=e.lanes;r&=t.pendingLanes,i|=r,e.lanes=i,U$(t,i)}}function cx(t,e){var i=t.updateQueue,r=t.alternate;if(r!==null&&(r=r.updateQueue,i===r)){var s=null,n=null;if(i=i.firstBaseUpdate,i!==null){do{var o={eventTime:i.eventTime,lane:i.lane,tag:i.tag,payload:i.payload,callback:i.callback,next:null};n===null?s=n=o:n=n.next=o,i=i.next}while(i!==null);n===null?s=n=e:n=n.next=e}else s=n=e;i={baseState:r.baseState,firstBaseUpdate:s,lastBaseUpdate:n,shared:r.shared,effects:r.effects},t.updateQueue=i;return}t=i.lastBaseUpdate,t===null?i.firstBaseUpdate=e:t.next=e,i.lastBaseUpdate=e}function _f(t,e,i,r){var s=t.updateQueue;Fo=!1;var n=s.firstBaseUpdate,o=s.lastBaseUpdate,a=s.shared.pending;if(a!==null){s.shared.pending=null;var l=a,O=l.next;l.next=null,o===null?n=O:o.next=O,o=l;var c=t.alternate;c!==null&&(c=c.updateQueue,a=c.lastBaseUpdate,a!==o&&(a===null?c.firstBaseUpdate=O:a.next=O,c.lastBaseUpdate=l))}if(n!==null){var h=s.baseState;o=0,c=O=l=null,a=n;do{var u=a.lane,d=a.eventTime;if((r&u)===u){c!==null&&(c=c.next={eventTime:d,lane:0,tag:a.tag,payload:a.payload,callback:a.callback,next:null});e:{var f=t,p=a;switch(u=e,d=i,p.tag){case 1:if(f=p.payload,typeof f=="function"){h=f.call(d,h,u);break e}h=f;break e;case 3:f.flags=f.flags&-65537|128;case 0:if(f=p.payload,u=typeof f=="function"?f.call(d,h,u):f,u==null)break e;h=Bt({},h,u);break e;case 2:Fo=!0}}a.callback!==null&&a.lane!==0&&(t.flags|=64,u=s.effects,u===null?s.effects=[a]:u.push(a))}else d={eventTime:d,lane:u,tag:a.tag,payload:a.payload,callback:a.callback,next:null},c===null?(O=c=d,l=h):c=c.next=d,o|=u;if(a=a.next,a===null){if(a=s.shared.pending,a===null)break;u=a,a=u.next,u.next=null,s.lastBaseUpdate=u,s.shared.pending=null}}while(!0);if(c===null&&(l=h),s.baseState=l,s.firstBaseUpdate=O,s.lastBaseUpdate=c,e=s.shared.interleaved,e!==null){s=e;do o|=s.lane,s=s.next;while(s!==e)}else n===null&&(s.shared.lanes=0);ll|=o,t.lanes=o,t.memoizedState=h}}function hx(t,e,i){if(t=e.effects,e.effects=null,t!==null)for(e=0;e<t.length;e++){var r=t[e],s=r.callback;if(s!==null){if(r.callback=null,r=i,typeof s!="function")throw Error(Oe(191,s));s.call(r)}}}var Zh={},Pn=ua(Zh),wh=ua(Zh),xh=ua(Zh);function il(t){if(t===Zh)throw Error(Oe(174));return t}function H$(t,e){switch(zt(xh,e),zt(wh,t),zt(Pn,Zh),t=e.nodeType,t){case 9:case 11:e=(e=e.documentElement)?e.namespaceURI:MQ(null,"");break;default:t=t===8?e.parentNode:e,e=t.namespaceURI||null,t=t.tagName,e=MQ(e,t)}jt(Pn),zt(Pn,e)}function wO(){jt(Pn),jt(wh),jt(xh)}function qb(t){il(xh.current);var e=il(Pn.current),i=MQ(e,t.type);e!==i&&(zt(wh,t),zt(Pn,i))}function K$(t){wh.current===t&&(jt(Pn),jt(wh))}var It=ua(0);function vf(t){for(var e=t;e!==null;){if(e.tag===13){var i=e.memoizedState;if(i!==null&&(i=i.dehydrated,i===null||i.data==="$?"||i.data==="$!"))return e}else if(e.tag===19&&e.memoizedProps.revealOrder!==void 0){if((e.flags&128)!==0)return e}else if(e.child!==null){e.child.return=e,e=e.child;continue}if(e===t)break;for(;e.sibling===null;){if(e.return===null||e.return===t)return null;e=e.return}e.sibling.return=e.return,e=e.sibling}return null}var bQ=[];function J$(){for(var t=0;t<bQ.length;t++)bQ[t]._workInProgressVersionPrimary=null;bQ.length=0}var Jd=lo.ReactCurrentDispatcher,kQ=lo.ReactCurrentBatchConfig,al=0,Nt=null,$i=null,bi=null,yf=!1,ch=!1,bh=0,rE=0;function or(){throw Error(Oe(321))}function e1(t,e){if(e===null)return!1;for(var i=0;i<e.length&&i<t.length;i++)if(!sn(t[i],e[i]))return!1;return!0}function t1(t,e,i,r,s,n){if(al=n,Nt=e,e.memoizedState=null,e.updateQueue=null,e.lanes=0,Jd.current=t===null||t.memoizedState===null?aE:lE,t=i(r,s),ch){n=0;do{if(ch=!1,bh=0,25<=n)throw Error(Oe(301));n+=1,bi=$i=null,e.updateQueue=null,Jd.current=OE,t=i(r,s)}while(ch)}if(Jd.current=Pf,e=$i!==null&&$i.next!==null,al=0,bi=$i=Nt=null,yf=!1,e)throw Error(Oe(300));return t}function i1(){var t=bh!==0;return bh=0,t}function _n(){var t={memoizedState:null,baseState:null,baseQueue:null,queue:null,next:null};return bi===null?Nt.memoizedState=bi=t:bi=bi.next=t,bi}function ks(){if($i===null){var t=Nt.alternate;t=t!==null?t.memoizedState:null}else t=$i.next;var e=bi===null?Nt.memoizedState:bi.next;if(e!==null)bi=e,$i=t;else{if(t===null)throw Error(Oe(310));$i=t,t={memoizedState:$i.memoizedState,baseState:$i.baseState,baseQueue:$i.baseQueue,queue:$i.queue,next:null},bi===null?Nt.memoizedState=bi=t:bi=bi.next=t}return bi}function kh(t,e){return typeof e=="function"?e(t):e}function XQ(t){var e=ks(),i=e.queue;if(i===null)throw Error(Oe(311));i.lastRenderedReducer=t;var r=$i,s=r.baseQueue,n=i.pending;if(n!==null){if(s!==null){var o=s.next;s.next=n.next,n.next=o}r.baseQueue=s=n,i.pending=null}if(s!==null){n=s.next,r=r.baseState;var a=o=null,l=null,O=n;do{var c=O.lane;if((al&c)===c)l!==null&&(l=l.next={lane:0,action:O.action,hasEagerState:O.hasEagerState,eagerState:O.eagerState,next:null}),r=O.hasEagerState?O.eagerState:t(r,O.action);else{var h={lane:c,action:O.action,hasEagerState:O.hasEagerState,eagerState:O.eagerState,next:null};l===null?(a=l=h,o=r):l=l.next=h,Nt.lanes|=c,ll|=c}O=O.next}while(O!==null&&O!==n);l===null?o=r:l.next=a,sn(r,e.memoizedState)||(Vr=!0),e.memoizedState=r,e.baseState=o,e.baseQueue=l,i.lastRenderedState=r}if(t=i.interleaved,t!==null){s=t;do n=s.lane,Nt.lanes|=n,ll|=n,s=s.next;while(s!==t)}else s===null&&(i.lanes=0);return[e.memoizedState,i.dispatch]}function TQ(t){var e=ks(),i=e.queue;if(i===null)throw Error(Oe(311));i.lastRenderedReducer=t;var r=i.dispatch,s=i.pending,n=e.memoizedState;if(s!==null){i.pending=null;var o=s=s.next;do n=t(n,o.action),o=o.next;while(o!==s);sn(n,e.memoizedState)||(Vr=!0),e.memoizedState=n,e.baseQueue===null&&(e.baseState=n),i.lastRenderedState=n}return[n,r]}function Vb(){}function Eb(t,e){var i=Nt,r=ks(),s=e(),n=!sn(r.memoizedState,s);if(n&&(r.memoizedState=s,Vr=!0),r=r.queue,r1(Lb.bind(null,i,r,t),[t]),r.getSnapshot!==e||n||bi!==null&&bi.memoizedState.tag&1){if(i.flags|=2048,Xh(9,Wb.bind(null,i,r,s,e),void 0,null),ki===null)throw Error(Oe(349));(al&30)!==0||jb(i,e,s)}return s}function jb(t,e,i){t.flags|=16384,t={getSnapshot:e,value:i},e=Nt.updateQueue,e===null?(e={lastEffect:null,stores:null},Nt.updateQueue=e,e.stores=[t]):(i=e.stores,i===null?e.stores=[t]:i.push(t))}function Wb(t,e,i,r){e.value=i,e.getSnapshot=r,Ab(e)&&Mb(t)}function Lb(t,e,i){return i(function(){Ab(e)&&Mb(t)})}function Ab(t){var e=t.getSnapshot;t=t.value;try{var i=e();return!sn(t,i)}catch{return!0}}function Mb(t){var e=oo(t,1);e!==null&&rn(e,t,1,-1)}function ux(t){var e=_n();return typeof t=="function"&&(t=t()),e.memoizedState=e.baseState=t,t={pending:null,interleaved:null,lanes:0,dispatch:null,lastRenderedReducer:kh,lastRenderedState:t},e.queue=t,t=t.dispatch=oE.bind(null,Nt,t),[e.memoizedState,t]}function Xh(t,e,i,r){return t={tag:t,create:e,destroy:i,deps:r,next:null},e=Nt.updateQueue,e===null?(e={lastEffect:null,stores:null},Nt.updateQueue=e,e.lastEffect=t.next=t):(i=e.lastEffect,i===null?e.lastEffect=t.next=t:(r=i.next,i.next=t,t.next=r,e.lastEffect=t)),t}function Db(){return ks().memoizedState}function ef(t,e,i,r){var s=_n();Nt.flags|=t,s.memoizedState=Xh(1|e,i,void 0,r===void 0?null:r)}function Yf(t,e,i,r){var s=ks();r=r===void 0?null:r;var n=void 0;if($i!==null){var o=$i.memoizedState;if(n=o.destroy,r!==null&&e1(r,o.deps)){s.memoizedState=Xh(e,i,n,r);return}}Nt.flags|=t,s.memoizedState=Xh(1|e,i,n,r)}function dx(t,e){return ef(8390656,8,t,e)}function r1(t,e){return Yf(2048,8,t,e)}function Gb(t,e){return Yf(4,2,t,e)}function Ib(t,e){return Yf(4,4,t,e)}function Nb(t,e){if(typeof e=="function")return t=t(),e(t),function(){e(null)};if(e!=null)return t=t(),e.current=t,function(){e.current=null}}function Bb(t,e,i){return i=i!=null?i.concat([t]):null,Yf(4,4,Nb.bind(null,e,t),i)}function s1(){}function Fb(t,e){var i=ks();e=e===void 0?null:e;var r=i.memoizedState;return r!==null&&e!==null&&e1(e,r[1])?r[0]:(i.memoizedState=[t,e],t)}function Hb(t,e){var i=ks();e=e===void 0?null:e;var r=i.memoizedState;return r!==null&&e!==null&&e1(e,r[1])?r[0]:(t=t(),i.memoizedState=[t,e],t)}function Kb(t,e,i){return(al&21)===0?(t.baseState&&(t.baseState=!1,Vr=!0),t.memoizedState=i):(sn(i,e)||(i=rb(),Nt.lanes|=i,ll|=i,t.baseState=!0),e)}function sE(t,e){var i=Qt;Qt=i!==0&&4>i?i:4,t(!0);var r=kQ.transition;kQ.transition={};try{t(!1),e()}finally{Qt=i,kQ.transition=r}}function Jb(){return ks().memoizedState}function nE(t,e,i){var r=aa(t);if(i={lane:r,action:i,hasEagerState:!1,eagerState:null,next:null},ek(t))tk(e,i);else if(i=Ub(t,e,i,r),i!==null){var s=Sr();rn(i,t,r,s),ik(i,e,r)}}function oE(t,e,i){var r=aa(t),s={lane:r,action:i,hasEagerState:!1,eagerState:null,next:null};if(ek(t))tk(e,s);else{var n=t.alternate;if(t.lanes===0&&(n===null||n.lanes===0)&&(n=e.lastRenderedReducer,n!==null))try{var o=e.lastRenderedState,a=n(o,i);if(s.hasEagerState=!0,s.eagerState=a,sn(a,o)){var l=e.interleaved;l===null?(s.next=s,B$(e)):(s.next=l.next,l.next=s),e.interleaved=s;return}}catch{}i=Ub(t,e,s,r),i!==null&&(s=Sr(),rn(i,t,r,s),ik(i,e,r))}}function ek(t){var e=t.alternate;return t===Nt||e!==null&&e===Nt}function tk(t,e){ch=yf=!0;var i=t.pending;i===null?e.next=e:(e.next=i.next,i.next=e),t.pending=e}function ik(t,e,i){if((i&4194240)!==0){var r=e.lanes;r&=t.pendingLanes,i|=r,e.lanes=i,U$(t,i)}}var Pf={readContext:bs,useCallback:or,useContext:or,useEffect:or,useImperativeHandle:or,useInsertionEffect:or,useLayoutEffect:or,useMemo:or,useReducer:or,useRef:or,useState:or,useDebugValue:or,useDeferredValue:or,useTransition:or,useMutableSource:or,useSyncExternalStore:or,useId:or,unstable_isNewReconciler:!1},aE={readContext:bs,useCallback:function(t,e){return _n().memoizedState=[t,e===void 0?null:e],t},useContext:bs,useEffect:dx,useImperativeHandle:function(t,e,i){return i=i!=null?i.concat([t]):null,ef(4194308,4,Nb.bind(null,e,t),i)},useLayoutEffect:function(t,e){return ef(4194308,4,t,e)},useInsertionEffect:function(t,e){return ef(4,2,t,e)},useMemo:function(t,e){var i=_n();return e=e===void 0?null:e,t=t(),i.memoizedState=[t,e],t},useReducer:function(t,e,i){var r=_n();return e=i!==void 0?i(e):e,r.memoizedState=r.baseState=e,t={pending:null,interleaved:null,lanes:0,dispatch:null,lastRenderedReducer:t,lastRenderedState:e},r.queue=t,t=t.dispatch=nE.bind(null,Nt,t),[r.memoizedState,t]},useRef:function(t){var e=_n();return t={current:t},e.memoizedState=t},useState:ux,useDebugValue:s1,useDeferredValue:function(t){return _n().memoizedState=t},useTransition:function(){var t=ux(!1),e=t[0];return t=sE.bind(null,t[1]),_n().memoizedState=t,[e,t]},useMutableSource:function(){},useSyncExternalStore:function(t,e,i){var r=Nt,s=_n();if(Dt){if(i===void 0)throw Error(Oe(407));i=i()}else{if(i=e(),ki===null)throw Error(Oe(349));(al&30)!==0||jb(r,e,i)}s.memoizedState=i;var n={value:i,getSnapshot:e};return s.queue=n,dx(Lb.bind(null,r,n,t),[t]),r.flags|=2048,Xh(9,Wb.bind(null,r,n,i,e),void 0,null),i},useId:function(){var t=_n(),e=ki.identifierPrefix;if(Dt){var i=io,r=to;i=(r&~(1<<32-tn(r)-1)).toString(32)+i,e=":"+e+"R"+i,i=bh++,0<i&&(e+="H"+i.toString(32)),e+=":"}else i=rE++,e=":"+e+"r"+i.toString(32)+":";return t.memoizedState=e},unstable_isNewReconciler:!1},lE={readContext:bs,useCallback:Fb,useContext:bs,useEffect:r1,useImperativeHandle:Bb,useInsertionEffect:Gb,useLayoutEffect:Ib,useMemo:Hb,useReducer:XQ,useRef:Db,useState:function(){return XQ(kh)},useDebugValue:s1,useDeferredValue:function(t){var e=ks();return Kb(e,$i.memoizedState,t)},useTransition:function(){var t=XQ(kh)[0],e=ks().memoizedState;return[t,e]},useMutableSource:Vb,useSyncExternalStore:Eb,useId:Jb,unstable_isNewReconciler:!1},OE={readContext:bs,useCallback:Fb,useContext:bs,useEffect:r1,useImperativeHandle:Bb,useInsertionEffect:Gb,useLayoutEffect:Ib,useMemo:Hb,useReducer:TQ,useRef:Db,useState:function(){return TQ(kh)},useDebugValue:s1,useDeferredValue:function(t){var e=ks();return $i===null?e.memoizedState=t:Kb(e,$i.memoizedState,t)},useTransition:function(){var t=TQ(kh)[0],e=ks().memoizedState;return[t,e]},useMutableSource:Vb,useSyncExternalStore:Eb,useId:Jb,unstable_isNewReconciler:!1};function Ks(t,e){if(t&&t.defaultProps){e=Bt({},e),t=t.defaultProps;for(var i in t)e[i]===void 0&&(e[i]=t[i]);return e}return e}function h$(t,e,i,r){e=t.memoizedState,i=i(r,e),i=i==null?e:Bt({},e,i),t.memoizedState=i,t.lanes===0&&(t.updateQueue.baseState=i)}var qf={isMounted:function(t){return(t=t._reactInternals)?hl(t)===t:!1},enqueueSetState:function(t,e,i){t=t._reactInternals;var r=Sr(),s=aa(t),n=ro(r,s);n.payload=e,i!=null&&(n.callback=i),e=na(t,n,s),e!==null&&(rn(e,t,s,r),Kd(e,t,s))},enqueueReplaceState:function(t,e,i){t=t._reactInternals;var r=Sr(),s=aa(t),n=ro(r,s);n.tag=1,n.payload=e,i!=null&&(n.callback=i),e=na(t,n,s),e!==null&&(rn(e,t,s,r),Kd(e,t,s))},enqueueForceUpdate:function(t,e){t=t._reactInternals;var i=Sr(),r=aa(t),s=ro(i,r);s.tag=2,e!=null&&(s.callback=e),e=na(t,s,r),e!==null&&(rn(e,t,r,i),Kd(e,t,r))}};function fx(t,e,i,r,s,n,o){return t=t.stateNode,typeof t.shouldComponentUpdate=="function"?t.shouldComponentUpdate(r,n,o):e.prototype&&e.prototype.isPureReactComponent?!_h(i,r)||!_h(s,n):!0}function rk(t,e,i){var r=!1,s=ca,n=e.contextType;return typeof n=="object"&&n!==null?n=bs(n):(s=jr(e)?nl:Or.current,r=e.contextTypes,n=(r=r!=null)?vO(t,s):ca),e=new e(i,n),t.memoizedState=e.state!==null&&e.state!==void 0?e.state:null,e.updater=qf,t.stateNode=e,e._reactInternals=t,r&&(t=t.stateNode,t.__reactInternalMemoizedUnmaskedChildContext=s,t.__reactInternalMemoizedMaskedChildContext=n),e}function px(t,e,i,r){t=e.state,typeof e.componentWillReceiveProps=="function"&&e.componentWillReceiveProps(i,r),typeof e.UNSAFE_componentWillReceiveProps=="function"&&e.UNSAFE_componentWillReceiveProps(i,r),e.state!==t&&qf.enqueueReplaceState(e,e.state,null)}function u$(t,e,i,r){var s=t.stateNode;s.props=i,s.state=t.memoizedState,s.refs={},F$(t);var n=e.contextType;typeof n=="object"&&n!==null?s.context=bs(n):(n=jr(e)?nl:Or.current,s.context=vO(t,n)),s.state=t.memoizedState,n=e.getDerivedStateFromProps,typeof n=="function"&&(h$(t,e,n,i),s.state=t.memoizedState),typeof e.getDerivedStateFromProps=="function"||typeof s.getSnapshotBeforeUpdate=="function"||typeof s.UNSAFE_componentWillMount!="function"&&typeof s.componentWillMount!="function"||(e=s.state,typeof s.componentWillMount=="function"&&s.componentWillMount(),typeof s.UNSAFE_componentWillMount=="function"&&s.UNSAFE_componentWillMount(),e!==s.state&&qf.enqueueReplaceState(s,s.state,null),_f(t,i,s,r),s.state=t.memoizedState),typeof s.componentDidMount=="function"&&(t.flags|=4194308)}function xO(t,e){try{var i="",r=e;do i+=E3(r),r=r.return;while(r);var s=i}catch(n){s=`
 Error generating stack: `+n.message+`
-`+n.stack}return{value:t,source:e,stack:s,digest:null}}function RQ(t,e,i){return{value:t,source:null,stack:i??null,digest:e??null}}function d$(t,e){try{console.error(e.value)}catch(i){setTimeout(function(){throw i})}}var cE=typeof WeakMap=="function"?WeakMap:Map;function sk(t,e,i){i=ro(-1,i),i.tag=3,i.payload={element:null};var r=e.value;return i.callback=function(){xf||(xf=!0,y$=r),d$(t,e)},i}function nk(t,e,i){i=ro(-1,i),i.tag=3;var r=t.type.getDerivedStateFromError;if(typeof r=="function"){var s=e.value;i.payload=function(){return r(s)},i.callback=function(){d$(t,e)}}var n=t.stateNode;return n!==null&&typeof n.componentDidCatch=="function"&&(i.callback=function(){d$(t,e),typeof r!="function"&&(oa===null?oa=new Set([this]):oa.add(this));var o=e.stack;this.componentDidCatch(e.value,{componentStack:o!==null?o:""})}),i}function mx(t,e,i){var r=t.pingCache;if(r===null){r=t.pingCache=new cE;var s=new Set;r.set(e,s)}else s=r.get(e),s===void 0&&(s=new Set,r.set(e,s));s.has(i)||(s.add(i),t=PE.bind(null,t,e,i),e.then(t,t))}function gx(t){do{var e;if((e=t.tag===13)&&(e=t.memoizedState,e=e!==null?e.dehydrated!==null:!0),e)return t;t=t.return}while(t!==null);return null}function Qx(t,e,i,r,s){return(t.mode&1)===0?(t===e?t.flags|=65536:(t.flags|=128,i.flags|=131072,i.flags&=-52805,i.tag===1&&(i.alternate===null?i.tag=17:(e=ro(-1,1),e.tag=2,na(i,e,1))),i.lanes|=1),t):(t.flags|=65536,t.lanes=s,t)}var hE=lo.ReactCurrentOwner,Vr=!1;function $r(t,e,i,r){e.child=t===null?Zb(e,null,i,r):PO(e,t.child,i,r)}function $x(t,e,i,r,s){i=i.render;var n=e.ref;return $O(e,s),r=t1(t,e,i,r,n,s),i=i1(),t!==null&&!Vr?(e.updateQueue=t.updateQueue,e.flags&=-2053,t.lanes&=~s,ao(t,e,s)):(Dt&&i&&A$(e),e.flags|=1,$r(t,e,r,s),e.child)}function Sx(t,e,i,r,s){if(t===null){var n=i.type;return typeof n=="function"&&!u1(n)&&n.defaultProps===void 0&&i.compare===null&&i.defaultProps===void 0?(e.tag=15,e.type=n,ok(t,e,n,r,s)):(t=nf(i.type,null,r,e,e.mode,s),t.ref=e.ref,t.return=e,e.child=t)}if(n=t.child,(t.lanes&s)===0){var o=n.memoizedProps;if(i=i.compare,i=i!==null?i:_h,i(o,r)&&t.ref===e.ref)return ao(t,e,s)}return e.flags|=1,t=la(n,r),t.ref=e.ref,t.return=e,e.child=t}function ok(t,e,i,r,s){if(t!==null){var n=t.memoizedProps;if(_h(n,r)&&t.ref===e.ref)if(Vr=!1,e.pendingProps=r=n,(t.lanes&s)!==0)(t.flags&131072)!==0&&(Vr=!0);else return e.lanes=t.lanes,ao(t,e,s)}return f$(t,e,i,r,s)}function ak(t,e,i){var r=e.pendingProps,s=r.children,n=t!==null?t.memoizedState:null;if(r.mode==="hidden")if((e.mode&1)===0)e.memoizedState={baseLanes:0,cachePool:null,transitions:null},zt(fO,Jr),Jr|=i;else{if((i&1073741824)===0)return t=n!==null?n.baseLanes|i:i,e.lanes=e.childLanes=1073741824,e.memoizedState={baseLanes:t,cachePool:null,transitions:null},e.updateQueue=null,zt(fO,Jr),Jr|=t,null;e.memoizedState={baseLanes:0,cachePool:null,transitions:null},r=n!==null?n.baseLanes:i,zt(fO,Jr),Jr|=r}else n!==null?(r=n.baseLanes|i,e.memoizedState=null):r=i,zt(fO,Jr),Jr|=r;return $r(t,e,s,i),e.child}function lk(t,e){var i=e.ref;(t===null&&i!==null||t!==null&&t.ref!==i)&&(e.flags|=512,e.flags|=2097152)}function f$(t,e,i,r,s){var n=jr(i)?nl:Or.current;return n=vO(e,n),$O(e,s),i=t1(t,e,i,r,n,s),r=i1(),t!==null&&!Vr?(e.updateQueue=t.updateQueue,e.flags&=-2053,t.lanes&=~s,ao(t,e,s)):(Dt&&r&&A$(e),e.flags|=1,$r(t,e,i,s),e.child)}function _x(t,e,i,r,s){if(jr(i)){var n=!0;mf(e)}else n=!1;if($O(e,s),e.stateNode===null)tf(t,e),rk(e,i,r),u$(e,i,r,s),r=!0;else if(t===null){var o=e.stateNode,a=e.memoizedProps;o.props=a;var l=o.context,O=i.contextType;typeof O=="object"&&O!==null?O=bs(O):(O=jr(i)?nl:Or.current,O=vO(e,O));var c=i.getDerivedStateFromProps,h=typeof c=="function"||typeof o.getSnapshotBeforeUpdate=="function";h||typeof o.UNSAFE_componentWillReceiveProps!="function"&&typeof o.componentWillReceiveProps!="function"||(a!==r||l!==O)&&px(e,o,r,O),Fo=!1;var u=e.memoizedState;o.state=u,_f(e,r,o,s),l=e.memoizedState,a!==r||u!==l||Er.current||Fo?(typeof c=="function"&&(h$(e,i,c,r),l=e.memoizedState),(a=Fo||fx(e,i,a,r,u,l,O))?(h||typeof o.UNSAFE_componentWillMount!="function"&&typeof o.componentWillMount!="function"||(typeof o.componentWillMount=="function"&&o.componentWillMount(),typeof o.UNSAFE_componentWillMount=="function"&&o.UNSAFE_componentWillMount()),typeof o.componentDidMount=="function"&&(e.flags|=4194308)):(typeof o.componentDidMount=="function"&&(e.flags|=4194308),e.memoizedProps=r,e.memoizedState=l),o.props=r,o.state=l,o.context=O,r=a):(typeof o.componentDidMount=="function"&&(e.flags|=4194308),r=!1)}else{o=e.stateNode,Yb(t,e),a=e.memoizedProps,O=e.type===e.elementType?a:Ks(e.type,a),o.props=O,h=e.pendingProps,u=o.context,l=i.contextType,typeof l=="object"&&l!==null?l=bs(l):(l=jr(i)?nl:Or.current,l=vO(e,l));var d=i.getDerivedStateFromProps;(c=typeof d=="function"||typeof o.getSnapshotBeforeUpdate=="function")||typeof o.UNSAFE_componentWillReceiveProps!="function"&&typeof o.componentWillReceiveProps!="function"||(a!==h||u!==l)&&px(e,o,r,l),Fo=!1,u=e.memoizedState,o.state=u,_f(e,r,o,s);var f=e.memoizedState;a!==h||u!==f||Er.current||Fo?(typeof d=="function"&&(h$(e,i,d,r),f=e.memoizedState),(O=Fo||fx(e,i,O,r,u,f,l)||!1)?(c||typeof o.UNSAFE_componentWillUpdate!="function"&&typeof o.componentWillUpdate!="function"||(typeof o.componentWillUpdate=="function"&&o.componentWillUpdate(r,f,l),typeof o.UNSAFE_componentWillUpdate=="function"&&o.UNSAFE_componentWillUpdate(r,f,l)),typeof o.componentDidUpdate=="function"&&(e.flags|=4),typeof o.getSnapshotBeforeUpdate=="function"&&(e.flags|=1024)):(typeof o.componentDidUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=4),typeof o.getSnapshotBeforeUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=1024),e.memoizedProps=r,e.memoizedState=f),o.props=r,o.state=f,o.context=l,r=O):(typeof o.componentDidUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=4),typeof o.getSnapshotBeforeUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=1024),r=!1)}return p$(t,e,i,r,n,s)}function p$(t,e,i,r,s,n){lk(t,e);var o=(e.flags&128)!==0;if(!r&&!o)return s&&ox(e,i,!1),ao(t,e,n);r=e.stateNode,hE.current=e;var a=o&&typeof i.getDerivedStateFromError!="function"?null:r.render();return e.flags|=1,t!==null&&o?(e.child=PO(e,t.child,null,n),e.child=PO(e,null,a,n)):$r(t,e,a,n),e.memoizedState=r.state,s&&ox(e,i,!0),e.child}function Ok(t){var e=t.stateNode;e.pendingContext?nx(t,e.pendingContext,e.pendingContext!==e.context):e.context&&nx(t,e.context,!1),H$(t,e.containerInfo)}function vx(t,e,i,r,s){return yO(),D$(s),e.flags|=256,$r(t,e,i,r),e.child}var m$={dehydrated:null,treeContext:null,retryLane:0};function g$(t){return{baseLanes:t,cachePool:null,transitions:null}}function ck(t,e,i){var r=e.pendingProps,s=It.current,n=!1,o=(e.flags&128)!==0,a;if((a=o)||(a=t!==null&&t.memoizedState===null?!1:(s&2)!==0),a?(n=!0,e.flags&=-129):(t===null||t.memoizedState!==null)&&(s|=1),zt(It,s&1),t===null)return O$(e),t=e.memoizedState,t!==null&&(t=t.dehydrated,t!==null)?((e.mode&1)===0?e.lanes=1:t.data==="$!"?e.lanes=8:e.lanes=1073741824,null):(o=r.children,t=r.fallback,n?(r=e.mode,n=e.child,o={mode:"hidden",children:o},(r&1)===0&&n!==null?(n.childLanes=0,n.pendingProps=o):n=jf(o,r,0,null),t=sl(t,r,i,null),n.return=e,t.return=e,n.sibling=t,e.child=n,e.child.memoizedState=g$(i),e.memoizedState=m$,t):n1(e,o));if(s=t.memoizedState,s!==null&&(a=s.dehydrated,a!==null))return uE(t,e,o,r,a,s,i);if(n){n=r.fallback,o=e.mode,s=t.child,a=s.sibling;var l={mode:"hidden",children:r.children};return(o&1)===0&&e.child!==s?(r=e.child,r.childLanes=0,r.pendingProps=l,e.deletions=null):(r=la(s,l),r.subtreeFlags=s.subtreeFlags&14680064),a!==null?n=la(a,n):(n=sl(n,o,i,null),n.flags|=2),n.return=e,r.return=e,r.sibling=n,e.child=r,r=n,n=e.child,o=t.child.memoizedState,o=o===null?g$(i):{baseLanes:o.baseLanes|i,cachePool:null,transitions:o.transitions},n.memoizedState=o,n.childLanes=t.childLanes&~i,e.memoizedState=m$,r}return n=t.child,t=n.sibling,r=la(n,{mode:"visible",children:r.children}),(e.mode&1)===0&&(r.lanes=i),r.return=e,r.sibling=null,t!==null&&(i=e.deletions,i===null?(e.deletions=[t],e.flags|=16):i.push(t)),e.child=r,e.memoizedState=null,r}function n1(t,e){return e=jf({mode:"visible",children:e},t.mode,0,null),e.return=t,t.child=e}function Gd(t,e,i,r){return r!==null&&D$(r),PO(e,t.child,null,i),t=n1(e,e.pendingProps.children),t.flags|=2,e.memoizedState=null,t}function uE(t,e,i,r,s,n,o){if(i)return e.flags&256?(e.flags&=-257,r=RQ(Error(Oe(422))),Gd(t,e,o,r)):e.memoizedState!==null?(e.child=t.child,e.flags|=128,null):(n=r.fallback,s=e.mode,r=jf({mode:"visible",children:r.children},s,0,null),n=sl(n,s,o,null),n.flags|=2,r.return=e,n.return=e,r.sibling=n,e.child=r,(e.mode&1)!==0&&PO(e,t.child,null,o),e.child.memoizedState=g$(o),e.memoizedState=m$,n);if((e.mode&1)===0)return Gd(t,e,o,null);if(s.data==="$!"){if(r=s.nextSibling&&s.nextSibling.dataset,r)var a=r.dgst;return r=a,n=Error(Oe(419)),r=RQ(n,r,void 0),Gd(t,e,o,r)}if(a=(o&t.childLanes)!==0,Vr||a){if(r=ki,r!==null){switch(o&-o){case 4:s=2;break;case 16:s=8;break;case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:s=32;break;case 536870912:s=268435456;break;default:s=0}s=(s&(r.suspendedLanes|o))!==0?0:s,s!==0&&s!==n.retryLane&&(n.retryLane=s,oo(t,s),rn(r,t,s,-1))}return h1(),r=RQ(Error(Oe(421))),Gd(t,e,o,r)}return s.data==="$?"?(e.flags|=128,e.child=t.child,e=wE.bind(null,t),s._reactRetry=e,null):(t=n.treeContext,es=sa(s.nextSibling),ts=e,Dt=!0,en=null,t!==null&&(ys[Ps++]=to,ys[Ps++]=io,ys[Ps++]=ol,to=t.id,io=t.overflow,ol=e),e=n1(e,r.children),e.flags|=4096,e)}function yx(t,e,i){t.lanes|=e;var r=t.alternate;r!==null&&(r.lanes|=e),c$(t.return,e,i)}function CQ(t,e,i,r,s){var n=t.memoizedState;n===null?t.memoizedState={isBackwards:e,rendering:null,renderingStartTime:0,last:r,tail:i,tailMode:s}:(n.isBackwards=e,n.rendering=null,n.renderingStartTime=0,n.last=r,n.tail=i,n.tailMode=s)}function hk(t,e,i){var r=e.pendingProps,s=r.revealOrder,n=r.tail;if($r(t,e,r.children,i),r=It.current,(r&2)!==0)r=r&1|2,e.flags|=128;else{if(t!==null&&(t.flags&128)!==0)e:for(t=e.child;t!==null;){if(t.tag===13)t.memoizedState!==null&&yx(t,i,e);else if(t.tag===19)yx(t,i,e);else if(t.child!==null){t.child.return=t,t=t.child;continue}if(t===e)break e;for(;t.sibling===null;){if(t.return===null||t.return===e)break e;t=t.return}t.sibling.return=t.return,t=t.sibling}r&=1}if(zt(It,r),(e.mode&1)===0)e.memoizedState=null;else switch(s){case"forwards":for(i=e.child,s=null;i!==null;)t=i.alternate,t!==null&&vf(t)===null&&(s=i),i=i.sibling;i=s,i===null?(s=e.child,e.child=null):(s=i.sibling,i.sibling=null),CQ(e,!1,s,i,n);break;case"backwards":for(i=null,s=e.child,e.child=null;s!==null;){if(t=s.alternate,t!==null&&vf(t)===null){e.child=s;break}t=s.sibling,s.sibling=i,i=s,s=t}CQ(e,!0,i,null,n);break;case"together":CQ(e,!1,null,null,void 0);break;default:e.memoizedState=null}return e.child}function tf(t,e){(e.mode&1)===0&&t!==null&&(t.alternate=null,e.alternate=null,e.flags|=2)}function ao(t,e,i){if(t!==null&&(e.dependencies=t.dependencies),ll|=e.lanes,(i&e.childLanes)===0)return null;if(t!==null&&e.child!==t.child)throw Error(Oe(153));if(e.child!==null){for(t=e.child,i=la(t,t.pendingProps),e.child=i,i.return=e;t.sibling!==null;)t=t.sibling,i=i.sibling=la(t,t.pendingProps),i.return=e;i.sibling=null}return e.child}function dE(t,e,i){switch(e.tag){case 3:Ok(e),yO();break;case 5:qb(e);break;case 1:jr(e.type)&&mf(e);break;case 4:H$(e,e.stateNode.containerInfo);break;case 10:var r=e.type._context,s=e.memoizedProps.value;zt($f,r._currentValue),r._currentValue=s;break;case 13:if(r=e.memoizedState,r!==null)return r.dehydrated!==null?(zt(It,It.current&1),e.flags|=128,null):(i&e.child.childLanes)!==0?ck(t,e,i):(zt(It,It.current&1),t=ao(t,e,i),t!==null?t.sibling:null);zt(It,It.current&1);break;case 19:if(r=(i&e.childLanes)!==0,(t.flags&128)!==0){if(r)return hk(t,e,i);e.flags|=128}if(s=e.memoizedState,s!==null&&(s.rendering=null,s.tail=null,s.lastEffect=null),zt(It,It.current),r)break;return null;case 22:case 23:return e.lanes=0,ak(t,e,i)}return ao(t,e,i)}var uk,Q$,dk,fk;uk=function(t,e){for(var i=e.child;i!==null;){if(i.tag===5||i.tag===6)t.appendChild(i.stateNode);else if(i.tag!==4&&i.child!==null){i.child.return=i,i=i.child;continue}if(i===e)break;for(;i.sibling===null;){if(i.return===null||i.return===e)return;i=i.return}i.sibling.return=i.return,i=i.sibling}};Q$=function(){};dk=function(t,e,i,r){var s=t.memoizedProps;if(s!==r){t=e.stateNode,il(Pn.current);var n=null;switch(i){case"input":s=jQ(t,s),r=jQ(t,r),n=[];break;case"select":s=Bt({},s,{value:void 0}),r=Bt({},r,{value:void 0}),n=[];break;case"textarea":s=AQ(t,s),r=AQ(t,r),n=[];break;default:typeof s.onClick!="function"&&typeof r.onClick=="function"&&(t.onclick=ff)}DQ(i,r);var o;i=null;for(O in s)if(!r.hasOwnProperty(O)&&s.hasOwnProperty(O)&&s[O]!=null)if(O==="style"){var a=s[O];for(o in a)a.hasOwnProperty(o)&&(i||(i={}),i[o]="")}else O!=="dangerouslySetInnerHTML"&&O!=="children"&&O!=="suppressContentEditableWarning"&&O!=="suppressHydrationWarning"&&O!=="autoFocus"&&(fh.hasOwnProperty(O)?n||(n=[]):(n=n||[]).push(O,null));for(O in r){var l=r[O];if(a=s?.[O],r.hasOwnProperty(O)&&l!==a&&(l!=null||a!=null))if(O==="style")if(a){for(o in a)!a.hasOwnProperty(o)||l&&l.hasOwnProperty(o)||(i||(i={}),i[o]="");for(o in l)l.hasOwnProperty(o)&&a[o]!==l[o]&&(i||(i={}),i[o]=l[o])}else i||(n||(n=[]),n.push(O,i)),i=l;else O==="dangerouslySetInnerHTML"?(l=l?l.__html:void 0,a=a?a.__html:void 0,l!=null&&a!==l&&(n=n||[]).push(O,l)):O==="children"?typeof l!="string"&&typeof l!="number"||(n=n||[]).push(O,""+l):O!=="suppressContentEditableWarning"&&O!=="suppressHydrationWarning"&&(fh.hasOwnProperty(O)?(l!=null&&O==="onScroll"&&Et("scroll",t),n||a===l||(n=[])):(n=n||[]).push(O,l))}i&&(n=n||[]).push("style",i);var O=n;(e.updateQueue=O)&&(e.flags|=4)}};fk=function(t,e,i,r){i!==r&&(e.flags|=4)};function Kc(t,e){if(!Dt)switch(t.tailMode){case"hidden":e=t.tail;for(var i=null;e!==null;)e.alternate!==null&&(i=e),e=e.sibling;i===null?t.tail=null:i.sibling=null;break;case"collapsed":i=t.tail;for(var r=null;i!==null;)i.alternate!==null&&(r=i),i=i.sibling;r===null?e||t.tail===null?t.tail=null:t.tail.sibling=null:r.sibling=null}}function ar(t){var e=t.alternate!==null&&t.alternate.child===t.child,i=0,r=0;if(e)for(var s=t.child;s!==null;)i|=s.lanes|s.childLanes,r|=s.subtreeFlags&14680064,r|=s.flags&14680064,s.return=t,s=s.sibling;else for(s=t.child;s!==null;)i|=s.lanes|s.childLanes,r|=s.subtreeFlags,r|=s.flags,s.return=t,s=s.sibling;return t.subtreeFlags|=r,t.childLanes=i,e}function fE(t,e,i){var r=e.pendingProps;switch(M$(e),e.tag){case 2:case 16:case 15:case 0:case 11:case 7:case 8:case 12:case 9:case 14:return ar(e),null;case 1:return jr(e.type)&&pf(),ar(e),null;case 3:return r=e.stateNode,wO(),jt(Er),jt(Or),J$(),r.pendingContext&&(r.context=r.pendingContext,r.pendingContext=null),(t===null||t.child===null)&&(Md(e)?e.flags|=4:t===null||t.memoizedState.isDehydrated&&(e.flags&256)===0||(e.flags|=1024,en!==null&&(x$(en),en=null))),Q$(t,e),ar(e),null;case 5:K$(e);var s=il(xh.current);if(i=e.type,t!==null&&e.stateNode!=null)dk(t,e,i,r,s),t.ref!==e.ref&&(e.flags|=512,e.flags|=2097152);else{if(!r){if(e.stateNode===null)throw Error(Oe(166));return ar(e),null}if(t=il(Pn.current),Md(e)){r=e.stateNode,i=e.type;var n=e.memoizedProps;switch(r[vn]=e,r[Ph]=n,t=(e.mode&1)!==0,i){case"dialog":Et("cancel",r),Et("close",r);break;case"iframe":case"object":case"embed":Et("load",r);break;case"video":case"audio":for(s=0;s<sh.length;s++)Et(sh[s],r);break;case"source":Et("error",r);break;case"img":case"image":case"link":Et("error",r),Et("load",r);break;case"details":Et("toggle",r);break;case"input":Rw(r,n),Et("invalid",r);break;case"select":r._wrapperState={wasMultiple:!!n.multiple},Et("invalid",r);break;case"textarea":zw(r,n),Et("invalid",r)}DQ(i,n),s=null;for(var o in n)if(n.hasOwnProperty(o)){var a=n[o];o==="children"?typeof a=="string"?r.textContent!==a&&(n.suppressHydrationWarning!==!0&&Ad(r.textContent,a,t),s=["children",a]):typeof a=="number"&&r.textContent!==""+a&&(n.suppressHydrationWarning!==!0&&Ad(r.textContent,a,t),s=["children",""+a]):fh.hasOwnProperty(o)&&a!=null&&o==="onScroll"&&Et("scroll",r)}switch(i){case"input":Rd(r),Cw(r,n,!0);break;case"textarea":Rd(r),Zw(r);break;case"select":case"option":break;default:typeof n.onClick=="function"&&(r.onclick=ff)}r=s,e.updateQueue=r,r!==null&&(e.flags|=4)}else{o=s.nodeType===9?s:s.ownerDocument,t==="http://www.w3.org/1999/xhtml"&&(t=Lx(i)),t==="http://www.w3.org/1999/xhtml"?i==="script"?(t=o.createElement("div"),t.innerHTML="<script><\/script>",t=t.removeChild(t.firstChild)):typeof r.is=="string"?t=o.createElement(i,{is:r.is}):(t=o.createElement(i),i==="select"&&(o=t,r.multiple?o.multiple=!0:r.size&&(o.size=r.size))):t=o.createElementNS(t,i),t[vn]=e,t[Ph]=r,uk(t,e,!1,!1),e.stateNode=t;e:{switch(o=GQ(i,r),i){case"dialog":Et("cancel",t),Et("close",t),s=r;break;case"iframe":case"object":case"embed":Et("load",t),s=r;break;case"video":case"audio":for(s=0;s<sh.length;s++)Et(sh[s],t);s=r;break;case"source":Et("error",t),s=r;break;case"img":case"image":case"link":Et("error",t),Et("load",t),s=r;break;case"details":Et("toggle",t),s=r;break;case"input":Rw(t,r),s=jQ(t,r),Et("invalid",t);break;case"option":s=r;break;case"select":t._wrapperState={wasMultiple:!!r.multiple},s=Bt({},r,{value:void 0}),Et("invalid",t);break;case"textarea":zw(t,r),s=AQ(t,r),Et("invalid",t);break;default:s=r}DQ(i,s),a=s;for(n in a)if(a.hasOwnProperty(n)){var l=a[n];n==="style"?Dx(t,l):n==="dangerouslySetInnerHTML"?(l=l?l.__html:void 0,l!=null&&Ax(t,l)):n==="children"?typeof l=="string"?(i!=="textarea"||l!=="")&&ph(t,l):typeof l=="number"&&ph(t,""+l):n!=="suppressContentEditableWarning"&&n!=="suppressHydrationWarning"&&n!=="autoFocus"&&(fh.hasOwnProperty(n)?l!=null&&n==="onScroll"&&Et("scroll",t):l!=null&&X$(t,n,l,o))}switch(i){case"input":Rd(t),Cw(t,r,!1);break;case"textarea":Rd(t),Zw(t);break;case"option":r.value!=null&&t.setAttribute("value",""+Oa(r.value));break;case"select":t.multiple=!!r.multiple,n=r.value,n!=null?pO(t,!!r.multiple,n,!1):r.defaultValue!=null&&pO(t,!!r.multiple,r.defaultValue,!0);break;default:typeof s.onClick=="function"&&(t.onclick=ff)}switch(i){case"button":case"input":case"select":case"textarea":r=!!r.autoFocus;break e;case"img":r=!0;break e;default:r=!1}}r&&(e.flags|=4)}e.ref!==null&&(e.flags|=512,e.flags|=2097152)}return ar(e),null;case 6:if(t&&e.stateNode!=null)fk(t,e,t.memoizedProps,r);else{if(typeof r!="string"&&e.stateNode===null)throw Error(Oe(166));if(i=il(xh.current),il(Pn.current),Md(e)){if(r=e.stateNode,i=e.memoizedProps,r[vn]=e,(n=r.nodeValue!==i)&&(t=ts,t!==null))switch(t.tag){case 3:Ad(r.nodeValue,i,(t.mode&1)!==0);break;case 5:t.memoizedProps.suppressHydrationWarning!==!0&&Ad(r.nodeValue,i,(t.mode&1)!==0)}n&&(e.flags|=4)}else r=(i.nodeType===9?i:i.ownerDocument).createTextNode(r),r[vn]=e,e.stateNode=r}return ar(e),null;case 13:if(jt(It),r=e.memoizedState,t===null||t.memoizedState!==null&&t.memoizedState.dehydrated!==null){if(Dt&&es!==null&&(e.mode&1)!==0&&(e.flags&128)===0)Cb(),yO(),e.flags|=98560,n=!1;else if(n=Md(e),r!==null&&r.dehydrated!==null){if(t===null){if(!n)throw Error(Oe(318));if(n=e.memoizedState,n=n!==null?n.dehydrated:null,!n)throw Error(Oe(317));n[vn]=e}else yO(),(e.flags&128)===0&&(e.memoizedState=null),e.flags|=4;ar(e),n=!1}else en!==null&&(x$(en),en=null),n=!0;if(!n)return e.flags&65536?e:null}return(e.flags&128)!==0?(e.lanes=i,e):(r=r!==null,r!==(t!==null&&t.memoizedState!==null)&&r&&(e.child.flags|=8192,(e.mode&1)!==0&&(t===null||(It.current&1)!==0?Si===0&&(Si=3):h1())),e.updateQueue!==null&&(e.flags|=4),ar(e),null);case 4:return wO(),Q$(t,e),t===null&&vh(e.stateNode.containerInfo),ar(e),null;case 10:return N$(e.type._context),ar(e),null;case 17:return jr(e.type)&&pf(),ar(e),null;case 19:if(jt(It),n=e.memoizedState,n===null)return ar(e),null;if(r=(e.flags&128)!==0,o=n.rendering,o===null)if(r)Kc(n,!1);else{if(Si!==0||t!==null&&(t.flags&128)!==0)for(t=e.child;t!==null;){if(o=vf(t),o!==null){for(e.flags|=128,Kc(n,!1),r=o.updateQueue,r!==null&&(e.updateQueue=r,e.flags|=4),e.subtreeFlags=0,r=i,i=e.child;i!==null;)n=i,t=r,n.flags&=14680066,o=n.alternate,o===null?(n.childLanes=0,n.lanes=t,n.child=null,n.subtreeFlags=0,n.memoizedProps=null,n.memoizedState=null,n.updateQueue=null,n.dependencies=null,n.stateNode=null):(n.childLanes=o.childLanes,n.lanes=o.lanes,n.child=o.child,n.subtreeFlags=0,n.deletions=null,n.memoizedProps=o.memoizedProps,n.memoizedState=o.memoizedState,n.updateQueue=o.updateQueue,n.type=o.type,t=o.dependencies,n.dependencies=t===null?null:{lanes:t.lanes,firstContext:t.firstContext}),i=i.sibling;return zt(It,It.current&1|2),e.child}t=t.sibling}n.tail!==null&&li()>bO&&(e.flags|=128,r=!0,Kc(n,!1),e.lanes=4194304)}else{if(!r)if(t=vf(o),t!==null){if(e.flags|=128,r=!0,i=t.updateQueue,i!==null&&(e.updateQueue=i,e.flags|=4),Kc(n,!0),n.tail===null&&n.tailMode==="hidden"&&!o.alternate&&!Dt)return ar(e),null}else 2*li()-n.renderingStartTime>bO&&i!==1073741824&&(e.flags|=128,r=!0,Kc(n,!1),e.lanes=4194304);n.isBackwards?(o.sibling=e.child,e.child=o):(i=n.last,i!==null?i.sibling=o:e.child=o,n.last=o)}return n.tail!==null?(e=n.tail,n.rendering=e,n.tail=e.sibling,n.renderingStartTime=li(),e.sibling=null,i=It.current,zt(It,r?i&1|2:i&1),e):(ar(e),null);case 22:case 23:return c1(),r=e.memoizedState!==null,t!==null&&t.memoizedState!==null!==r&&(e.flags|=8192),r&&(e.mode&1)!==0?(Jr&1073741824)!==0&&(ar(e),e.subtreeFlags&6&&(e.flags|=8192)):ar(e),null;case 24:return null;case 25:return null}throw Error(Oe(156,e.tag))}function pE(t,e){switch(M$(e),e.tag){case 1:return jr(e.type)&&pf(),t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 3:return wO(),jt(Er),jt(Or),J$(),t=e.flags,(t&65536)!==0&&(t&128)===0?(e.flags=t&-65537|128,e):null;case 5:return K$(e),null;case 13:if(jt(It),t=e.memoizedState,t!==null&&t.dehydrated!==null){if(e.alternate===null)throw Error(Oe(340));yO()}return t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 19:return jt(It),null;case 4:return wO(),null;case 10:return N$(e.type._context),null;case 22:case 23:return c1(),null;case 24:return null;default:return null}}var Id=!1,lr=!1,mE=typeof WeakSet=="function"?WeakSet:Set,ke=null;function dO(t,e){var i=t.ref;if(i!==null)if(typeof i=="function")try{i(null)}catch(r){ii(t,e,r)}else i.current=null}function $$(t,e,i){try{i()}catch(r){ii(t,e,r)}}var Px=!1;function gE(t,e){if(i$=hf,t=$b(),L$(t)){if("selectionStart"in t)var i={start:t.selectionStart,end:t.selectionEnd};else e:{i=(i=t.ownerDocument)&&i.defaultView||window;var r=i.getSelection&&i.getSelection();if(r&&r.rangeCount!==0){i=r.anchorNode;var s=r.anchorOffset,n=r.focusNode;r=r.focusOffset;try{i.nodeType,n.nodeType}catch{i=null;break e}var o=0,a=-1,l=-1,O=0,c=0,h=t,u=null;t:for(;;){for(var d;h!==i||s!==0&&h.nodeType!==3||(a=o+s),h!==n||r!==0&&h.nodeType!==3||(l=o+r),h.nodeType===3&&(o+=h.nodeValue.length),(d=h.firstChild)!==null;)u=h,h=d;for(;;){if(h===t)break t;if(u===i&&++O===s&&(a=o),u===n&&++c===r&&(l=o),(d=h.nextSibling)!==null)break;h=u,u=h.parentNode}h=d}i=a===-1||l===-1?null:{start:a,end:l}}else i=null}i=i||{start:0,end:0}}else i=null;for(r$={focusedElem:t,selectionRange:i},hf=!1,ke=e;ke!==null;)if(e=ke,t=e.child,(e.subtreeFlags&1028)!==0&&t!==null)t.return=e,ke=t;else for(;ke!==null;){e=ke;try{var f=e.alternate;if((e.flags&1024)!==0)switch(e.tag){case 0:case 11:case 15:break;case 1:if(f!==null){var p=f.memoizedProps,$=f.memoizedState,g=e.stateNode,Q=g.getSnapshotBeforeUpdate(e.elementType===e.type?p:Ks(e.type,p),$);g.__reactInternalSnapshotBeforeUpdate=Q}break;case 3:var S=e.stateNode.containerInfo;S.nodeType===1?S.textContent="":S.nodeType===9&&S.documentElement&&S.removeChild(S.documentElement);break;case 5:case 6:case 4:case 17:break;default:throw Error(Oe(163))}}catch(v){ii(e,e.return,v)}if(t=e.sibling,t!==null){t.return=e.return,ke=t;break}ke=e.return}return f=Px,Px=!1,f}function hh(t,e,i){var r=e.updateQueue;if(r=r!==null?r.lastEffect:null,r!==null){var s=r=r.next;do{if((s.tag&t)===t){var n=s.destroy;s.destroy=void 0,n!==void 0&&$$(e,i,n)}s=s.next}while(s!==r)}}function Vf(t,e){if(e=e.updateQueue,e=e!==null?e.lastEffect:null,e!==null){var i=e=e.next;do{if((i.tag&t)===t){var r=i.create;i.destroy=r()}i=i.next}while(i!==e)}}function S$(t){var e=t.ref;if(e!==null){var i=t.stateNode;t.tag,t=i,typeof e=="function"?e(t):e.current=t}}function pk(t){var e=t.alternate;e!==null&&(t.alternate=null,pk(e)),t.child=null,t.deletions=null,t.sibling=null,t.tag===5&&(e=t.stateNode,e!==null&&(delete e[vn],delete e[Ph],delete e[o$],delete e[J6],delete e[eE])),t.stateNode=null,t.return=null,t.dependencies=null,t.memoizedProps=null,t.memoizedState=null,t.pendingProps=null,t.stateNode=null,t.updateQueue=null}function mk(t){return t.tag===5||t.tag===3||t.tag===4}function wx(t){e:for(;;){for(;t.sibling===null;){if(t.return===null||mk(t.return))return null;t=t.return}for(t.sibling.return=t.return,t=t.sibling;t.tag!==5&&t.tag!==6&&t.tag!==18;){if(t.flags&2||t.child===null||t.tag===4)continue e;t.child.return=t,t=t.child}if(!(t.flags&2))return t.stateNode}}function _$(t,e,i){var r=t.tag;if(r===5||r===6)t=t.stateNode,e?i.nodeType===8?i.parentNode.insertBefore(t,e):i.insertBefore(t,e):(i.nodeType===8?(e=i.parentNode,e.insertBefore(t,i)):(e=i,e.appendChild(t)),i=i._reactRootContainer,i!=null||e.onclick!==null||(e.onclick=ff));else if(r!==4&&(t=t.child,t!==null))for(_$(t,e,i),t=t.sibling;t!==null;)_$(t,e,i),t=t.sibling}function v$(t,e,i){var r=t.tag;if(r===5||r===6)t=t.stateNode,e?i.insertBefore(t,e):i.appendChild(t);else if(r!==4&&(t=t.child,t!==null))for(v$(t,e,i),t=t.sibling;t!==null;)v$(t,e,i),t=t.sibling}var Ii=null,Js=!1;function No(t,e,i){for(i=i.child;i!==null;)gk(t,e,i),i=i.sibling}function gk(t,e,i){if(yn&&typeof yn.onCommitFiberUnmount=="function")try{yn.onCommitFiberUnmount(Tf,i)}catch{}switch(i.tag){case 5:lr||dO(i,e);case 6:var r=Ii,s=Js;Ii=null,No(t,e,i),Ii=r,Js=s,Ii!==null&&(Js?(t=Ii,i=i.stateNode,t.nodeType===8?t.parentNode.removeChild(i):t.removeChild(i)):Ii.removeChild(i.stateNode));break;case 18:Ii!==null&&(Js?(t=Ii,i=i.stateNode,t.nodeType===8?wQ(t.parentNode,i):t.nodeType===1&&wQ(t,i),$h(t)):wQ(Ii,i.stateNode));break;case 4:r=Ii,s=Js,Ii=i.stateNode.containerInfo,Js=!0,No(t,e,i),Ii=r,Js=s;break;case 0:case 11:case 14:case 15:if(!lr&&(r=i.updateQueue,r!==null&&(r=r.lastEffect,r!==null))){s=r=r.next;do{var n=s,o=n.destroy;n=n.tag,o!==void 0&&((n&2)!==0||(n&4)!==0)&&$$(i,e,o),s=s.next}while(s!==r)}No(t,e,i);break;case 1:if(!lr&&(dO(i,e),r=i.stateNode,typeof r.componentWillUnmount=="function"))try{r.props=i.memoizedProps,r.state=i.memoizedState,r.componentWillUnmount()}catch(a){ii(i,e,a)}No(t,e,i);break;case 21:No(t,e,i);break;case 22:i.mode&1?(lr=(r=lr)||i.memoizedState!==null,No(t,e,i),lr=r):No(t,e,i);break;default:No(t,e,i)}}function xx(t){var e=t.updateQueue;if(e!==null){t.updateQueue=null;var i=t.stateNode;i===null&&(i=t.stateNode=new mE),e.forEach(function(r){var s=xE.bind(null,t,r);i.has(r)||(i.add(r),r.then(s,s))})}}function Hs(t,e){var i=e.deletions;if(i!==null)for(var r=0;r<i.length;r++){var s=i[r];try{var n=t,o=e,a=o;e:for(;a!==null;){switch(a.tag){case 5:Ii=a.stateNode,Js=!1;break e;case 3:Ii=a.stateNode.containerInfo,Js=!0;break e;case 4:Ii=a.stateNode.containerInfo,Js=!0;break e}a=a.return}if(Ii===null)throw Error(Oe(160));gk(n,o,s),Ii=null,Js=!1;var l=s.alternate;l!==null&&(l.return=null),s.return=null}catch(O){ii(s,e,O)}}if(e.subtreeFlags&12854)for(e=e.child;e!==null;)Qk(e,t),e=e.sibling}function Qk(t,e){var i=t.alternate,r=t.flags;switch(t.tag){case 0:case 11:case 14:case 15:if(Hs(e,t),Sn(t),r&4){try{hh(3,t,t.return),Vf(3,t)}catch(p){ii(t,t.return,p)}try{hh(5,t,t.return)}catch(p){ii(t,t.return,p)}}break;case 1:Hs(e,t),Sn(t),r&512&&i!==null&&dO(i,i.return);break;case 5:if(Hs(e,t),Sn(t),r&512&&i!==null&&dO(i,i.return),t.flags&32){var s=t.stateNode;try{ph(s,"")}catch(p){ii(t,t.return,p)}}if(r&4&&(s=t.stateNode,s!=null)){var n=t.memoizedProps,o=i!==null?i.memoizedProps:n,a=t.type,l=t.updateQueue;if(t.updateQueue=null,l!==null)try{a==="input"&&n.type==="radio"&&n.name!=null&&jx(s,n),GQ(a,o);var O=GQ(a,n);for(o=0;o<l.length;o+=2){var c=l[o],h=l[o+1];c==="style"?Dx(s,h):c==="dangerouslySetInnerHTML"?Ax(s,h):c==="children"?ph(s,h):X$(s,c,h,O)}switch(a){case"input":WQ(s,n);break;case"textarea":Wx(s,n);break;case"select":var u=s._wrapperState.wasMultiple;s._wrapperState.wasMultiple=!!n.multiple;var d=n.value;d!=null?pO(s,!!n.multiple,d,!1):u!==!!n.multiple&&(n.defaultValue!=null?pO(s,!!n.multiple,n.defaultValue,!0):pO(s,!!n.multiple,n.multiple?[]:"",!1))}s[Ph]=n}catch(p){ii(t,t.return,p)}}break;case 6:if(Hs(e,t),Sn(t),r&4){if(t.stateNode===null)throw Error(Oe(162));s=t.stateNode,n=t.memoizedProps;try{s.nodeValue=n}catch(p){ii(t,t.return,p)}}break;case 3:if(Hs(e,t),Sn(t),r&4&&i!==null&&i.memoizedState.isDehydrated)try{$h(e.containerInfo)}catch(p){ii(t,t.return,p)}break;case 4:Hs(e,t),Sn(t);break;case 13:Hs(e,t),Sn(t),s=t.child,s.flags&8192&&(n=s.memoizedState!==null,s.stateNode.isHidden=n,!n||s.alternate!==null&&s.alternate.memoizedState!==null||(l1=li())),r&4&&xx(t);break;case 22:if(c=i!==null&&i.memoizedState!==null,t.mode&1?(lr=(O=lr)||c,Hs(e,t),lr=O):Hs(e,t),Sn(t),r&8192){if(O=t.memoizedState!==null,(t.stateNode.isHidden=O)&&!c&&(t.mode&1)!==0)for(ke=t,c=t.child;c!==null;){for(h=ke=c;ke!==null;){switch(u=ke,d=u.child,u.tag){case 0:case 11:case 14:case 15:hh(4,u,u.return);break;case 1:dO(u,u.return);var f=u.stateNode;if(typeof f.componentWillUnmount=="function"){r=u,i=u.return;try{e=r,f.props=e.memoizedProps,f.state=e.memoizedState,f.componentWillUnmount()}catch(p){ii(r,i,p)}}break;case 5:dO(u,u.return);break;case 22:if(u.memoizedState!==null){kx(h);continue}}d!==null?(d.return=u,ke=d):kx(h)}c=c.sibling}e:for(c=null,h=t;;){if(h.tag===5){if(c===null){c=h;try{s=h.stateNode,O?(n=s.style,typeof n.setProperty=="function"?n.setProperty("display","none","important"):n.display="none"):(a=h.stateNode,l=h.memoizedProps.style,o=l!=null&&l.hasOwnProperty("display")?l.display:null,a.style.display=Mx("display",o))}catch(p){ii(t,t.return,p)}}}else if(h.tag===6){if(c===null)try{h.stateNode.nodeValue=O?"":h.memoizedProps}catch(p){ii(t,t.return,p)}}else if((h.tag!==22&&h.tag!==23||h.memoizedState===null||h===t)&&h.child!==null){h.child.return=h,h=h.child;continue}if(h===t)break e;for(;h.sibling===null;){if(h.return===null||h.return===t)break e;c===h&&(c=null),h=h.return}c===h&&(c=null),h.sibling.return=h.return,h=h.sibling}}break;case 19:Hs(e,t),Sn(t),r&4&&xx(t);break;case 21:break;default:Hs(e,t),Sn(t)}}function Sn(t){var e=t.flags;if(e&2){try{e:{for(var i=t.return;i!==null;){if(mk(i)){var r=i;break e}i=i.return}throw Error(Oe(160))}switch(r.tag){case 5:var s=r.stateNode;r.flags&32&&(ph(s,""),r.flags&=-33);var n=wx(t);v$(t,n,s);break;case 3:case 4:var o=r.stateNode.containerInfo,a=wx(t);_$(t,a,o);break;default:throw Error(Oe(161))}}catch(l){ii(t,t.return,l)}t.flags&=-3}e&4096&&(t.flags&=-4097)}function QE(t,e,i){ke=t,$k(t,e,i)}function $k(t,e,i){for(var r=(t.mode&1)!==0;ke!==null;){var s=ke,n=s.child;if(s.tag===22&&r){var o=s.memoizedState!==null||Id;if(!o){var a=s.alternate,l=a!==null&&a.memoizedState!==null||lr;a=Id;var O=lr;if(Id=o,(lr=l)&&!O)for(ke=s;ke!==null;)o=ke,l=o.child,o.tag===22&&o.memoizedState!==null?Xx(s):l!==null?(l.return=o,ke=l):Xx(s);for(;n!==null;)ke=n,$k(n,e,i),n=n.sibling;ke=s,Id=a,lr=O}bx(t,e,i)}else(s.subtreeFlags&8772)!==0&&n!==null?(n.return=s,ke=n):bx(t,e,i)}}function bx(t){for(;ke!==null;){var e=ke;if((e.flags&8772)!==0){var i=e.alternate;try{if((e.flags&8772)!==0)switch(e.tag){case 0:case 11:case 15:lr||Vf(5,e);break;case 1:var r=e.stateNode;if(e.flags&4&&!lr)if(i===null)r.componentDidMount();else{var s=e.elementType===e.type?i.memoizedProps:Ks(e.type,i.memoizedProps);r.componentDidUpdate(s,i.memoizedState,r.__reactInternalSnapshotBeforeUpdate)}var n=e.updateQueue;n!==null&&hx(e,n,r);break;case 3:var o=e.updateQueue;if(o!==null){if(i=null,e.child!==null)switch(e.child.tag){case 5:i=e.child.stateNode;break;case 1:i=e.child.stateNode}hx(e,o,i)}break;case 5:var a=e.stateNode;if(i===null&&e.flags&4){i=a;var l=e.memoizedProps;switch(e.type){case"button":case"input":case"select":case"textarea":l.autoFocus&&i.focus();break;case"img":l.src&&(i.src=l.src)}}break;case 6:break;case 4:break;case 12:break;case 13:if(e.memoizedState===null){var O=e.alternate;if(O!==null){var c=O.memoizedState;if(c!==null){var h=c.dehydrated;h!==null&&$h(h)}}}break;case 19:case 17:case 21:case 22:case 23:case 25:break;default:throw Error(Oe(163))}lr||e.flags&512&&S$(e)}catch(u){ii(e,e.return,u)}}if(e===t){ke=null;break}if(i=e.sibling,i!==null){i.return=e.return,ke=i;break}ke=e.return}}function kx(t){for(;ke!==null;){var e=ke;if(e===t){ke=null;break}var i=e.sibling;if(i!==null){i.return=e.return,ke=i;break}ke=e.return}}function Xx(t){for(;ke!==null;){var e=ke;try{switch(e.tag){case 0:case 11:case 15:var i=e.return;try{Vf(4,e)}catch(l){ii(e,i,l)}break;case 1:var r=e.stateNode;if(typeof r.componentDidMount=="function"){var s=e.return;try{r.componentDidMount()}catch(l){ii(e,s,l)}}var n=e.return;try{S$(e)}catch(l){ii(e,n,l)}break;case 5:var o=e.return;try{S$(e)}catch(l){ii(e,o,l)}}}catch(l){ii(e,e.return,l)}if(e===t){ke=null;break}var a=e.sibling;if(a!==null){a.return=e.return,ke=a;break}ke=e.return}}var $E=Math.ceil,wf=lo.ReactCurrentDispatcher,o1=lo.ReactCurrentOwner,xs=lo.ReactCurrentBatchConfig,ut=0,ki=null,hi=null,Ni=0,Jr=0,fO=ua(0),Si=0,Th=null,ll=0,Ef=0,a1=0,uh=null,qr=null,l1=0,bO=1/0,Jn=null,xf=!1,y$=null,oa=null,Nd=!1,ea=null,bf=0,dh=0,P$=null,rf=-1,sf=0;function Sr(){return(ut&6)!==0?li():rf!==-1?rf:rf=li()}function aa(t){return(t.mode&1)===0?1:(ut&2)!==0&&Ni!==0?Ni&-Ni:iE.transition!==null?(sf===0&&(sf=rb()),sf):(t=Qt,t!==0||(t=window.event,t=t===void 0?16:cb(t.type)),t)}function rn(t,e,i,r){if(50<dh)throw dh=0,P$=null,Error(Oe(185));Rh(t,i,r),((ut&2)===0||t!==ki)&&(t===ki&&((ut&2)===0&&(Ef|=i),Si===4&&Ko(t,Ni)),Wr(t,r),i===1&&ut===0&&(e.mode&1)===0&&(bO=li()+500,Uf&&da()))}function Wr(t,e){var i=t.callbackNode;s6(t,e);var r=cf(t,t===ki?Ni:0);if(r===0)i!==null&&qw(i),t.callbackNode=null,t.callbackPriority=0;else if(e=r&-r,t.callbackPriority!==e){if(i!=null&&qw(i),e===1)t.tag===0?tE(Tx.bind(null,t)):Xb(Tx.bind(null,t)),H6(function(){(ut&6)===0&&da()}),i=null;else{switch(sb(r)){case 1:i=Z$;break;case 4:i=tb;break;case 16:i=Of;break;case 536870912:i=ib;break;default:i=Of}i=bk(i,Sk.bind(null,t))}t.callbackPriority=e,t.callbackNode=i}}function Sk(t,e){if(rf=-1,sf=0,(ut&6)!==0)throw Error(Oe(327));var i=t.callbackNode;if(SO()&&t.callbackNode!==i)return null;var r=cf(t,t===ki?Ni:0);if(r===0)return null;if((r&30)!==0||(r&t.expiredLanes)!==0||e)e=kf(t,r);else{e=r;var s=ut;ut|=2;var n=vk();(ki!==t||Ni!==e)&&(Jn=null,bO=li()+500,rl(t,e));do try{vE();break}catch(a){_k(t,a)}while(!0);I$(),wf.current=n,ut=s,hi!==null?e=0:(ki=null,Ni=0,e=Si)}if(e!==0){if(e===2&&(s=HQ(t),s!==0&&(r=s,e=w$(t,s))),e===1)throw i=Th,rl(t,0),Ko(t,r),Wr(t,li()),i;if(e===6)Ko(t,r);else{if(s=t.current.alternate,(r&30)===0&&!SE(s)&&(e=kf(t,r),e===2&&(n=HQ(t),n!==0&&(r=n,e=w$(t,n))),e===1))throw i=Th,rl(t,0),Ko(t,r),Wr(t,li()),i;switch(t.finishedWork=s,t.finishedLanes=r,e){case 0:case 1:throw Error(Oe(345));case 2:Ja(t,qr,Jn);break;case 3:if(Ko(t,r),(r&130023424)===r&&(e=l1+500-li(),10<e)){if(cf(t,0)!==0)break;if(s=t.suspendedLanes,(s&r)!==r){Sr(),t.pingedLanes|=t.suspendedLanes&s;break}t.timeoutHandle=n$(Ja.bind(null,t,qr,Jn),e);break}Ja(t,qr,Jn);break;case 4:if(Ko(t,r),(r&4194240)===r)break;for(e=t.eventTimes,s=-1;0<r;){var o=31-tn(r);n=1<<o,o=e[o],o>s&&(s=o),r&=~n}if(r=s,r=li()-r,r=(120>r?120:480>r?480:1080>r?1080:1920>r?1920:3e3>r?3e3:4320>r?4320:1960*$E(r/1960))-r,10<r){t.timeoutHandle=n$(Ja.bind(null,t,qr,Jn),r);break}Ja(t,qr,Jn);break;case 5:Ja(t,qr,Jn);break;default:throw Error(Oe(329))}}}return Wr(t,li()),t.callbackNode===i?Sk.bind(null,t):null}function w$(t,e){var i=uh;return t.current.memoizedState.isDehydrated&&(rl(t,e).flags|=256),t=kf(t,e),t!==2&&(e=qr,qr=i,e!==null&&x$(e)),t}function x$(t){qr===null?qr=t:qr.push.apply(qr,t)}function SE(t){for(var e=t;;){if(e.flags&16384){var i=e.updateQueue;if(i!==null&&(i=i.stores,i!==null))for(var r=0;r<i.length;r++){var s=i[r],n=s.getSnapshot;s=s.value;try{if(!sn(n(),s))return!1}catch{return!1}}}if(i=e.child,e.subtreeFlags&16384&&i!==null)i.return=e,e=i;else{if(e===t)break;for(;e.sibling===null;){if(e.return===null||e.return===t)return!0;e=e.return}e.sibling.return=e.return,e=e.sibling}}return!0}function Ko(t,e){for(e&=~a1,e&=~Ef,t.suspendedLanes|=e,t.pingedLanes&=~e,t=t.expirationTimes;0<e;){var i=31-tn(e),r=1<<i;t[i]=-1,e&=~r}}function Tx(t){if((ut&6)!==0)throw Error(Oe(327));SO();var e=cf(t,0);if((e&1)===0)return Wr(t,li()),null;var i=kf(t,e);if(t.tag!==0&&i===2){var r=HQ(t);r!==0&&(e=r,i=w$(t,r))}if(i===1)throw i=Th,rl(t,0),Ko(t,e),Wr(t,li()),i;if(i===6)throw Error(Oe(345));return t.finishedWork=t.current.alternate,t.finishedLanes=e,Ja(t,qr,Jn),Wr(t,li()),null}function O1(t,e){var i=ut;ut|=1;try{return t(e)}finally{ut=i,ut===0&&(bO=li()+500,Uf&&da())}}function Ol(t){ea!==null&&ea.tag===0&&(ut&6)===0&&SO();var e=ut;ut|=1;var i=xs.transition,r=Qt;try{if(xs.transition=null,Qt=1,t)return t()}finally{Qt=r,xs.transition=i,ut=e,(ut&6)===0&&da()}}function c1(){Jr=fO.current,jt(fO)}function rl(t,e){t.finishedWork=null,t.finishedLanes=0;var i=t.timeoutHandle;if(i!==-1&&(t.timeoutHandle=-1,F6(i)),hi!==null)for(i=hi.return;i!==null;){var r=i;switch(M$(r),r.tag){case 1:r=r.type.childContextTypes,r!=null&&pf();break;case 3:wO(),jt(Er),jt(Or),J$();break;case 5:K$(r);break;case 4:wO();break;case 13:jt(It);break;case 19:jt(It);break;case 10:N$(r.type._context);break;case 22:case 23:c1()}i=i.return}if(ki=t,hi=t=la(t.current,null),Ni=Jr=e,Si=0,Th=null,a1=Ef=ll=0,qr=uh=null,tl!==null){for(e=0;e<tl.length;e++)if(i=tl[e],r=i.interleaved,r!==null){i.interleaved=null;var s=r.next,n=i.pending;if(n!==null){var o=n.next;n.next=s,r.next=o}i.pending=r}tl=null}return t}function _k(t,e){do{var i=hi;try{if(I$(),Jd.current=Pf,yf){for(var r=Nt.memoizedState;r!==null;){var s=r.queue;s!==null&&(s.pending=null),r=r.next}yf=!1}if(al=0,bi=$i=Nt=null,ch=!1,bh=0,o1.current=null,i===null||i.return===null){Si=1,Th=e,hi=null;break}e:{var n=t,o=i.return,a=i,l=e;if(e=Ni,a.flags|=32768,l!==null&&typeof l=="object"&&typeof l.then=="function"){var O=l,c=a,h=c.tag;if((c.mode&1)===0&&(h===0||h===11||h===15)){var u=c.alternate;u?(c.updateQueue=u.updateQueue,c.memoizedState=u.memoizedState,c.lanes=u.lanes):(c.updateQueue=null,c.memoizedState=null)}var d=gx(o);if(d!==null){d.flags&=-257,Qx(d,o,a,n,e),d.mode&1&&mx(n,O,e),e=d,l=O;var f=e.updateQueue;if(f===null){var p=new Set;p.add(l),e.updateQueue=p}else f.add(l);break e}else{if((e&1)===0){mx(n,O,e),h1();break e}l=Error(Oe(426))}}else if(Dt&&a.mode&1){var $=gx(o);if($!==null){($.flags&65536)===0&&($.flags|=256),Qx($,o,a,n,e),D$(xO(l,a));break e}}n=l=xO(l,a),Si!==4&&(Si=2),uh===null?uh=[n]:uh.push(n),n=o;do{switch(n.tag){case 3:n.flags|=65536,e&=-e,n.lanes|=e;var g=sk(n,l,e);cx(n,g);break e;case 1:a=l;var Q=n.type,S=n.stateNode;if((n.flags&128)===0&&(typeof Q.getDerivedStateFromError=="function"||S!==null&&typeof S.componentDidCatch=="function"&&(oa===null||!oa.has(S)))){n.flags|=65536,e&=-e,n.lanes|=e;var v=nk(n,a,e);cx(n,v);break e}}n=n.return}while(n!==null)}Pk(i)}catch(X){e=X,hi===i&&i!==null&&(hi=i=i.return);continue}break}while(!0)}function vk(){var t=wf.current;return wf.current=Pf,t===null?Pf:t}function h1(){(Si===0||Si===3||Si===2)&&(Si=4),ki===null||(ll&268435455)===0&&(Ef&268435455)===0||Ko(ki,Ni)}function kf(t,e){var i=ut;ut|=2;var r=vk();(ki!==t||Ni!==e)&&(Jn=null,rl(t,e));do try{_E();break}catch(s){_k(t,s)}while(!0);if(I$(),ut=i,wf.current=r,hi!==null)throw Error(Oe(261));return ki=null,Ni=0,Si}function _E(){for(;hi!==null;)yk(hi)}function vE(){for(;hi!==null&&!B3();)yk(hi)}function yk(t){var e=xk(t.alternate,t,Jr);t.memoizedProps=t.pendingProps,e===null?Pk(t):hi=e,o1.current=null}function Pk(t){var e=t;do{var i=e.alternate;if(t=e.return,(e.flags&32768)===0){if(i=fE(i,e,Jr),i!==null){hi=i;return}}else{if(i=pE(i,e),i!==null){i.flags&=32767,hi=i;return}if(t!==null)t.flags|=32768,t.subtreeFlags=0,t.deletions=null;else{Si=6,hi=null;return}}if(e=e.sibling,e!==null){hi=e;return}hi=e=t}while(e!==null);Si===0&&(Si=5)}function Ja(t,e,i){var r=Qt,s=xs.transition;try{xs.transition=null,Qt=1,yE(t,e,i,r)}finally{xs.transition=s,Qt=r}return null}function yE(t,e,i,r){do SO();while(ea!==null);if((ut&6)!==0)throw Error(Oe(327));i=t.finishedWork;var s=t.finishedLanes;if(i===null)return null;if(t.finishedWork=null,t.finishedLanes=0,i===t.current)throw Error(Oe(177));t.callbackNode=null,t.callbackPriority=0;var n=i.lanes|i.childLanes;if(n6(t,n),t===ki&&(hi=ki=null,Ni=0),(i.subtreeFlags&2064)===0&&(i.flags&2064)===0||Nd||(Nd=!0,bk(Of,function(){return SO(),null})),n=(i.flags&15990)!==0,(i.subtreeFlags&15990)!==0||n){n=xs.transition,xs.transition=null;var o=Qt;Qt=1;var a=ut;ut|=4,o1.current=null,gE(t,i),Qk(i,t),D6(r$),hf=!!i$,r$=i$=null,t.current=i,QE(i,t,s),F3(),ut=a,Qt=o,xs.transition=n}else t.current=i;if(Nd&&(Nd=!1,ea=t,bf=s),n=t.pendingLanes,n===0&&(oa=null),J3(i.stateNode,r),Wr(t,li()),e!==null)for(r=t.onRecoverableError,i=0;i<e.length;i++)s=e[i],r(s.value,{componentStack:s.stack,digest:s.digest});if(xf)throw xf=!1,t=y$,y$=null,t;return(bf&1)!==0&&t.tag!==0&&SO(),n=t.pendingLanes,(n&1)!==0?t===P$?dh++:(dh=0,P$=t):dh=0,da(),null}function SO(){if(ea!==null){var t=sb(bf),e=xs.transition,i=Qt;try{if(xs.transition=null,Qt=16>t?16:t,ea===null)var r=!1;else{if(t=ea,ea=null,bf=0,(ut&6)!==0)throw Error(Oe(331));var s=ut;for(ut|=4,ke=t.current;ke!==null;){var n=ke,o=n.child;if((ke.flags&16)!==0){var a=n.deletions;if(a!==null){for(var l=0;l<a.length;l++){var O=a[l];for(ke=O;ke!==null;){var c=ke;switch(c.tag){case 0:case 11:case 15:hh(8,c,n)}var h=c.child;if(h!==null)h.return=c,ke=h;else for(;ke!==null;){c=ke;var u=c.sibling,d=c.return;if(pk(c),c===O){ke=null;break}if(u!==null){u.return=d,ke=u;break}ke=d}}}var f=n.alternate;if(f!==null){var p=f.child;if(p!==null){f.child=null;do{var $=p.sibling;p.sibling=null,p=$}while(p!==null)}}ke=n}}if((n.subtreeFlags&2064)!==0&&o!==null)o.return=n,ke=o;else e:for(;ke!==null;){if(n=ke,(n.flags&2048)!==0)switch(n.tag){case 0:case 11:case 15:hh(9,n,n.return)}var g=n.sibling;if(g!==null){g.return=n.return,ke=g;break e}ke=n.return}}var Q=t.current;for(ke=Q;ke!==null;){o=ke;var S=o.child;if((o.subtreeFlags&2064)!==0&&S!==null)S.return=o,ke=S;else e:for(o=Q;ke!==null;){if(a=ke,(a.flags&2048)!==0)try{switch(a.tag){case 0:case 11:case 15:Vf(9,a)}}catch(X){ii(a,a.return,X)}if(a===o){ke=null;break e}var v=a.sibling;if(v!==null){v.return=a.return,ke=v;break e}ke=a.return}}if(ut=s,da(),yn&&typeof yn.onPostCommitFiberRoot=="function")try{yn.onPostCommitFiberRoot(Tf,t)}catch{}r=!0}return r}finally{Qt=i,xs.transition=e}}return!1}function Rx(t,e,i){e=xO(i,e),e=sk(t,e,1),t=na(t,e,1),e=Sr(),t!==null&&(Rh(t,1,e),Wr(t,e))}function ii(t,e,i){if(t.tag===3)Rx(t,t,i);else for(;e!==null;){if(e.tag===3){Rx(e,t,i);break}else if(e.tag===1){var r=e.stateNode;if(typeof e.type.getDerivedStateFromError=="function"||typeof r.componentDidCatch=="function"&&(oa===null||!oa.has(r))){t=xO(i,t),t=nk(e,t,1),e=na(e,t,1),t=Sr(),e!==null&&(Rh(e,1,t),Wr(e,t));break}}e=e.return}}function PE(t,e,i){var r=t.pingCache;r!==null&&r.delete(e),e=Sr(),t.pingedLanes|=t.suspendedLanes&i,ki===t&&(Ni&i)===i&&(Si===4||Si===3&&(Ni&130023424)===Ni&&500>li()-l1?rl(t,0):a1|=i),Wr(t,e)}function wk(t,e){e===0&&((t.mode&1)===0?e=1:(e=Zd,Zd<<=1,(Zd&130023424)===0&&(Zd=4194304)));var i=Sr();t=oo(t,e),t!==null&&(Rh(t,e,i),Wr(t,i))}function wE(t){var e=t.memoizedState,i=0;e!==null&&(i=e.retryLane),wk(t,i)}function xE(t,e){var i=0;switch(t.tag){case 13:var r=t.stateNode,s=t.memoizedState;s!==null&&(i=s.retryLane);break;case 19:r=t.stateNode;break;default:throw Error(Oe(314))}r!==null&&r.delete(e),wk(t,i)}var xk;xk=function(t,e,i){if(t!==null)if(t.memoizedProps!==e.pendingProps||Er.current)Vr=!0;else{if((t.lanes&i)===0&&(e.flags&128)===0)return Vr=!1,dE(t,e,i);Vr=(t.flags&131072)!==0}else Vr=!1,Dt&&(e.flags&1048576)!==0&&Tb(e,Qf,e.index);switch(e.lanes=0,e.tag){case 2:var r=e.type;tf(t,e),t=e.pendingProps;var s=vO(e,Or.current);$O(e,i),s=t1(null,e,r,t,s,i);var n=i1();return e.flags|=1,typeof s=="object"&&s!==null&&typeof s.render=="function"&&s.$$typeof===void 0?(e.tag=1,e.memoizedState=null,e.updateQueue=null,jr(r)?(n=!0,mf(e)):n=!1,e.memoizedState=s.state!==null&&s.state!==void 0?s.state:null,F$(e),s.updater=qf,e.stateNode=s,s._reactInternals=e,u$(e,r,t,i),e=p$(null,e,r,!0,n,i)):(e.tag=0,Dt&&n&&A$(e),$r(null,e,s,i),e=e.child),e;case 16:r=e.elementType;e:{switch(tf(t,e),t=e.pendingProps,s=r._init,r=s(r._payload),e.type=r,s=e.tag=kE(r),t=Ks(r,t),s){case 0:e=f$(null,e,r,t,i);break e;case 1:e=_x(null,e,r,t,i);break e;case 11:e=$x(null,e,r,t,i);break e;case 14:e=Sx(null,e,r,Ks(r.type,t),i);break e}throw Error(Oe(306,r,""))}return e;case 0:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),f$(t,e,r,s,i);case 1:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),_x(t,e,r,s,i);case 3:e:{if(Ok(e),t===null)throw Error(Oe(387));r=e.pendingProps,n=e.memoizedState,s=n.element,Yb(t,e),_f(e,r,null,i);var o=e.memoizedState;if(r=o.element,n.isDehydrated)if(n={element:r,isDehydrated:!1,cache:o.cache,pendingSuspenseBoundaries:o.pendingSuspenseBoundaries,transitions:o.transitions},e.updateQueue.baseState=n,e.memoizedState=n,e.flags&256){s=xO(Error(Oe(423)),e),e=vx(t,e,r,i,s);break e}else if(r!==s){s=xO(Error(Oe(424)),e),e=vx(t,e,r,i,s);break e}else for(es=sa(e.stateNode.containerInfo.firstChild),ts=e,Dt=!0,en=null,i=Zb(e,null,r,i),e.child=i;i;)i.flags=i.flags&-3|4096,i=i.sibling;else{if(yO(),r===s){e=ao(t,e,i);break e}$r(t,e,r,i)}e=e.child}return e;case 5:return qb(e),t===null&&O$(e),r=e.type,s=e.pendingProps,n=t!==null?t.memoizedProps:null,o=s.children,s$(r,s)?o=null:n!==null&&s$(r,n)&&(e.flags|=32),lk(t,e),$r(t,e,o,i),e.child;case 6:return t===null&&O$(e),null;case 13:return ck(t,e,i);case 4:return H$(e,e.stateNode.containerInfo),r=e.pendingProps,t===null?e.child=PO(e,null,r,i):$r(t,e,r,i),e.child;case 11:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),$x(t,e,r,s,i);case 7:return $r(t,e,e.pendingProps,i),e.child;case 8:return $r(t,e,e.pendingProps.children,i),e.child;case 12:return $r(t,e,e.pendingProps.children,i),e.child;case 10:e:{if(r=e.type._context,s=e.pendingProps,n=e.memoizedProps,o=s.value,zt($f,r._currentValue),r._currentValue=o,n!==null)if(sn(n.value,o)){if(n.children===s.children&&!Er.current){e=ao(t,e,i);break e}}else for(n=e.child,n!==null&&(n.return=e);n!==null;){var a=n.dependencies;if(a!==null){o=n.child;for(var l=a.firstContext;l!==null;){if(l.context===r){if(n.tag===1){l=ro(-1,i&-i),l.tag=2;var O=n.updateQueue;if(O!==null){O=O.shared;var c=O.pending;c===null?l.next=l:(l.next=c.next,c.next=l),O.pending=l}}n.lanes|=i,l=n.alternate,l!==null&&(l.lanes|=i),c$(n.return,i,e),a.lanes|=i;break}l=l.next}}else if(n.tag===10)o=n.type===e.type?null:n.child;else if(n.tag===18){if(o=n.return,o===null)throw Error(Oe(341));o.lanes|=i,a=o.alternate,a!==null&&(a.lanes|=i),c$(o,i,e),o=n.sibling}else o=n.child;if(o!==null)o.return=n;else for(o=n;o!==null;){if(o===e){o=null;break}if(n=o.sibling,n!==null){n.return=o.return,o=n;break}o=o.return}n=o}$r(t,e,s.children,i),e=e.child}return e;case 9:return s=e.type,r=e.pendingProps.children,$O(e,i),s=bs(s),r=r(s),e.flags|=1,$r(t,e,r,i),e.child;case 14:return r=e.type,s=Ks(r,e.pendingProps),s=Ks(r.type,s),Sx(t,e,r,s,i);case 15:return ok(t,e,e.type,e.pendingProps,i);case 17:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),tf(t,e),e.tag=1,jr(r)?(t=!0,mf(e)):t=!1,$O(e,i),rk(e,r,s),u$(e,r,s,i),p$(null,e,r,!0,t,i);case 19:return hk(t,e,i);case 22:return ak(t,e,i)}throw Error(Oe(156,e.tag))};function bk(t,e){return eb(t,e)}function bE(t,e,i,r){this.tag=t,this.key=i,this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null,this.index=0,this.ref=null,this.pendingProps=e,this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null,this.mode=r,this.subtreeFlags=this.flags=0,this.deletions=null,this.childLanes=this.lanes=0,this.alternate=null}function ws(t,e,i,r){return new bE(t,e,i,r)}function u1(t){return t=t.prototype,!(!t||!t.isReactComponent)}function kE(t){if(typeof t=="function")return u1(t)?1:0;if(t!=null){if(t=t.$$typeof,t===R$)return 11;if(t===C$)return 14}return 2}function la(t,e){var i=t.alternate;return i===null?(i=ws(t.tag,e,t.key,t.mode),i.elementType=t.elementType,i.type=t.type,i.stateNode=t.stateNode,i.alternate=t,t.alternate=i):(i.pendingProps=e,i.type=t.type,i.flags=0,i.subtreeFlags=0,i.deletions=null),i.flags=t.flags&14680064,i.childLanes=t.childLanes,i.lanes=t.lanes,i.child=t.child,i.memoizedProps=t.memoizedProps,i.memoizedState=t.memoizedState,i.updateQueue=t.updateQueue,e=t.dependencies,i.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext},i.sibling=t.sibling,i.index=t.index,i.ref=t.ref,i}function nf(t,e,i,r,s,n){var o=2;if(r=t,typeof t=="function")u1(t)&&(o=1);else if(typeof t=="string")o=5;else e:switch(t){case sO:return sl(i.children,s,n,e);case T$:o=8,s|=8;break;case YQ:return t=ws(12,i,e,s|2),t.elementType=YQ,t.lanes=n,t;case qQ:return t=ws(13,i,e,s),t.elementType=qQ,t.lanes=n,t;case VQ:return t=ws(19,i,e,s),t.elementType=VQ,t.lanes=n,t;case qx:return jf(i,s,n,e);default:if(typeof t=="object"&&t!==null)switch(t.$$typeof){case Ux:o=10;break e;case Yx:o=9;break e;case R$:o=11;break e;case C$:o=14;break e;case Bo:o=16,r=null;break e}throw Error(Oe(130,t==null?t:typeof t,""))}return e=ws(o,i,e,s),e.elementType=t,e.type=r,e.lanes=n,e}function sl(t,e,i,r){return t=ws(7,t,r,e),t.lanes=i,t}function jf(t,e,i,r){return t=ws(22,t,r,e),t.elementType=qx,t.lanes=i,t.stateNode={isHidden:!1},t}function zQ(t,e,i){return t=ws(6,t,null,e),t.lanes=i,t}function ZQ(t,e,i){return e=ws(4,t.children!==null?t.children:[],t.key,e),e.lanes=i,e.stateNode={containerInfo:t.containerInfo,pendingChildren:null,implementation:t.implementation},e}function XE(t,e,i,r,s){this.tag=e,this.containerInfo=t,this.finishedWork=this.pingCache=this.current=this.pendingChildren=null,this.timeoutHandle=-1,this.callbackNode=this.pendingContext=this.context=null,this.callbackPriority=0,this.eventTimes=gQ(0),this.expirationTimes=gQ(-1),this.entangledLanes=this.finishedLanes=this.mutableReadLanes=this.expiredLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0,this.entanglements=gQ(0),this.identifierPrefix=r,this.onRecoverableError=s,this.mutableSourceEagerHydrationData=null}function d1(t,e,i,r,s,n,o,a,l){return t=new XE(t,e,i,a,l),e===1?(e=1,n===!0&&(e|=8)):e=0,n=ws(3,null,null,e),t.current=n,n.stateNode=t,n.memoizedState={element:r,isDehydrated:i,cache:null,transitions:null,pendingSuspenseBoundaries:null},F$(n),t}function TE(t,e,i){var r=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:rO,key:r==null?null:""+r,children:t,containerInfo:e,implementation:i}}function kk(t){if(!t)return ca;t=t._reactInternals;e:{if(hl(t)!==t||t.tag!==1)throw Error(Oe(170));var e=t;do{switch(e.tag){case 3:e=e.stateNode.context;break e;case 1:if(jr(e.type)){e=e.stateNode.__reactInternalMemoizedMergedChildContext;break e}}e=e.return}while(e!==null);throw Error(Oe(171))}if(t.tag===1){var i=t.type;if(jr(i))return kb(t,i,e)}return e}function Xk(t,e,i,r,s,n,o,a,l){return t=d1(i,r,!0,t,s,n,o,a,l),t.context=kk(null),i=t.current,r=Sr(),s=aa(i),n=ro(r,s),n.callback=e??null,na(i,n,s),t.current.lanes=s,Rh(t,s,r),Wr(t,r),t}function Wf(t,e,i,r){var s=e.current,n=Sr(),o=aa(s);return i=kk(i),e.context===null?e.context=i:e.pendingContext=i,e=ro(n,o),e.payload={element:t},r=r===void 0?null:r,r!==null&&(e.callback=r),t=na(s,e,o),t!==null&&(rn(t,s,o,n),Kd(t,s,o)),o}function Xf(t){return t=t.current,t.child?(t.child.tag===5,t.child.stateNode):null}function Cx(t,e){if(t=t.memoizedState,t!==null&&t.dehydrated!==null){var i=t.retryLane;t.retryLane=i!==0&&i<e?i:e}}function f1(t,e){Cx(t,e),(t=t.alternate)&&Cx(t,e)}function RE(){return null}var Tk=typeof reportError=="function"?reportError:function(t){console.error(t)};function p1(t){this._internalRoot=t}Lf.prototype.render=p1.prototype.render=function(t){var e=this._internalRoot;if(e===null)throw Error(Oe(409));Wf(t,e,null,null)};Lf.prototype.unmount=p1.prototype.unmount=function(){var t=this._internalRoot;if(t!==null){this._internalRoot=null;var e=t.containerInfo;Ol(function(){Wf(null,t,null,null)}),e[no]=null}};function Lf(t){this._internalRoot=t}Lf.prototype.unstable_scheduleHydration=function(t){if(t){var e=ab();t={blockedOn:null,target:t,priority:e};for(var i=0;i<Ho.length&&e!==0&&e<Ho[i].priority;i++);Ho.splice(i,0,t),i===0&&Ob(t)}};function m1(t){return!(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11)}function Af(t){return!(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11&&(t.nodeType!==8||t.nodeValue!==" react-mount-point-unstable "))}function zx(){}function CE(t,e,i,r,s){if(s){if(typeof r=="function"){var n=r;r=function(){var O=Xf(o);n.call(O)}}var o=Xk(e,r,t,0,null,!1,!1,"",zx);return t._reactRootContainer=o,t[no]=o.current,vh(t.nodeType===8?t.parentNode:t),Ol(),o}for(;s=t.lastChild;)t.removeChild(s);if(typeof r=="function"){var a=r;r=function(){var O=Xf(l);a.call(O)}}var l=d1(t,0,!1,null,null,!1,!1,"",zx);return t._reactRootContainer=l,t[no]=l.current,vh(t.nodeType===8?t.parentNode:t),Ol(function(){Wf(e,l,i,r)}),l}function Mf(t,e,i,r,s){var n=i._reactRootContainer;if(n){var o=n;if(typeof s=="function"){var a=s;s=function(){var l=Xf(o);a.call(l)}}Wf(e,o,t,s)}else o=CE(i,e,t,s,r);return Xf(o)}nb=function(t){switch(t.tag){case 3:var e=t.stateNode;if(e.current.memoizedState.isDehydrated){var i=rh(e.pendingLanes);i!==0&&(U$(e,i|1),Wr(e,li()),(ut&6)===0&&(bO=li()+500,da()))}break;case 13:Ol(function(){var r=oo(t,1);if(r!==null){var s=Sr();rn(r,t,1,s)}}),f1(t,1)}};Y$=function(t){if(t.tag===13){var e=oo(t,134217728);if(e!==null){var i=Sr();rn(e,t,134217728,i)}f1(t,134217728)}};ob=function(t){if(t.tag===13){var e=aa(t),i=oo(t,e);if(i!==null){var r=Sr();rn(i,t,e,r)}f1(t,e)}};ab=function(){return Qt};lb=function(t,e){var i=Qt;try{return Qt=t,e()}finally{Qt=i}};NQ=function(t,e,i){switch(e){case"input":if(WQ(t,i),e=i.name,i.type==="radio"&&e!=null){for(i=t;i.parentNode;)i=i.parentNode;for(i=i.querySelectorAll("input[name="+JSON.stringify(""+e)+'][type="radio"]'),e=0;e<i.length;e++){var r=i[e];if(r!==t&&r.form===t.form){var s=Zf(r);if(!s)throw Error(Oe(90));Ex(r),WQ(r,s)}}}break;case"textarea":Wx(t,i);break;case"select":e=i.value,e!=null&&pO(t,!!i.multiple,e,!1)}};Nx=O1;Bx=Ol;var zE={usingClientEntryPoint:!1,Events:[zh,lO,Zf,Gx,Ix,O1]},Jc={findFiberByHostInstance:el,bundleType:0,version:"18.3.1",rendererPackageName:"react-dom"},ZE={bundleType:Jc.bundleType,version:Jc.version,rendererPackageName:Jc.rendererPackageName,rendererConfig:Jc.rendererConfig,overrideHookState:null,overrideHookStateDeletePath:null,overrideHookStateRenamePath:null,overrideProps:null,overridePropsDeletePath:null,overridePropsRenamePath:null,setErrorHandler:null,setSuspenseHandler:null,scheduleUpdate:null,currentDispatcherRef:lo.ReactCurrentDispatcher,findHostInstanceByFiber:function(t){return t=Kx(t),t===null?null:t.stateNode},findFiberByHostInstance:Jc.findFiberByHostInstance||RE,findHostInstancesForRefresh:null,scheduleRefresh:null,scheduleRoot:null,setRefreshHandler:null,getCurrentFiber:null,reconcilerVersion:"18.3.1-next-f1338f8080-20240426"};if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&(eh=__REACT_DEVTOOLS_GLOBAL_HOOK__,!eh.isDisabled&&eh.supportsFiber))try{Tf=eh.inject(ZE),yn=eh}catch{}var eh;ss.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=zE;ss.createPortal=function(t,e){var i=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!m1(e))throw Error(Oe(200));return TE(t,e,null,i)};ss.createRoot=function(t,e){if(!m1(t))throw Error(Oe(299));var i=!1,r="",s=Tk;return e!=null&&(e.unstable_strictMode===!0&&(i=!0),e.identifierPrefix!==void 0&&(r=e.identifierPrefix),e.onRecoverableError!==void 0&&(s=e.onRecoverableError)),e=d1(t,1,!1,null,null,i,!1,r,s),t[no]=e.current,vh(t.nodeType===8?t.parentNode:t),new p1(e)};ss.findDOMNode=function(t){if(t==null)return null;if(t.nodeType===1)return t;var e=t._reactInternals;if(e===void 0)throw typeof t.render=="function"?Error(Oe(188)):(t=Object.keys(t).join(","),Error(Oe(268,t)));return t=Kx(e),t=t===null?null:t.stateNode,t};ss.flushSync=function(t){return Ol(t)};ss.hydrate=function(t,e,i){if(!Af(e))throw Error(Oe(200));return Mf(null,t,e,!0,i)};ss.hydrateRoot=function(t,e,i){if(!m1(t))throw Error(Oe(405));var r=i!=null&&i.hydratedSources||null,s=!1,n="",o=Tk;if(i!=null&&(i.unstable_strictMode===!0&&(s=!0),i.identifierPrefix!==void 0&&(n=i.identifierPrefix),i.onRecoverableError!==void 0&&(o=i.onRecoverableError)),e=Xk(e,null,t,1,i??null,s,!1,n,o),t[no]=e.current,vh(t),r)for(t=0;t<r.length;t++)i=r[t],s=i._getVersion,s=s(i._source),e.mutableSourceEagerHydrationData==null?e.mutableSourceEagerHydrationData=[i,s]:e.mutableSourceEagerHydrationData.push(i,s);return new Lf(e)};ss.render=function(t,e,i){if(!Af(e))throw Error(Oe(200));return Mf(null,t,e,!1,i)};ss.unmountComponentAtNode=function(t){if(!Af(t))throw Error(Oe(40));return t._reactRootContainer?(Ol(function(){Mf(null,null,t,!1,function(){t._reactRootContainer=null,t[no]=null})}),!0):!1};ss.unstable_batchedUpdates=O1;ss.unstable_renderSubtreeIntoContainer=function(t,e,i,r){if(!Af(i))throw Error(Oe(200));if(t==null||t._reactInternals===void 0)throw Error(Oe(38));return Mf(t,e,i,!1,r)};ss.version="18.3.1-next-f1338f8080-20240426"});var Zk=Fa((dne,zk)=>{"use strict";function Ck(){if(!(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__>"u"||typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE!="function"))try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(Ck)}catch(t){console.error(t)}}Ck(),zk.exports=Rk()});var Yk=Fa(g1=>{"use strict";var Uk=Zk();g1.createRoot=Uk.createRoot,g1.hydrateRoot=Uk.hydrateRoot;var fne});var _s=rQ(),Go=_s,P=_s.createElement,Pd=_s.Fragment,F=_s.useState,Ze=_s.useEffect,uw=_s.useLayoutEffect,ne=_s.useRef,gt=_s.useMemo,H=_s.useCallback,dw=_s.useContext,fw=_s.createContext,pw=_s.memo;var c3=g3(Yk(),1);var _=Go.createElement,Lr=Go.Fragment,qk=new Set;function Xi(t,e){try{let i="lssh-css-"+t;if(qk.has(i)||document.getElementById(i))return;let r=document.createElement("style");r.id=i,r.textContent=String(e||""),document.head.appendChild(r),qk.add(i)}catch(i){console.error("[dsh-remote-ssh] 样式注入失败",t,i)}}var Q1={prompt:"M4 6l6 6-6 6M13 18h7",sun:"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",moon:"M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z",desktop:"M3 4h18v13H3ZM12 17v3M8 20h8",server:"M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v2A2.5 2.5 0 0 1 18.5 10h-13A2.5 2.5 0 0 1 3 7.5v-2Zm0 11A2.5 2.5 0 0 1 5.5 14h13a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-2Z M7 6.5h.01M7 17.5h.01",terminal:"M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z M7 9l3 3-3 3M13 15h4",folder:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z",folderOpen:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v1H8l-2.4 7H5a2 2 0 0 1-2-2V7Z M6.5 19l2.6-7H22l-2.6 7H6.5Z",file:"M14 3v5h5 M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z",image:"M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z M8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z m-5.5 8 5-5 3.5 3.5L15 13l6 6",video:"M3 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z m13 4.5 5-3v9l-5-3",audio:"M9 18V6l10-2v12 M9 18a3 3 0 1 0-6 0 3 3 0 0 0 6 0Zm10-2a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z",zip:"M6 3h8l4 4v14H6V3Z m4 0v4h4",up:"M12 19V5m0 0-6 6m6-6 6 6",down:"M12 5v14m0 0 6-6m-6 6-6-6",home:"M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z",refresh:"M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm6.5-1.5L22 22",close:"M6 6l12 12M18 6 6 18",plus:"M12 5v14M5 12h14",minus:"M5 12h14",edit:"M4 20h4l10-10-4-4L4 16v4Zm11-15 4 4",trash:"M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13",download:"M12 4v11m0 0 4-4m-4 4-4-4M4 20h16",upload:"M12 20V9m0 0 4 4m-4-4-4 4M4 4h16",key:"M15 7a4 4 0 1 1-4.6 4L4 17v3h3v-2h2v-2h2l1.4-1.4A4 4 0 0 0 15 7Z",lock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 1 1 6 0v3",unlock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 0 1 5.6-1.5",link:"M10 13a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.6-5.6l-1 1M14 11a4 4 0 0 0-6-.5l-2 2A4 4 0 0 0 11.6 18l1-1",chevronRight:"m9 6 6 6-6 6",chevronDown:"m6 9 6 6 6-6",chevronUp:"m6 15 6-6 6 6",dots:"M4 12h.65M11.7 12h.65M19.35 12H20",splitH:"M4 5h16v14H4V5Zm8 0v14",splitV:"M4 5h16v14H4V5Zm0 7h16",arrowLeft:"M19 12H5m0 0 6-6m-6 6 6 6",sort:"M4 7h10M4 12h7M4 17h4M17 5v14m0 0 3-3m-3 3-3-3",check:"m5 13 4 4L19 7",alert:"M12 3 2 21h20L12 3Zm0 6v6m0 3h.01",plug:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4",plugOff:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-9 5M12 19v2M4 4l16 16",retry:"M4 12a8 8 0 1 0 2.4-5.7M4 20v-4h4",stop:"M6 6h12v12H6z",copy:"M9 9h10v10H9V9Z M5 15V5h10",paste:"M9 4h6v3H9V4Zm-3 3h12v13H6V7Z",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-3a8 8 0 0 0-.2-1.7l2-1.5-2-3.4-2.3 1a8 8 0 0 0-3-1.7L14 2h-4l-.5 2.7a8 8 0 0 0-3 1.7l-2.3-1-2 3.4 2 1.5A8 8 0 0 0 4 12c0 .6.1 1.2.2 1.7l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 3 1.7L10 22h4l.5-2.7a8 8 0 0 0 3-1.7l2.3 1 2-3.4-2-1.5c.1-.5.2-1.1.2-1.7Z",shield:"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l4 2",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0",cols:"M4 5h16v14H4V5Zm5.3 0v14M14.7 5v14",popout:"M14 4h6v6M20 4l-8.5 8.5M18.5 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5",conversation:"M4 5h16v11H9.5L4 19.5V5Z",panelLeft:"M4 5h16v14H4V5Zm5 0v14",hist:"M12 8v5l3 2M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4",eye:"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",save:"M5 4h11l3 3v13H5V4Zm3 0v5h7V4M8 20v-6h8v6",disk:"M4 6h16v5H4V6Zm0 7h16v5H4v-5ZM7 8.5h.01M7 15.5h.01",cpu:"M8 8h8v8H8V8Zm-4 3h4m8 0h4M8 4v4m8 0V4M8 20v-4m8 0v4M4 8h.01M20 8h.01M4 16h.01M20 16h.01",mem:"M4 8h16v8H4V8Zm2 2v4m4-4v4m4-4v4m4-4v4"};function Pe({name:t,size:e=16,style:i,className:r}){let s=Q1[t]||Q1.file,n=String(s).split(" M").map((o,a)=>a===0?o:"M"+o);return _("svg",{className:"lssh-ico "+(r||""),width:e,height:e,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round",style:i,"aria-hidden":"true"},n.map((o,a)=>_("path",{key:a,d:o})))}var gne=Object.keys(Q1);function ve({variant:t="ghost",size:e="md",icon:i,iconRight:r,children:s,className:n,...o}){let a=["lssh-btn","lssh-btn-"+t,"lssh-btn-"+e,n||""].join(" ");return _("button",{type:"button",className:a,...o},i?_(Pe,{name:i,size:e==="sm"?13:15}):null,s?_("span",{className:"lssh-btn-label"},s):null,r?_(Pe,{name:r,size:e==="sm"?13:15}):null)}function Ee({icon:t,title:e,active:i,tone:r,className:s,size:n=15,...o}){let a=["lssh-icon-btn",i?"is-active":"",r?"is-"+r:"",s||""].join(" ");return _("button",{type:"button",className:a,title:e,"aria-label":e,...o},_(Pe,{name:t,size:n}))}function ns({label:t,hint:e,error:i,children:r,className:s}){return _("label",{className:"lssh-field "+(s||"")},t?_("span",{className:"lssh-field-label"},t):null,r,i?_("span",{className:"lssh-field-error"},i):e?_("span",{className:"lssh-field-hint"},e):null)}var $1=({value:t,onChange:e,onInput:i,className:r,...s})=>{let n=e||i;return{value:t??"",onChange:n?o=>n(o.target.value):void 0,...s}};function _i(t){return _("input",{type:"text",className:"lssh-input "+(t.className||""),...$1(t)})}function Gf(t){let[e,i]=F(!1);return _("div",{className:"lssh-input-wrap"},_("input",{type:e?"text":"password",className:"lssh-input "+(t.className||""),...$1(t)}),_(Ee,{icon:"eye",title:e?"隐藏":"显示",className:"lssh-input-eye",onClick:r=>{r.preventDefault(),r.stopPropagation(),i(s=>!s)}}))}function If(t){return _("textarea",{className:"lssh-input lssh-textarea "+(t.className||""),...$1(t),rows:t.rows||4})}function vr({checked:t,onChange:e,label:i,disabled:r}){return _("label",{className:"lssh-check"+(r?" is-disabled":"")},_("input",{type:"checkbox",checked:!!t,disabled:r,onChange:s=>e&&e(s.target.checked)}),_("span",{className:"lssh-check-box"},t?_(Pe,{name:"check",size:11}):null),i?_("span",{className:"lssh-check-label"},i):null)}function Wt({size:t=14}){return _("span",{className:"lssh-spin",style:{width:t,height:t}})}function cr({tone:t="neutral",children:e,icon:i}){return _("span",{className:"lssh-badge lssh-badge-"+t},i?_(Pe,{name:i,size:11}):null,e)}function vi({icon:t="folder",title:e,hint:i,children:r}){return _("div",{className:"lssh-empty"},_("span",{className:"lssh-empty-ico"},_(Pe,{name:t,size:26})),e?_("div",{className:"lssh-empty-title"},e):null,i?_("div",{className:"lssh-empty-hint"},i):null,r||null)}function nn({title:t,subtitle:e,children:i,footer:r,onClose:s,width:n=520,bodyClassName:o,footerClassName:a}){return Ze(()=>{let l=O=>{O.key==="Escape"&&(O.stopPropagation(),s&&s())};return window.addEventListener("keydown",l,!0),()=>window.removeEventListener("keydown",l,!0)},[s]),_("div",{className:"lssh-modal-backdrop",onMouseDown:l=>l.target===l.currentTarget&&s&&s()},_("div",{className:"lssh-modal",style:{width:n},role:"dialog","aria-modal":"true"},_("div",{className:"lssh-modal-head"},_("div",{className:"lssh-modal-titles"},_("div",{className:"lssh-modal-title"},t),e?_("div",{className:"lssh-modal-sub"},e):null),s?Ee({icon:"close",title:"关闭",onClick:s}):null),_("div",{className:"lssh-modal-body "+(o||"")},i),r?_("div",{className:"lssh-modal-foot "+(a||"")},r):null))}function UE({items:t,x:e,y:i,onClose:r,minWidth:s=168}){let n=ne(null);Go.useLayoutEffect(()=>{let a=n.current,l=a.getBoundingClientRect(),O=Math.max(6-l.left,Math.min(0,window.innerWidth-l.right-6)),c=Math.max(6-l.top,Math.min(0,window.innerHeight-l.bottom-6));a.style.left=Math.round(e+O)+"px",a.style.top=Math.round(i+c)+"px"},[e,i]),Ze(()=>{let a=c=>{n.current&&!n.current.contains(c.target)&&r&&r()},l=c=>{c.key==="Escape"&&r&&r()},O=setTimeout(()=>document.addEventListener("mousedown",a,!0),0);return window.addEventListener("keydown",l,!0),()=>{clearTimeout(O),document.removeEventListener("mousedown",a,!0),window.removeEventListener("keydown",l,!0)}},[r]);let o=(t||[]).filter(Boolean);return _("div",{ref:n,className:"lssh-menu",onClick:a=>a.stopPropagation(),style:{left:Math.round(e),top:Math.round(i),minWidth:s},onContextMenu:a=>a.preventDefault()},o.map((a,l)=>a.separator?_("div",{key:"sep"+l,className:"lssh-menu-sep"}):_("button",{key:a.id||a.label||l,type:"button",className:"lssh-menu-item"+(a.danger?" is-danger":"")+(a.disabled?" is-disabled":""),disabled:a.disabled,onClick:()=>{a.disabled||(r&&r(),a.onClick&&a.onClick())}},a.icon?_(Pe,{name:a.icon,size:14}):_("span",{className:"lssh-menu-glyph"}),_("span",{className:"lssh-menu-text"},a.label),a.hint?_("span",{className:"lssh-menu-hint"},a.hint):null)))}function fa(){let[t,e]=F(null),i=H((n,o)=>{n.preventDefault(),n.stopPropagation();let a=typeof o=="function"?o():o,l=n.type==="click"&&n.currentTarget?.getBoundingClientRect?.();e({x:l?l.left:n.clientX,y:l?l.bottom+4:n.clientY,items:a})},[]),r=H(()=>e(null),[]),s=t?_(UE,{items:t.items,x:t.x,y:t.y,onClose:r}):null;return[t,i,r,s]}var Vk=fw({push:()=>{}});function Ek({children:t}){let[e,i]=F([]),r=H((n,o,a=4200)=>{let l="t"+Date.now()+Math.random().toString(16).slice(2,6);i(O=>O.filter(c=>c.message!==o&&(c.level==="error"||c.level==="warn"||c.level!==n)).concat({id:l,level:n,message:o}).slice(-3)),setTimeout(()=>i(O=>O.filter(c=>c.id!==l)),n==="error"?a:Math.min(a,2800))},[]),s=gt(()=>({push:r,info:n=>r("info",n),warn:n=>r("warn",n),error:n=>r("error",n),success:n=>r("success",n)}),[r]);return _(Vk.Provider,{value:s},t,_("div",{className:"lssh-toasts","aria-live":"polite"},e.map(n=>_("div",{key:n.id,className:"lssh-toast is-"+n.level},_(Pe,{name:n.level==="error"?"alert":n.level==="success"?"check":"plug",size:14}),_("span",null,n.message)))))}function Nf(){return dw(Vk)}function pa(){let[t,e]=F(null),i=H(n=>new Promise(o=>e({...n,resolve:o})),[]),r=n=>{t&&t.resolve(n),e(null)},s=t?_(nn,{title:t.title||"确认操作",width:t.width||420,onClose:()=>r(!1),footer:_(Lr,null,_(ve,{onClick:()=>r(!1)},t.cancelText||"取消"),_(ve,{variant:t.danger?"danger":"primary",onClick:()=>r(!0),autoFocus:!0},t.confirmText||"确定"))},_("div",{className:"lssh-confirm-body"},t.message)):null;return[i,s]}var Df=class extends Go.Component{constructor(e){super(e),this.state={error:null}}static getDerivedStateFromError(e){return{error:e}}componentDidCatch(e,i){console.error("[dsh-remote-ssh] 面板渲染失败",e,i)}render(){return this.state.error?_("div",{className:"lssh-crash"},_(Pe,{name:"alert",size:22}),_("div",{className:"lssh-crash-title"},"远程服务器面板渲染失败"),_("pre",{className:"lssh-crash-detail"},String(this.state.error&&this.state.error.stack||this.state.error)),_(ve,{onClick:()=>this.setState({error:null})},"重试渲染")):this.props.children}};var jk="dsh-remote-ssh.appearance",Uh=["dark","light","follow"],_1={dark:"深色",light:"浅色",follow:"跟随应用"},YE={background:"#10121d",foreground:"#d8ddef",cursor:"#ffac79",cursorAccent:"#10121d",selectionBackground:"rgba(122, 162, 247, 0.28)",selectionForeground:void 0,black:"#22242b",red:"#f7768e",green:"#9ece6a",yellow:"#e0af68",blue:"#7aa2f7",magenta:"#bb9af7",cyan:"#7dcfff",white:"#c0caf5",brightBlack:"#565f89",brightRed:"#ff9eae",brightGreen:"#b9f27c",brightYellow:"#ffd591",brightBlue:"#9ab8ff",brightMagenta:"#d5b3ff",brightCyan:"#a4e6ff",brightWhite:"#ffffff"},qE={background:"#ffffff",foreground:"#24262b",cursor:"#2b6cf6",cursorAccent:"#ffffff",selectionBackground:"rgba(43, 108, 246, 0.22)",selectionForeground:void 0,black:"#26282e",red:"#b93a3a",green:"#2f7d3a",yellow:"#8a6100",blue:"#1a5fb4",magenta:"#8b2fa8",cyan:"#00707c",white:"#6b6f76",brightBlack:"#5f6470",brightRed:"#d64545",brightGreen:"#3f9950",brightYellow:"#a27000",brightBlue:"#2b74c9",brightMagenta:"#a53fc4",brightCyan:"#00868f",brightWhite:"#1a1a1c"};function VE(t){if(!t)return null;let e=String(t).trim(),i=/^#([0-9a-f]{3,8})$/i.exec(e);if(i){let r=i[1];return r.length===3&&(r=r.split("").map(s=>s+s).join("")),r.length<6?null:[parseInt(r.slice(0,2),16),parseInt(r.slice(2,4),16),parseInt(r.slice(4,6),16)]}return i=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(e),i?[Number(i[1]),Number(i[2]),Number(i[3])].map(r=>Math.round(r)):(i=/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/.exec(e),i?[1,2,3].map(r=>Math.round(Number(i[r])*255)):null)}function EE(t){let e=i=>{let r=i/255;return r<=.03928?r/12.92:Math.pow((r+.055)/1.055,2.4)};return .2126*e(t[0])+.7152*e(t[1])+.0722*e(t[2])}function jE(){let t=null;try{t=document.createElement("div"),t.setAttribute("aria-hidden","true"),t.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";let e=document.createElement("span");return e.style.cssText="background-color:var(--dsw-alias-bg-base, #ffffff)",t.appendChild(e),(document.querySelector(".lssh-root")||document.body).appendChild(t),VE(window.getComputedStyle(e).backgroundColor)}catch{return null}finally{t&&t.parentNode&&t.parentNode.removeChild(t)}}function Ff(){let t=jE();return t?EE(t)<.45:!1}function v1(t){return Uh.indexOf(t)>=0?t:"dark"}function WE(){try{return v1(window.localStorage.getItem(jk))}catch{return"dark"}}var S1=new Set,Bf=null;function Wk(){return Bf===null&&(Bf=WE()),Bf}function LE(t){let e=v1(t);Bf=e;try{window.localStorage.setItem(jk,e)}catch{}return S1.forEach(i=>{try{i(e)}catch{}}),e}function AE(t){return S1.add(t),()=>S1.delete(t)}function wn(){let[t,e]=F(Wk);return Ze(()=>AE(i=>e(i)),[]),[t,LE]}function TO(t){let e=v1(t===void 0?Wk():t);return e==="dark"?!0:e==="light"?!1:Ff()}function ma(t){return TO(t)?{...YE}:{...qE}}function Lk(t){return TO(t)?"dark":"light"}var Ak=`/* dsh-remote-ssh — 全局样式（Lead 维护）
-   规则：只用 --dsw-alias-* / --dsw-specific-* 主题 token（带 fallback），
-   所有类名以 lssh- 前缀，避免与宿主样式冲突。 */
-
-/* 侧栏入口图标：只决定尺寸与继承色，激活态由宿主按钮自己上色，这里只加粗一档描边。
-   注意：选择器必须只命中 .lssh-panel-icon —— 之前误留了一个 ":root," 前缀，
-   等于把 display:inline-flex / line-height:0 / justify-content:center 施加到 <html> 上，
-   整页布局会被压成一个居中收缩的盒子、背景也不铺满，宿主 UI 全部走样。 */
-.lssh-panel-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
-  color: currentColor;
-}
-
-.lssh-panel-icon.is-active .lssh-ico {
-  stroke-width: 2;
-}
-
-.lssh-root {
-  --lssh-bg: var(--dsw-alias-bg-base, #ffffff);
-  --lssh-layer1: var(--dsw-alias-bg-layer-1, #f7f7f8);
-  --lssh-layer2: var(--dsw-alias-bg-layer-2, #efeff1);
-  --lssh-overlay: var(--dsw-alias-bg-overlay, #ffffff);
-  --lssh-line: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.08));
-  --lssh-line-strong: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));
-  --lssh-brand: var(--dsw-alias-brand-primary, #bd4a1e);
-  --lssh-on-brand: #fff;
-  --lssh-text: var(--dsw-alias-label-primary, #1a1a1c);
-  --lssh-text-2: var(--dsw-alias-label-secondary, #6b6b73);
-  --lssh-error: var(--dsw-alias-state-error-primary, #d64545);
-  --lssh-success: var(--dsw-alias-state-success-primary, #2f9e5f);
-  --lssh-warn: var(--dsw-alias-state-warn-primary, #c8871a);
-  --lssh-idle: var(--dsw-alias-state-idle-primary, #9a9aa3);
-  --lssh-sidebar: var(--dsw-specific-sidebar-fill, var(--lssh-layer1));
-  --lssh-radius: 10px;
-  --lssh-radius-sm: 7px;
-  --lssh-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --lssh-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
-.lssh-root[data-mode="dark"] {
-  color-scheme: dark;
-  --lssh-bg: #10121d;
-  --lssh-layer1: #171a28;
-  --lssh-layer2: #222639;
-  --lssh-overlay: #1a1e2d;
-  --lssh-line: #2b2f42;
-  --lssh-line-strong: #3d435b;
-  --lssh-brand: #ffac7a;
-  --lssh-on-brand: #301a14;
-  --lssh-text: #f3f4fc;
-  --lssh-text-2: #aeb5cd;
-  --lssh-idle: #848da9;
-  --lssh-error: #ff8491;
-  --lssh-success: #61dcb7;
-  --lssh-warn: #ffcb73;
-  --lssh-sidebar: var(--lssh-layer1);
-  --lssh-shadow: 0 18px 60px #05061070, 0 3px 12px #05061040;
-}
-
-.lssh-root[data-mode="light"] {
-  color-scheme: light;
-  --lssh-bg: #f5f6fb;
-  --lssh-layer1: #fff;
-  --lssh-layer2: #eef0f8;
-  --lssh-overlay: #fff;
-  --lssh-line: #dfe2ed;
-  --lssh-line-strong: #c9cddd;
-  --lssh-text: #202335;
-  --lssh-text-2: #58617a;
-  --lssh-idle: #737991;
-  --lssh-brand: #bc491b;
-  --lssh-success: #10785b;
-  --lssh-warn: #905409;
-  --lssh-error: #c53246;
-  --lssh-sidebar: var(--lssh-layer1);
-  --lssh-shadow: 0 16px 64px #24264320, 0 2px 8px #24264312;
-}
-
-/* ── 面板底座 ───────────────────────────────────────────────────────────── */
-.lssh-root {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  min-width: 0;
-  background: var(--lssh-bg);
-  color: var(--lssh-text);
-  font-size: 13px;
-  line-height: 1.5;
-  overflow: hidden;
-}
-
-.lssh-root *,
-.lssh-portal * {
-  box-sizing: border-box;
-}
-
-.lssh-root ::-webkit-scrollbar,
-.lssh-scroll::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-.lssh-root ::-webkit-scrollbar-thumb,
-.lssh-scroll::-webkit-scrollbar-thumb {
-  background: var(--lssh-line-strong);
-  border-radius: 999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
-}
-
-.lssh-root ::-webkit-scrollbar-thumb:hover,
-.lssh-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--lssh-idle);
-  background-clip: content-box;
-}
-
-.lssh-ico {
-  flex: none;
-  display: block;
-}
-
-.lssh-muted {
-  color: var(--lssh-text-2);
-}
-
-.lssh-mono {
-  font-family: var(--lssh-mono);
-}
-
-.lssh-ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ── 通用按钮 ───────────────────────────────────────────────────────────── */
-.lssh-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid transparent;
-  border-radius: var(--lssh-radius-sm);
-  background: transparent;
-  color: var(--lssh-text);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
-}
-
-.lssh-btn-md {
-  height: 34px;
-  padding: 0 14px;
-}
-
-.lssh-btn-sm {
-  height: 24px;
-  padding: 0 8px;
-  font-size: 12px;
-  border-radius: 6px;
-}
-
-.lssh-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.lssh-btn-ghost:hover:not(:disabled) {
-  background: var(--lssh-layer2);
-}
-
-.lssh-btn-outline {
-  border-color: var(--lssh-line-strong);
-  background: var(--lssh-layer1);
-}
-
-.lssh-btn-outline:hover:not(:disabled) {
-  border-color: var(--lssh-idle);
-}
-
-.lssh-btn-primary {
-  background: var(--lssh-brand);
-  color: var(--lssh-on-brand);
-  font-weight: 600;
-}
-
-.lssh-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-}
-
-.lssh-btn-danger {
-  background: var(--lssh-error);
-  color: var(--lssh-on-brand);
-}
-
-.lssh-btn-danger:hover:not(:disabled) {
-  filter: brightness(1.06);
-}
-
-.lssh-btn-soft {
-  background: var(--lssh-layer2);
-}
-
-.lssh-btn-soft:hover:not(:disabled) {
-  background: var(--lssh-line);
-}
-
-.lssh-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--lssh-text-2);
-  cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
-}
-
-.lssh-icon-btn:hover:not(:disabled) {
-  background: var(--lssh-layer2);
-  color: var(--lssh-text);
-}
-
-.lssh-icon-btn.is-active {
-  background: var(--lssh-layer2);
-  color: var(--lssh-brand);
-}
-
-.lssh-icon-btn.is-danger:hover {
-  color: var(--lssh-error);
-}
-
-.lssh-icon-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* ── 表单 ───────────────────────────────────────────────────────────────── */
-.lssh-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.lssh-field-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--lssh-text-2);
-}
-
-.lssh-field-hint {
-  font-size: 11.5px;
-  color: var(--lssh-text-2);
-  opacity: 0.9;
-}
-
-.lssh-field-error {
-  font-size: 11.5px;
-  color: var(--lssh-error);
-}
-
-.lssh-input {
-  width: 100%;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: var(--lssh-radius-sm);
-  background: var(--lssh-bg);
-  color: var(--lssh-text);
-  font: inherit;
-  outline: none;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
-}
-
-.lssh-input:focus {
-  border-color: var(--lssh-brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-brand) 18%, transparent);
-}
-
-.lssh-input::placeholder {
-  color: var(--lssh-idle);
-}
-
-.lssh-textarea {
-  height: auto;
-  padding: 8px 10px;
-  resize: vertical;
-  line-height: 1.55;
-}
-
-.lssh-select {
-  cursor: pointer;
-  appearance: none;
-  padding-right: 26px;
-  background-image: linear-gradient(45deg, transparent 50%, var(--lssh-text-2) 50%),
-    linear-gradient(135deg, var(--lssh-text-2) 50%, transparent 50%);
-  background-position: calc(100% - 14px) 13px, calc(100% - 9px) 13px;
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
-}
-
-.lssh-input-wrap {
-  position: relative;
-  display: block;
-}
-
-.lssh-input-wrap .lssh-input {
-  padding-right: 32px;
-}
-
-.lssh-input-eye {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-}
-
-.lssh-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.lssh-check input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.lssh-check-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 4px;
-  background: var(--lssh-bg);
-  color: #fff;
-}
-
-.lssh-check input:checked + .lssh-check-box {
-  color: var(--lssh-on-brand);
-  background: var(--lssh-brand);
-  border-color: var(--lssh-brand);
-}
-
-.lssh-check.is-disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.lssh-check-label {
-  font-size: 12.5px;
-}
-
-/* ── 徽标 / 空态 / 载入 ─────────────────────────────────────────────────── */
-.lssh-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 500;
-  white-space: nowrap;
-  background: var(--lssh-layer2);
-  color: var(--lssh-text-2);
-  border: 1px solid transparent;
-}
-
-.lssh-badge-success {
-  color: var(--lssh-success);
-  border-color: color-mix(in srgb, var(--lssh-success) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-success) 12%, transparent);
-}
-
-.lssh-badge-warn {
-  color: var(--lssh-warn);
-  border-color: color-mix(in srgb, var(--lssh-warn) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-warn) 12%, transparent);
-}
-
-.lssh-badge-error {
-  color: var(--lssh-error);
-  border-color: color-mix(in srgb, var(--lssh-error) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-error) 12%, transparent);
-}
-
-.lssh-badge-brand {
-  color: var(--lssh-brand);
-  border-color: color-mix(in srgb, var(--lssh-brand) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
-}
-
-.lssh-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 36px 20px;
-  color: var(--lssh-text-2);
-  text-align: center;
-}
-
-.lssh-empty-ico {
-  color: var(--lssh-idle);
-  opacity: 0.8;
-}
-
-.lssh-empty-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--lssh-text);
-}
-
-.lssh-empty-hint {
-  font-size: 12px;
-  max-width: 420px;
-}
-
-.lssh-spin {
-  display: inline-block;
-  border: 2px solid var(--lssh-line-strong);
-  border-top-color: var(--lssh-brand);
-  border-radius: 50%;
-  animation: lssh-spin 720ms linear infinite;
-}
-
-@keyframes lssh-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.lssh-state-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lssh-idle);
-  flex: none;
-}
-
-.lssh-state-dot.is-online {
-  background: var(--lssh-success);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-success) 20%, transparent);
-}
-
-.lssh-state-dot.is-retry {
-  background: var(--lssh-warn);
-  animation: lssh-pulse 1.1s ease-in-out infinite;
-}
-
-.lssh-state-dot.is-error {
-  background: var(--lssh-error);
-}
-
-@keyframes lssh-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* ── Modal / Menu / Toast ──────────────────────────────────────────────── */
-.lssh-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(5, 7, 20, .52);
-  backdrop-filter: blur(5px);
-}
-
-.lssh-modal {
-  display: flex;
-  flex-direction: column;
-  max-width: calc(100vw - 48px);
-  max-height: calc(100vh - 64px);
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 14px;
-  background: var(--lssh-overlay);
-  box-shadow: var(--lssh-shadow);
-  overflow: hidden;
-}
-
-.lssh-modal-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 22px 16px;
-}
-
-.lssh-modal-title {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.lssh-modal-sub {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--lssh-text-2);
-}
-
-.lssh-modal-body {
-  flex: 1;
-  min-height: 0;
-  padding: 4px 22px 20px;
-  overflow: auto;
-}
-
-.lssh-modal-foot {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 14px 22px;
-  border-top: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-}
-
-.lssh-confirm-body {
-  font-size: 13px;
-  color: var(--lssh-text);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.lssh-menu {
-  position: fixed;
-  z-index: 95;
-  padding: 4px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 10px;
-  background: var(--lssh-overlay);
-  box-shadow: var(--lssh-shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.lssh-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--lssh-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.lssh-menu-item:hover:not(.is-disabled) {
-  background: var(--lssh-layer2);
-}
-
-.lssh-menu-item.is-danger {
-  color: var(--lssh-error);
-}
-
-.lssh-menu-item.is-disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.lssh-menu-glyph {
-  width: 14px;
-  flex: none;
-}
-
-.lssh-menu-text {
-  flex: 1;
-}
-
-.lssh-menu-hint {
-  color: var(--lssh-text-2);
-  font-size: 11px;
-  font-family: var(--lssh-mono);
-}
-
-.lssh-menu-sep {
-  height: 1px;
-  margin: 4px 6px;
-  background: var(--lssh-line);
-}
-
-.lssh-toasts {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 96;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.lssh-toast {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 380px;
-  padding: 9px 12px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 10px;
-  background: var(--lssh-overlay);
-  box-shadow: var(--lssh-shadow);
-  font-size: 12.5px;
-  animation: lssh-toast-in 160ms ease-out;
-}
-
-.lssh-toast.is-error {
-  color: var(--lssh-error);
-  border-color: color-mix(in srgb, var(--lssh-error) 45%, var(--lssh-line-strong));
-}
-
-.lssh-toast.is-success {
-  color: var(--lssh-success);
-}
-
-.lssh-toast.is-warn {
-  color: var(--lssh-warn);
-}
-
-@keyframes lssh-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-.lssh-crash {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 20px;
-  color: var(--lssh-error);
-}
-
-.lssh-crash-title {
-  font-weight: 600;
-  color: var(--lssh-text);
-}
-
-.lssh-crash-detail {
-  max-width: 100%;
-  max-height: 40vh;
-  overflow: auto;
-  margin: 0;
-  padding: 10px;
-  border-radius: 8px;
-  background: var(--lssh-layer1);
-  color: var(--lssh-text-2);
-  font-family: var(--lssh-mono);
-  font-size: 11.5px;
-  white-space: pre-wrap;
-}
-
-/* ── 工作台骨架（面板头 / 工具条 / 分栏）────────────────────────────────── */
-.lssh-workbench {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-
-.lssh-topbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 50px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  flex: none;
-}
-
-.lssh-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-bg);
-  flex: none;
-}
-
-.lssh-split {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-}
-
-.lssh-split.is-vertical {
-  flex-direction: column;
-}
-
-.lssh-pane {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
-}
-
-.lssh-gutter {
-  flex: none;
-  background: var(--lssh-line);
-  transition: background 120ms ease;
-}
-
-.lssh-split:not(.is-vertical) > .lssh-gutter {
-  width: 4px;
-  cursor: col-resize;
-}
-
-.lssh-split.is-vertical > .lssh-gutter {
-  height: 4px;
-  cursor: row-resize;
-}
-
-.lssh-gutter:hover,
-.lssh-gutter.is-dragging {
-  background: var(--lssh-brand);
-}
-
-.lssh-tabs {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  padding: 4px 6px 0;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  overflow-x: auto;
-  flex: none;
-  scrollbar-width: none;
-}
-
-.lssh-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.lssh-tab {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  flex: none;
-  border: 1px solid transparent;
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
-  background: transparent;
-  color: var(--lssh-text-2);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  max-width: 220px;
-  white-space: nowrap;
-}
-
-.lssh-tab:hover {
-  background: var(--lssh-layer2);
-  color: var(--lssh-text);
-}
-
-.lssh-tab.is-active {
-  background: var(--lssh-bg);
-  border-color: var(--lssh-line);
-  color: var(--lssh-text);
-  box-shadow: inset 0 2px var(--lssh-brand);
-}
-
-.lssh-tab-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  opacity: 0.6;
-}
-
-.lssh-tab-close:hover {
-  background: var(--lssh-line-strong);
-  opacity: 1;
-}
-
-/* 终端
-   底色 / 前景色必须用「终端自己的配色」（terminal.js 内联 --lssh-term-bg / --lssh-term-fg），
-   不能用 --lssh-bg（那是应用底色）：应用是浅色主题时终端仍是深色，用错会露出大片浅灰。 */
-.lssh-term-host {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  padding: 12px 14px;
-  background: var(--lssh-term-bg, var(--lssh-bg));
-  color: var(--lssh-term-fg, var(--lssh-text));
-}
-
-.lssh-term-host .xterm {
-  height: 100%;
-}
-
-.lssh-term-host .xterm-viewport {
-  scrollbar-width: thin;
-}
-
-.lssh-term-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 24px;
-  background: color-mix(in srgb, var(--lssh-term-bg, var(--lssh-bg)) 86%, transparent);
-  backdrop-filter: blur(3px);
-  text-align: center;
-  color: var(--lssh-term-fg, var(--lssh-text));
-}
-/* overlay 内部文字配色由 terminal.js 的 injectCss('shell-term') 负责（从 --lssh-term-fg 派生）。 */
-
-/* 断点状态条 */
-.lssh-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--lssh-line);
-  font-size: 12px;
-  flex: none;
-}
-
-.lssh-banner.is-warn {
-  background: color-mix(in srgb, var(--lssh-warn) 12%, var(--lssh-bg));
-  color: var(--lssh-warn);
-}
-
-.lssh-banner.is-error {
-  background: color-mix(in srgb, var(--lssh-error) 12%, var(--lssh-bg));
-  color: var(--lssh-error);
-}
-
-.lssh-banner.is-ok {
-  background: color-mix(in srgb, var(--lssh-success) 10%, var(--lssh-bg));
-  color: var(--lssh-success);
-}
-
-/* ── 文件列表 ───────────────────────────────────────────────────────────── */
-.lssh-files {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.lssh-crumbs {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--lssh-line);
-  font-size: 12px;
-  overflow-x: auto;
-  flex: none;
-  scrollbar-width: none;
-}
-
-.lssh-crumb {
-  padding: 2px 6px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--lssh-text-2);
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.lssh-crumb:hover {
-  background: var(--lssh-layer2);
-  color: var(--lssh-text);
-}
-
-.lssh-crumb.is-drop {
-  border-color: var(--lssh-brand);
-  color: var(--lssh-brand);
-  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
-}
-
-.lssh-crumb-sep {
-  color: var(--lssh-idle);
-}
-
-.lssh-file-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px 88px;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 8px 0 10px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  color: var(--lssh-text-2);
-  font-size: 11.5px;
-  font-weight: 500;
-  flex: none;
-  user-select: none;
-}
-
-.lssh-file-head-cell {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 4px;
-  height: 22px;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.lssh-file-head-cell:hover {
-  background: var(--lssh-layer2);
-}
-
-.lssh-file-body {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  outline: none;
-}
-
-.lssh-file-spacer {
-  position: relative;
-  width: 100%;
-}
-
-.lssh-file-row {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px 88px;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 8px 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--lssh-text);
-  font: inherit;
-  font-size: 12.5px;
-  text-align: left;
-  cursor: default;
-  user-select: none;
-}
-
-.lssh-file-row:hover {
-  background: var(--lssh-layer1);
-}
-
-.lssh-file-row.is-selected {
-  background: color-mix(in srgb, var(--lssh-brand) 14%, transparent);
-}
-
-.lssh-file-row.is-focused {
-  outline: 1px solid color-mix(in srgb, var(--lssh-brand) 55%, transparent);
-  outline-offset: -1px;
-}
-
-.lssh-file-row.is-drop-target {
-  background: color-mix(in srgb, var(--lssh-brand) 22%, transparent);
-  outline: 1px dashed var(--lssh-brand);
-  outline-offset: -1px;
-}
-
-.lssh-file-cell {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.lssh-file-cell.is-num {
-  justify-content: flex-end;
-  color: var(--lssh-text-2);
-  font-family: var(--lssh-mono);
-  font-size: 11.5px;
-  padding-right: 4px;
-}
-
-.lssh-file-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lssh-file-row.is-dir .lssh-file-name {
-  font-weight: 500;
-}
-
-.lssh-file-ico {
-  flex: none;
-  color: var(--lssh-text-2);
-}
-
-.lssh-file-ico.is-dir {
-  color: var(--lssh-brand);
-}
-
-.lssh-file-search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  flex: none;
-}
-
-.lssh-file-foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 10px;
-  border-top: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  color: var(--lssh-text-2);
-  font-size: 11.5px;
-  flex: none;
-}
-
-/* 传输进度卡片 */
-.lssh-transfers {
-  flex: none;
-  border-top: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  max-height: 168px;
-  overflow: auto;
-}
-
-.lssh-transfer-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px 84px 26px;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  font-size: 12px;
-}
-
-.lssh-transfer-bar {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--lssh-line);
-  overflow: hidden;
-}
-
-.lssh-transfer-bar > i {
-  display: block;
-  height: 100%;
-  background: var(--lssh-brand);
-  transition: width 160ms linear;
-}
-
-/* 权限网格 */
-.lssh-chmod-grid {
-  display: grid;
-  grid-template-columns: 110px repeat(3, 54px);
-  gap: 6px 8px;
-  align-items: center;
-  justify-items: center;
-}
-
-.lssh-chmod-grid .lssh-chmod-label {
-  justify-self: start;
-  color: var(--lssh-text-2);
-  font-size: 12px;
-}
-`;var Mk=`/* Navigation */
-.lssh-root button:focus-visible,
-.lssh-check input:focus-visible + .lssh-check-box {
-  outline: 2px solid var(--lssh-brand);
-  outline-offset: 1px;
-}
-
-.lssh-topbar.is-home {
-  height: 58px;
-  padding: 0 26px;
-  background: var(--lssh-bg);
-}
-
-.lssh-wordmark,
-.lssh-host-state,
-.lssh-logo,
-.lssh-first-head,
-.lssh-first-head span,
-.lssh-directory-head,
-.lssh-form-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.lssh-wordmark {
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -.4px;
-  white-space: nowrap;
-}
-
-.lssh-logo {
-  width: 28px;
-  height: 28px;
-  justify-content: center;
-  border-radius: 8px;
-  background: linear-gradient(140deg, #ffcd88, #ff826c);
-  color: #251930;
-}
-
-.lssh-logo .lssh-ico { stroke-width: 2.6; }
-.lssh-host-state { color: var(--lssh-text-2); font-size: 12px; margin-right: 6px; }
-.lssh-host-state.is-success { --lssh-indicator: var(--lssh-success); }
-.lssh-host-state.is-error { --lssh-indicator: var(--lssh-error); }
-.lssh-host-state.is-warn { --lssh-indicator: var(--lssh-warn); }
-.lssh-host-state .lssh-state-dot {
-  background: var(--lssh-indicator);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lssh-indicator) 10%, transparent);
-}
-
-.lssh-topbar .lssh-icon-btn { width: 30px; height: 30px; }
-.lssh-topbar .lssh-ico { width: 17px; height: 17px; }
-.lssh-topbar .lssh-logo .lssh-ico { width: 20px; height: 20px; }
-.lssh-topbar .lssh-badge { flex: none; }
-.lssh-topbar .lssh-disconnect { height: 29px; }
-.lssh-topbar .lssh-disconnect:hover { color: var(--lssh-error); border-color: currentColor; }
-.lssh-topbar .lssh-shell-addr { font-size: 12px; }
-.lssh-shell-fill { background: radial-gradient(ellipse at center, var(--lssh-layer1), transparent 70%); }
-.lssh-shell-fill .lssh-stage-icon { color: var(--lssh-brand); }
-.lssh-shell-fill .lssh-stage-title { font-size: 18px; overflow-wrap: anywhere; }
-.lssh-shell-fill .lssh-stage-actions .lssh-btn { height: 32px; padding: 0 15px; }
-
-/* Server library and first connection */
-.lssh-home {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: clamp(20px, 3.6vw, 46px);
-}
-
-.lssh-home-inner {
-  margin: 0 auto;
-  max-width: 1140px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 26px;
-}
-
-.lssh-hero {
-  background: #1e1e40;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 4.65;
-  min-height: 165px;
-  color: #fff;
-}
-
-.lssh-landscape {
-  width: 100%;
-  object-fit: cover;
-  object-position: right center;
-  height: 100%;
-  position: absolute;
-  right: 0;
-  z-index: -2;
-  image-rendering: pixelated;
-}
-
-.lssh-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, #191b3afc, #1b1b3ad9 22%, #21193970 39%, transparent 58%);
-}
-
-.lssh-hero::after {
-  position: absolute;
-  content: "";
-  inset: 0;
-  border: 1px solid #ffffff14;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.lssh-hero-copy { padding: 0 4.6%; text-shadow: 0 2px 12px #17132770; }
-.lssh-hero h1 {
-  margin: 0;
-  font-size: clamp(28px, 3.1vw, 40px);
-  line-height: 1.25;
-  font-weight: 650;
-  letter-spacing: .04em;
-}
-.lssh-hero p { font-size: 14px; margin: 14px 0 0; color: #ede8ff; }
-.lssh-home h2 { font-size: 18px; letter-spacing: .01em; font-weight: 600; margin: 0; white-space: nowrap; }
-.lssh-first {
-  padding: 24px 30px 22px;
-  background: var(--lssh-layer1);
-  border-radius: 16px;
-  border: 1px solid var(--lssh-line);
-  box-shadow: 0 8px 26px #0b0d2010;
-}
-.lssh-first-head { margin-bottom: 24px; }
-.lssh-first-head > .lssh-ico { color: var(--lssh-brand); }
-.lssh-first-head span { gap: 6px; font-size: 12px; margin-left: auto; color: var(--lssh-text-2); }
-.lssh-server-form,
-.lssh-auth-fields,
-.lssh-connection-fields { display: grid; align-content: start; gap: 16px; min-width: 0; }
-.lssh-server-form { grid-template-columns: minmax(0, 1fr); }
-.lssh-first .lssh-server-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
-.lssh-connection-fields { grid-template-columns: minmax(0, 1.65fr) minmax(90px, 1fr); }
-.lssh-auth-fields { grid-template-columns: minmax(0, 1fr); }
-.lssh-server-form .is-full { grid-column: 1 / -1; }
-.lssh-server-form .lssh-field { gap: 8px; }
-.lssh-server-form .lssh-field-label { color: var(--lssh-text); font-size: 13px; }
-.lssh-server-form .lssh-input:not(.lssh-textarea) { height: 38px; padding-left: 12px; }
-.lssh-server-form .lssh-input { border-color: var(--lssh-line); border-radius: 8px; }
-.lssh-server-form .lssh-input:hover { border-color: var(--lssh-line-strong); }
-.lssh-server-form .lssh-input:focus { border-color: var(--lssh-brand); }
-.lssh-server-form .lssh-input-eye { top: 6px; right: 6px; }
-.lssh-server-form .lssh-key-row { align-items: center; }
-.lssh-auth-switch {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
-  border: 1px solid var(--lssh-line);
-  border-radius: 9px;
-  padding: 3px;
-  background: var(--lssh-bg);
-}
-.lssh-auth-switch .lssh-btn { height: 30px; padding: 0 4px; color: var(--lssh-text-2); font-size: 12px; }
-.lssh-auth-switch .lssh-btn[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--lssh-brand) 13%, var(--lssh-layer1));
-  color: var(--lssh-brand);
-  border-color: color-mix(in srgb, var(--lssh-brand) 30%, transparent);
-}
-.lssh-server-form .lssh-form-note { gap: 7px; font-size: 12px; }
-.lssh-first .lssh-dialog-foot { border-top: 1px solid var(--lssh-line); margin-top: 22px; padding-top: 20px; }
-.lssh-first .lssh-dialog-foot .lssh-btn { height: 38px; padding: 0 18px; }
-.lssh-first .lssh-dialog-foot-left .lssh-btn { border-color: var(--lssh-line-strong); }
-
-.lssh-directory-count {
-  background: var(--lssh-layer2);
-  padding: 1px 7px;
-  font: 12px/18px var(--lssh-mono);
-  color: var(--lssh-text-2);
-  border-radius: 6px;
-}
-
-.lssh-srv-search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  min-width: 0;
-  width: 260px;
-}
-.lssh-srv-search > .lssh-ico { position: absolute; left: 11px; color: var(--lssh-idle); }
-.lssh-srv-search .lssh-input { padding: 0 32px; height: 34px; background: var(--lssh-layer1); }
-.lssh-srv-search .lssh-icon-btn { position: absolute; right: 4px; }
-
-.lssh-home .lssh-side-body {
-  margin-top: 18px;
-  padding: 1px;
-  overflow: visible;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
-}
-.lssh-side-empty { grid-column: 1 / -1; }
-.lssh-side-body .lssh-srv {
-  border-color: var(--lssh-line);
-  border-radius: 13px;
-  padding: 18px;
-  gap: 9px;
-  min-width: 0;
-  transition: border-color .16s, box-shadow .16s;
-}
-.lssh-side-body .lssh-srv:hover {
-  border-color: color-mix(in srgb, var(--lssh-brand) 60%, var(--lssh-line));
-  box-shadow: 0 5px 14px #07091712;
-}
-.lssh-srv .lssh-srv-top { gap: 9px; }
-.lssh-srv .lssh-srv-name {
-  border: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  background: none;
-  font-size: 15px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-.lssh-srv-symbol {
-  padding: 7px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
-  color: var(--lssh-brand);
-}
-.lssh-srv .lssh-srv-meta { gap: 8px; font-size: 12px; }
-.lssh-srv .lssh-srv-addr { font-size: 13px; color: var(--lssh-text); }
-.lssh-srv .lssh-srv-actions { border-top: 1px solid var(--lssh-line); padding-top: 12px; margin-top: auto; }
-.lssh-srv .lssh-srv-actions .lssh-btn { height: 28px; padding: 0 11px; gap: 6px; font-size: 12px; }
-.lssh-srv-actions .lssh-btn-soft { color: var(--lssh-brand); }
-
-.lssh-shell .lssh-drawer { width: min(330px, 100%); }
-.lssh-drawer .lssh-drawer-head { padding: 12px 14px; }
-.lssh-drawer .lssh-drawer-title { font-size: 14px; color: var(--lssh-text); }
-.lssh-drawer .lssh-drawer-body { display: flex; }
-.lssh-drawer .lssh-srv-search { margin: 12px 12px 0; width: auto; }
-.lssh-drawer .lssh-side-body { padding: 12px; gap: 10px; }
-.lssh-drawer .lssh-srv { padding: 12px; background: var(--lssh-bg); gap: 6px; flex: none; }
-.lssh-drawer .lssh-srv.is-active { border-color: var(--lssh-brand); }
-.lssh-drawer .lssh-srv-name { font-size: 14px; }
-.lssh-drawer .lssh-srv-symbol { padding: 4px; }
-.lssh-drawer .lssh-srv-actions { padding-top: 8px; }
-.lssh-drawer .lssh-side-foot { padding: 12px; }
-
-/* Connected workspace */
-.lssh-files-col .lssh-files { background: var(--lssh-layer1); }
-.lssh-files-col .lssh-files.is-compact .lssh-file-toolbar {
-  height: 39px;
-  padding: 0 9px;
-  background: var(--lssh-layer1);
-  gap: 2px;
-}
-.lssh-files-heading { font-weight: 600; margin-right: auto; white-space: nowrap; }
-.lssh-files-heading ~ .lssh-file-toolbar-spacer { display: none; }
-.lssh-files-col .lssh-file-btn-new .lssh-btn-label { display: none; }
-.lssh-files-col .lssh-file-btn-new { background: transparent; color: var(--lssh-text-2); }
-.lssh-files-col .lssh-files.is-compact .lssh-crumbs { padding: 7px 9px; }
-.lssh-files-col .lssh-files.is-compact .lssh-file-filter { height: 29px; }
-.lssh-files-col .lssh-files.is-compact .lssh-file-search { padding: 7px 10px; }
-.lssh-files-col .lssh-files.is-compact .lssh-file-row { padding: 0 10px; }
-.lssh-files-col .lssh-file-row:hover:not(.is-selected) { background: var(--lssh-layer2); }
-.lssh-file-ico.is-dir svg { fill: currentColor; fill-opacity: .27; }
-.lssh-file-ico.is-image,
-.lssh-file-ico.is-video,
-.lssh-file-ico.is-audio { color: #a083e7; }
-.lssh-file-ico.is-archive { color: var(--lssh-warn); }
-.lssh-files-col .lssh-file-foot { min-height: 30px; }
-.lssh-shell .lssh-files-gutter { background: var(--lssh-line); width: 3px; flex-basis: 3px; }
-.lssh-workbench .lssh-workbench-status { height: 29px; }
-.lssh-workbench .lssh-tabbar-actions { gap: 4px; }
-.lssh-workbench .lssh-pane-head { height: 28px; }
-.lssh-workbench .lssh-disks { background: var(--lssh-bg); container-type: inline-size; }
-.lssh-workbench .lssh-disks-head { height: 36px; }
-.lssh-workbench .lssh-disks-bar { height: 6px; }
-.lssh-disks-bar-fill,
-.lssh-transfer-bar > i { background-image: linear-gradient(90deg, #ffffff35, transparent); }
-.lssh-workbench .lssh-quick-form { padding: 14px; }
-.lssh-workbench .lssh-quick-head { padding: 10px 14px; }
-.lssh-workbench .lssh-editor-bar { padding: 7px 12px; }
-.lssh-workbench .lssh-editor-foot { min-height: 27px; }
-.lssh-workbench .lssh-transfers { max-height: 36%; }
-.lssh-workbench .lssh-transfers-head { min-height: 32px; }
-.lssh-workbench .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; padding: 0; }
-.lssh-workbench .lssh-workbench-status .lssh-status-hints { white-space: nowrap; }
-.lssh-status-hints > span { flex: none; }
-.lssh-root.is-compact-panel .lssh-status-hints > span:nth-child(n + 4),
-.lssh-root.is-narrow-panel .lssh-status-hints > span:nth-child(n + 2) { display: none; }
-.lssh-root.is-compact-panel .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) auto; }
-.lssh-root.is-compact-panel .lssh-transfer-progress { grid-area: 2 / 1 / 3 / 3; }
-.lssh-tab:focus-visible { outline: 1px solid var(--lssh-brand); outline-offset: -2px; }
-.lssh-shell-fill .lssh-stage-meta, .lssh-shell-fill .lssh-stage-text { overflow-wrap: anywhere; max-width: min(460px, 100%); }
-.lssh-shell-fill .lssh-stage-actions .lssh-btn-primary { padding: 0 19px; height: 36px; }
-.lssh-modal .lssh-kv { padding: 12px 14px; gap: 7px 14px; font-size: 12px; }
-.lssh-modal .lssh-kv-val { user-select: all; }
-.lssh-modal .lssh-alert.is-warn, .lssh-modal .lssh-alert.is-danger { padding: 12px; }
-.lssh-modal .lssh-alert.is-warn { background: color-mix(in srgb, var(--lssh-warn) 7%, transparent); }
-.lssh-modal .lssh-alert.is-danger { background: color-mix(in srgb, var(--lssh-error) 7%, transparent); }
-.lssh-workbench .lssh-transfer-card { padding: 10px 14px; }
-.lssh-menu { max-height: calc(100vh - 12px); overflow-y: auto; }
-.lssh-menu > * { flex: none; }
-.lssh-toast { overflow-wrap: anywhere; max-width: min(380px, 90vw); }
-.lssh-editor-bar .lssh-badge { flex: none; white-space: nowrap; }
-.lssh-editor-bar .lssh-editor-path { direction: ltr; }
-.lssh-editor-bar, .lssh-editor-foot { container-type: inline-size; }
-.lssh-editor .lssh-editor-foot { overflow-x: auto; scrollbar-width: none; }
-.lssh-files-col .lssh-file-toolbar:has(.lssh-file-toolbar-count) .lssh-files-heading { display: none; }
-.lssh-files-col .lssh-file-toolbar-count { margin-left: auto; }
-.lssh-files-col .lssh-file-search .lssh-ico { color: var(--lssh-idle); }
-
-@container (max-width: 540px) {
-  .lssh-workbench .lssh-disks-row { grid-template-columns: 90px 1fr; }
-  .lssh-workbench .lssh-disks-nums { grid-column: 1 / -1; flex-wrap: wrap; }
-  .lssh-workbench .lssh-disks-pct { margin-left: auto; }
-  .lssh-editor .lssh-editor-path, .lssh-editor .lssh-editor-mtime { display: none; }
-}
-@container (max-width: 310px) {
-  .lssh-editor-bar .lssh-btn-label, .lssh-editor-bar .lssh-editor-name { display: none; }
-  .lssh-editor-bar .lssh-icon-btn { flex: none; }
-}
-@media (max-width: 470px) {
-  .lssh-modal-backdrop { padding: 10px; }
-  .lssh-modal { max-width: calc(100vw - 20px); }
-  .lssh-modal .lssh-modal-head, .lssh-modal .lssh-modal-foot { padding: 12px; }
-  .lssh-modal .lssh-modal-body { padding: 6px 12px 12px; }
-  .lssh-modal .lssh-dialog-foot .lssh-btn { padding: 0 7px; }
-  .lssh-modal .lssh-dialog-foot .lssh-ico { display: none; }
-}
-.lssh-menu .lssh-menu-item { height: 31px; gap: 10px; }
-
-.lssh-root.is-compact-panel .lssh-home { padding: 20px; }
-.lssh-root.is-compact-panel .lssh-first .lssh-server-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.lssh-root.is-compact-panel .lssh-shell-addr,
-.lssh-root.is-compact-panel .lssh-host-state span + span { display: none; }
-.lssh-shell .lssh-files-col { max-width: 48%; }
-.lssh-root.is-compact-panel .lssh-tabbar-actions { gap: 0; }
-.lssh-root.is-compact-panel .lssh-hero p { max-width: 200px; }
-.lssh-root.is-compact-panel .lssh-hero::before { background: linear-gradient(90deg, #191b3afc, #191b3a99 34%, transparent 64%); }
-.lssh-root.is-narrow-panel .lssh-topbar { padding: 0 9px; gap: 3px; }
-.lssh-root.is-narrow-panel .lssh-shell-tools { gap: 2px; }
-.lssh-root.is-narrow-panel .lssh-disconnect .lssh-btn-label,
-.lssh-root.is-narrow-panel .lssh-topbar .lssh-badge,
-.lssh-root.is-narrow-panel .lssh-topbar-sep,
-.lssh-root.is-narrow-panel .lssh-first-head span,
-.lssh-root.is-narrow-panel .lssh-auth-switch .lssh-ico { display: none; }
-.lssh-root.is-narrow-panel .lssh-home { padding: 12px; }
-.lssh-root.is-narrow-panel .lssh-home-inner { gap: 16px; }
-.lssh-root.is-narrow-panel .lssh-first { padding: 16px; }
-.lssh-root.is-narrow-panel .lssh-hero { min-height: 137px; }
-.lssh-root.is-narrow-panel .lssh-hero p { font-size: 12px; max-width: 155px; }
-.lssh-root.is-narrow-panel .lssh-landscape { width: calc(100% + 52px); right: -52px; }
-.lssh-root.is-narrow-panel .lssh-directory-head { flex-wrap: wrap; }
-.lssh-root.is-narrow-panel .lssh-directory-count { margin-right: auto; }
-.lssh-root.is-narrow-panel .lssh-srv-search { order: 1; width: 100%; }
-.lssh-root.is-narrow-panel .lssh-first .lssh-dialog-foot .lssh-btn { padding: 0 10px; }
-.lssh-root.is-narrow-panel .lssh-drawer .lssh-srv-search { order: 0; width: auto; }
-.lssh-root.is-narrow-panel .lssh-files-col {
-  position: absolute;
-  inset: 50px auto 0 0;
-  max-width: 94%;
-  z-index: 12;
-  box-shadow: var(--lssh-shadow);
-}
-.lssh-root.is-narrow-panel .lssh-files-gutter { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .lssh-root *, .lssh-root *::before, .lssh-root *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+`+n.stack}return{value:t,source:e,stack:s,digest:null}}function RQ(t,e,i){return{value:t,source:null,stack:i??null,digest:e??null}}function d$(t,e){try{console.error(e.value)}catch(i){setTimeout(function(){throw i})}}var cE=typeof WeakMap=="function"?WeakMap:Map;function sk(t,e,i){i=ro(-1,i),i.tag=3,i.payload={element:null};var r=e.value;return i.callback=function(){xf||(xf=!0,y$=r),d$(t,e)},i}function nk(t,e,i){i=ro(-1,i),i.tag=3;var r=t.type.getDerivedStateFromError;if(typeof r=="function"){var s=e.value;i.payload=function(){return r(s)},i.callback=function(){d$(t,e)}}var n=t.stateNode;return n!==null&&typeof n.componentDidCatch=="function"&&(i.callback=function(){d$(t,e),typeof r!="function"&&(oa===null?oa=new Set([this]):oa.add(this));var o=e.stack;this.componentDidCatch(e.value,{componentStack:o!==null?o:""})}),i}function mx(t,e,i){var r=t.pingCache;if(r===null){r=t.pingCache=new cE;var s=new Set;r.set(e,s)}else s=r.get(e),s===void 0&&(s=new Set,r.set(e,s));s.has(i)||(s.add(i),t=PE.bind(null,t,e,i),e.then(t,t))}function gx(t){do{var e;if((e=t.tag===13)&&(e=t.memoizedState,e=e!==null?e.dehydrated!==null:!0),e)return t;t=t.return}while(t!==null);return null}function Qx(t,e,i,r,s){return(t.mode&1)===0?(t===e?t.flags|=65536:(t.flags|=128,i.flags|=131072,i.flags&=-52805,i.tag===1&&(i.alternate===null?i.tag=17:(e=ro(-1,1),e.tag=2,na(i,e,1))),i.lanes|=1),t):(t.flags|=65536,t.lanes=s,t)}var hE=lo.ReactCurrentOwner,Vr=!1;function $r(t,e,i,r){e.child=t===null?Zb(e,null,i,r):PO(e,t.child,i,r)}function $x(t,e,i,r,s){i=i.render;var n=e.ref;return $O(e,s),r=t1(t,e,i,r,n,s),i=i1(),t!==null&&!Vr?(e.updateQueue=t.updateQueue,e.flags&=-2053,t.lanes&=~s,ao(t,e,s)):(Dt&&i&&A$(e),e.flags|=1,$r(t,e,r,s),e.child)}function Sx(t,e,i,r,s){if(t===null){var n=i.type;return typeof n=="function"&&!u1(n)&&n.defaultProps===void 0&&i.compare===null&&i.defaultProps===void 0?(e.tag=15,e.type=n,ok(t,e,n,r,s)):(t=nf(i.type,null,r,e,e.mode,s),t.ref=e.ref,t.return=e,e.child=t)}if(n=t.child,(t.lanes&s)===0){var o=n.memoizedProps;if(i=i.compare,i=i!==null?i:_h,i(o,r)&&t.ref===e.ref)return ao(t,e,s)}return e.flags|=1,t=la(n,r),t.ref=e.ref,t.return=e,e.child=t}function ok(t,e,i,r,s){if(t!==null){var n=t.memoizedProps;if(_h(n,r)&&t.ref===e.ref)if(Vr=!1,e.pendingProps=r=n,(t.lanes&s)!==0)(t.flags&131072)!==0&&(Vr=!0);else return e.lanes=t.lanes,ao(t,e,s)}return f$(t,e,i,r,s)}function ak(t,e,i){var r=e.pendingProps,s=r.children,n=t!==null?t.memoizedState:null;if(r.mode==="hidden")if((e.mode&1)===0)e.memoizedState={baseLanes:0,cachePool:null,transitions:null},zt(fO,Jr),Jr|=i;else{if((i&1073741824)===0)return t=n!==null?n.baseLanes|i:i,e.lanes=e.childLanes=1073741824,e.memoizedState={baseLanes:t,cachePool:null,transitions:null},e.updateQueue=null,zt(fO,Jr),Jr|=t,null;e.memoizedState={baseLanes:0,cachePool:null,transitions:null},r=n!==null?n.baseLanes:i,zt(fO,Jr),Jr|=r}else n!==null?(r=n.baseLanes|i,e.memoizedState=null):r=i,zt(fO,Jr),Jr|=r;return $r(t,e,s,i),e.child}function lk(t,e){var i=e.ref;(t===null&&i!==null||t!==null&&t.ref!==i)&&(e.flags|=512,e.flags|=2097152)}function f$(t,e,i,r,s){var n=jr(i)?nl:Or.current;return n=vO(e,n),$O(e,s),i=t1(t,e,i,r,n,s),r=i1(),t!==null&&!Vr?(e.updateQueue=t.updateQueue,e.flags&=-2053,t.lanes&=~s,ao(t,e,s)):(Dt&&r&&A$(e),e.flags|=1,$r(t,e,i,s),e.child)}function _x(t,e,i,r,s){if(jr(i)){var n=!0;mf(e)}else n=!1;if($O(e,s),e.stateNode===null)tf(t,e),rk(e,i,r),u$(e,i,r,s),r=!0;else if(t===null){var o=e.stateNode,a=e.memoizedProps;o.props=a;var l=o.context,O=i.contextType;typeof O=="object"&&O!==null?O=bs(O):(O=jr(i)?nl:Or.current,O=vO(e,O));var c=i.getDerivedStateFromProps,h=typeof c=="function"||typeof o.getSnapshotBeforeUpdate=="function";h||typeof o.UNSAFE_componentWillReceiveProps!="function"&&typeof o.componentWillReceiveProps!="function"||(a!==r||l!==O)&&px(e,o,r,O),Fo=!1;var u=e.memoizedState;o.state=u,_f(e,r,o,s),l=e.memoizedState,a!==r||u!==l||Er.current||Fo?(typeof c=="function"&&(h$(e,i,c,r),l=e.memoizedState),(a=Fo||fx(e,i,a,r,u,l,O))?(h||typeof o.UNSAFE_componentWillMount!="function"&&typeof o.componentWillMount!="function"||(typeof o.componentWillMount=="function"&&o.componentWillMount(),typeof o.UNSAFE_componentWillMount=="function"&&o.UNSAFE_componentWillMount()),typeof o.componentDidMount=="function"&&(e.flags|=4194308)):(typeof o.componentDidMount=="function"&&(e.flags|=4194308),e.memoizedProps=r,e.memoizedState=l),o.props=r,o.state=l,o.context=O,r=a):(typeof o.componentDidMount=="function"&&(e.flags|=4194308),r=!1)}else{o=e.stateNode,Yb(t,e),a=e.memoizedProps,O=e.type===e.elementType?a:Ks(e.type,a),o.props=O,h=e.pendingProps,u=o.context,l=i.contextType,typeof l=="object"&&l!==null?l=bs(l):(l=jr(i)?nl:Or.current,l=vO(e,l));var d=i.getDerivedStateFromProps;(c=typeof d=="function"||typeof o.getSnapshotBeforeUpdate=="function")||typeof o.UNSAFE_componentWillReceiveProps!="function"&&typeof o.componentWillReceiveProps!="function"||(a!==h||u!==l)&&px(e,o,r,l),Fo=!1,u=e.memoizedState,o.state=u,_f(e,r,o,s);var f=e.memoizedState;a!==h||u!==f||Er.current||Fo?(typeof d=="function"&&(h$(e,i,d,r),f=e.memoizedState),(O=Fo||fx(e,i,O,r,u,f,l)||!1)?(c||typeof o.UNSAFE_componentWillUpdate!="function"&&typeof o.componentWillUpdate!="function"||(typeof o.componentWillUpdate=="function"&&o.componentWillUpdate(r,f,l),typeof o.UNSAFE_componentWillUpdate=="function"&&o.UNSAFE_componentWillUpdate(r,f,l)),typeof o.componentDidUpdate=="function"&&(e.flags|=4),typeof o.getSnapshotBeforeUpdate=="function"&&(e.flags|=1024)):(typeof o.componentDidUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=4),typeof o.getSnapshotBeforeUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=1024),e.memoizedProps=r,e.memoizedState=f),o.props=r,o.state=f,o.context=l,r=O):(typeof o.componentDidUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=4),typeof o.getSnapshotBeforeUpdate!="function"||a===t.memoizedProps&&u===t.memoizedState||(e.flags|=1024),r=!1)}return p$(t,e,i,r,n,s)}function p$(t,e,i,r,s,n){lk(t,e);var o=(e.flags&128)!==0;if(!r&&!o)return s&&ox(e,i,!1),ao(t,e,n);r=e.stateNode,hE.current=e;var a=o&&typeof i.getDerivedStateFromError!="function"?null:r.render();return e.flags|=1,t!==null&&o?(e.child=PO(e,t.child,null,n),e.child=PO(e,null,a,n)):$r(t,e,a,n),e.memoizedState=r.state,s&&ox(e,i,!0),e.child}function Ok(t){var e=t.stateNode;e.pendingContext?nx(t,e.pendingContext,e.pendingContext!==e.context):e.context&&nx(t,e.context,!1),H$(t,e.containerInfo)}function vx(t,e,i,r,s){return yO(),D$(s),e.flags|=256,$r(t,e,i,r),e.child}var m$={dehydrated:null,treeContext:null,retryLane:0};function g$(t){return{baseLanes:t,cachePool:null,transitions:null}}function ck(t,e,i){var r=e.pendingProps,s=It.current,n=!1,o=(e.flags&128)!==0,a;if((a=o)||(a=t!==null&&t.memoizedState===null?!1:(s&2)!==0),a?(n=!0,e.flags&=-129):(t===null||t.memoizedState!==null)&&(s|=1),zt(It,s&1),t===null)return O$(e),t=e.memoizedState,t!==null&&(t=t.dehydrated,t!==null)?((e.mode&1)===0?e.lanes=1:t.data==="$!"?e.lanes=8:e.lanes=1073741824,null):(o=r.children,t=r.fallback,n?(r=e.mode,n=e.child,o={mode:"hidden",children:o},(r&1)===0&&n!==null?(n.childLanes=0,n.pendingProps=o):n=jf(o,r,0,null),t=sl(t,r,i,null),n.return=e,t.return=e,n.sibling=t,e.child=n,e.child.memoizedState=g$(i),e.memoizedState=m$,t):n1(e,o));if(s=t.memoizedState,s!==null&&(a=s.dehydrated,a!==null))return uE(t,e,o,r,a,s,i);if(n){n=r.fallback,o=e.mode,s=t.child,a=s.sibling;var l={mode:"hidden",children:r.children};return(o&1)===0&&e.child!==s?(r=e.child,r.childLanes=0,r.pendingProps=l,e.deletions=null):(r=la(s,l),r.subtreeFlags=s.subtreeFlags&14680064),a!==null?n=la(a,n):(n=sl(n,o,i,null),n.flags|=2),n.return=e,r.return=e,r.sibling=n,e.child=r,r=n,n=e.child,o=t.child.memoizedState,o=o===null?g$(i):{baseLanes:o.baseLanes|i,cachePool:null,transitions:o.transitions},n.memoizedState=o,n.childLanes=t.childLanes&~i,e.memoizedState=m$,r}return n=t.child,t=n.sibling,r=la(n,{mode:"visible",children:r.children}),(e.mode&1)===0&&(r.lanes=i),r.return=e,r.sibling=null,t!==null&&(i=e.deletions,i===null?(e.deletions=[t],e.flags|=16):i.push(t)),e.child=r,e.memoizedState=null,r}function n1(t,e){return e=jf({mode:"visible",children:e},t.mode,0,null),e.return=t,t.child=e}function Gd(t,e,i,r){return r!==null&&D$(r),PO(e,t.child,null,i),t=n1(e,e.pendingProps.children),t.flags|=2,e.memoizedState=null,t}function uE(t,e,i,r,s,n,o){if(i)return e.flags&256?(e.flags&=-257,r=RQ(Error(Oe(422))),Gd(t,e,o,r)):e.memoizedState!==null?(e.child=t.child,e.flags|=128,null):(n=r.fallback,s=e.mode,r=jf({mode:"visible",children:r.children},s,0,null),n=sl(n,s,o,null),n.flags|=2,r.return=e,n.return=e,r.sibling=n,e.child=r,(e.mode&1)!==0&&PO(e,t.child,null,o),e.child.memoizedState=g$(o),e.memoizedState=m$,n);if((e.mode&1)===0)return Gd(t,e,o,null);if(s.data==="$!"){if(r=s.nextSibling&&s.nextSibling.dataset,r)var a=r.dgst;return r=a,n=Error(Oe(419)),r=RQ(n,r,void 0),Gd(t,e,o,r)}if(a=(o&t.childLanes)!==0,Vr||a){if(r=ki,r!==null){switch(o&-o){case 4:s=2;break;case 16:s=8;break;case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:s=32;break;case 536870912:s=268435456;break;default:s=0}s=(s&(r.suspendedLanes|o))!==0?0:s,s!==0&&s!==n.retryLane&&(n.retryLane=s,oo(t,s),rn(r,t,s,-1))}return h1(),r=RQ(Error(Oe(421))),Gd(t,e,o,r)}return s.data==="$?"?(e.flags|=128,e.child=t.child,e=wE.bind(null,t),s._reactRetry=e,null):(t=n.treeContext,es=sa(s.nextSibling),ts=e,Dt=!0,en=null,t!==null&&(ys[Ps++]=to,ys[Ps++]=io,ys[Ps++]=ol,to=t.id,io=t.overflow,ol=e),e=n1(e,r.children),e.flags|=4096,e)}function yx(t,e,i){t.lanes|=e;var r=t.alternate;r!==null&&(r.lanes|=e),c$(t.return,e,i)}function CQ(t,e,i,r,s){var n=t.memoizedState;n===null?t.memoizedState={isBackwards:e,rendering:null,renderingStartTime:0,last:r,tail:i,tailMode:s}:(n.isBackwards=e,n.rendering=null,n.renderingStartTime=0,n.last=r,n.tail=i,n.tailMode=s)}function hk(t,e,i){var r=e.pendingProps,s=r.revealOrder,n=r.tail;if($r(t,e,r.children,i),r=It.current,(r&2)!==0)r=r&1|2,e.flags|=128;else{if(t!==null&&(t.flags&128)!==0)e:for(t=e.child;t!==null;){if(t.tag===13)t.memoizedState!==null&&yx(t,i,e);else if(t.tag===19)yx(t,i,e);else if(t.child!==null){t.child.return=t,t=t.child;continue}if(t===e)break e;for(;t.sibling===null;){if(t.return===null||t.return===e)break e;t=t.return}t.sibling.return=t.return,t=t.sibling}r&=1}if(zt(It,r),(e.mode&1)===0)e.memoizedState=null;else switch(s){case"forwards":for(i=e.child,s=null;i!==null;)t=i.alternate,t!==null&&vf(t)===null&&(s=i),i=i.sibling;i=s,i===null?(s=e.child,e.child=null):(s=i.sibling,i.sibling=null),CQ(e,!1,s,i,n);break;case"backwards":for(i=null,s=e.child,e.child=null;s!==null;){if(t=s.alternate,t!==null&&vf(t)===null){e.child=s;break}t=s.sibling,s.sibling=i,i=s,s=t}CQ(e,!0,i,null,n);break;case"together":CQ(e,!1,null,null,void 0);break;default:e.memoizedState=null}return e.child}function tf(t,e){(e.mode&1)===0&&t!==null&&(t.alternate=null,e.alternate=null,e.flags|=2)}function ao(t,e,i){if(t!==null&&(e.dependencies=t.dependencies),ll|=e.lanes,(i&e.childLanes)===0)return null;if(t!==null&&e.child!==t.child)throw Error(Oe(153));if(e.child!==null){for(t=e.child,i=la(t,t.pendingProps),e.child=i,i.return=e;t.sibling!==null;)t=t.sibling,i=i.sibling=la(t,t.pendingProps),i.return=e;i.sibling=null}return e.child}function dE(t,e,i){switch(e.tag){case 3:Ok(e),yO();break;case 5:qb(e);break;case 1:jr(e.type)&&mf(e);break;case 4:H$(e,e.stateNode.containerInfo);break;case 10:var r=e.type._context,s=e.memoizedProps.value;zt($f,r._currentValue),r._currentValue=s;break;case 13:if(r=e.memoizedState,r!==null)return r.dehydrated!==null?(zt(It,It.current&1),e.flags|=128,null):(i&e.child.childLanes)!==0?ck(t,e,i):(zt(It,It.current&1),t=ao(t,e,i),t!==null?t.sibling:null);zt(It,It.current&1);break;case 19:if(r=(i&e.childLanes)!==0,(t.flags&128)!==0){if(r)return hk(t,e,i);e.flags|=128}if(s=e.memoizedState,s!==null&&(s.rendering=null,s.tail=null,s.lastEffect=null),zt(It,It.current),r)break;return null;case 22:case 23:return e.lanes=0,ak(t,e,i)}return ao(t,e,i)}var uk,Q$,dk,fk;uk=function(t,e){for(var i=e.child;i!==null;){if(i.tag===5||i.tag===6)t.appendChild(i.stateNode);else if(i.tag!==4&&i.child!==null){i.child.return=i,i=i.child;continue}if(i===e)break;for(;i.sibling===null;){if(i.return===null||i.return===e)return;i=i.return}i.sibling.return=i.return,i=i.sibling}};Q$=function(){};dk=function(t,e,i,r){var s=t.memoizedProps;if(s!==r){t=e.stateNode,il(Pn.current);var n=null;switch(i){case"input":s=jQ(t,s),r=jQ(t,r),n=[];break;case"select":s=Bt({},s,{value:void 0}),r=Bt({},r,{value:void 0}),n=[];break;case"textarea":s=AQ(t,s),r=AQ(t,r),n=[];break;default:typeof s.onClick!="function"&&typeof r.onClick=="function"&&(t.onclick=ff)}DQ(i,r);var o;i=null;for(O in s)if(!r.hasOwnProperty(O)&&s.hasOwnProperty(O)&&s[O]!=null)if(O==="style"){var a=s[O];for(o in a)a.hasOwnProperty(o)&&(i||(i={}),i[o]="")}else O!=="dangerouslySetInnerHTML"&&O!=="children"&&O!=="suppressContentEditableWarning"&&O!=="suppressHydrationWarning"&&O!=="autoFocus"&&(fh.hasOwnProperty(O)?n||(n=[]):(n=n||[]).push(O,null));for(O in r){var l=r[O];if(a=s?.[O],r.hasOwnProperty(O)&&l!==a&&(l!=null||a!=null))if(O==="style")if(a){for(o in a)!a.hasOwnProperty(o)||l&&l.hasOwnProperty(o)||(i||(i={}),i[o]="");for(o in l)l.hasOwnProperty(o)&&a[o]!==l[o]&&(i||(i={}),i[o]=l[o])}else i||(n||(n=[]),n.push(O,i)),i=l;else O==="dangerouslySetInnerHTML"?(l=l?l.__html:void 0,a=a?a.__html:void 0,l!=null&&a!==l&&(n=n||[]).push(O,l)):O==="children"?typeof l!="string"&&typeof l!="number"||(n=n||[]).push(O,""+l):O!=="suppressContentEditableWarning"&&O!=="suppressHydrationWarning"&&(fh.hasOwnProperty(O)?(l!=null&&O==="onScroll"&&Et("scroll",t),n||a===l||(n=[])):(n=n||[]).push(O,l))}i&&(n=n||[]).push("style",i);var O=n;(e.updateQueue=O)&&(e.flags|=4)}};fk=function(t,e,i,r){i!==r&&(e.flags|=4)};function Kc(t,e){if(!Dt)switch(t.tailMode){case"hidden":e=t.tail;for(var i=null;e!==null;)e.alternate!==null&&(i=e),e=e.sibling;i===null?t.tail=null:i.sibling=null;break;case"collapsed":i=t.tail;for(var r=null;i!==null;)i.alternate!==null&&(r=i),i=i.sibling;r===null?e||t.tail===null?t.tail=null:t.tail.sibling=null:r.sibling=null}}function ar(t){var e=t.alternate!==null&&t.alternate.child===t.child,i=0,r=0;if(e)for(var s=t.child;s!==null;)i|=s.lanes|s.childLanes,r|=s.subtreeFlags&14680064,r|=s.flags&14680064,s.return=t,s=s.sibling;else for(s=t.child;s!==null;)i|=s.lanes|s.childLanes,r|=s.subtreeFlags,r|=s.flags,s.return=t,s=s.sibling;return t.subtreeFlags|=r,t.childLanes=i,e}function fE(t,e,i){var r=e.pendingProps;switch(M$(e),e.tag){case 2:case 16:case 15:case 0:case 11:case 7:case 8:case 12:case 9:case 14:return ar(e),null;case 1:return jr(e.type)&&pf(),ar(e),null;case 3:return r=e.stateNode,wO(),jt(Er),jt(Or),J$(),r.pendingContext&&(r.context=r.pendingContext,r.pendingContext=null),(t===null||t.child===null)&&(Md(e)?e.flags|=4:t===null||t.memoizedState.isDehydrated&&(e.flags&256)===0||(e.flags|=1024,en!==null&&(x$(en),en=null))),Q$(t,e),ar(e),null;case 5:K$(e);var s=il(xh.current);if(i=e.type,t!==null&&e.stateNode!=null)dk(t,e,i,r,s),t.ref!==e.ref&&(e.flags|=512,e.flags|=2097152);else{if(!r){if(e.stateNode===null)throw Error(Oe(166));return ar(e),null}if(t=il(Pn.current),Md(e)){r=e.stateNode,i=e.type;var n=e.memoizedProps;switch(r[vn]=e,r[Ph]=n,t=(e.mode&1)!==0,i){case"dialog":Et("cancel",r),Et("close",r);break;case"iframe":case"object":case"embed":Et("load",r);break;case"video":case"audio":for(s=0;s<sh.length;s++)Et(sh[s],r);break;case"source":Et("error",r);break;case"img":case"image":case"link":Et("error",r),Et("load",r);break;case"details":Et("toggle",r);break;case"input":Rw(r,n),Et("invalid",r);break;case"select":r._wrapperState={wasMultiple:!!n.multiple},Et("invalid",r);break;case"textarea":zw(r,n),Et("invalid",r)}DQ(i,n),s=null;for(var o in n)if(n.hasOwnProperty(o)){var a=n[o];o==="children"?typeof a=="string"?r.textContent!==a&&(n.suppressHydrationWarning!==!0&&Ad(r.textContent,a,t),s=["children",a]):typeof a=="number"&&r.textContent!==""+a&&(n.suppressHydrationWarning!==!0&&Ad(r.textContent,a,t),s=["children",""+a]):fh.hasOwnProperty(o)&&a!=null&&o==="onScroll"&&Et("scroll",r)}switch(i){case"input":Rd(r),Cw(r,n,!0);break;case"textarea":Rd(r),Zw(r);break;case"select":case"option":break;default:typeof n.onClick=="function"&&(r.onclick=ff)}r=s,e.updateQueue=r,r!==null&&(e.flags|=4)}else{o=s.nodeType===9?s:s.ownerDocument,t==="http://www.w3.org/1999/xhtml"&&(t=Lx(i)),t==="http://www.w3.org/1999/xhtml"?i==="script"?(t=o.createElement("div"),t.innerHTML="<script><\/script>",t=t.removeChild(t.firstChild)):typeof r.is=="string"?t=o.createElement(i,{is:r.is}):(t=o.createElement(i),i==="select"&&(o=t,r.multiple?o.multiple=!0:r.size&&(o.size=r.size))):t=o.createElementNS(t,i),t[vn]=e,t[Ph]=r,uk(t,e,!1,!1),e.stateNode=t;e:{switch(o=GQ(i,r),i){case"dialog":Et("cancel",t),Et("close",t),s=r;break;case"iframe":case"object":case"embed":Et("load",t),s=r;break;case"video":case"audio":for(s=0;s<sh.length;s++)Et(sh[s],t);s=r;break;case"source":Et("error",t),s=r;break;case"img":case"image":case"link":Et("error",t),Et("load",t),s=r;break;case"details":Et("toggle",t),s=r;break;case"input":Rw(t,r),s=jQ(t,r),Et("invalid",t);break;case"option":s=r;break;case"select":t._wrapperState={wasMultiple:!!r.multiple},s=Bt({},r,{value:void 0}),Et("invalid",t);break;case"textarea":zw(t,r),s=AQ(t,r),Et("invalid",t);break;default:s=r}DQ(i,s),a=s;for(n in a)if(a.hasOwnProperty(n)){var l=a[n];n==="style"?Dx(t,l):n==="dangerouslySetInnerHTML"?(l=l?l.__html:void 0,l!=null&&Ax(t,l)):n==="children"?typeof l=="string"?(i!=="textarea"||l!=="")&&ph(t,l):typeof l=="number"&&ph(t,""+l):n!=="suppressContentEditableWarning"&&n!=="suppressHydrationWarning"&&n!=="autoFocus"&&(fh.hasOwnProperty(n)?l!=null&&n==="onScroll"&&Et("scroll",t):l!=null&&X$(t,n,l,o))}switch(i){case"input":Rd(t),Cw(t,r,!1);break;case"textarea":Rd(t),Zw(t);break;case"option":r.value!=null&&t.setAttribute("value",""+Oa(r.value));break;case"select":t.multiple=!!r.multiple,n=r.value,n!=null?pO(t,!!r.multiple,n,!1):r.defaultValue!=null&&pO(t,!!r.multiple,r.defaultValue,!0);break;default:typeof s.onClick=="function"&&(t.onclick=ff)}switch(i){case"button":case"input":case"select":case"textarea":r=!!r.autoFocus;break e;case"img":r=!0;break e;default:r=!1}}r&&(e.flags|=4)}e.ref!==null&&(e.flags|=512,e.flags|=2097152)}return ar(e),null;case 6:if(t&&e.stateNode!=null)fk(t,e,t.memoizedProps,r);else{if(typeof r!="string"&&e.stateNode===null)throw Error(Oe(166));if(i=il(xh.current),il(Pn.current),Md(e)){if(r=e.stateNode,i=e.memoizedProps,r[vn]=e,(n=r.nodeValue!==i)&&(t=ts,t!==null))switch(t.tag){case 3:Ad(r.nodeValue,i,(t.mode&1)!==0);break;case 5:t.memoizedProps.suppressHydrationWarning!==!0&&Ad(r.nodeValue,i,(t.mode&1)!==0)}n&&(e.flags|=4)}else r=(i.nodeType===9?i:i.ownerDocument).createTextNode(r),r[vn]=e,e.stateNode=r}return ar(e),null;case 13:if(jt(It),r=e.memoizedState,t===null||t.memoizedState!==null&&t.memoizedState.dehydrated!==null){if(Dt&&es!==null&&(e.mode&1)!==0&&(e.flags&128)===0)Cb(),yO(),e.flags|=98560,n=!1;else if(n=Md(e),r!==null&&r.dehydrated!==null){if(t===null){if(!n)throw Error(Oe(318));if(n=e.memoizedState,n=n!==null?n.dehydrated:null,!n)throw Error(Oe(317));n[vn]=e}else yO(),(e.flags&128)===0&&(e.memoizedState=null),e.flags|=4;ar(e),n=!1}else en!==null&&(x$(en),en=null),n=!0;if(!n)return e.flags&65536?e:null}return(e.flags&128)!==0?(e.lanes=i,e):(r=r!==null,r!==(t!==null&&t.memoizedState!==null)&&r&&(e.child.flags|=8192,(e.mode&1)!==0&&(t===null||(It.current&1)!==0?Si===0&&(Si=3):h1())),e.updateQueue!==null&&(e.flags|=4),ar(e),null);case 4:return wO(),Q$(t,e),t===null&&vh(e.stateNode.containerInfo),ar(e),null;case 10:return N$(e.type._context),ar(e),null;case 17:return jr(e.type)&&pf(),ar(e),null;case 19:if(jt(It),n=e.memoizedState,n===null)return ar(e),null;if(r=(e.flags&128)!==0,o=n.rendering,o===null)if(r)Kc(n,!1);else{if(Si!==0||t!==null&&(t.flags&128)!==0)for(t=e.child;t!==null;){if(o=vf(t),o!==null){for(e.flags|=128,Kc(n,!1),r=o.updateQueue,r!==null&&(e.updateQueue=r,e.flags|=4),e.subtreeFlags=0,r=i,i=e.child;i!==null;)n=i,t=r,n.flags&=14680066,o=n.alternate,o===null?(n.childLanes=0,n.lanes=t,n.child=null,n.subtreeFlags=0,n.memoizedProps=null,n.memoizedState=null,n.updateQueue=null,n.dependencies=null,n.stateNode=null):(n.childLanes=o.childLanes,n.lanes=o.lanes,n.child=o.child,n.subtreeFlags=0,n.deletions=null,n.memoizedProps=o.memoizedProps,n.memoizedState=o.memoizedState,n.updateQueue=o.updateQueue,n.type=o.type,t=o.dependencies,n.dependencies=t===null?null:{lanes:t.lanes,firstContext:t.firstContext}),i=i.sibling;return zt(It,It.current&1|2),e.child}t=t.sibling}n.tail!==null&&li()>bO&&(e.flags|=128,r=!0,Kc(n,!1),e.lanes=4194304)}else{if(!r)if(t=vf(o),t!==null){if(e.flags|=128,r=!0,i=t.updateQueue,i!==null&&(e.updateQueue=i,e.flags|=4),Kc(n,!0),n.tail===null&&n.tailMode==="hidden"&&!o.alternate&&!Dt)return ar(e),null}else 2*li()-n.renderingStartTime>bO&&i!==1073741824&&(e.flags|=128,r=!0,Kc(n,!1),e.lanes=4194304);n.isBackwards?(o.sibling=e.child,e.child=o):(i=n.last,i!==null?i.sibling=o:e.child=o,n.last=o)}return n.tail!==null?(e=n.tail,n.rendering=e,n.tail=e.sibling,n.renderingStartTime=li(),e.sibling=null,i=It.current,zt(It,r?i&1|2:i&1),e):(ar(e),null);case 22:case 23:return c1(),r=e.memoizedState!==null,t!==null&&t.memoizedState!==null!==r&&(e.flags|=8192),r&&(e.mode&1)!==0?(Jr&1073741824)!==0&&(ar(e),e.subtreeFlags&6&&(e.flags|=8192)):ar(e),null;case 24:return null;case 25:return null}throw Error(Oe(156,e.tag))}function pE(t,e){switch(M$(e),e.tag){case 1:return jr(e.type)&&pf(),t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 3:return wO(),jt(Er),jt(Or),J$(),t=e.flags,(t&65536)!==0&&(t&128)===0?(e.flags=t&-65537|128,e):null;case 5:return K$(e),null;case 13:if(jt(It),t=e.memoizedState,t!==null&&t.dehydrated!==null){if(e.alternate===null)throw Error(Oe(340));yO()}return t=e.flags,t&65536?(e.flags=t&-65537|128,e):null;case 19:return jt(It),null;case 4:return wO(),null;case 10:return N$(e.type._context),null;case 22:case 23:return c1(),null;case 24:return null;default:return null}}var Id=!1,lr=!1,mE=typeof WeakSet=="function"?WeakSet:Set,ke=null;function dO(t,e){var i=t.ref;if(i!==null)if(typeof i=="function")try{i(null)}catch(r){ii(t,e,r)}else i.current=null}function $$(t,e,i){try{i()}catch(r){ii(t,e,r)}}var Px=!1;function gE(t,e){if(i$=hf,t=$b(),L$(t)){if("selectionStart"in t)var i={start:t.selectionStart,end:t.selectionEnd};else e:{i=(i=t.ownerDocument)&&i.defaultView||window;var r=i.getSelection&&i.getSelection();if(r&&r.rangeCount!==0){i=r.anchorNode;var s=r.anchorOffset,n=r.focusNode;r=r.focusOffset;try{i.nodeType,n.nodeType}catch{i=null;break e}var o=0,a=-1,l=-1,O=0,c=0,h=t,u=null;t:for(;;){for(var d;h!==i||s!==0&&h.nodeType!==3||(a=o+s),h!==n||r!==0&&h.nodeType!==3||(l=o+r),h.nodeType===3&&(o+=h.nodeValue.length),(d=h.firstChild)!==null;)u=h,h=d;for(;;){if(h===t)break t;if(u===i&&++O===s&&(a=o),u===n&&++c===r&&(l=o),(d=h.nextSibling)!==null)break;h=u,u=h.parentNode}h=d}i=a===-1||l===-1?null:{start:a,end:l}}else i=null}i=i||{start:0,end:0}}else i=null;for(r$={focusedElem:t,selectionRange:i},hf=!1,ke=e;ke!==null;)if(e=ke,t=e.child,(e.subtreeFlags&1028)!==0&&t!==null)t.return=e,ke=t;else for(;ke!==null;){e=ke;try{var f=e.alternate;if((e.flags&1024)!==0)switch(e.tag){case 0:case 11:case 15:break;case 1:if(f!==null){var p=f.memoizedProps,$=f.memoizedState,g=e.stateNode,Q=g.getSnapshotBeforeUpdate(e.elementType===e.type?p:Ks(e.type,p),$);g.__reactInternalSnapshotBeforeUpdate=Q}break;case 3:var S=e.stateNode.containerInfo;S.nodeType===1?S.textContent="":S.nodeType===9&&S.documentElement&&S.removeChild(S.documentElement);break;case 5:case 6:case 4:case 17:break;default:throw Error(Oe(163))}}catch(v){ii(e,e.return,v)}if(t=e.sibling,t!==null){t.return=e.return,ke=t;break}ke=e.return}return f=Px,Px=!1,f}function hh(t,e,i){var r=e.updateQueue;if(r=r!==null?r.lastEffect:null,r!==null){var s=r=r.next;do{if((s.tag&t)===t){var n=s.destroy;s.destroy=void 0,n!==void 0&&$$(e,i,n)}s=s.next}while(s!==r)}}function Vf(t,e){if(e=e.updateQueue,e=e!==null?e.lastEffect:null,e!==null){var i=e=e.next;do{if((i.tag&t)===t){var r=i.create;i.destroy=r()}i=i.next}while(i!==e)}}function S$(t){var e=t.ref;if(e!==null){var i=t.stateNode;t.tag,t=i,typeof e=="function"?e(t):e.current=t}}function pk(t){var e=t.alternate;e!==null&&(t.alternate=null,pk(e)),t.child=null,t.deletions=null,t.sibling=null,t.tag===5&&(e=t.stateNode,e!==null&&(delete e[vn],delete e[Ph],delete e[o$],delete e[J6],delete e[eE])),t.stateNode=null,t.return=null,t.dependencies=null,t.memoizedProps=null,t.memoizedState=null,t.pendingProps=null,t.stateNode=null,t.updateQueue=null}function mk(t){return t.tag===5||t.tag===3||t.tag===4}function wx(t){e:for(;;){for(;t.sibling===null;){if(t.return===null||mk(t.return))return null;t=t.return}for(t.sibling.return=t.return,t=t.sibling;t.tag!==5&&t.tag!==6&&t.tag!==18;){if(t.flags&2||t.child===null||t.tag===4)continue e;t.child.return=t,t=t.child}if(!(t.flags&2))return t.stateNode}}function _$(t,e,i){var r=t.tag;if(r===5||r===6)t=t.stateNode,e?i.nodeType===8?i.parentNode.insertBefore(t,e):i.insertBefore(t,e):(i.nodeType===8?(e=i.parentNode,e.insertBefore(t,i)):(e=i,e.appendChild(t)),i=i._reactRootContainer,i!=null||e.onclick!==null||(e.onclick=ff));else if(r!==4&&(t=t.child,t!==null))for(_$(t,e,i),t=t.sibling;t!==null;)_$(t,e,i),t=t.sibling}function v$(t,e,i){var r=t.tag;if(r===5||r===6)t=t.stateNode,e?i.insertBefore(t,e):i.appendChild(t);else if(r!==4&&(t=t.child,t!==null))for(v$(t,e,i),t=t.sibling;t!==null;)v$(t,e,i),t=t.sibling}var Ii=null,Js=!1;function No(t,e,i){for(i=i.child;i!==null;)gk(t,e,i),i=i.sibling}function gk(t,e,i){if(yn&&typeof yn.onCommitFiberUnmount=="function")try{yn.onCommitFiberUnmount(Tf,i)}catch{}switch(i.tag){case 5:lr||dO(i,e);case 6:var r=Ii,s=Js;Ii=null,No(t,e,i),Ii=r,Js=s,Ii!==null&&(Js?(t=Ii,i=i.stateNode,t.nodeType===8?t.parentNode.removeChild(i):t.removeChild(i)):Ii.removeChild(i.stateNode));break;case 18:Ii!==null&&(Js?(t=Ii,i=i.stateNode,t.nodeType===8?wQ(t.parentNode,i):t.nodeType===1&&wQ(t,i),$h(t)):wQ(Ii,i.stateNode));break;case 4:r=Ii,s=Js,Ii=i.stateNode.containerInfo,Js=!0,No(t,e,i),Ii=r,Js=s;break;case 0:case 11:case 14:case 15:if(!lr&&(r=i.updateQueue,r!==null&&(r=r.lastEffect,r!==null))){s=r=r.next;do{var n=s,o=n.destroy;n=n.tag,o!==void 0&&((n&2)!==0||(n&4)!==0)&&$$(i,e,o),s=s.next}while(s!==r)}No(t,e,i);break;case 1:if(!lr&&(dO(i,e),r=i.stateNode,typeof r.componentWillUnmount=="function"))try{r.props=i.memoizedProps,r.state=i.memoizedState,r.componentWillUnmount()}catch(a){ii(i,e,a)}No(t,e,i);break;case 21:No(t,e,i);break;case 22:i.mode&1?(lr=(r=lr)||i.memoizedState!==null,No(t,e,i),lr=r):No(t,e,i);break;default:No(t,e,i)}}function xx(t){var e=t.updateQueue;if(e!==null){t.updateQueue=null;var i=t.stateNode;i===null&&(i=t.stateNode=new mE),e.forEach(function(r){var s=xE.bind(null,t,r);i.has(r)||(i.add(r),r.then(s,s))})}}function Hs(t,e){var i=e.deletions;if(i!==null)for(var r=0;r<i.length;r++){var s=i[r];try{var n=t,o=e,a=o;e:for(;a!==null;){switch(a.tag){case 5:Ii=a.stateNode,Js=!1;break e;case 3:Ii=a.stateNode.containerInfo,Js=!0;break e;case 4:Ii=a.stateNode.containerInfo,Js=!0;break e}a=a.return}if(Ii===null)throw Error(Oe(160));gk(n,o,s),Ii=null,Js=!1;var l=s.alternate;l!==null&&(l.return=null),s.return=null}catch(O){ii(s,e,O)}}if(e.subtreeFlags&12854)for(e=e.child;e!==null;)Qk(e,t),e=e.sibling}function Qk(t,e){var i=t.alternate,r=t.flags;switch(t.tag){case 0:case 11:case 14:case 15:if(Hs(e,t),Sn(t),r&4){try{hh(3,t,t.return),Vf(3,t)}catch(p){ii(t,t.return,p)}try{hh(5,t,t.return)}catch(p){ii(t,t.return,p)}}break;case 1:Hs(e,t),Sn(t),r&512&&i!==null&&dO(i,i.return);break;case 5:if(Hs(e,t),Sn(t),r&512&&i!==null&&dO(i,i.return),t.flags&32){var s=t.stateNode;try{ph(s,"")}catch(p){ii(t,t.return,p)}}if(r&4&&(s=t.stateNode,s!=null)){var n=t.memoizedProps,o=i!==null?i.memoizedProps:n,a=t.type,l=t.updateQueue;if(t.updateQueue=null,l!==null)try{a==="input"&&n.type==="radio"&&n.name!=null&&jx(s,n),GQ(a,o);var O=GQ(a,n);for(o=0;o<l.length;o+=2){var c=l[o],h=l[o+1];c==="style"?Dx(s,h):c==="dangerouslySetInnerHTML"?Ax(s,h):c==="children"?ph(s,h):X$(s,c,h,O)}switch(a){case"input":WQ(s,n);break;case"textarea":Wx(s,n);break;case"select":var u=s._wrapperState.wasMultiple;s._wrapperState.wasMultiple=!!n.multiple;var d=n.value;d!=null?pO(s,!!n.multiple,d,!1):u!==!!n.multiple&&(n.defaultValue!=null?pO(s,!!n.multiple,n.defaultValue,!0):pO(s,!!n.multiple,n.multiple?[]:"",!1))}s[Ph]=n}catch(p){ii(t,t.return,p)}}break;case 6:if(Hs(e,t),Sn(t),r&4){if(t.stateNode===null)throw Error(Oe(162));s=t.stateNode,n=t.memoizedProps;try{s.nodeValue=n}catch(p){ii(t,t.return,p)}}break;case 3:if(Hs(e,t),Sn(t),r&4&&i!==null&&i.memoizedState.isDehydrated)try{$h(e.containerInfo)}catch(p){ii(t,t.return,p)}break;case 4:Hs(e,t),Sn(t);break;case 13:Hs(e,t),Sn(t),s=t.child,s.flags&8192&&(n=s.memoizedState!==null,s.stateNode.isHidden=n,!n||s.alternate!==null&&s.alternate.memoizedState!==null||(l1=li())),r&4&&xx(t);break;case 22:if(c=i!==null&&i.memoizedState!==null,t.mode&1?(lr=(O=lr)||c,Hs(e,t),lr=O):Hs(e,t),Sn(t),r&8192){if(O=t.memoizedState!==null,(t.stateNode.isHidden=O)&&!c&&(t.mode&1)!==0)for(ke=t,c=t.child;c!==null;){for(h=ke=c;ke!==null;){switch(u=ke,d=u.child,u.tag){case 0:case 11:case 14:case 15:hh(4,u,u.return);break;case 1:dO(u,u.return);var f=u.stateNode;if(typeof f.componentWillUnmount=="function"){r=u,i=u.return;try{e=r,f.props=e.memoizedProps,f.state=e.memoizedState,f.componentWillUnmount()}catch(p){ii(r,i,p)}}break;case 5:dO(u,u.return);break;case 22:if(u.memoizedState!==null){kx(h);continue}}d!==null?(d.return=u,ke=d):kx(h)}c=c.sibling}e:for(c=null,h=t;;){if(h.tag===5){if(c===null){c=h;try{s=h.stateNode,O?(n=s.style,typeof n.setProperty=="function"?n.setProperty("display","none","important"):n.display="none"):(a=h.stateNode,l=h.memoizedProps.style,o=l!=null&&l.hasOwnProperty("display")?l.display:null,a.style.display=Mx("display",o))}catch(p){ii(t,t.return,p)}}}else if(h.tag===6){if(c===null)try{h.stateNode.nodeValue=O?"":h.memoizedProps}catch(p){ii(t,t.return,p)}}else if((h.tag!==22&&h.tag!==23||h.memoizedState===null||h===t)&&h.child!==null){h.child.return=h,h=h.child;continue}if(h===t)break e;for(;h.sibling===null;){if(h.return===null||h.return===t)break e;c===h&&(c=null),h=h.return}c===h&&(c=null),h.sibling.return=h.return,h=h.sibling}}break;case 19:Hs(e,t),Sn(t),r&4&&xx(t);break;case 21:break;default:Hs(e,t),Sn(t)}}function Sn(t){var e=t.flags;if(e&2){try{e:{for(var i=t.return;i!==null;){if(mk(i)){var r=i;break e}i=i.return}throw Error(Oe(160))}switch(r.tag){case 5:var s=r.stateNode;r.flags&32&&(ph(s,""),r.flags&=-33);var n=wx(t);v$(t,n,s);break;case 3:case 4:var o=r.stateNode.containerInfo,a=wx(t);_$(t,a,o);break;default:throw Error(Oe(161))}}catch(l){ii(t,t.return,l)}t.flags&=-3}e&4096&&(t.flags&=-4097)}function QE(t,e,i){ke=t,$k(t,e,i)}function $k(t,e,i){for(var r=(t.mode&1)!==0;ke!==null;){var s=ke,n=s.child;if(s.tag===22&&r){var o=s.memoizedState!==null||Id;if(!o){var a=s.alternate,l=a!==null&&a.memoizedState!==null||lr;a=Id;var O=lr;if(Id=o,(lr=l)&&!O)for(ke=s;ke!==null;)o=ke,l=o.child,o.tag===22&&o.memoizedState!==null?Xx(s):l!==null?(l.return=o,ke=l):Xx(s);for(;n!==null;)ke=n,$k(n,e,i),n=n.sibling;ke=s,Id=a,lr=O}bx(t,e,i)}else(s.subtreeFlags&8772)!==0&&n!==null?(n.return=s,ke=n):bx(t,e,i)}}function bx(t){for(;ke!==null;){var e=ke;if((e.flags&8772)!==0){var i=e.alternate;try{if((e.flags&8772)!==0)switch(e.tag){case 0:case 11:case 15:lr||Vf(5,e);break;case 1:var r=e.stateNode;if(e.flags&4&&!lr)if(i===null)r.componentDidMount();else{var s=e.elementType===e.type?i.memoizedProps:Ks(e.type,i.memoizedProps);r.componentDidUpdate(s,i.memoizedState,r.__reactInternalSnapshotBeforeUpdate)}var n=e.updateQueue;n!==null&&hx(e,n,r);break;case 3:var o=e.updateQueue;if(o!==null){if(i=null,e.child!==null)switch(e.child.tag){case 5:i=e.child.stateNode;break;case 1:i=e.child.stateNode}hx(e,o,i)}break;case 5:var a=e.stateNode;if(i===null&&e.flags&4){i=a;var l=e.memoizedProps;switch(e.type){case"button":case"input":case"select":case"textarea":l.autoFocus&&i.focus();break;case"img":l.src&&(i.src=l.src)}}break;case 6:break;case 4:break;case 12:break;case 13:if(e.memoizedState===null){var O=e.alternate;if(O!==null){var c=O.memoizedState;if(c!==null){var h=c.dehydrated;h!==null&&$h(h)}}}break;case 19:case 17:case 21:case 22:case 23:case 25:break;default:throw Error(Oe(163))}lr||e.flags&512&&S$(e)}catch(u){ii(e,e.return,u)}}if(e===t){ke=null;break}if(i=e.sibling,i!==null){i.return=e.return,ke=i;break}ke=e.return}}function kx(t){for(;ke!==null;){var e=ke;if(e===t){ke=null;break}var i=e.sibling;if(i!==null){i.return=e.return,ke=i;break}ke=e.return}}function Xx(t){for(;ke!==null;){var e=ke;try{switch(e.tag){case 0:case 11:case 15:var i=e.return;try{Vf(4,e)}catch(l){ii(e,i,l)}break;case 1:var r=e.stateNode;if(typeof r.componentDidMount=="function"){var s=e.return;try{r.componentDidMount()}catch(l){ii(e,s,l)}}var n=e.return;try{S$(e)}catch(l){ii(e,n,l)}break;case 5:var o=e.return;try{S$(e)}catch(l){ii(e,o,l)}}}catch(l){ii(e,e.return,l)}if(e===t){ke=null;break}var a=e.sibling;if(a!==null){a.return=e.return,ke=a;break}ke=e.return}}var $E=Math.ceil,wf=lo.ReactCurrentDispatcher,o1=lo.ReactCurrentOwner,xs=lo.ReactCurrentBatchConfig,ut=0,ki=null,hi=null,Ni=0,Jr=0,fO=ua(0),Si=0,Th=null,ll=0,Ef=0,a1=0,uh=null,qr=null,l1=0,bO=1/0,Jn=null,xf=!1,y$=null,oa=null,Nd=!1,ea=null,bf=0,dh=0,P$=null,rf=-1,sf=0;function Sr(){return(ut&6)!==0?li():rf!==-1?rf:rf=li()}function aa(t){return(t.mode&1)===0?1:(ut&2)!==0&&Ni!==0?Ni&-Ni:iE.transition!==null?(sf===0&&(sf=rb()),sf):(t=Qt,t!==0||(t=window.event,t=t===void 0?16:cb(t.type)),t)}function rn(t,e,i,r){if(50<dh)throw dh=0,P$=null,Error(Oe(185));Rh(t,i,r),((ut&2)===0||t!==ki)&&(t===ki&&((ut&2)===0&&(Ef|=i),Si===4&&Ko(t,Ni)),Wr(t,r),i===1&&ut===0&&(e.mode&1)===0&&(bO=li()+500,Uf&&da()))}function Wr(t,e){var i=t.callbackNode;s6(t,e);var r=cf(t,t===ki?Ni:0);if(r===0)i!==null&&qw(i),t.callbackNode=null,t.callbackPriority=0;else if(e=r&-r,t.callbackPriority!==e){if(i!=null&&qw(i),e===1)t.tag===0?tE(Tx.bind(null,t)):Xb(Tx.bind(null,t)),H6(function(){(ut&6)===0&&da()}),i=null;else{switch(sb(r)){case 1:i=Z$;break;case 4:i=tb;break;case 16:i=Of;break;case 536870912:i=ib;break;default:i=Of}i=bk(i,Sk.bind(null,t))}t.callbackPriority=e,t.callbackNode=i}}function Sk(t,e){if(rf=-1,sf=0,(ut&6)!==0)throw Error(Oe(327));var i=t.callbackNode;if(SO()&&t.callbackNode!==i)return null;var r=cf(t,t===ki?Ni:0);if(r===0)return null;if((r&30)!==0||(r&t.expiredLanes)!==0||e)e=kf(t,r);else{e=r;var s=ut;ut|=2;var n=vk();(ki!==t||Ni!==e)&&(Jn=null,bO=li()+500,rl(t,e));do try{vE();break}catch(a){_k(t,a)}while(!0);I$(),wf.current=n,ut=s,hi!==null?e=0:(ki=null,Ni=0,e=Si)}if(e!==0){if(e===2&&(s=HQ(t),s!==0&&(r=s,e=w$(t,s))),e===1)throw i=Th,rl(t,0),Ko(t,r),Wr(t,li()),i;if(e===6)Ko(t,r);else{if(s=t.current.alternate,(r&30)===0&&!SE(s)&&(e=kf(t,r),e===2&&(n=HQ(t),n!==0&&(r=n,e=w$(t,n))),e===1))throw i=Th,rl(t,0),Ko(t,r),Wr(t,li()),i;switch(t.finishedWork=s,t.finishedLanes=r,e){case 0:case 1:throw Error(Oe(345));case 2:Ja(t,qr,Jn);break;case 3:if(Ko(t,r),(r&130023424)===r&&(e=l1+500-li(),10<e)){if(cf(t,0)!==0)break;if(s=t.suspendedLanes,(s&r)!==r){Sr(),t.pingedLanes|=t.suspendedLanes&s;break}t.timeoutHandle=n$(Ja.bind(null,t,qr,Jn),e);break}Ja(t,qr,Jn);break;case 4:if(Ko(t,r),(r&4194240)===r)break;for(e=t.eventTimes,s=-1;0<r;){var o=31-tn(r);n=1<<o,o=e[o],o>s&&(s=o),r&=~n}if(r=s,r=li()-r,r=(120>r?120:480>r?480:1080>r?1080:1920>r?1920:3e3>r?3e3:4320>r?4320:1960*$E(r/1960))-r,10<r){t.timeoutHandle=n$(Ja.bind(null,t,qr,Jn),r);break}Ja(t,qr,Jn);break;case 5:Ja(t,qr,Jn);break;default:throw Error(Oe(329))}}}return Wr(t,li()),t.callbackNode===i?Sk.bind(null,t):null}function w$(t,e){var i=uh;return t.current.memoizedState.isDehydrated&&(rl(t,e).flags|=256),t=kf(t,e),t!==2&&(e=qr,qr=i,e!==null&&x$(e)),t}function x$(t){qr===null?qr=t:qr.push.apply(qr,t)}function SE(t){for(var e=t;;){if(e.flags&16384){var i=e.updateQueue;if(i!==null&&(i=i.stores,i!==null))for(var r=0;r<i.length;r++){var s=i[r],n=s.getSnapshot;s=s.value;try{if(!sn(n(),s))return!1}catch{return!1}}}if(i=e.child,e.subtreeFlags&16384&&i!==null)i.return=e,e=i;else{if(e===t)break;for(;e.sibling===null;){if(e.return===null||e.return===t)return!0;e=e.return}e.sibling.return=e.return,e=e.sibling}}return!0}function Ko(t,e){for(e&=~a1,e&=~Ef,t.suspendedLanes|=e,t.pingedLanes&=~e,t=t.expirationTimes;0<e;){var i=31-tn(e),r=1<<i;t[i]=-1,e&=~r}}function Tx(t){if((ut&6)!==0)throw Error(Oe(327));SO();var e=cf(t,0);if((e&1)===0)return Wr(t,li()),null;var i=kf(t,e);if(t.tag!==0&&i===2){var r=HQ(t);r!==0&&(e=r,i=w$(t,r))}if(i===1)throw i=Th,rl(t,0),Ko(t,e),Wr(t,li()),i;if(i===6)throw Error(Oe(345));return t.finishedWork=t.current.alternate,t.finishedLanes=e,Ja(t,qr,Jn),Wr(t,li()),null}function O1(t,e){var i=ut;ut|=1;try{return t(e)}finally{ut=i,ut===0&&(bO=li()+500,Uf&&da())}}function Ol(t){ea!==null&&ea.tag===0&&(ut&6)===0&&SO();var e=ut;ut|=1;var i=xs.transition,r=Qt;try{if(xs.transition=null,Qt=1,t)return t()}finally{Qt=r,xs.transition=i,ut=e,(ut&6)===0&&da()}}function c1(){Jr=fO.current,jt(fO)}function rl(t,e){t.finishedWork=null,t.finishedLanes=0;var i=t.timeoutHandle;if(i!==-1&&(t.timeoutHandle=-1,F6(i)),hi!==null)for(i=hi.return;i!==null;){var r=i;switch(M$(r),r.tag){case 1:r=r.type.childContextTypes,r!=null&&pf();break;case 3:wO(),jt(Er),jt(Or),J$();break;case 5:K$(r);break;case 4:wO();break;case 13:jt(It);break;case 19:jt(It);break;case 10:N$(r.type._context);break;case 22:case 23:c1()}i=i.return}if(ki=t,hi=t=la(t.current,null),Ni=Jr=e,Si=0,Th=null,a1=Ef=ll=0,qr=uh=null,tl!==null){for(e=0;e<tl.length;e++)if(i=tl[e],r=i.interleaved,r!==null){i.interleaved=null;var s=r.next,n=i.pending;if(n!==null){var o=n.next;n.next=s,r.next=o}i.pending=r}tl=null}return t}function _k(t,e){do{var i=hi;try{if(I$(),Jd.current=Pf,yf){for(var r=Nt.memoizedState;r!==null;){var s=r.queue;s!==null&&(s.pending=null),r=r.next}yf=!1}if(al=0,bi=$i=Nt=null,ch=!1,bh=0,o1.current=null,i===null||i.return===null){Si=1,Th=e,hi=null;break}e:{var n=t,o=i.return,a=i,l=e;if(e=Ni,a.flags|=32768,l!==null&&typeof l=="object"&&typeof l.then=="function"){var O=l,c=a,h=c.tag;if((c.mode&1)===0&&(h===0||h===11||h===15)){var u=c.alternate;u?(c.updateQueue=u.updateQueue,c.memoizedState=u.memoizedState,c.lanes=u.lanes):(c.updateQueue=null,c.memoizedState=null)}var d=gx(o);if(d!==null){d.flags&=-257,Qx(d,o,a,n,e),d.mode&1&&mx(n,O,e),e=d,l=O;var f=e.updateQueue;if(f===null){var p=new Set;p.add(l),e.updateQueue=p}else f.add(l);break e}else{if((e&1)===0){mx(n,O,e),h1();break e}l=Error(Oe(426))}}else if(Dt&&a.mode&1){var $=gx(o);if($!==null){($.flags&65536)===0&&($.flags|=256),Qx($,o,a,n,e),D$(xO(l,a));break e}}n=l=xO(l,a),Si!==4&&(Si=2),uh===null?uh=[n]:uh.push(n),n=o;do{switch(n.tag){case 3:n.flags|=65536,e&=-e,n.lanes|=e;var g=sk(n,l,e);cx(n,g);break e;case 1:a=l;var Q=n.type,S=n.stateNode;if((n.flags&128)===0&&(typeof Q.getDerivedStateFromError=="function"||S!==null&&typeof S.componentDidCatch=="function"&&(oa===null||!oa.has(S)))){n.flags|=65536,e&=-e,n.lanes|=e;var v=nk(n,a,e);cx(n,v);break e}}n=n.return}while(n!==null)}Pk(i)}catch(X){e=X,hi===i&&i!==null&&(hi=i=i.return);continue}break}while(!0)}function vk(){var t=wf.current;return wf.current=Pf,t===null?Pf:t}function h1(){(Si===0||Si===3||Si===2)&&(Si=4),ki===null||(ll&268435455)===0&&(Ef&268435455)===0||Ko(ki,Ni)}function kf(t,e){var i=ut;ut|=2;var r=vk();(ki!==t||Ni!==e)&&(Jn=null,rl(t,e));do try{_E();break}catch(s){_k(t,s)}while(!0);if(I$(),ut=i,wf.current=r,hi!==null)throw Error(Oe(261));return ki=null,Ni=0,Si}function _E(){for(;hi!==null;)yk(hi)}function vE(){for(;hi!==null&&!B3();)yk(hi)}function yk(t){var e=xk(t.alternate,t,Jr);t.memoizedProps=t.pendingProps,e===null?Pk(t):hi=e,o1.current=null}function Pk(t){var e=t;do{var i=e.alternate;if(t=e.return,(e.flags&32768)===0){if(i=fE(i,e,Jr),i!==null){hi=i;return}}else{if(i=pE(i,e),i!==null){i.flags&=32767,hi=i;return}if(t!==null)t.flags|=32768,t.subtreeFlags=0,t.deletions=null;else{Si=6,hi=null;return}}if(e=e.sibling,e!==null){hi=e;return}hi=e=t}while(e!==null);Si===0&&(Si=5)}function Ja(t,e,i){var r=Qt,s=xs.transition;try{xs.transition=null,Qt=1,yE(t,e,i,r)}finally{xs.transition=s,Qt=r}return null}function yE(t,e,i,r){do SO();while(ea!==null);if((ut&6)!==0)throw Error(Oe(327));i=t.finishedWork;var s=t.finishedLanes;if(i===null)return null;if(t.finishedWork=null,t.finishedLanes=0,i===t.current)throw Error(Oe(177));t.callbackNode=null,t.callbackPriority=0;var n=i.lanes|i.childLanes;if(n6(t,n),t===ki&&(hi=ki=null,Ni=0),(i.subtreeFlags&2064)===0&&(i.flags&2064)===0||Nd||(Nd=!0,bk(Of,function(){return SO(),null})),n=(i.flags&15990)!==0,(i.subtreeFlags&15990)!==0||n){n=xs.transition,xs.transition=null;var o=Qt;Qt=1;var a=ut;ut|=4,o1.current=null,gE(t,i),Qk(i,t),D6(r$),hf=!!i$,r$=i$=null,t.current=i,QE(i,t,s),F3(),ut=a,Qt=o,xs.transition=n}else t.current=i;if(Nd&&(Nd=!1,ea=t,bf=s),n=t.pendingLanes,n===0&&(oa=null),J3(i.stateNode,r),Wr(t,li()),e!==null)for(r=t.onRecoverableError,i=0;i<e.length;i++)s=e[i],r(s.value,{componentStack:s.stack,digest:s.digest});if(xf)throw xf=!1,t=y$,y$=null,t;return(bf&1)!==0&&t.tag!==0&&SO(),n=t.pendingLanes,(n&1)!==0?t===P$?dh++:(dh=0,P$=t):dh=0,da(),null}function SO(){if(ea!==null){var t=sb(bf),e=xs.transition,i=Qt;try{if(xs.transition=null,Qt=16>t?16:t,ea===null)var r=!1;else{if(t=ea,ea=null,bf=0,(ut&6)!==0)throw Error(Oe(331));var s=ut;for(ut|=4,ke=t.current;ke!==null;){var n=ke,o=n.child;if((ke.flags&16)!==0){var a=n.deletions;if(a!==null){for(var l=0;l<a.length;l++){var O=a[l];for(ke=O;ke!==null;){var c=ke;switch(c.tag){case 0:case 11:case 15:hh(8,c,n)}var h=c.child;if(h!==null)h.return=c,ke=h;else for(;ke!==null;){c=ke;var u=c.sibling,d=c.return;if(pk(c),c===O){ke=null;break}if(u!==null){u.return=d,ke=u;break}ke=d}}}var f=n.alternate;if(f!==null){var p=f.child;if(p!==null){f.child=null;do{var $=p.sibling;p.sibling=null,p=$}while(p!==null)}}ke=n}}if((n.subtreeFlags&2064)!==0&&o!==null)o.return=n,ke=o;else e:for(;ke!==null;){if(n=ke,(n.flags&2048)!==0)switch(n.tag){case 0:case 11:case 15:hh(9,n,n.return)}var g=n.sibling;if(g!==null){g.return=n.return,ke=g;break e}ke=n.return}}var Q=t.current;for(ke=Q;ke!==null;){o=ke;var S=o.child;if((o.subtreeFlags&2064)!==0&&S!==null)S.return=o,ke=S;else e:for(o=Q;ke!==null;){if(a=ke,(a.flags&2048)!==0)try{switch(a.tag){case 0:case 11:case 15:Vf(9,a)}}catch(X){ii(a,a.return,X)}if(a===o){ke=null;break e}var v=a.sibling;if(v!==null){v.return=a.return,ke=v;break e}ke=a.return}}if(ut=s,da(),yn&&typeof yn.onPostCommitFiberRoot=="function")try{yn.onPostCommitFiberRoot(Tf,t)}catch{}r=!0}return r}finally{Qt=i,xs.transition=e}}return!1}function Rx(t,e,i){e=xO(i,e),e=sk(t,e,1),t=na(t,e,1),e=Sr(),t!==null&&(Rh(t,1,e),Wr(t,e))}function ii(t,e,i){if(t.tag===3)Rx(t,t,i);else for(;e!==null;){if(e.tag===3){Rx(e,t,i);break}else if(e.tag===1){var r=e.stateNode;if(typeof e.type.getDerivedStateFromError=="function"||typeof r.componentDidCatch=="function"&&(oa===null||!oa.has(r))){t=xO(i,t),t=nk(e,t,1),e=na(e,t,1),t=Sr(),e!==null&&(Rh(e,1,t),Wr(e,t));break}}e=e.return}}function PE(t,e,i){var r=t.pingCache;r!==null&&r.delete(e),e=Sr(),t.pingedLanes|=t.suspendedLanes&i,ki===t&&(Ni&i)===i&&(Si===4||Si===3&&(Ni&130023424)===Ni&&500>li()-l1?rl(t,0):a1|=i),Wr(t,e)}function wk(t,e){e===0&&((t.mode&1)===0?e=1:(e=Zd,Zd<<=1,(Zd&130023424)===0&&(Zd=4194304)));var i=Sr();t=oo(t,e),t!==null&&(Rh(t,e,i),Wr(t,i))}function wE(t){var e=t.memoizedState,i=0;e!==null&&(i=e.retryLane),wk(t,i)}function xE(t,e){var i=0;switch(t.tag){case 13:var r=t.stateNode,s=t.memoizedState;s!==null&&(i=s.retryLane);break;case 19:r=t.stateNode;break;default:throw Error(Oe(314))}r!==null&&r.delete(e),wk(t,i)}var xk;xk=function(t,e,i){if(t!==null)if(t.memoizedProps!==e.pendingProps||Er.current)Vr=!0;else{if((t.lanes&i)===0&&(e.flags&128)===0)return Vr=!1,dE(t,e,i);Vr=(t.flags&131072)!==0}else Vr=!1,Dt&&(e.flags&1048576)!==0&&Tb(e,Qf,e.index);switch(e.lanes=0,e.tag){case 2:var r=e.type;tf(t,e),t=e.pendingProps;var s=vO(e,Or.current);$O(e,i),s=t1(null,e,r,t,s,i);var n=i1();return e.flags|=1,typeof s=="object"&&s!==null&&typeof s.render=="function"&&s.$$typeof===void 0?(e.tag=1,e.memoizedState=null,e.updateQueue=null,jr(r)?(n=!0,mf(e)):n=!1,e.memoizedState=s.state!==null&&s.state!==void 0?s.state:null,F$(e),s.updater=qf,e.stateNode=s,s._reactInternals=e,u$(e,r,t,i),e=p$(null,e,r,!0,n,i)):(e.tag=0,Dt&&n&&A$(e),$r(null,e,s,i),e=e.child),e;case 16:r=e.elementType;e:{switch(tf(t,e),t=e.pendingProps,s=r._init,r=s(r._payload),e.type=r,s=e.tag=kE(r),t=Ks(r,t),s){case 0:e=f$(null,e,r,t,i);break e;case 1:e=_x(null,e,r,t,i);break e;case 11:e=$x(null,e,r,t,i);break e;case 14:e=Sx(null,e,r,Ks(r.type,t),i);break e}throw Error(Oe(306,r,""))}return e;case 0:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),f$(t,e,r,s,i);case 1:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),_x(t,e,r,s,i);case 3:e:{if(Ok(e),t===null)throw Error(Oe(387));r=e.pendingProps,n=e.memoizedState,s=n.element,Yb(t,e),_f(e,r,null,i);var o=e.memoizedState;if(r=o.element,n.isDehydrated)if(n={element:r,isDehydrated:!1,cache:o.cache,pendingSuspenseBoundaries:o.pendingSuspenseBoundaries,transitions:o.transitions},e.updateQueue.baseState=n,e.memoizedState=n,e.flags&256){s=xO(Error(Oe(423)),e),e=vx(t,e,r,i,s);break e}else if(r!==s){s=xO(Error(Oe(424)),e),e=vx(t,e,r,i,s);break e}else for(es=sa(e.stateNode.containerInfo.firstChild),ts=e,Dt=!0,en=null,i=Zb(e,null,r,i),e.child=i;i;)i.flags=i.flags&-3|4096,i=i.sibling;else{if(yO(),r===s){e=ao(t,e,i);break e}$r(t,e,r,i)}e=e.child}return e;case 5:return qb(e),t===null&&O$(e),r=e.type,s=e.pendingProps,n=t!==null?t.memoizedProps:null,o=s.children,s$(r,s)?o=null:n!==null&&s$(r,n)&&(e.flags|=32),lk(t,e),$r(t,e,o,i),e.child;case 6:return t===null&&O$(e),null;case 13:return ck(t,e,i);case 4:return H$(e,e.stateNode.containerInfo),r=e.pendingProps,t===null?e.child=PO(e,null,r,i):$r(t,e,r,i),e.child;case 11:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),$x(t,e,r,s,i);case 7:return $r(t,e,e.pendingProps,i),e.child;case 8:return $r(t,e,e.pendingProps.children,i),e.child;case 12:return $r(t,e,e.pendingProps.children,i),e.child;case 10:e:{if(r=e.type._context,s=e.pendingProps,n=e.memoizedProps,o=s.value,zt($f,r._currentValue),r._currentValue=o,n!==null)if(sn(n.value,o)){if(n.children===s.children&&!Er.current){e=ao(t,e,i);break e}}else for(n=e.child,n!==null&&(n.return=e);n!==null;){var a=n.dependencies;if(a!==null){o=n.child;for(var l=a.firstContext;l!==null;){if(l.context===r){if(n.tag===1){l=ro(-1,i&-i),l.tag=2;var O=n.updateQueue;if(O!==null){O=O.shared;var c=O.pending;c===null?l.next=l:(l.next=c.next,c.next=l),O.pending=l}}n.lanes|=i,l=n.alternate,l!==null&&(l.lanes|=i),c$(n.return,i,e),a.lanes|=i;break}l=l.next}}else if(n.tag===10)o=n.type===e.type?null:n.child;else if(n.tag===18){if(o=n.return,o===null)throw Error(Oe(341));o.lanes|=i,a=o.alternate,a!==null&&(a.lanes|=i),c$(o,i,e),o=n.sibling}else o=n.child;if(o!==null)o.return=n;else for(o=n;o!==null;){if(o===e){o=null;break}if(n=o.sibling,n!==null){n.return=o.return,o=n;break}o=o.return}n=o}$r(t,e,s.children,i),e=e.child}return e;case 9:return s=e.type,r=e.pendingProps.children,$O(e,i),s=bs(s),r=r(s),e.flags|=1,$r(t,e,r,i),e.child;case 14:return r=e.type,s=Ks(r,e.pendingProps),s=Ks(r.type,s),Sx(t,e,r,s,i);case 15:return ok(t,e,e.type,e.pendingProps,i);case 17:return r=e.type,s=e.pendingProps,s=e.elementType===r?s:Ks(r,s),tf(t,e),e.tag=1,jr(r)?(t=!0,mf(e)):t=!1,$O(e,i),rk(e,r,s),u$(e,r,s,i),p$(null,e,r,!0,t,i);case 19:return hk(t,e,i);case 22:return ak(t,e,i)}throw Error(Oe(156,e.tag))};function bk(t,e){return eb(t,e)}function bE(t,e,i,r){this.tag=t,this.key=i,this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null,this.index=0,this.ref=null,this.pendingProps=e,this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null,this.mode=r,this.subtreeFlags=this.flags=0,this.deletions=null,this.childLanes=this.lanes=0,this.alternate=null}function ws(t,e,i,r){return new bE(t,e,i,r)}function u1(t){return t=t.prototype,!(!t||!t.isReactComponent)}function kE(t){if(typeof t=="function")return u1(t)?1:0;if(t!=null){if(t=t.$$typeof,t===R$)return 11;if(t===C$)return 14}return 2}function la(t,e){var i=t.alternate;return i===null?(i=ws(t.tag,e,t.key,t.mode),i.elementType=t.elementType,i.type=t.type,i.stateNode=t.stateNode,i.alternate=t,t.alternate=i):(i.pendingProps=e,i.type=t.type,i.flags=0,i.subtreeFlags=0,i.deletions=null),i.flags=t.flags&14680064,i.childLanes=t.childLanes,i.lanes=t.lanes,i.child=t.child,i.memoizedProps=t.memoizedProps,i.memoizedState=t.memoizedState,i.updateQueue=t.updateQueue,e=t.dependencies,i.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext},i.sibling=t.sibling,i.index=t.index,i.ref=t.ref,i}function nf(t,e,i,r,s,n){var o=2;if(r=t,typeof t=="function")u1(t)&&(o=1);else if(typeof t=="string")o=5;else e:switch(t){case sO:return sl(i.children,s,n,e);case T$:o=8,s|=8;break;case YQ:return t=ws(12,i,e,s|2),t.elementType=YQ,t.lanes=n,t;case qQ:return t=ws(13,i,e,s),t.elementType=qQ,t.lanes=n,t;case VQ:return t=ws(19,i,e,s),t.elementType=VQ,t.lanes=n,t;case qx:return jf(i,s,n,e);default:if(typeof t=="object"&&t!==null)switch(t.$$typeof){case Ux:o=10;break e;case Yx:o=9;break e;case R$:o=11;break e;case C$:o=14;break e;case Bo:o=16,r=null;break e}throw Error(Oe(130,t==null?t:typeof t,""))}return e=ws(o,i,e,s),e.elementType=t,e.type=r,e.lanes=n,e}function sl(t,e,i,r){return t=ws(7,t,r,e),t.lanes=i,t}function jf(t,e,i,r){return t=ws(22,t,r,e),t.elementType=qx,t.lanes=i,t.stateNode={isHidden:!1},t}function zQ(t,e,i){return t=ws(6,t,null,e),t.lanes=i,t}function ZQ(t,e,i){return e=ws(4,t.children!==null?t.children:[],t.key,e),e.lanes=i,e.stateNode={containerInfo:t.containerInfo,pendingChildren:null,implementation:t.implementation},e}function XE(t,e,i,r,s){this.tag=e,this.containerInfo=t,this.finishedWork=this.pingCache=this.current=this.pendingChildren=null,this.timeoutHandle=-1,this.callbackNode=this.pendingContext=this.context=null,this.callbackPriority=0,this.eventTimes=gQ(0),this.expirationTimes=gQ(-1),this.entangledLanes=this.finishedLanes=this.mutableReadLanes=this.expiredLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0,this.entanglements=gQ(0),this.identifierPrefix=r,this.onRecoverableError=s,this.mutableSourceEagerHydrationData=null}function d1(t,e,i,r,s,n,o,a,l){return t=new XE(t,e,i,a,l),e===1?(e=1,n===!0&&(e|=8)):e=0,n=ws(3,null,null,e),t.current=n,n.stateNode=t,n.memoizedState={element:r,isDehydrated:i,cache:null,transitions:null,pendingSuspenseBoundaries:null},F$(n),t}function TE(t,e,i){var r=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:rO,key:r==null?null:""+r,children:t,containerInfo:e,implementation:i}}function kk(t){if(!t)return ca;t=t._reactInternals;e:{if(hl(t)!==t||t.tag!==1)throw Error(Oe(170));var e=t;do{switch(e.tag){case 3:e=e.stateNode.context;break e;case 1:if(jr(e.type)){e=e.stateNode.__reactInternalMemoizedMergedChildContext;break e}}e=e.return}while(e!==null);throw Error(Oe(171))}if(t.tag===1){var i=t.type;if(jr(i))return kb(t,i,e)}return e}function Xk(t,e,i,r,s,n,o,a,l){return t=d1(i,r,!0,t,s,n,o,a,l),t.context=kk(null),i=t.current,r=Sr(),s=aa(i),n=ro(r,s),n.callback=e??null,na(i,n,s),t.current.lanes=s,Rh(t,s,r),Wr(t,r),t}function Wf(t,e,i,r){var s=e.current,n=Sr(),o=aa(s);return i=kk(i),e.context===null?e.context=i:e.pendingContext=i,e=ro(n,o),e.payload={element:t},r=r===void 0?null:r,r!==null&&(e.callback=r),t=na(s,e,o),t!==null&&(rn(t,s,o,n),Kd(t,s,o)),o}function Xf(t){return t=t.current,t.child?(t.child.tag===5,t.child.stateNode):null}function Cx(t,e){if(t=t.memoizedState,t!==null&&t.dehydrated!==null){var i=t.retryLane;t.retryLane=i!==0&&i<e?i:e}}function f1(t,e){Cx(t,e),(t=t.alternate)&&Cx(t,e)}function RE(){return null}var Tk=typeof reportError=="function"?reportError:function(t){console.error(t)};function p1(t){this._internalRoot=t}Lf.prototype.render=p1.prototype.render=function(t){var e=this._internalRoot;if(e===null)throw Error(Oe(409));Wf(t,e,null,null)};Lf.prototype.unmount=p1.prototype.unmount=function(){var t=this._internalRoot;if(t!==null){this._internalRoot=null;var e=t.containerInfo;Ol(function(){Wf(null,t,null,null)}),e[no]=null}};function Lf(t){this._internalRoot=t}Lf.prototype.unstable_scheduleHydration=function(t){if(t){var e=ab();t={blockedOn:null,target:t,priority:e};for(var i=0;i<Ho.length&&e!==0&&e<Ho[i].priority;i++);Ho.splice(i,0,t),i===0&&Ob(t)}};function m1(t){return!(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11)}function Af(t){return!(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11&&(t.nodeType!==8||t.nodeValue!==" react-mount-point-unstable "))}function zx(){}function CE(t,e,i,r,s){if(s){if(typeof r=="function"){var n=r;r=function(){var O=Xf(o);n.call(O)}}var o=Xk(e,r,t,0,null,!1,!1,"",zx);return t._reactRootContainer=o,t[no]=o.current,vh(t.nodeType===8?t.parentNode:t),Ol(),o}for(;s=t.lastChild;)t.removeChild(s);if(typeof r=="function"){var a=r;r=function(){var O=Xf(l);a.call(O)}}var l=d1(t,0,!1,null,null,!1,!1,"",zx);return t._reactRootContainer=l,t[no]=l.current,vh(t.nodeType===8?t.parentNode:t),Ol(function(){Wf(e,l,i,r)}),l}function Mf(t,e,i,r,s){var n=i._reactRootContainer;if(n){var o=n;if(typeof s=="function"){var a=s;s=function(){var l=Xf(o);a.call(l)}}Wf(e,o,t,s)}else o=CE(i,e,t,s,r);return Xf(o)}nb=function(t){switch(t.tag){case 3:var e=t.stateNode;if(e.current.memoizedState.isDehydrated){var i=rh(e.pendingLanes);i!==0&&(U$(e,i|1),Wr(e,li()),(ut&6)===0&&(bO=li()+500,da()))}break;case 13:Ol(function(){var r=oo(t,1);if(r!==null){var s=Sr();rn(r,t,1,s)}}),f1(t,1)}};Y$=function(t){if(t.tag===13){var e=oo(t,134217728);if(e!==null){var i=Sr();rn(e,t,134217728,i)}f1(t,134217728)}};ob=function(t){if(t.tag===13){var e=aa(t),i=oo(t,e);if(i!==null){var r=Sr();rn(i,t,e,r)}f1(t,e)}};ab=function(){return Qt};lb=function(t,e){var i=Qt;try{return Qt=t,e()}finally{Qt=i}};NQ=function(t,e,i){switch(e){case"input":if(WQ(t,i),e=i.name,i.type==="radio"&&e!=null){for(i=t;i.parentNode;)i=i.parentNode;for(i=i.querySelectorAll("input[name="+JSON.stringify(""+e)+'][type="radio"]'),e=0;e<i.length;e++){var r=i[e];if(r!==t&&r.form===t.form){var s=Zf(r);if(!s)throw Error(Oe(90));Ex(r),WQ(r,s)}}}break;case"textarea":Wx(t,i);break;case"select":e=i.value,e!=null&&pO(t,!!i.multiple,e,!1)}};Nx=O1;Bx=Ol;var zE={usingClientEntryPoint:!1,Events:[zh,lO,Zf,Gx,Ix,O1]},Jc={findFiberByHostInstance:el,bundleType:0,version:"18.3.1",rendererPackageName:"react-dom"},ZE={bundleType:Jc.bundleType,version:Jc.version,rendererPackageName:Jc.rendererPackageName,rendererConfig:Jc.rendererConfig,overrideHookState:null,overrideHookStateDeletePath:null,overrideHookStateRenamePath:null,overrideProps:null,overridePropsDeletePath:null,overridePropsRenamePath:null,setErrorHandler:null,setSuspenseHandler:null,scheduleUpdate:null,currentDispatcherRef:lo.ReactCurrentDispatcher,findHostInstanceByFiber:function(t){return t=Kx(t),t===null?null:t.stateNode},findFiberByHostInstance:Jc.findFiberByHostInstance||RE,findHostInstancesForRefresh:null,scheduleRefresh:null,scheduleRoot:null,setRefreshHandler:null,getCurrentFiber:null,reconcilerVersion:"18.3.1-next-f1338f8080-20240426"};if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&(eh=__REACT_DEVTOOLS_GLOBAL_HOOK__,!eh.isDisabled&&eh.supportsFiber))try{Tf=eh.inject(ZE),yn=eh}catch{}var eh;ss.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=zE;ss.createPortal=function(t,e){var i=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!m1(e))throw Error(Oe(200));return TE(t,e,null,i)};ss.createRoot=function(t,e){if(!m1(t))throw Error(Oe(299));var i=!1,r="",s=Tk;return e!=null&&(e.unstable_strictMode===!0&&(i=!0),e.identifierPrefix!==void 0&&(r=e.identifierPrefix),e.onRecoverableError!==void 0&&(s=e.onRecoverableError)),e=d1(t,1,!1,null,null,i,!1,r,s),t[no]=e.current,vh(t.nodeType===8?t.parentNode:t),new p1(e)};ss.findDOMNode=function(t){if(t==null)return null;if(t.nodeType===1)return t;var e=t._reactInternals;if(e===void 0)throw typeof t.render=="function"?Error(Oe(188)):(t=Object.keys(t).join(","),Error(Oe(268,t)));return t=Kx(e),t=t===null?null:t.stateNode,t};ss.flushSync=function(t){return Ol(t)};ss.hydrate=function(t,e,i){if(!Af(e))throw Error(Oe(200));return Mf(null,t,e,!0,i)};ss.hydrateRoot=function(t,e,i){if(!m1(t))throw Error(Oe(405));var r=i!=null&&i.hydratedSources||null,s=!1,n="",o=Tk;if(i!=null&&(i.unstable_strictMode===!0&&(s=!0),i.identifierPrefix!==void 0&&(n=i.identifierPrefix),i.onRecoverableError!==void 0&&(o=i.onRecoverableError)),e=Xk(e,null,t,1,i??null,s,!1,n,o),t[no]=e.current,vh(t),r)for(t=0;t<r.length;t++)i=r[t],s=i._getVersion,s=s(i._source),e.mutableSourceEagerHydrationData==null?e.mutableSourceEagerHydrationData=[i,s]:e.mutableSourceEagerHydrationData.push(i,s);return new Lf(e)};ss.render=function(t,e,i){if(!Af(e))throw Error(Oe(200));return Mf(null,t,e,!1,i)};ss.unmountComponentAtNode=function(t){if(!Af(t))throw Error(Oe(40));return t._reactRootContainer?(Ol(function(){Mf(null,null,t,!1,function(){t._reactRootContainer=null,t[no]=null})}),!0):!1};ss.unstable_batchedUpdates=O1;ss.unstable_renderSubtreeIntoContainer=function(t,e,i,r){if(!Af(i))throw Error(Oe(200));if(t==null||t._reactInternals===void 0)throw Error(Oe(38));return Mf(t,e,i,!1,r)};ss.version="18.3.1-next-f1338f8080-20240426"});var Zk=Fa((dne,zk)=>{"use strict";function Ck(){if(!(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__>"u"||typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE!="function"))try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(Ck)}catch(t){console.error(t)}}Ck(),zk.exports=Rk()});var Yk=Fa(g1=>{"use strict";var Uk=Zk();g1.createRoot=Uk.createRoot,g1.hydrateRoot=Uk.hydrateRoot;var fne});var _s=rQ(),Go=_s,P=_s.createElement,Pd=_s.Fragment,F=_s.useState,Ze=_s.useEffect,uw=_s.useLayoutEffect,ne=_s.useRef,gt=_s.useMemo,H=_s.useCallback,dw=_s.useContext,fw=_s.createContext,pw=_s.memo;var c3=g3(Yk(),1);var _=Go.createElement,Lr=Go.Fragment,qk=new Set;function Xi(t,e){try{let i="lssh-css-"+t;if(qk.has(i)||document.getElementById(i))return;let r=document.createElement("style");r.id=i,r.textContent=String(e||""),document.head.appendChild(r),qk.add(i)}catch(i){console.error("[dsh-remote-ssh] 样式注入失败",t,i)}}var Q1={prompt:"M4 6l6 6-6 6M13 18h7",sun:"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",moon:"M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z",desktop:"M3 4h18v13H3ZM12 17v3M8 20h8",server:"M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v2A2.5 2.5 0 0 1 18.5 10h-13A2.5 2.5 0 0 1 3 7.5v-2Zm0 11A2.5 2.5 0 0 1 5.5 14h13a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-2Z M7 6.5h.01M7 17.5h.01",terminal:"M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z M7 9l3 3-3 3M13 15h4",folder:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z",folderOpen:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v1H8l-2.4 7H5a2 2 0 0 1-2-2V7Z M6.5 19l2.6-7H22l-2.6 7H6.5Z",file:"M14 3v5h5 M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z",image:"M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z M8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z m-5.5 8 5-5 3.5 3.5L15 13l6 6",video:"M3 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z m13 4.5 5-3v9l-5-3",audio:"M9 18V6l10-2v12 M9 18a3 3 0 1 0-6 0 3 3 0 0 0 6 0Zm10-2a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z",zip:"M6 3h8l4 4v14H6V3Z m4 0v4h4",up:"M12 19V5m0 0-6 6m6-6 6 6",down:"M12 5v14m0 0 6-6m-6 6-6-6",home:"M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z",refresh:"M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm6.5-1.5L22 22",close:"M6 6l12 12M18 6 6 18",plus:"M12 5v14M5 12h14",minus:"M5 12h14",edit:"M4 20h4l10-10-4-4L4 16v4Zm11-15 4 4",trash:"M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13",download:"M12 4v11m0 0 4-4m-4 4-4-4M4 20h16",upload:"M12 20V9m0 0 4 4m-4-4-4 4M4 4h16",key:"M15 7a4 4 0 1 1-4.6 4L4 17v3h3v-2h2v-2h2l1.4-1.4A4 4 0 0 0 15 7Z",lock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 1 1 6 0v3",unlock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 0 1 5.6-1.5",link:"M10 13a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.6-5.6l-1 1M14 11a4 4 0 0 0-6-.5l-2 2A4 4 0 0 0 11.6 18l1-1",chevronRight:"m9 6 6 6-6 6",chevronDown:"m6 9 6 6 6-6",chevronUp:"m6 15 6-6 6 6",dots:"M4 12h.65M11.7 12h.65M19.35 12H20",splitH:"M4 5h16v14H4V5Zm8 0v14",splitV:"M4 5h16v14H4V5Zm0 7h16",arrowLeft:"M19 12H5m0 0 6-6m-6 6 6 6",sort:"M4 7h10M4 12h7M4 17h4M17 5v14m0 0 3-3m-3 3-3-3",check:"m5 13 4 4L19 7",alert:"M12 3 2 21h20L12 3Zm0 6v6m0 3h.01",plug:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4",plugOff:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-9 5M12 19v2M4 4l16 16",retry:"M4 12a8 8 0 1 0 2.4-5.7M4 20v-4h4",stop:"M6 6h12v12H6z",copy:"M9 9h10v10H9V9Z M5 15V5h10",paste:"M9 4h6v3H9V4Zm-3 3h12v13H6V7Z",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-3a8 8 0 0 0-.2-1.7l2-1.5-2-3.4-2.3 1a8 8 0 0 0-3-1.7L14 2h-4l-.5 2.7a8 8 0 0 0-3 1.7l-2.3-1-2 3.4 2 1.5A8 8 0 0 0 4 12c0 .6.1 1.2.2 1.7l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 3 1.7L10 22h4l.5-2.7a8 8 0 0 0 3-1.7l2.3 1 2-3.4-2-1.5c.1-.5.2-1.1.2-1.7Z",shield:"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l4 2",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0",cols:"M4 5h16v14H4V5Zm5.3 0v14M14.7 5v14",popout:"M14 4h6v6M20 4l-8.5 8.5M18.5 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5",conversation:"M4 5h16v11H9.5L4 19.5V5Z",panelLeft:"M4 5h16v14H4V5Zm5 0v14",hist:"M12 8v5l3 2M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4",eye:"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",save:"M5 4h11l3 3v13H5V4Zm3 0v5h7V4M8 20v-6h8v6",disk:"M4 6h16v5H4V6Zm0 7h16v5H4v-5ZM7 8.5h.01M7 15.5h.01",cpu:"M8 8h8v8H8V8Zm-4 3h4m8 0h4M8 4v4m8 0V4M8 20v-4m8 0v4M4 8h.01M20 8h.01M4 16h.01M20 16h.01",mem:"M4 8h16v8H4V8Zm2 2v4m4-4v4m4-4v4m4-4v4"};function Pe({name:t,size:e=16,style:i,className:r}){let s=Q1[t]||Q1.file,n=String(s).split(" M").map((o,a)=>a===0?o:"M"+o);return _("svg",{className:"lssh-ico "+(r||""),width:e,height:e,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round",style:i,"aria-hidden":"true"},n.map((o,a)=>_("path",{key:a,d:o})))}var gne=Object.keys(Q1);function ve({variant:t="ghost",size:e="md",icon:i,iconRight:r,children:s,className:n,...o}){let a=["lssh-btn","lssh-btn-"+t,"lssh-btn-"+e,n||""].join(" ");return _("button",{type:"button",className:a,...o},i?_(Pe,{name:i,size:e==="sm"?13:15}):null,s?_("span",{className:"lssh-btn-label"},s):null,r?_(Pe,{name:r,size:e==="sm"?13:15}):null)}function Ee({icon:t,title:e,active:i,tone:r,className:s,size:n=15,...o}){let a=["lssh-icon-btn",i?"is-active":"",r?"is-"+r:"",s||""].join(" ");return _("button",{type:"button",className:a,title:e,"aria-label":e,...o},_(Pe,{name:t,size:n}))}function ns({label:t,hint:e,error:i,children:r,className:s}){return _("label",{className:"lssh-field "+(s||"")},t?_("span",{className:"lssh-field-label"},t):null,r,i?_("span",{className:"lssh-field-error"},i):e?_("span",{className:"lssh-field-hint"},e):null)}var $1=({value:t,onChange:e,onInput:i,className:r,...s})=>{let n=e||i;return{value:t??"",onChange:n?o=>n(o.target.value):void 0,...s}};function _i(t){return _("input",{type:"text",className:"lssh-input "+(t.className||""),...$1(t)})}function Gf(t){let[e,i]=F(!1);return _("div",{className:"lssh-input-wrap"},_("input",{type:e?"text":"password",className:"lssh-input "+(t.className||""),...$1(t)}),_(Ee,{icon:"eye",title:e?"隐藏":"显示",className:"lssh-input-eye",onClick:r=>{r.preventDefault(),r.stopPropagation(),i(s=>!s)}}))}function If(t){return _("textarea",{className:"lssh-input lssh-textarea "+(t.className||""),...$1(t),rows:t.rows||4})}function vr({checked:t,onChange:e,label:i,disabled:r}){return _("label",{className:"lssh-check"+(r?" is-disabled":"")},_("input",{type:"checkbox",checked:!!t,disabled:r,onChange:s=>e&&e(s.target.checked)}),_("span",{className:"lssh-check-box"},t?_(Pe,{name:"check",size:11}):null),i?_("span",{className:"lssh-check-label"},i):null)}function Wt({size:t=14}){return _("span",{className:"lssh-spin",style:{width:t,height:t}})}function cr({tone:t="neutral",children:e,icon:i}){return _("span",{className:"lssh-badge lssh-badge-"+t},i?_(Pe,{name:i,size:11}):null,e)}function vi({icon:t="folder",title:e,hint:i,children:r}){return _("div",{className:"lssh-empty"},_("span",{className:"lssh-empty-ico"},_(Pe,{name:t,size:26})),e?_("div",{className:"lssh-empty-title"},e):null,i?_("div",{className:"lssh-empty-hint"},i):null,r||null)}function nn({title:t,subtitle:e,children:i,footer:r,onClose:s,width:n=520,bodyClassName:o,footerClassName:a}){return Ze(()=>{let l=O=>{O.key==="Escape"&&(O.stopPropagation(),s&&s())};return window.addEventListener("keydown",l,!0),()=>window.removeEventListener("keydown",l,!0)},[s]),_("div",{className:"lssh-modal-backdrop",onMouseDown:l=>l.target===l.currentTarget&&s&&s()},_("div",{className:"lssh-modal",style:{width:n},role:"dialog","aria-modal":"true"},_("div",{className:"lssh-modal-head"},_("div",{className:"lssh-modal-titles"},_("div",{className:"lssh-modal-title"},t),e?_("div",{className:"lssh-modal-sub"},e):null),s?Ee({icon:"close",title:"关闭",onClick:s}):null),_("div",{className:"lssh-modal-body "+(o||"")},i),r?_("div",{className:"lssh-modal-foot "+(a||"")},r):null))}function UE({items:t,x:e,y:i,onClose:r,minWidth:s=168}){let n=ne(null);Go.useLayoutEffect(()=>{let a=n.current,l=a.getBoundingClientRect(),O=Math.max(6-l.left,Math.min(0,window.innerWidth-l.right-6)),c=Math.max(6-l.top,Math.min(0,window.innerHeight-l.bottom-6));a.style.left=Math.round(e+O)+"px",a.style.top=Math.round(i+c)+"px"},[e,i]),Ze(()=>{let a=c=>{n.current&&!n.current.contains(c.target)&&r&&r()},l=c=>{c.key==="Escape"&&r&&r()},O=setTimeout(()=>document.addEventListener("mousedown",a,!0),0);return window.addEventListener("keydown",l,!0),()=>{clearTimeout(O),document.removeEventListener("mousedown",a,!0),window.removeEventListener("keydown",l,!0)}},[r]);let o=(t||[]).filter(Boolean);return _("div",{ref:n,className:"lssh-menu",onClick:a=>a.stopPropagation(),style:{left:Math.round(e),top:Math.round(i),minWidth:s},onContextMenu:a=>a.preventDefault()},o.map((a,l)=>a.separator?_("div",{key:"sep"+l,className:"lssh-menu-sep"}):_("button",{key:a.id||a.label||l,type:"button",className:"lssh-menu-item"+(a.danger?" is-danger":"")+(a.disabled?" is-disabled":""),disabled:a.disabled,onClick:()=>{a.disabled||(r&&r(),a.onClick&&a.onClick())}},a.icon?_(Pe,{name:a.icon,size:14}):_("span",{className:"lssh-menu-glyph"}),_("span",{className:"lssh-menu-text"},a.label),a.hint?_("span",{className:"lssh-menu-hint"},a.hint):null)))}function fa(){let[t,e]=F(null),i=H((n,o)=>{n.preventDefault(),n.stopPropagation();let a=typeof o=="function"?o():o,l=n.type==="click"&&n.currentTarget?.getBoundingClientRect?.();e({x:l?l.left:n.clientX,y:l?l.bottom+4:n.clientY,items:a})},[]),r=H(()=>e(null),[]),s=t?_(UE,{items:t.items,x:t.x,y:t.y,onClose:r}):null;return[t,i,r,s]}var Vk=fw({push:()=>{}});function Ek({children:t}){let[e,i]=F([]),r=H((n,o,a=4200)=>{let l="t"+Date.now()+Math.random().toString(16).slice(2,6);i(O=>O.filter(c=>c.message!==o&&(c.level==="error"||c.level==="warn"||c.level!==n)).concat({id:l,level:n,message:o}).slice(-3)),setTimeout(()=>i(O=>O.filter(c=>c.id!==l)),n==="error"?a:Math.min(a,2800))},[]),s=gt(()=>({push:r,info:n=>r("info",n),warn:n=>r("warn",n),error:n=>r("error",n),success:n=>r("success",n)}),[r]);return _(Vk.Provider,{value:s},t,_("div",{className:"lssh-toasts","aria-live":"polite"},e.map(n=>_("div",{key:n.id,className:"lssh-toast is-"+n.level},_(Pe,{name:n.level==="error"?"alert":n.level==="success"?"check":"plug",size:14}),_("span",null,n.message)))))}function Nf(){return dw(Vk)}function pa(){let[t,e]=F(null),i=H(n=>new Promise(o=>e({...n,resolve:o})),[]),r=n=>{t&&t.resolve(n),e(null)},s=t?_(nn,{title:t.title||"确认操作",width:t.width||420,onClose:()=>r(!1),footer:_(Lr,null,_(ve,{onClick:()=>r(!1)},t.cancelText||"取消"),_(ve,{variant:t.danger?"danger":"primary",onClick:()=>r(!0),autoFocus:!0},t.confirmText||"确定"))},_("div",{className:"lssh-confirm-body"},t.message)):null;return[i,s]}var Df=class extends Go.Component{constructor(e){super(e),this.state={error:null}}static getDerivedStateFromError(e){return{error:e}}componentDidCatch(e,i){console.error("[dsh-remote-ssh] 面板渲染失败",e,i)}render(){return this.state.error?_("div",{className:"lssh-crash"},_(Pe,{name:"alert",size:22}),_("div",{className:"lssh-crash-title"},"远程服务器面板渲染失败"),_("pre",{className:"lssh-crash-detail"},String(this.state.error&&this.state.error.stack||this.state.error)),_(ve,{onClick:()=>this.setState({error:null})},"重试渲染")):this.props.children}};var jk="dsh-remote-ssh.appearance",Uh=["dark","light","follow"],_1={dark:"深色",light:"浅色",follow:"跟随应用"},YE={background:"#10121d",foreground:"#d8ddef",cursor:"#ffac79",cursorAccent:"#10121d",selectionBackground:"rgba(122, 162, 247, 0.28)",selectionForeground:void 0,black:"#22242b",red:"#f7768e",green:"#9ece6a",yellow:"#e0af68",blue:"#7aa2f7",magenta:"#bb9af7",cyan:"#7dcfff",white:"#c0caf5",brightBlack:"#565f89",brightRed:"#ff9eae",brightGreen:"#b9f27c",brightYellow:"#ffd591",brightBlue:"#9ab8ff",brightMagenta:"#d5b3ff",brightCyan:"#a4e6ff",brightWhite:"#ffffff"},qE={background:"#ffffff",foreground:"#24262b",cursor:"#2b6cf6",cursorAccent:"#ffffff",selectionBackground:"rgba(43, 108, 246, 0.22)",selectionForeground:void 0,black:"#26282e",red:"#b93a3a",green:"#2f7d3a",yellow:"#8a6100",blue:"#1a5fb4",magenta:"#8b2fa8",cyan:"#00707c",white:"#6b6f76",brightBlack:"#5f6470",brightRed:"#d64545",brightGreen:"#3f9950",brightYellow:"#a27000",brightBlue:"#2b74c9",brightMagenta:"#a53fc4",brightCyan:"#00868f",brightWhite:"#1a1a1c"};function VE(t){if(!t)return null;let e=String(t).trim(),i=/^#([0-9a-f]{3,8})$/i.exec(e);if(i){let r=i[1];return r.length===3&&(r=r.split("").map(s=>s+s).join("")),r.length<6?null:[parseInt(r.slice(0,2),16),parseInt(r.slice(2,4),16),parseInt(r.slice(4,6),16)]}return i=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(e),i?[Number(i[1]),Number(i[2]),Number(i[3])].map(r=>Math.round(r)):(i=/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/.exec(e),i?[1,2,3].map(r=>Math.round(Number(i[r])*255)):null)}function EE(t){let e=i=>{let r=i/255;return r<=.03928?r/12.92:Math.pow((r+.055)/1.055,2.4)};return .2126*e(t[0])+.7152*e(t[1])+.0722*e(t[2])}function jE(){let t=null;try{t=document.createElement("div"),t.setAttribute("aria-hidden","true"),t.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";let e=document.createElement("span");return e.style.cssText="background-color:var(--dsw-alias-bg-base, #ffffff)",t.appendChild(e),(document.querySelector(".lssh-root")||document.body).appendChild(t),VE(window.getComputedStyle(e).backgroundColor)}catch{return null}finally{t&&t.parentNode&&t.parentNode.removeChild(t)}}function Ff(){let t=jE();return t?EE(t)<.45:!1}function v1(t){return Uh.indexOf(t)>=0?t:"dark"}function WE(){try{return v1(window.localStorage.getItem(jk))}catch{return"dark"}}var S1=new Set,Bf=null;function Wk(){return Bf===null&&(Bf=WE()),Bf}function LE(t){let e=v1(t);Bf=e;try{window.localStorage.setItem(jk,e)}catch{}return S1.forEach(i=>{try{i(e)}catch{}}),e}function AE(t){return S1.add(t),()=>S1.delete(t)}function wn(){let[t,e]=F(Wk);return Ze(()=>AE(i=>e(i)),[]),[t,LE]}function TO(t){let e=v1(t===void 0?Wk():t);return e==="dark"?!0:e==="light"?!1:Ff()}function ma(t){return TO(t)?{...YE}:{...qE}}function Lk(t){return TO(t)?"dark":"light"}var Ak=`/* dsh-remote-ssh — 全局样式（Lead 维护）\r
+   规则：只用 --dsw-alias-* / --dsw-specific-* 主题 token（带 fallback），\r
+   所有类名以 lssh- 前缀，避免与宿主样式冲突。 */\r
+\r
+/* 侧栏入口图标：只决定尺寸与继承色，激活态由宿主按钮自己上色，这里只加粗一档描边。\r
+   注意：选择器必须只命中 .lssh-panel-icon —— 之前误留了一个 ":root," 前缀，\r
+   等于把 display:inline-flex / line-height:0 / justify-content:center 施加到 <html> 上，\r
+   整页布局会被压成一个居中收缩的盒子、背景也不铺满，宿主 UI 全部走样。 */\r
+.lssh-panel-icon {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  line-height: 0;\r
+  color: currentColor;\r
+}\r
+\r
+.lssh-panel-icon.is-active .lssh-ico {\r
+  stroke-width: 2;\r
+}\r
+\r
+.lssh-root {\r
+  --lssh-bg: var(--dsw-alias-bg-base, #ffffff);\r
+  --lssh-layer1: var(--dsw-alias-bg-layer-1, #f7f7f8);\r
+  --lssh-layer2: var(--dsw-alias-bg-layer-2, #efeff1);\r
+  --lssh-overlay: var(--dsw-alias-bg-overlay, #ffffff);\r
+  --lssh-line: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.08));\r
+  --lssh-line-strong: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));\r
+  --lssh-brand: var(--dsw-alias-brand-primary, #bd4a1e);\r
+  --lssh-on-brand: #fff;\r
+  --lssh-text: var(--dsw-alias-label-primary, #1a1a1c);\r
+  --lssh-text-2: var(--dsw-alias-label-secondary, #6b6b73);\r
+  --lssh-error: var(--dsw-alias-state-error-primary, #d64545);\r
+  --lssh-success: var(--dsw-alias-state-success-primary, #2f9e5f);\r
+  --lssh-warn: var(--dsw-alias-state-warn-primary, #c8871a);\r
+  --lssh-idle: var(--dsw-alias-state-idle-primary, #9a9aa3);\r
+  --lssh-sidebar: var(--dsw-specific-sidebar-fill, var(--lssh-layer1));\r
+  --lssh-radius: 10px;\r
+  --lssh-radius-sm: 7px;\r
+  --lssh-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;\r
+  --lssh-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);\r
+}\r
+\r
+.lssh-root[data-mode="dark"] {\r
+  color-scheme: dark;\r
+  --lssh-bg: #10121d;\r
+  --lssh-layer1: #171a28;\r
+  --lssh-layer2: #222639;\r
+  --lssh-overlay: #1a1e2d;\r
+  --lssh-line: #2b2f42;\r
+  --lssh-line-strong: #3d435b;\r
+  --lssh-brand: #ffac7a;\r
+  --lssh-on-brand: #301a14;\r
+  --lssh-text: #f3f4fc;\r
+  --lssh-text-2: #aeb5cd;\r
+  --lssh-idle: #848da9;\r
+  --lssh-error: #ff8491;\r
+  --lssh-success: #61dcb7;\r
+  --lssh-warn: #ffcb73;\r
+  --lssh-sidebar: var(--lssh-layer1);\r
+  --lssh-shadow: 0 18px 60px #05061070, 0 3px 12px #05061040;\r
+}\r
+\r
+.lssh-root[data-mode="light"] {\r
+  color-scheme: light;\r
+  --lssh-bg: #f5f6fb;\r
+  --lssh-layer1: #fff;\r
+  --lssh-layer2: #eef0f8;\r
+  --lssh-overlay: #fff;\r
+  --lssh-line: #dfe2ed;\r
+  --lssh-line-strong: #c9cddd;\r
+  --lssh-text: #202335;\r
+  --lssh-text-2: #58617a;\r
+  --lssh-idle: #737991;\r
+  --lssh-brand: #bc491b;\r
+  --lssh-success: #10785b;\r
+  --lssh-warn: #905409;\r
+  --lssh-error: #c53246;\r
+  --lssh-sidebar: var(--lssh-layer1);\r
+  --lssh-shadow: 0 16px 64px #24264320, 0 2px 8px #24264312;\r
+}\r
+\r
+/* ── 面板底座 ───────────────────────────────────────────────────────────── */\r
+.lssh-root {\r
+  display: flex;\r
+  flex-direction: column;\r
+  height: 100%;\r
+  min-height: 0;\r
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;\r
+  min-width: 0;\r
+  background: var(--lssh-bg);\r
+  color: var(--lssh-text);\r
+  font-size: 13px;\r
+  line-height: 1.5;\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-root *,\r
+.lssh-portal * {\r
+  box-sizing: border-box;\r
+}\r
+\r
+.lssh-root ::-webkit-scrollbar,\r
+.lssh-scroll::-webkit-scrollbar {\r
+  width: 10px;\r
+  height: 10px;\r
+}\r
+\r
+.lssh-root ::-webkit-scrollbar-thumb,\r
+.lssh-scroll::-webkit-scrollbar-thumb {\r
+  background: var(--lssh-line-strong);\r
+  border-radius: 999px;\r
+  border: 3px solid transparent;\r
+  background-clip: content-box;\r
+}\r
+\r
+.lssh-root ::-webkit-scrollbar-thumb:hover,\r
+.lssh-scroll::-webkit-scrollbar-thumb:hover {\r
+  background: var(--lssh-idle);\r
+  background-clip: content-box;\r
+}\r
+\r
+.lssh-ico {\r
+  flex: none;\r
+  display: block;\r
+}\r
+\r
+.lssh-muted {\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-mono {\r
+  font-family: var(--lssh-mono);\r
+}\r
+\r
+.lssh-ellipsis {\r
+  overflow: hidden;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+\r
+/* ── 通用按钮 ───────────────────────────────────────────────────────────── */\r
+.lssh-btn {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 6px;\r
+  border: 1px solid transparent;\r
+  border-radius: var(--lssh-radius-sm);\r
+  background: transparent;\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  font-weight: 500;\r
+  cursor: pointer;\r
+  white-space: nowrap;\r
+  user-select: none;\r
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;\r
+}\r
+\r
+.lssh-btn-md {\r
+  height: 34px;\r
+  padding: 0 14px;\r
+}\r
+\r
+.lssh-btn-sm {\r
+  height: 24px;\r
+  padding: 0 8px;\r
+  font-size: 12px;\r
+  border-radius: 6px;\r
+}\r
+\r
+.lssh-btn:disabled {\r
+  opacity: 0.45;\r
+  cursor: not-allowed;\r
+}\r
+\r
+.lssh-btn-ghost:hover:not(:disabled) {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-btn-outline {\r
+  border-color: var(--lssh-line-strong);\r
+  background: var(--lssh-layer1);\r
+}\r
+\r
+.lssh-btn-outline:hover:not(:disabled) {\r
+  border-color: var(--lssh-idle);\r
+}\r
+\r
+.lssh-btn-primary {\r
+  background: var(--lssh-brand);\r
+  color: var(--lssh-on-brand);\r
+  font-weight: 600;\r
+}\r
+\r
+.lssh-btn-primary:hover:not(:disabled) {\r
+  filter: brightness(1.06);\r
+}\r
+\r
+.lssh-btn-danger {\r
+  background: var(--lssh-error);\r
+  color: var(--lssh-on-brand);\r
+}\r
+\r
+.lssh-btn-danger:hover:not(:disabled) {\r
+  filter: brightness(1.06);\r
+}\r
+\r
+.lssh-btn-soft {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-btn-soft:hover:not(:disabled) {\r
+  background: var(--lssh-line);\r
+}\r
+\r
+.lssh-icon-btn {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 26px;\r
+  height: 26px;\r
+  padding: 0;\r
+  border: 1px solid transparent;\r
+  border-radius: 7px;\r
+  background: transparent;\r
+  color: var(--lssh-text-2);\r
+  cursor: pointer;\r
+  transition: background 120ms ease, color 120ms ease;\r
+}\r
+\r
+.lssh-icon-btn:hover:not(:disabled) {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-icon-btn.is-active {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-brand);\r
+}\r
+\r
+.lssh-icon-btn.is-danger:hover {\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-icon-btn:disabled {\r
+  opacity: 0.4;\r
+  cursor: not-allowed;\r
+}\r
+\r
+/* ── 表单 ───────────────────────────────────────────────────────────────── */\r
+.lssh-field {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 6px;\r
+  min-width: 0;\r
+}\r
+\r
+.lssh-field-label {\r
+  font-size: 12px;\r
+  font-weight: 500;\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-field-hint {\r
+  font-size: 11.5px;\r
+  color: var(--lssh-text-2);\r
+  opacity: 0.9;\r
+}\r
+\r
+.lssh-field-error {\r
+  font-size: 11.5px;\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-input {\r
+  width: 100%;\r
+  height: 30px;\r
+  padding: 0 10px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: var(--lssh-radius-sm);\r
+  background: var(--lssh-bg);\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  outline: none;\r
+  transition: border-color 120ms ease, box-shadow 120ms ease;\r
+}\r
+\r
+.lssh-input:focus {\r
+  border-color: var(--lssh-brand);\r
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-brand) 18%, transparent);\r
+}\r
+\r
+.lssh-input::placeholder {\r
+  color: var(--lssh-idle);\r
+}\r
+\r
+.lssh-textarea {\r
+  height: auto;\r
+  padding: 8px 10px;\r
+  resize: vertical;\r
+  line-height: 1.55;\r
+}\r
+\r
+.lssh-select {\r
+  cursor: pointer;\r
+  appearance: none;\r
+  padding-right: 26px;\r
+  background-image: linear-gradient(45deg, transparent 50%, var(--lssh-text-2) 50%),\r
+    linear-gradient(135deg, var(--lssh-text-2) 50%, transparent 50%);\r
+  background-position: calc(100% - 14px) 13px, calc(100% - 9px) 13px;\r
+  background-size: 5px 5px, 5px 5px;\r
+  background-repeat: no-repeat;\r
+}\r
+\r
+.lssh-input-wrap {\r
+  position: relative;\r
+  display: block;\r
+}\r
+\r
+.lssh-input-wrap .lssh-input {\r
+  padding-right: 32px;\r
+}\r
+\r
+.lssh-input-eye {\r
+  position: absolute;\r
+  top: 2px;\r
+  right: 2px;\r
+}\r
+\r
+.lssh-check {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 7px;\r
+  cursor: pointer;\r
+  user-select: none;\r
+}\r
+\r
+.lssh-check input {\r
+  position: absolute;\r
+  opacity: 0;\r
+  width: 0;\r
+  height: 0;\r
+}\r
+\r
+.lssh-check-box {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 15px;\r
+  height: 15px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 4px;\r
+  background: var(--lssh-bg);\r
+  color: #fff;\r
+}\r
+\r
+.lssh-check input:checked + .lssh-check-box {\r
+  color: var(--lssh-on-brand);\r
+  background: var(--lssh-brand);\r
+  border-color: var(--lssh-brand);\r
+}\r
+\r
+.lssh-check.is-disabled {\r
+  opacity: 0.5;\r
+  cursor: not-allowed;\r
+}\r
+\r
+.lssh-check-label {\r
+  font-size: 12.5px;\r
+}\r
+\r
+/* ── 徽标 / 空态 / 载入 ─────────────────────────────────────────────────── */\r
+.lssh-badge {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  padding: 1px 7px;\r
+  border-radius: 999px;\r
+  font-size: 11px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text-2);\r
+  border: 1px solid transparent;\r
+}\r
+\r
+.lssh-badge-success {\r
+  color: var(--lssh-success);\r
+  border-color: color-mix(in srgb, var(--lssh-success) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-success) 12%, transparent);\r
+}\r
+\r
+.lssh-badge-warn {\r
+  color: var(--lssh-warn);\r
+  border-color: color-mix(in srgb, var(--lssh-warn) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-warn) 12%, transparent);\r
+}\r
+\r
+.lssh-badge-error {\r
+  color: var(--lssh-error);\r
+  border-color: color-mix(in srgb, var(--lssh-error) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-error) 12%, transparent);\r
+}\r
+\r
+.lssh-badge-brand {\r
+  color: var(--lssh-brand);\r
+  border-color: color-mix(in srgb, var(--lssh-brand) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);\r
+}\r
+\r
+.lssh-empty {\r
+  display: flex;\r
+  flex-direction: column;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 8px;\r
+  padding: 36px 20px;\r
+  color: var(--lssh-text-2);\r
+  text-align: center;\r
+}\r
+\r
+.lssh-empty-ico {\r
+  color: var(--lssh-idle);\r
+  opacity: 0.8;\r
+}\r
+\r
+.lssh-empty-title {\r
+  font-size: 13px;\r
+  font-weight: 600;\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-empty-hint {\r
+  font-size: 12px;\r
+  max-width: 420px;\r
+}\r
+\r
+.lssh-spin {\r
+  display: inline-block;\r
+  border: 2px solid var(--lssh-line-strong);\r
+  border-top-color: var(--lssh-brand);\r
+  border-radius: 50%;\r
+  animation: lssh-spin 720ms linear infinite;\r
+}\r
+\r
+@keyframes lssh-spin {\r
+  to {\r
+    transform: rotate(360deg);\r
+  }\r
+}\r
+\r
+.lssh-state-dot {\r
+  width: 7px;\r
+  height: 7px;\r
+  border-radius: 50%;\r
+  background: var(--lssh-idle);\r
+  flex: none;\r
+}\r
+\r
+.lssh-state-dot.is-online {\r
+  background: var(--lssh-success);\r
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-success) 20%, transparent);\r
+}\r
+\r
+.lssh-state-dot.is-retry {\r
+  background: var(--lssh-warn);\r
+  animation: lssh-pulse 1.1s ease-in-out infinite;\r
+}\r
+\r
+.lssh-state-dot.is-error {\r
+  background: var(--lssh-error);\r
+}\r
+\r
+@keyframes lssh-pulse {\r
+  50% {\r
+    opacity: 0.35;\r
+  }\r
+}\r
+\r
+/* ── Modal / Menu / Toast ──────────────────────────────────────────────── */\r
+.lssh-modal-backdrop {\r
+  position: fixed;\r
+  inset: 0;\r
+  z-index: 90;\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  padding: 24px;\r
+  background: rgba(5, 7, 20, .52);\r
+  backdrop-filter: blur(5px);\r
+}\r
+\r
+.lssh-modal {\r
+  display: flex;\r
+  flex-direction: column;\r
+  max-width: calc(100vw - 48px);\r
+  max-height: calc(100vh - 64px);\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 14px;\r
+  background: var(--lssh-overlay);\r
+  box-shadow: var(--lssh-shadow);\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-modal-head {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  justify-content: space-between;\r
+  gap: 12px;\r
+  padding: 20px 22px 16px;\r
+}\r
+\r
+.lssh-modal-title {\r
+  font-size: 17px;\r
+  font-weight: 600;\r
+}\r
+\r
+.lssh-modal-sub {\r
+  margin-top: 2px;\r
+  font-size: 12px;\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-modal-body {\r
+  flex: 1;\r
+  min-height: 0;\r
+  padding: 4px 22px 20px;\r
+  overflow: auto;\r
+}\r
+\r
+.lssh-modal-foot {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: flex-end;\r
+  gap: 8px;\r
+  padding: 14px 22px;\r
+  border-top: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+}\r
+\r
+.lssh-confirm-body {\r
+  font-size: 13px;\r
+  color: var(--lssh-text);\r
+  white-space: pre-wrap;\r
+  word-break: break-word;\r
+}\r
+\r
+.lssh-menu {\r
+  position: fixed;\r
+  z-index: 95;\r
+  padding: 4px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 10px;\r
+  background: var(--lssh-overlay);\r
+  box-shadow: var(--lssh-shadow);\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 1px;\r
+}\r
+\r
+.lssh-menu-item {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  height: 28px;\r
+  padding: 0 8px;\r
+  border: 0;\r
+  border-radius: 6px;\r
+  background: transparent;\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  text-align: left;\r
+  cursor: pointer;\r
+}\r
+\r
+.lssh-menu-item:hover:not(.is-disabled) {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-menu-item.is-danger {\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-menu-item.is-disabled {\r
+  opacity: 0.4;\r
+  cursor: not-allowed;\r
+}\r
+\r
+.lssh-menu-glyph {\r
+  width: 14px;\r
+  flex: none;\r
+}\r
+\r
+.lssh-menu-text {\r
+  flex: 1;\r
+}\r
+\r
+.lssh-menu-hint {\r
+  color: var(--lssh-text-2);\r
+  font-size: 11px;\r
+  font-family: var(--lssh-mono);\r
+}\r
+\r
+.lssh-menu-sep {\r
+  height: 1px;\r
+  margin: 4px 6px;\r
+  background: var(--lssh-line);\r
+}\r
+\r
+.lssh-toasts {\r
+  position: fixed;\r
+  right: 16px;\r
+  bottom: 16px;\r
+  z-index: 96;\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 8px;\r
+  pointer-events: none;\r
+}\r
+\r
+.lssh-toast {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  max-width: 380px;\r
+  padding: 9px 12px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 10px;\r
+  background: var(--lssh-overlay);\r
+  box-shadow: var(--lssh-shadow);\r
+  font-size: 12.5px;\r
+  animation: lssh-toast-in 160ms ease-out;\r
+}\r
+\r
+.lssh-toast.is-error {\r
+  color: var(--lssh-error);\r
+  border-color: color-mix(in srgb, var(--lssh-error) 45%, var(--lssh-line-strong));\r
+}\r
+\r
+.lssh-toast.is-success {\r
+  color: var(--lssh-success);\r
+}\r
+\r
+.lssh-toast.is-warn {\r
+  color: var(--lssh-warn);\r
+}\r
+\r
+@keyframes lssh-toast-in {\r
+  from {\r
+    opacity: 0;\r
+    transform: translateY(6px);\r
+  }\r
+}\r
+\r
+.lssh-crash {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 10px;\r
+  align-items: flex-start;\r
+  padding: 20px;\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-crash-title {\r
+  font-weight: 600;\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-crash-detail {\r
+  max-width: 100%;\r
+  max-height: 40vh;\r
+  overflow: auto;\r
+  margin: 0;\r
+  padding: 10px;\r
+  border-radius: 8px;\r
+  background: var(--lssh-layer1);\r
+  color: var(--lssh-text-2);\r
+  font-family: var(--lssh-mono);\r
+  font-size: 11.5px;\r
+  white-space: pre-wrap;\r
+}\r
+\r
+/* ── 工作台骨架（面板头 / 工具条 / 分栏）────────────────────────────────── */\r
+.lssh-workbench {\r
+  display: flex;\r
+  flex-direction: column;\r
+  height: 100%;\r
+  min-height: 0;\r
+}\r
+\r
+.lssh-topbar {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  height: 50px;\r
+  padding: 0 14px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  flex: none;\r
+}\r
+\r
+.lssh-toolbar {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  padding: 6px 10px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-bg);\r
+  flex: none;\r
+}\r
+\r
+.lssh-split {\r
+  display: flex;\r
+  flex: 1;\r
+  min-height: 0;\r
+  min-width: 0;\r
+}\r
+\r
+.lssh-split.is-vertical {\r
+  flex-direction: column;\r
+}\r
+\r
+.lssh-pane {\r
+  position: relative;\r
+  display: flex;\r
+  flex-direction: column;\r
+  min-width: 0;\r
+  min-height: 0;\r
+  flex: 1;\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-gutter {\r
+  flex: none;\r
+  background: var(--lssh-line);\r
+  transition: background 120ms ease;\r
+}\r
+\r
+.lssh-split:not(.is-vertical) > .lssh-gutter {\r
+  width: 4px;\r
+  cursor: col-resize;\r
+}\r
+\r
+.lssh-split.is-vertical > .lssh-gutter {\r
+  height: 4px;\r
+  cursor: row-resize;\r
+}\r
+\r
+.lssh-gutter:hover,\r
+.lssh-gutter.is-dragging {\r
+  background: var(--lssh-brand);\r
+}\r
+\r
+.lssh-tabs {\r
+  display: flex;\r
+  align-items: stretch;\r
+  gap: 2px;\r
+  padding: 4px 6px 0;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  overflow-x: auto;\r
+  flex: none;\r
+  scrollbar-width: none;\r
+}\r
+\r
+.lssh-tabs::-webkit-scrollbar {\r
+  display: none;\r
+}\r
+\r
+.lssh-tab {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  height: 34px;\r
+  padding: 0 12px;\r
+  flex: none;\r
+  border: 1px solid transparent;\r
+  border-bottom: 0;\r
+  border-radius: 8px 8px 0 0;\r
+  background: transparent;\r
+  color: var(--lssh-text-2);\r
+  font: inherit;\r
+  font-size: 12.5px;\r
+  cursor: pointer;\r
+  max-width: 220px;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-tab:hover {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-tab.is-active {\r
+  background: var(--lssh-bg);\r
+  border-color: var(--lssh-line);\r
+  color: var(--lssh-text);\r
+  box-shadow: inset 0 2px var(--lssh-brand);\r
+}\r
+\r
+.lssh-tab-close {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 16px;\r
+  height: 16px;\r
+  border-radius: 4px;\r
+  opacity: 0.6;\r
+}\r
+\r
+.lssh-tab-close:hover {\r
+  background: var(--lssh-line-strong);\r
+  opacity: 1;\r
+}\r
+\r
+/* 终端\r
+   底色 / 前景色必须用「终端自己的配色」（terminal.js 内联 --lssh-term-bg / --lssh-term-fg），\r
+   不能用 --lssh-bg（那是应用底色）：应用是浅色主题时终端仍是深色，用错会露出大片浅灰。 */\r
+.lssh-term-host {\r
+  position: relative;\r
+  flex: 1;\r
+  min-height: 0;\r
+  padding: 12px 14px;\r
+  background: var(--lssh-term-bg, var(--lssh-bg));\r
+  color: var(--lssh-term-fg, var(--lssh-text));\r
+}\r
+\r
+.lssh-term-host .xterm {\r
+  height: 100%;\r
+}\r
+\r
+.lssh-term-host .xterm-viewport {\r
+  scrollbar-width: thin;\r
+}\r
+\r
+.lssh-term-overlay {\r
+  position: absolute;\r
+  inset: 0;\r
+  z-index: 3;\r
+  display: flex;\r
+  flex-direction: column;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 10px;\r
+  padding: 24px;\r
+  background: color-mix(in srgb, var(--lssh-term-bg, var(--lssh-bg)) 86%, transparent);\r
+  backdrop-filter: blur(3px);\r
+  text-align: center;\r
+  color: var(--lssh-term-fg, var(--lssh-text));\r
+}\r
+/* overlay 内部文字配色由 terminal.js 的 injectCss('shell-term') 负责（从 --lssh-term-fg 派生）。 */\r
+\r
+/* 断点状态条 */\r
+.lssh-banner {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  padding: 6px 10px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  font-size: 12px;\r
+  flex: none;\r
+}\r
+\r
+.lssh-banner.is-warn {\r
+  background: color-mix(in srgb, var(--lssh-warn) 12%, var(--lssh-bg));\r
+  color: var(--lssh-warn);\r
+}\r
+\r
+.lssh-banner.is-error {\r
+  background: color-mix(in srgb, var(--lssh-error) 12%, var(--lssh-bg));\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-banner.is-ok {\r
+  background: color-mix(in srgb, var(--lssh-success) 10%, var(--lssh-bg));\r
+  color: var(--lssh-success);\r
+}\r
+\r
+/* ── 文件列表 ───────────────────────────────────────────────────────────── */\r
+.lssh-files {\r
+  display: flex;\r
+  flex-direction: column;\r
+  flex: 1;\r
+  min-height: 0;\r
+}\r
+\r
+.lssh-crumbs {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 2px;\r
+  padding: 6px 8px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  font-size: 12px;\r
+  overflow-x: auto;\r
+  flex: none;\r
+  scrollbar-width: none;\r
+}\r
+\r
+.lssh-crumb {\r
+  padding: 2px 6px;\r
+  border: 1px solid transparent;\r
+  border-radius: 6px;\r
+  background: transparent;\r
+  color: var(--lssh-text-2);\r
+  font: inherit;\r
+  cursor: pointer;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-crumb:hover {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-crumb.is-drop {\r
+  border-color: var(--lssh-brand);\r
+  color: var(--lssh-brand);\r
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);\r
+}\r
+\r
+.lssh-crumb-sep {\r
+  color: var(--lssh-idle);\r
+}\r
+\r
+.lssh-file-head {\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr) 104px 88px;\r
+  align-items: center;\r
+  gap: 4px;\r
+  height: 28px;\r
+  padding: 0 8px 0 10px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  color: var(--lssh-text-2);\r
+  font-size: 11.5px;\r
+  font-weight: 500;\r
+  flex: none;\r
+  user-select: none;\r
+}\r
+\r
+.lssh-file-head-cell {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  padding: 0 4px;\r
+  height: 22px;\r
+  border: 0;\r
+  border-radius: 5px;\r
+  background: transparent;\r
+  color: inherit;\r
+  font: inherit;\r
+  cursor: pointer;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-file-head-cell:hover {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-file-body {\r
+  position: relative;\r
+  flex: 1;\r
+  min-height: 0;\r
+  overflow: auto;\r
+  outline: none;\r
+}\r
+\r
+.lssh-file-spacer {\r
+  position: relative;\r
+  width: 100%;\r
+}\r
+\r
+.lssh-file-row {\r
+  position: absolute;\r
+  left: 0;\r
+  right: 0;\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr) 104px 88px;\r
+  align-items: center;\r
+  gap: 4px;\r
+  height: 28px;\r
+  padding: 0 8px 0 10px;\r
+  border: 0;\r
+  background: transparent;\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  font-size: 12.5px;\r
+  text-align: left;\r
+  cursor: default;\r
+  user-select: none;\r
+}\r
+\r
+.lssh-file-row:hover {\r
+  background: var(--lssh-layer1);\r
+}\r
+\r
+.lssh-file-row.is-selected {\r
+  background: color-mix(in srgb, var(--lssh-brand) 14%, transparent);\r
+}\r
+\r
+.lssh-file-row.is-focused {\r
+  outline: 1px solid color-mix(in srgb, var(--lssh-brand) 55%, transparent);\r
+  outline-offset: -1px;\r
+}\r
+\r
+.lssh-file-row.is-drop-target {\r
+  background: color-mix(in srgb, var(--lssh-brand) 22%, transparent);\r
+  outline: 1px dashed var(--lssh-brand);\r
+  outline-offset: -1px;\r
+}\r
+\r
+.lssh-file-cell {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 7px;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-file-cell.is-num {\r
+  justify-content: flex-end;\r
+  color: var(--lssh-text-2);\r
+  font-family: var(--lssh-mono);\r
+  font-size: 11.5px;\r
+  padding-right: 4px;\r
+}\r
+\r
+.lssh-file-name {\r
+  overflow: hidden;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-file-row.is-dir .lssh-file-name {\r
+  font-weight: 500;\r
+}\r
+\r
+.lssh-file-ico {\r
+  flex: none;\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-file-ico.is-dir {\r
+  color: var(--lssh-brand);\r
+}\r
+\r
+.lssh-file-search {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  padding: 6px 8px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  flex: none;\r
+}\r
+\r
+.lssh-file-foot {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 10px;\r
+  padding: 4px 10px;\r
+  border-top: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  color: var(--lssh-text-2);\r
+  font-size: 11.5px;\r
+  flex: none;\r
+}\r
+\r
+/* 传输进度卡片 */\r
+.lssh-transfers {\r
+  flex: none;\r
+  border-top: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  max-height: 168px;\r
+  overflow: auto;\r
+}\r
+\r
+.lssh-transfer-row {\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr) 120px 84px 26px;\r
+  align-items: center;\r
+  gap: 8px;\r
+  padding: 5px 10px;\r
+  font-size: 12px;\r
+}\r
+\r
+.lssh-transfer-bar {\r
+  height: 4px;\r
+  border-radius: 999px;\r
+  background: var(--lssh-line);\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-transfer-bar > i {\r
+  display: block;\r
+  height: 100%;\r
+  background: var(--lssh-brand);\r
+  transition: width 160ms linear;\r
+}\r
+\r
+/* 权限网格 */\r
+.lssh-chmod-grid {\r
+  display: grid;\r
+  grid-template-columns: 110px repeat(3, 54px);\r
+  gap: 6px 8px;\r
+  align-items: center;\r
+  justify-items: center;\r
+}\r
+\r
+.lssh-chmod-grid .lssh-chmod-label {\r
+  justify-self: start;\r
+  color: var(--lssh-text-2);\r
+  font-size: 12px;\r
+}\r
+`;var Mk=`/* Navigation */\r
+.lssh-root button:focus-visible,\r
+.lssh-check input:focus-visible + .lssh-check-box {\r
+  outline: 2px solid var(--lssh-brand);\r
+  outline-offset: 1px;\r
+}\r
+\r
+.lssh-topbar.is-home {\r
+  height: 58px;\r
+  padding: 0 26px;\r
+  background: var(--lssh-bg);\r
+}\r
+\r
+.lssh-wordmark,\r
+.lssh-host-state,\r
+.lssh-logo,\r
+.lssh-first-head,\r
+.lssh-first-head span,\r
+.lssh-directory-head,\r
+.lssh-form-note {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 10px;\r
+}\r
+\r
+.lssh-wordmark {\r
+  font-size: 17px;\r
+  font-weight: 650;\r
+  letter-spacing: -.4px;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-logo {\r
+  width: 28px;\r
+  height: 28px;\r
+  justify-content: center;\r
+  border-radius: 8px;\r
+  background: linear-gradient(140deg, #ffcd88, #ff826c);\r
+  color: #251930;\r
+}\r
+\r
+.lssh-logo .lssh-ico { stroke-width: 2.6; }\r
+.lssh-host-state { color: var(--lssh-text-2); font-size: 12px; margin-right: 6px; }\r
+.lssh-host-state.is-success { --lssh-indicator: var(--lssh-success); }\r
+.lssh-host-state.is-error { --lssh-indicator: var(--lssh-error); }\r
+.lssh-host-state.is-warn { --lssh-indicator: var(--lssh-warn); }\r
+.lssh-host-state .lssh-state-dot {\r
+  background: var(--lssh-indicator);\r
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lssh-indicator) 10%, transparent);\r
+}\r
+\r
+.lssh-topbar .lssh-icon-btn { width: 30px; height: 30px; }\r
+.lssh-topbar .lssh-ico { width: 17px; height: 17px; }\r
+.lssh-topbar .lssh-logo .lssh-ico { width: 20px; height: 20px; }\r
+.lssh-topbar .lssh-badge { flex: none; }\r
+.lssh-topbar .lssh-disconnect { height: 29px; }\r
+.lssh-topbar .lssh-disconnect:hover { color: var(--lssh-error); border-color: currentColor; }\r
+.lssh-topbar .lssh-shell-addr { font-size: 12px; }\r
+.lssh-shell-fill { background: radial-gradient(ellipse at center, var(--lssh-layer1), transparent 70%); }\r
+.lssh-shell-fill .lssh-stage-icon { color: var(--lssh-brand); }\r
+.lssh-shell-fill .lssh-stage-title { font-size: 18px; overflow-wrap: anywhere; }\r
+.lssh-shell-fill .lssh-stage-actions .lssh-btn { height: 32px; padding: 0 15px; }\r
+\r
+/* Server library and first connection */\r
+.lssh-home {\r
+  flex: 1;\r
+  min-height: 0;\r
+  overflow: auto;\r
+  padding: clamp(20px, 3.6vw, 46px);\r
+}\r
+\r
+.lssh-home-inner {\r
+  margin: 0 auto;\r
+  max-width: 1140px;\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr);\r
+  gap: 26px;\r
+}\r
+\r
+.lssh-hero {\r
+  background: #1e1e40;\r
+  isolation: isolate;\r
+  display: flex;\r
+  align-items: center;\r
+  position: relative;\r
+  overflow: hidden;\r
+  border-radius: 18px;\r
+  width: 100%;\r
+  min-width: 0;\r
+  aspect-ratio: 4.65;\r
+  min-height: 165px;\r
+  color: #fff;\r
+}\r
+\r
+.lssh-landscape {\r
+  width: 100%;\r
+  object-fit: cover;\r
+  object-position: right center;\r
+  height: 100%;\r
+  position: absolute;\r
+  right: 0;\r
+  z-index: -2;\r
+  image-rendering: pixelated;\r
+}\r
+\r
+.lssh-hero::before {\r
+  content: "";\r
+  position: absolute;\r
+  inset: 0;\r
+  z-index: -1;\r
+  background: linear-gradient(90deg, #191b3afc, #1b1b3ad9 22%, #21193970 39%, transparent 58%);\r
+}\r
+\r
+.lssh-hero::after {\r
+  position: absolute;\r
+  content: "";\r
+  inset: 0;\r
+  border: 1px solid #ffffff14;\r
+  border-radius: inherit;\r
+  pointer-events: none;\r
+}\r
+\r
+.lssh-hero-copy { padding: 0 4.6%; text-shadow: 0 2px 12px #17132770; }\r
+.lssh-hero h1 {\r
+  margin: 0;\r
+  font-size: clamp(28px, 3.1vw, 40px);\r
+  line-height: 1.25;\r
+  font-weight: 650;\r
+  letter-spacing: .04em;\r
+}\r
+.lssh-hero p { font-size: 14px; margin: 14px 0 0; color: #ede8ff; }\r
+.lssh-home h2 { font-size: 18px; letter-spacing: .01em; font-weight: 600; margin: 0; white-space: nowrap; }\r
+.lssh-first {\r
+  padding: 24px 30px 22px;\r
+  background: var(--lssh-layer1);\r
+  border-radius: 16px;\r
+  border: 1px solid var(--lssh-line);\r
+  box-shadow: 0 8px 26px #0b0d2010;\r
+}\r
+.lssh-first-head { margin-bottom: 24px; }\r
+.lssh-first-head > .lssh-ico { color: var(--lssh-brand); }\r
+.lssh-first-head span { gap: 6px; font-size: 12px; margin-left: auto; color: var(--lssh-text-2); }\r
+.lssh-server-form,\r
+.lssh-auth-fields,\r
+.lssh-connection-fields { display: grid; align-content: start; gap: 16px; min-width: 0; }\r
+.lssh-server-form { grid-template-columns: minmax(0, 1fr); }\r
+.lssh-first .lssh-server-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }\r
+.lssh-connection-fields { grid-template-columns: minmax(0, 1.65fr) minmax(90px, 1fr); }\r
+.lssh-auth-fields { grid-template-columns: minmax(0, 1fr); }\r
+.lssh-server-form .is-full { grid-column: 1 / -1; }\r
+.lssh-server-form .lssh-field { gap: 8px; }\r
+.lssh-server-form .lssh-field-label { color: var(--lssh-text); font-size: 13px; }\r
+.lssh-server-form .lssh-input:not(.lssh-textarea) { height: 38px; padding-left: 12px; }\r
+.lssh-server-form .lssh-input { border-color: var(--lssh-line); border-radius: 8px; }\r
+.lssh-server-form .lssh-input:hover { border-color: var(--lssh-line-strong); }\r
+.lssh-server-form .lssh-input:focus { border-color: var(--lssh-brand); }\r
+.lssh-server-form .lssh-input-eye { top: 6px; right: 6px; }\r
+.lssh-server-form .lssh-key-row { align-items: center; }\r
+.lssh-auth-switch {\r
+  display: grid;\r
+  grid-template-columns: repeat(3, minmax(0, 1fr));\r
+  gap: 3px;\r
+  border: 1px solid var(--lssh-line);\r
+  border-radius: 9px;\r
+  padding: 3px;\r
+  background: var(--lssh-bg);\r
+}\r
+.lssh-auth-switch .lssh-btn { height: 30px; padding: 0 4px; color: var(--lssh-text-2); font-size: 12px; }\r
+.lssh-auth-switch .lssh-btn[aria-pressed="true"] {\r
+  background: color-mix(in srgb, var(--lssh-brand) 13%, var(--lssh-layer1));\r
+  color: var(--lssh-brand);\r
+  border-color: color-mix(in srgb, var(--lssh-brand) 30%, transparent);\r
+}\r
+.lssh-server-form .lssh-form-note { gap: 7px; font-size: 12px; }\r
+.lssh-first .lssh-dialog-foot { border-top: 1px solid var(--lssh-line); margin-top: 22px; padding-top: 20px; }\r
+.lssh-first .lssh-dialog-foot .lssh-btn { height: 38px; padding: 0 18px; }\r
+.lssh-first .lssh-dialog-foot-left .lssh-btn { border-color: var(--lssh-line-strong); }\r
+\r
+.lssh-directory-count {\r
+  background: var(--lssh-layer2);\r
+  padding: 1px 7px;\r
+  font: 12px/18px var(--lssh-mono);\r
+  color: var(--lssh-text-2);\r
+  border-radius: 6px;\r
+}\r
+\r
+.lssh-srv-search {\r
+  position: relative;\r
+  display: flex;\r
+  align-items: center;\r
+  margin-left: auto;\r
+  min-width: 0;\r
+  width: 260px;\r
+}\r
+.lssh-srv-search > .lssh-ico { position: absolute; left: 11px; color: var(--lssh-idle); }\r
+.lssh-srv-search .lssh-input { padding: 0 32px; height: 34px; background: var(--lssh-layer1); }\r
+.lssh-srv-search .lssh-icon-btn { position: absolute; right: 4px; }\r
+\r
+.lssh-home .lssh-side-body {\r
+  margin-top: 18px;\r
+  padding: 1px;\r
+  overflow: visible;\r
+  display: grid;\r
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));\r
+  gap: 16px;\r
+}\r
+.lssh-side-empty { grid-column: 1 / -1; }\r
+.lssh-side-body .lssh-srv {\r
+  border-color: var(--lssh-line);\r
+  border-radius: 13px;\r
+  padding: 18px;\r
+  gap: 9px;\r
+  min-width: 0;\r
+  transition: border-color .16s, box-shadow .16s;\r
+}\r
+.lssh-side-body .lssh-srv:hover {\r
+  border-color: color-mix(in srgb, var(--lssh-brand) 60%, var(--lssh-line));\r
+  box-shadow: 0 5px 14px #07091712;\r
+}\r
+.lssh-srv .lssh-srv-top { gap: 9px; }\r
+.lssh-srv .lssh-srv-name {\r
+  border: 0;\r
+  padding: 0;\r
+  color: inherit;\r
+  font: inherit;\r
+  background: none;\r
+  font-size: 15px;\r
+  font-weight: 600;\r
+  text-align: left;\r
+  cursor: pointer;\r
+}\r
+.lssh-srv-symbol {\r
+  padding: 7px;\r
+  border-radius: 9px;\r
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);\r
+  color: var(--lssh-brand);\r
+}\r
+.lssh-srv .lssh-srv-meta { gap: 8px; font-size: 12px; }\r
+.lssh-srv .lssh-srv-addr { font-size: 13px; color: var(--lssh-text); }\r
+.lssh-srv .lssh-srv-actions { border-top: 1px solid var(--lssh-line); padding-top: 12px; margin-top: auto; }\r
+.lssh-srv .lssh-srv-actions .lssh-btn { height: 28px; padding: 0 11px; gap: 6px; font-size: 12px; }\r
+.lssh-srv-actions .lssh-btn-soft { color: var(--lssh-brand); }\r
+\r
+.lssh-shell .lssh-drawer { width: min(330px, 100%); }\r
+.lssh-drawer .lssh-drawer-head { padding: 12px 14px; }\r
+.lssh-drawer .lssh-drawer-title { font-size: 14px; color: var(--lssh-text); }\r
+.lssh-drawer .lssh-drawer-body { display: flex; }\r
+.lssh-drawer .lssh-srv-search { margin: 12px 12px 0; width: auto; }\r
+.lssh-drawer .lssh-side-body { padding: 12px; gap: 10px; }\r
+.lssh-drawer .lssh-srv { padding: 12px; background: var(--lssh-bg); gap: 6px; flex: none; }\r
+.lssh-drawer .lssh-srv.is-active { border-color: var(--lssh-brand); }\r
+.lssh-drawer .lssh-srv-name { font-size: 14px; }\r
+.lssh-drawer .lssh-srv-symbol { padding: 4px; }\r
+.lssh-drawer .lssh-srv-actions { padding-top: 8px; }\r
+.lssh-drawer .lssh-side-foot { padding: 12px; }\r
+\r
+/* Connected workspace */\r
+.lssh-files-col .lssh-files { background: var(--lssh-layer1); }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-toolbar {\r
+  height: 39px;\r
+  padding: 0 9px;\r
+  background: var(--lssh-layer1);\r
+  gap: 2px;\r
+}\r
+.lssh-files-heading { font-weight: 600; margin-right: auto; white-space: nowrap; }\r
+.lssh-files-heading ~ .lssh-file-toolbar-spacer { display: none; }\r
+.lssh-files-col .lssh-file-btn-new .lssh-btn-label { display: none; }\r
+.lssh-files-col .lssh-file-btn-new { background: transparent; color: var(--lssh-text-2); }\r
+.lssh-files-col .lssh-files.is-compact .lssh-crumbs { padding: 7px 9px; }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-filter { height: 29px; }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-search { padding: 7px 10px; }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-row { padding: 0 10px; }\r
+.lssh-files-col .lssh-file-row:hover:not(.is-selected) { background: var(--lssh-layer2); }\r
+.lssh-file-ico.is-dir svg { fill: currentColor; fill-opacity: .27; }\r
+.lssh-file-ico.is-image,\r
+.lssh-file-ico.is-video,\r
+.lssh-file-ico.is-audio { color: #a083e7; }\r
+.lssh-file-ico.is-archive { color: var(--lssh-warn); }\r
+.lssh-files-col .lssh-file-foot { min-height: 30px; }\r
+.lssh-shell .lssh-files-gutter { background: var(--lssh-line); width: 3px; flex-basis: 3px; }\r
+.lssh-workbench .lssh-workbench-status { height: 29px; }\r
+.lssh-workbench .lssh-tabbar-actions { gap: 4px; }\r
+.lssh-workbench .lssh-pane-head { height: 28px; }\r
+.lssh-workbench .lssh-disks { background: var(--lssh-bg); container-type: inline-size; }\r
+.lssh-workbench .lssh-disks-head { height: 36px; }\r
+.lssh-workbench .lssh-disks-bar { height: 6px; }\r
+.lssh-disks-bar-fill,\r
+.lssh-transfer-bar > i { background-image: linear-gradient(90deg, #ffffff35, transparent); }\r
+.lssh-workbench .lssh-quick-form { padding: 14px; }\r
+.lssh-workbench .lssh-quick-head { padding: 10px 14px; }\r
+.lssh-workbench .lssh-editor-bar { padding: 7px 12px; }\r
+.lssh-workbench .lssh-editor-foot { min-height: 27px; }\r
+.lssh-workbench .lssh-transfers { max-height: 36%; }\r
+.lssh-workbench .lssh-transfers-head { min-height: 32px; }\r
+.lssh-workbench .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; padding: 0; }\r
+.lssh-workbench .lssh-workbench-status .lssh-status-hints { white-space: nowrap; }\r
+.lssh-status-hints > span { flex: none; }\r
+.lssh-root.is-compact-panel .lssh-status-hints > span:nth-child(n + 4),\r
+.lssh-root.is-narrow-panel .lssh-status-hints > span:nth-child(n + 2) { display: none; }\r
+.lssh-root.is-compact-panel .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) auto; }\r
+.lssh-root.is-compact-panel .lssh-transfer-progress { grid-area: 2 / 1 / 3 / 3; }\r
+.lssh-tab:focus-visible { outline: 1px solid var(--lssh-brand); outline-offset: -2px; }\r
+.lssh-shell-fill .lssh-stage-meta, .lssh-shell-fill .lssh-stage-text { overflow-wrap: anywhere; max-width: min(460px, 100%); }\r
+.lssh-shell-fill .lssh-stage-actions .lssh-btn-primary { padding: 0 19px; height: 36px; }\r
+.lssh-modal .lssh-kv { padding: 12px 14px; gap: 7px 14px; font-size: 12px; }\r
+.lssh-modal .lssh-kv-val { user-select: all; }\r
+.lssh-modal .lssh-alert.is-warn, .lssh-modal .lssh-alert.is-danger { padding: 12px; }\r
+.lssh-modal .lssh-alert.is-warn { background: color-mix(in srgb, var(--lssh-warn) 7%, transparent); }\r
+.lssh-modal .lssh-alert.is-danger { background: color-mix(in srgb, var(--lssh-error) 7%, transparent); }\r
+.lssh-workbench .lssh-transfer-card { padding: 10px 14px; }\r
+.lssh-menu { max-height: calc(100vh - 12px); overflow-y: auto; }\r
+.lssh-menu > * { flex: none; }\r
+.lssh-toast { overflow-wrap: anywhere; max-width: min(380px, 90vw); }\r
+.lssh-editor-bar .lssh-badge { flex: none; white-space: nowrap; }\r
+.lssh-editor-bar .lssh-editor-path { direction: ltr; }\r
+.lssh-editor-bar, .lssh-editor-foot { container-type: inline-size; }\r
+.lssh-editor .lssh-editor-foot { overflow-x: auto; scrollbar-width: none; }\r
+.lssh-files-col .lssh-file-toolbar:has(.lssh-file-toolbar-count) .lssh-files-heading { display: none; }\r
+.lssh-files-col .lssh-file-toolbar-count { margin-left: auto; }\r
+.lssh-files-col .lssh-file-search .lssh-ico { color: var(--lssh-idle); }\r
+\r
+@container (max-width: 540px) {\r
+  .lssh-workbench .lssh-disks-row { grid-template-columns: 90px 1fr; }\r
+  .lssh-workbench .lssh-disks-nums { grid-column: 1 / -1; flex-wrap: wrap; }\r
+  .lssh-workbench .lssh-disks-pct { margin-left: auto; }\r
+  .lssh-editor .lssh-editor-path, .lssh-editor .lssh-editor-mtime { display: none; }\r
+}\r
+@container (max-width: 310px) {\r
+  .lssh-editor-bar .lssh-btn-label, .lssh-editor-bar .lssh-editor-name { display: none; }\r
+  .lssh-editor-bar .lssh-icon-btn { flex: none; }\r
+}\r
+@media (max-width: 470px) {\r
+  .lssh-modal-backdrop { padding: 10px; }\r
+  .lssh-modal { max-width: calc(100vw - 20px); }\r
+  .lssh-modal .lssh-modal-head, .lssh-modal .lssh-modal-foot { padding: 12px; }\r
+  .lssh-modal .lssh-modal-body { padding: 6px 12px 12px; }\r
+  .lssh-modal .lssh-dialog-foot .lssh-btn { padding: 0 7px; }\r
+  .lssh-modal .lssh-dialog-foot .lssh-ico { display: none; }\r
+}\r
+.lssh-menu .lssh-menu-item { height: 31px; gap: 10px; }\r
+\r
+.lssh-root.is-compact-panel .lssh-home { padding: 20px; }\r
+.lssh-root.is-compact-panel .lssh-first .lssh-server-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }\r
+.lssh-root.is-compact-panel .lssh-shell-addr,\r
+.lssh-root.is-compact-panel .lssh-host-state span + span { display: none; }\r
+.lssh-shell .lssh-files-col { max-width: 48%; }\r
+.lssh-root.is-compact-panel .lssh-tabbar-actions { gap: 0; }\r
+.lssh-root.is-compact-panel .lssh-hero p { max-width: 200px; }\r
+.lssh-root.is-compact-panel .lssh-hero::before { background: linear-gradient(90deg, #191b3afc, #191b3a99 34%, transparent 64%); }\r
+.lssh-root.is-narrow-panel .lssh-topbar { padding: 0 9px; gap: 3px; }\r
+.lssh-root.is-narrow-panel .lssh-shell-tools { gap: 2px; }\r
+.lssh-root.is-narrow-panel .lssh-disconnect .lssh-btn-label,\r
+.lssh-root.is-narrow-panel .lssh-topbar .lssh-badge,\r
+.lssh-root.is-narrow-panel .lssh-topbar-sep,\r
+.lssh-root.is-narrow-panel .lssh-first-head span,\r
+.lssh-root.is-narrow-panel .lssh-auth-switch .lssh-ico { display: none; }\r
+.lssh-root.is-narrow-panel .lssh-home { padding: 12px; }\r
+.lssh-root.is-narrow-panel .lssh-home-inner { gap: 16px; }\r
+.lssh-root.is-narrow-panel .lssh-first { padding: 16px; }\r
+.lssh-root.is-narrow-panel .lssh-hero { min-height: 137px; }\r
+.lssh-root.is-narrow-panel .lssh-hero p { font-size: 12px; max-width: 155px; }\r
+.lssh-root.is-narrow-panel .lssh-landscape { width: calc(100% + 52px); right: -52px; }\r
+.lssh-root.is-narrow-panel .lssh-directory-head { flex-wrap: wrap; }\r
+.lssh-root.is-narrow-panel .lssh-directory-count { margin-right: auto; }\r
+.lssh-root.is-narrow-panel .lssh-srv-search { order: 1; width: 100%; }\r
+.lssh-root.is-narrow-panel .lssh-first .lssh-dialog-foot .lssh-btn { padding: 0 10px; }\r
+.lssh-root.is-narrow-panel .lssh-drawer .lssh-srv-search { order: 0; width: auto; }\r
+.lssh-root.is-narrow-panel .lssh-files-col {\r
+  position: absolute;\r
+  inset: 50px auto 0 0;\r
+  max-width: 94%;\r
+  z-index: 12;\r
+  box-shadow: var(--lssh-shadow);\r
+}\r
+.lssh-root.is-narrow-panel .lssh-files-gutter { display: none; }\r
+\r
+@media (prefers-reduced-motion: reduce) {\r
+  .lssh-root *, .lssh-root *::before, .lssh-root *::after {\r
+    animation-duration: .01ms !important;\r
+    animation-iteration-count: 1 !important;\r
+    transition-duration: .01ms !important;\r
+  }\r
+}\r
 `;var Dk=`/**
  * Copyright (c) 2014 The xterm.js authors. All rights reserved.
  * Copyright (c) 2012-2013, Christopher Jeffrey (MIT License)
@@ -2939,7 +2939,7 @@ void main() {
   color: var(--lssh-warn);\r
   font-size: 11.5px;\r
 }\r
-`;Xi("editor",RV);var vse=5*1024*1024,CV=1024*1024,yse={js:"jsx",mjs:"jsx",cjs:"jsx",jsx:"jsx",ts:"ts",mts:"ts",cts:"ts",tsx:"tsx",py:"python",pyw:"python",html:"html",htm:"html",vue:"html",css:"css",scss:"css",less:"css",json:"json",jsonc:"json",json5:"json",md:"markdown",markdown:"markdown",mdx:"markdown",xml:"xml",svg:"xml",plist:"xml",csproj:"xml",sql:"sql",c:"cpp",h:"cpp",cc:"cpp",cpp:"cpp",cxx:"cpp",hpp:"cpp",hh:"cpp",java:"java",rs:"rust",go:"go",php:"php",sh:"shell",bash:"shell",zsh:"shell",ksh:"shell",yml:"yaml",yaml:"yaml",toml:"toml",ini:"properties",conf:"properties",cfg:"properties",properties:"properties",gitconfig:"properties",ps1:"powershell",psm1:"powershell",lua:"lua",rb:"ruby",diff:"diff",patch:"diff"},Wg={jsx:{label:"JavaScript",make:()=>xc({jsx:!0})},ts:{label:"TypeScript",make:()=>xc({typescript:!0})},tsx:{label:"TypeScript JSX",make:()=>xc({typescript:!0,jsx:!0})},python:{label:"Python",make:()=>oU()},html:{label:"HTML",make:()=>kc()},css:{label:"CSS",make:()=>vg()},json:{label:"JSON",make:()=>HU()},markdown:{label:"Markdown",make:()=>MY()},xml:{label:"XML",make:()=>eq()},sql:{label:"SQL",make:()=>mq()},cpp:{label:"C/C++",make:()=>wq()},java:{label:"Java",make:()=>bq()},rust:{label:"Rust",make:()=>Yq()},go:{label:"Go",make:()=>Mq()},php:{label:"PHP",make:()=>Hq()},shell:{label:"Shell",make:()=>gs.define(iV)},yaml:{label:"YAML",make:()=>gs.define(rV)},toml:{label:"TOML",make:()=>gs.define(sV)},dockerfile:{label:"Dockerfile",make:()=>gs.define(hV)},powershell:{label:"PowerShell",make:()=>gs.define(QV)},properties:{label:"Properties",make:()=>gs.define($V)},diff:{label:"Diff",make:()=>gs.define(_V)},lua:{label:"Lua",make:()=>gs.define(PV)},ruby:{label:"Ruby",make:()=>gs.define(bV)},nginx:{label:"Nginx",make:()=>gs.define(TV)}},AP=new Map;function Pse(t){if(AP.has(t))return AP.get(t);let e=null;try{let i=Wg[t];e=i?i.make():null}catch(i){V("editor","language build failed",{key:t,message:I(i)}),e=null}return AP.set(t,e),e}function wse(t){if(t==="dockerfile"||t.indexOf("dockerfile.")===0||t.indexOf("dockerfile-")===0)return"dockerfile";if(t==="makefile"||t==="cmakelists.txt"||t==="gemfile"||t==="rakefile")return null;if(/^nginx.*\.conf$/.test(t))return"nginx";if(t===".bashrc"||t===".zshrc"||t===".profile"||t===".bash_profile"||t===".bash_aliases"||t===".zprofile"||t===".zsh_profile"||t===".env"||t.indexOf(".env.")===0)return"shell";if(t===".gitconfig")return"properties"}function YV(t){try{let e=String(t||"");if(!e)return null;let r=(Fi(e)||e).toLowerCase(),s=wse(r);if(s!==void 0)return s;let n=r.lastIndexOf(".");if(n<0||n===r.length-1)return null;let o=r.slice(n+1),a=yse[o];return a&&Wg[a]?a:null}catch(e){return V("editor","language detect failed",{path:String(t||""),message:I(e)}),null}}function MP(t){let e=YV(t);return e?Pse(e):null}function xse(t){let e=YV(t);return e&&Wg[e]?Wg[e].label:null}var zV=xe.theme({"&":{height:"100%",fontSize:"13px",backgroundColor:"transparent"},"&.cm-focused":{outline:"none"},".cm-scroller":{fontFamily:"var(--lssh-mono)",lineHeight:"1.55"},".cm-content":{padding:"6px 0",caretColor:"var(--lssh-text)"},".cm-gutters":{backgroundColor:"var(--lssh-layer1)",color:"var(--lssh-text-2)",border:"none",borderRight:"1px solid var(--lssh-line)"},".cm-activeLine":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 8%, transparent)"},".cm-activeLineGutter":{backgroundColor:"var(--lssh-layer2)",color:"var(--lssh-text)"},".cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 28%, transparent) !important"},".cm-cursor, .cm-dropCursor":{borderLeftColor:"var(--lssh-text)"},".cm-foldPlaceholder":{backgroundColor:"var(--lssh-layer2)",border:"none",color:"var(--lssh-text-2)"},".cm-matchingBracket, &.cm-focused .cm-matchingBracket":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 22%, transparent)",outline:"1px solid var(--lssh-brand)"}}),ZV=og(f4,{fallback:!0});function UV(t){return t?[$Z,ZV,zV]:[ZV,zV]}function bse(){return[Xz(),Tz(),yz(),Z4(),$z(),vz(),Pt.allowMultipleSelections.of(!0),s4(),Q4(),u4(),wz(),xz(),Pz(),zl.of([...uZ,...V4,...O4,dZ])]}function Uc(t){return{phase:"loading",error:null,code:null,content:"",revision:null,size:0,mtime:null,truncated:!1,tooLarge:!1,...t}}function qV(t){let e=t||{},i=e.serverId||"",r=e.path||"",s=e.onClose,n=ne(e.onToast);n.current=e.onToast;let o=H((ye,ge)=>pi(n.current,ye,ge),[]),a=gt(()=>Fi(r)||r||"未命名",[r]),l=gt(()=>{let ye=bn({name:a,path:r,type:"file"});return ye!=="binary"&&ye!=="archive"?ye:MP(r)?"text":ye},[a,r]),O=gt(()=>x1(a),[a]),[c,h]=F(()=>Uc()),[u,d]=F({loading:!1,error:null,size:0,mtime:null}),[f,p]=F(!1),[$,g]=F(!1),[Q,S]=F(null),[v,X]=F(null),[x]=wn(),[Z,U]=F(Ff),L=x==="follow"?Z:Lk(x)==="dark",[N,A]=F({lines:0,chars:0,cursor:"1:1"}),[G,z]=F(0),[y,C]=F(0),[w,b]=pa(),R=c.size>CV||c.content.length>CV,Y=gt(()=>xse(r),[r]),q=ne(null),K=ne(null),de=ne(null),re=ne(null),ce=ne(""),D=ne(null),B=ne(!1);B.current=f;let fe=ne(null);Ze(()=>{h(Uc()),p(!1),X(null),S(null),A({lines:0,chars:0,cursor:"1:1"}),ce.current="",D.current=null,V("editor","pane reset",{serverId:i||null,path:r||null,kind:l})},[i,r,l]),Ze(()=>{if(l!=="text")return;if(!i||!r){h(Uc({phase:"error",error:"缺少 serverId 或 path"}));return}let ye=!0,ge=new AbortController;return h(Uc()),(async()=>{try{let Ie=await Xe("files.readText",{serverId:i,path:r,maxBytes:vse},{signal:ge.signal});if(!ye)return;let Te=typeof Ie.content=="string"?Ie.content:"";ce.current=Te,D.current=Ie.revision||null,h(Uc({phase:"ready",content:Te,revision:Ie.revision||null,size:Number(Ie.size)||0,mtime:Ie.mtime||null,truncated:!!Ie.truncated})),p(!1),V("editor","readText ok",{serverId:i,path:r,size:Ie.size,revision:Ie.revision,truncated:!!Ie.truncated,encoding:Ie.encoding}),Ie.truncated&&o("warn","文件较大，已截断显示；保存会覆盖整个远程文件，请谨慎")}catch(Ie){if(!ye||Ie&&Ie.code==="ABORTED")return;let Te=Ie&&Ie.code,dt=Te==="fs/too-large";V("editor","readText failed",{serverId:i,path:r,code:Te,message:I(Ie)}),h(Uc({phase:"error",error:I(Ie),code:Te,tooLarge:dt,binary:Te==="fs/binary"}))}})(),()=>{ye=!1,ge.abort()}},[i,r,l,G,o]),Ze(()=>{if(l==="text")return;if(!i||!r){d({loading:!1,error:"缺少 serverId 或 path",size:0,mtime:null});return}let ye=!0;return d({loading:!0,error:null,size:0,mtime:null}),Xe("files.stat",{serverId:i,path:r}).then(ge=>{if(!ye)return;let je=ge&&ge.entry||ge||{};d({loading:!1,error:null,size:Number(je.size)||0,mtime:je.mtime||null})}).catch(ge=>{ye&&(V("editor","stat failed",{serverId:i,path:r,code:ge&&ge.code,message:I(ge)}),d({loading:!1,error:I(ge),size:0,mtime:null}))}),()=>{ye=!1}},[i,r,l,G]),Ze(()=>{let ye=()=>U(Ff());ye();let ge=null;try{ge=new MutationObserver(ye);let je={attributes:!0,attributeFilter:["class","style","data-theme","data-dsw-theme"]};ge.observe(document.documentElement,je),document.body&&ge.observe(document.body,je)}catch(je){V("editor","theme observer failed",{message:I(je)})}return()=>{ge&&ge.disconnect()}},[]),Ze(()=>{if(l!=="text"||c.phase!=="ready")return;let ye=K.current;if(!ye)return;let ge=new bl;de.current=ge;let je=new bl;re.current=je;let Ie=R?null:MP(r),Te=new xe({parent:ye,state:Pt.create({doc:c.content,extensions:[...bse(),xe.updateListener.of(dt=>{if(!dt.docChanged&&!dt.selectionSet)return;let Ai=dt.state,vt=Ai.selection.main.head,xi=Ai.doc.lineAt(vt);A({lines:Ai.doc.lines,chars:Ai.doc.length,cursor:xi.number+":"+(vt-xi.from+1)}),dt.docChanged&&p(Ai.doc.toString()!==ce.current)}),je.of(Ie),ge.of(UV(L))]})});q.current=Te;try{Te.focus(),Te.dispatch({selection:{anchor:0}})}catch{}return V("editor","codemirror ready",{path:r,bytes:c.content.length,language:R?"off(too-large)":Y||"plain",theme:L?"dark":"light"}),()=>{de.current=null,re.current=null,q.current=null;try{Te.destroy()}catch{}}},[l,c.phase,c.content]),Ze(()=>{let ye=q.current,ge=de.current;if(!(!ye||!ge))try{ye.dispatch({effects:ge.reconfigure(UV(L))})}catch(je){V("editor","theme reconfigure failed",{message:I(je)})}},[L]),Ze(()=>{let ye=q.current,ge=re.current;if(!(!ye||!ge))try{ye.dispatch({effects:ge.reconfigure(R?null:MP(r))}),V("editor","language reconfigured",{path:r,language:R?"off(too-large)":Y||"plain"})}catch(je){V("editor","language reconfigure failed",{path:r,message:I(je)})}},[r,R,Y]);let pe=H(async ye=>{!(ye||{}).skipConfirm&&B.current&&!await w({title:"重新载入会丢失本地修改",message:"当前文件有未保存的修改，重新载入后这些修改会丢失。确定继续吗？",danger:!0,confirmText:"丢弃并重新载入",cancelText:"取消"})||(p(!1),z(je=>je+1),C(je=>je+1),V("editor","reload requested",{path:r}))},[w,r]),Ye=H(async ye=>{let ge=ye||{},je=q.current;if(l!=="text")return;if(!je){o("warn","编辑器尚未就绪");return}if(!i||!r){o("error","缺少 serverId 或 path，无法保存");return}let Ie=je.state.doc.toString();if(!ge.force&&Ie===ce.current){o("info","没有需要保存的修改");return}g(!0);try{let Te=await Xe("files.writeText",{serverId:i,path:r,content:Ie,revision:D.current,force:!!ge.force});D.current=Te&&Te.revision?Te.revision:D.current,ce.current=Ie,p(je.state.doc.toString()!==Ie),X({at:Date.now(),size:Te&&Te.size}),h(dt=>({...dt,phase:"ready",error:null,revision:D.current,size:Number(Te&&Te.size)||dt.size,mtime:Te&&Te.mtime||dt.mtime,truncated:!1})),S(null),o("success","已保存 "+a),V("editor","writeText ok",{serverId:i,path:r,size:Te&&Te.size,revision:Te&&Te.revision,forced:!!ge.force})}catch(Te){let dt=Te&&Te.code;V("editor","writeText failed",{serverId:i,path:r,code:dt,message:I(Te)}),dt==="fs/conflict"?(S({current:Te.details&&Te.details.current||null,message:I(Te)}),o("warn","文件已被远程修改，请选择处理方式")):dt==="fs/too-large"?o("error","文件超出宿主限制，无法保存："+I(Te)):o("error","保存失败："+I(Te))}finally{g(!1)}},[l,i,r,a,o]);fe.current=Ye;let We=H(async()=>{if(!(B.current&&!await w({title:"关闭前先保存？",message:"“"+a+"” 有未保存的修改，关闭后修改会丢失。",danger:!0,confirmText:"放弃修改并关闭",cancelText:"继续编辑"})))if(s)try{s()}catch(ye){V("editor","onClose threw",{message:I(ye)})}else o("info","当前外壳没有提供关闭回调")},[w,a,s,o]),Je=ye=>{(ye.ctrlKey||ye.metaKey)&&(ye.key==="s"||ye.key==="S")&&(ye.preventDefault(),l==="text"&&c.phase==="ready"&&Ye())},Fe=H(()=>{Z_({serverId:i,entries:[{path:r,name:a,type:"file"}],onToast:n.current,confirm:w}).catch(ye=>{o("error","下载失败："+I(ye)),V("editor","download fallback failed",{path:r,message:I(ye)})})},[i,r,a,w,o]),qe=u.loading?_("div",{className:"lssh-media-empty"},_(Wt,{size:18}),_("span",null,"加载中…")):l==="image"?_("div",{className:"lssh-media"},_("img",{key:y,className:"lssh-media-image",src:Kf({serverId:i,path:r,revision:y||void 0}),alt:a,draggable:!1,onError:()=>o("error","图片加载失败（宿主可能无法读取该文件）"),onClick:()=>C(ye=>ye+1)})):l==="video"?_("div",{className:"lssh-media"},_("video",{key:y,className:"lssh-media-video",src:Kf({serverId:i,path:r,revision:y||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","视频加载失败")})):l==="audio"?_("div",{className:"lssh-media is-audio"},_(Pe,{name:"audio",size:42}),_("div",{className:"lssh-media-name"},a),_("audio",{key:y,className:"lssh-media-audio",src:Kf({serverId:i,path:r,revision:y||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","音频加载失败")})):null,He=l==="text"?c.phase==="loading"?_("div",{className:"lssh-media-empty"},_(Wt,{size:18}),_("span",null,"读取 "+a+"…")):c.phase==="error"?_("div",{className:"lssh-media-empty"},_(vi,{icon:"alert",title:c.binary?"该类型不支持在线预览":c.tooLarge?"文件过大，无法在线编辑":"无法读取文件",hint:c.error||"",children:_("div",{className:"lssh-editor-empty-actions"},_(ve,{size:"sm",variant:"primary",icon:"download",onClick:Fe},"下载到本地"),_(ve,{size:"sm",variant:"ghost",icon:"refresh",onClick:pe},"重试"))})):_("div",{className:"lssh-editor-host",ref:K}):l==="image"||l==="video"||l==="audio"?u.error?_("div",{className:"lssh-media-empty"},_(vi,{icon:"alert",title:"无法预览",hint:u.error,children:_("div",{className:"lssh-editor-empty-actions"},_(ve,{size:"sm",variant:"primary",icon:"download",onClick:Fe},"下载到本地"))})):qe:_("div",{className:"lssh-media-empty"},_(vi,{icon:"file",title:"该类型不支持在线预览",hint:(O?"."+O+" 文件":"二进制文件")+(u.size?" · "+Ti(u.size):"")+"，可以下载到本地打开。",children:_("div",{className:"lssh-editor-empty-actions"},_(ve,{size:"sm",variant:"primary",icon:"download",onClick:Fe},"下载到本地"))})),Ae=l!=="text"?null:$?_(cr,{tone:"neutral",icon:"clock"},"保存中…"):f?_(cr,{tone:"warn",icon:"edit"},"未保存"):v?_(cr,{tone:"success",icon:"check"},"已保存"):_(cr,{tone:"neutral",icon:"check"},"已同步");return _("div",{className:"lssh-editor",onKeyDown:Je},_("div",{className:"lssh-editor-bar"},_(Pe,{name:l==="text"?"file":l==="image"?"image":l==="video"?"video":l==="audio"?"audio":"file",size:15}),_("span",{className:"lssh-editor-name",title:a},a),l==="text"&&f?_("span",{className:"lssh-editor-dot",title:"有未保存修改"}):null,_("span",{className:"lssh-editor-path",title:r},r),_("span",{className:"lssh-editor-spacer"}),Ae,l==="text"&&c.phase==="ready"?_(ve,{size:"sm",variant:"primary",icon:"save",disabled:!f||$,title:"保存 (Ctrl+S)",onClick:()=>Ye()},"保存"):null,l==="text"?_(Ee,{icon:"refresh",title:"重新载入",onClick:pe}):_(Ee,{icon:"download",title:"下载到本地",onClick:Fe}),s?_(Ee,{icon:"close",title:"关闭",onClick:We}):null),_("div",{className:"lssh-editor-body"},He),l==="text"?_("div",{className:"lssh-editor-foot"},_("span",null,N.lines+" 行"),_("span",null,N.chars+" 字符"),_("span",null,"光标 "+N.cursor),c.phase==="ready"?_("span",{title:"语法高亮"},R?"纯文本":Y||"纯文本"):null,c.phase==="ready"&&R?_("span",{className:"lssh-editor-warn"},"文件较大，已关闭语法高亮以保持流畅"):null,c.truncated?_("span",{className:"lssh-editor-warn"},"已截断显示"):null,_("span",{className:"lssh-editor-spacer"}),c.size?_("span",null,Ti(c.size)):null,c.mtime?_("span",{className:"lssh-editor-mtime",title:ga(c.mtime)},"修改 "+ga(c.mtime)):null,_("span",{title:c.revision?"rev "+c.revision:void 0},"UTF-8")):_("div",{className:"lssh-editor-foot"},_("span",null,l==="image"?"图片预览":l==="video"?"视频预览":l==="audio"?"音频预览":"二进制文件"),u.size?_("span",null,Ti(u.size)):null,u.mtime?_("span",null,"修改 "+ga(u.mtime)):null,_("span",{className:"lssh-editor-spacer"}),_("span",{className:"lssh-editor-path",title:r},r)),Q?_(nn,{title:"文件已冲突",subtitle:"远程文件在你编辑期间被修改过",width:520,onClose:()=>S(null),footer:_(Lr,null,_(ve,{variant:"ghost",onClick:()=>S(null)},"取消"),_(ve,{variant:"soft",icon:"refresh",onClick:()=>{S(null),pe({skipConfirm:!0})}},"重新载入"),_(ve,{variant:"danger",icon:"alert",onClick:()=>{S(null),Ye({force:!0})}},"强制覆盖"))},_("div",{className:"lssh-editor-conflict"},_("p",null,Q.message||"写入时 revision 与宿主持有的版本不一致。"),Q.current&&Q.current.revision?_("p",{className:"lssh-editor-conflict-meta"},"宿主当前 revision："+String(Q.current.revision)):null,_("p",{className:"lssh-editor-conflict-hint"},"重新载入 = 放弃本地修改；强制覆盖 = 用当前编辑器内容覆盖远程文件。"))):null,b)}Xi("files",NO);var kse=120,Xse=300*1e3,VV={running:{label:"进行中",tone:"brand"},done:{label:"已完成",tone:"success"},failed:{label:"失败",tone:"error"},cancelled:{label:"已取消",tone:"neutral"}};function Tse(t){let e={};for(let i of t||[])i&&i.id&&(e[i.id]=i);return e}function Rse(t){let e=Number(t.total)||0,i=Number(t.completed)||0,r=Number(t.failed)||0;return e?Math.max(0,Math.min(100,(i+r)/e*100)):0}function Cse(t){let e=Number(t.totalBytes)||0,i=Number(t.bytes)||0,r=Number(t.speedBps)||0;return!e||!r?null:Math.max(0,(e-i)/r*1e3)}function EV(t,e){let i=t.slice();return i.sort((r,s)=>{let n=r.status==="running",o=s.status==="running";if(n!==o)return n?-1:1;let a=Number(r.endedAt||r.startedAt||0);return Number(s.endedAt||s.startedAt||0)-a}),e==="history"?i.filter(r=>r.status!=="running"):i}function jV(t){let e=t||{},i=ne(e.onToast);i.current=e.onToast;let r=H((D,B)=>pi(i.current,D,B),[]),[s,n]=F({}),[o,a]=F(!1),[l,O]=F("active"),[c,h]=F({}),[u,d]=F(!0),[f,p]=F(null),[$,g]=F({}),[Q,S]=F("connecting"),v=ne(new Map),X=ne(null),x=ne(r);x.current=r;let Z=ne(s);Z.current=s;let U=H(()=>{X.current=null;let D=v.current;D.size&&(v.current=new Map,n(B=>{let fe={...B};return D.forEach((pe,Ye)=>{fe[Ye]=pe}),fe}))},[]),L=H(()=>{X.current||(X.current=setTimeout(U,kse))},[U]),N=H(async D=>{let B=D||{};B.silent||d(!0);try{let fe=await Xe("transfer.list"),pe=Array.isArray(fe.transfers)?fe.transfers:[];n(Tse(pe)),p(null),V("transfers","list ok",{count:pe.length})}catch(fe){p(I(fe)),V("transfers","list failed",{code:fe&&fe.code,message:I(fe)}),B.silent||x.current("error","读取传输列表失败："+I(fe))}finally{B.silent||d(!1)}},[]);Ze(()=>{N({silent:!1});let D=Hf({onEvent:B=>{if(B){if(B.type==="transfer"&&B.transfer&&B.transfer.id){v.current.set(B.transfer.id,B.transfer),L();return}B.type==="hello"&&N({silent:!0})}},onStatus:B=>{S(B),B==="open"&&N({silent:!0})}});return V("transfers","dock mounted",{}),()=>{D(),X.current&&(clearTimeout(X.current),X.current=null)}},[N,L]);let A=gt(()=>Object.keys(s).map(D=>s[D]).filter(Boolean),[s]),G=gt(()=>A.filter(D=>D.status==="running"),[A]),z=gt(()=>{let D=Date.now();return A.filter(B=>B.status!=="running"&&Number(B.endedAt||0)>D-Xse)},[A]),y=gt(()=>EV(A,"history"),[A]),C=gt(()=>EV(G.concat(z),"active"),[G,z]),w=gt(()=>{let D=0,B=0,fe=0,pe=0,Ye=0;for(let We of G)D+=Number(We.bytes)||0,B+=Number(We.totalBytes)||0,fe+=Number(We.speedBps)||0,pe+=Number(We.completed)||0,Ye+=Number(We.total)||0;return{bytes:D,totalBytes:B,speed:fe,completed:pe,total:Ye,percent:Ye?Math.min(100,pe/Ye*100):0}},[G]),b=(D,B)=>g(fe=>({...fe,[D]:B})),R=async D=>{if(!(!D||$[D.id])){b(D.id,!0);try{await Xe("transfer.cancel",{transferId:D.id}),r("info","已取消「"+Lg(D)+"」"),V("transfers","cancel ok",{transferId:D.id,kind:D.kind}),N({silent:!0})}catch(B){r("error","取消失败："+I(B)),V("transfers","cancel failed",{transferId:D.id,code:B&&B.code,message:I(B)})}finally{b(D.id,!1)}}},Y=async D=>{if(!(!D||$[D.id])){b(D.id,!0);try{let B=await Xe("transfer.retry",{transferId:D.id}),fe=B&&B.transfer;fe&&fe.id?n(pe=>({...pe,[fe.id]:fe})):N({silent:!0}),r("info","已重试「"+Lg(D)+"」"),V("transfers","retry ok",{transferId:D.id})}catch(B){r("error","重试失败："+I(B)),V("transfers","retry failed",{transferId:D.id,code:B&&B.code,message:I(B)})}finally{b(D.id,!1)}}},q=async()=>{try{await Xe("transfer.clear",{}),n({}),v.current=new Map,r("success","已清空传输记录"),V("transfers","clear ok",{}),N({silent:!0})}catch(D){r("error","清空失败："+I(D)),V("transfers","clear failed",{code:D&&D.code,message:I(D)})}},K=D=>h(B=>({...B,[D]:!B[D]})),de=l==="history"?y:C,re=D=>{let B=VV[D.status]||VV.running,fe=Rse(D),pe=D.status==="running",Ye=Cse(D),We=Array.isArray(D.items)?D.items:[],Je=We.filter(He=>He.status==="failed"),Fe=!!c[D.id],qe=!!$[D.id];return _("div",{className:"lssh-transfer-card is-"+(D.status||"running"),key:D.id},_("div",{className:"lssh-transfer-row"},_("div",{className:"lssh-transfer-name"},_(Pe,{name:D.kind==="upload"?"upload":"download",size:13}),_("span",{className:"lssh-transfer-title",title:Lg(D)},Lg(D)),D.renamed?_(cr,{tone:"warn"},"已重命名"):null,D.status!=="running"?_(cr,{tone:B.tone},B.label):null),_("div",{className:"lssh-transfer-progress"},_("div",{className:"lssh-transfer-bar"},_("i",{style:{width:fe.toFixed(1)+"%"}})),_("div",{className:"lssh-transfer-meta"},_("span",null,(D.completed||0)+"/"+(D.total||0)+" 项"),_("span",null,Ti(D.bytes||0)+(D.totalBytes?" / "+Ti(D.totalBytes):"")),pe&&D.speedBps?_("span",null,P1(D.speedBps)):null,pe&&Ye!==null?_("span",null,"剩余 "+Jf(Ye)):null,!pe&&D.endedAt?_("span",null,Bk(D.endedAt)):null,D.failed?_("span",{className:"lssh-transfer-failed"},"失败 "+D.failed):null)),_("div",{className:"lssh-transfer-actions"},_(Ee,{icon:Fe?"chevronUp":"chevronDown",title:Fe?"收起明细":"展开明细（"+We.length+" 个条目）",onClick:()=>K(D.id)}),pe?_(Ee,{icon:"stop",title:"取消传输",tone:"danger",disabled:qe,onClick:()=>R(D)}):_(Ee,{icon:"retry",title:D.failed?"重试失败项":"重新传输",disabled:qe,onClick:()=>Y(D)}),qe?_(Wt,{size:12}):null)),Fe?_("div",{className:"lssh-transfer-items"},We.length?We.map(He=>_("div",{className:"lssh-transfer-item is-"+(He.status||"pending"),key:String(He.index)},_(Pe,{name:He.status==="done"?"check":He.status==="failed"?"alert":He.status==="active"?"clock":He.status==="cancelled"?"close":"file",size:11}),_("span",{className:"lssh-transfer-item-name",title:He.relPath||He.remotePath||He.name},He.relPath||He.name),_("span",{className:"lssh-transfer-item-size"},Ti(He.size||He.bytes||0)),He.error?_("span",{className:"lssh-transfer-item-error",title:He.error},He.error):null)):_("div",{className:"lssh-transfer-item is-pending"},"宿主还没有返回条目明细"),Je.length?_("div",{className:"lssh-transfer-items-foot"},_("span",null,Je.length+" 项失败"),_(ve,{size:"sm",variant:"ghost",icon:"retry",onClick:()=>Y(D)},"重试")):null):null)},ce=G.length?G.length+" 个传输进行中"+(w.speed?" · "+P1(w.speed):""):y.length?"没有进行中的传输 · 历史 "+y.length+" 条":"暂无传输记录";return _("div",{className:"lssh-transfers"},_("div",{className:"lssh-transfers-head"},_(Pe,{name:G.length?"upload":"clock",size:13}),_("span",{className:"lssh-transfers-title"},"传输"),G.length?_(cr,{tone:"brand"},String(G.length)):null,_("span",{className:"lssh-transfers-summary",title:ce},ce),G.length?_("span",{className:"lssh-transfers-totalbar",title:w.percent.toFixed(0)+"%"},_("i",{style:{width:w.percent.toFixed(1)+"%"}})):null,Q==="reconnecting"||Q==="closed"?_(Pe,{name:"plugOff",size:12,style:{color:"var(--lssh-warn)"}}):null,_(Ee,{icon:o?"chevronDown":"chevronUp",title:o?"收起传输面板":"展开传输面板",onClick:()=>a(D=>!D)})),o?_("div",{className:"lssh-transfers-body"},_("div",{className:"lssh-transfers-tabs"},_("button",{type:"button",className:"lssh-transfers-tab"+(l==="active"?" is-active":""),onClick:()=>O("active")},"进行中",_("span",{className:"lssh-transfers-count"},String(C.length))),_("button",{type:"button",className:"lssh-transfers-tab"+(l==="history"?" is-active":""),onClick:()=>O("history")},"历史",_("span",{className:"lssh-transfers-count"},String(y.length))),_("span",{className:"lssh-transfers-spacer"}),u?_(Wt,{size:12}):null,_(Ee,{icon:"refresh",title:"刷新传输列表",onClick:()=>N({silent:!1})}),_(Ee,{icon:"trash",title:"清空传输记录",tone:"danger",disabled:!y.length,onClick:q})),f?_("div",{className:"lssh-transfers-error"},_(Pe,{name:"alert",size:13}),_("span",null,f),_(ve,{size:"sm",variant:"ghost",onClick:()=>N({silent:!1})},"重试")):null,de.length?_("div",{className:"lssh-transfers-list"},de.map(re)):_("div",{className:"lssh-transfers-empty"},_(vi,{icon:l==="history"?"clock":"upload",title:l==="history"?"没有传输历史":"没有进行中的传输",hint:l==="history"?"下载/上传完成后会记录在这里":"在文件面板里上传或下载文件即可开始"}))):null)}function Lg(t){if(!t)return"传输";let e=Array.isArray(t.items)&&t.items.length?t.items[0]:null,i=Number(t.total)||(Array.isArray(t.items)?t.items.length:0),r=e&&(e.relPath||e.name||e.remotePath)||"",s=t.kind==="upload"?"上传":"下载";return i>1?s+" "+i+" 项"+(r?"（"+r+" 等）":""):s+(r?" "+r:"")}var zse="dsh-remote-ssh-disks",DP=5e3,Zse=15e3;Xi(zse,[".lssh-disks{display:flex;flex-direction:column;flex:none;min-height:0;max-height:46%;border-top:1px solid var(--lssh-line);background:var(--lssh-layer2);}",".lssh-disks-head{display:flex;align-items:center;gap:8px;flex:none;height:30px;padding:0 8px 0 10px;border-bottom:1px solid var(--lssh-line);color:var(--lssh-text);font-size:12px;}",".lssh-disks-head .lssh-disks-title{font-weight:600;}",".lssh-disks-head .lssh-disks-os{color:var(--lssh-text-2);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}",".lssh-disks-head .lssh-disks-live{display:inline-flex;align-items:center;gap:4px;color:var(--lssh-text-2);font-size:10px;}",".lssh-disks-head .lssh-disks-dot{width:6px;height:6px;border-radius:50%;background:var(--lssh-success);}",".lssh-disks-body{flex:1;min-height:0;overflow:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;}",".lssh-disks-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-sum .lssh-disks-sum-item{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);}",".lssh-disks-sum .lssh-disks-sum-item strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-mem{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-mem-top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-mem-top .lssh-disks-mem-name{color:var(--lssh-text);font-weight:600;font-size:11.5px;}",".lssh-disks-mem-top .lssh-disks-mem-num{margin-left:auto;font-variant-numeric:tabular-nums;}",".lssh-disks-list{display:flex;flex-direction:column;gap:6px;}",".lssh-disks-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-row:hover{border-color:var(--lssh-line-strong);}",".lssh-disks-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--lssh-text);}",".lssh-disks-name .lssh-disks-mount{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}",".lssh-disks-name .lssh-disks-fs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:var(--lssh-text-2);}",".lssh-disks-bar{position:relative;height:8px;border-radius:999px;background:var(--lssh-layer2);border:1px solid var(--lssh-line);overflow:hidden;}",".lssh-disks-bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--lssh-brand);transition:width .3s ease;}",".lssh-disks-bar-fill.is-warn{background:var(--lssh-warn);}",".lssh-disks-bar-fill.is-danger{background:var(--lssh-error);}",".lssh-disks-nums{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);white-space:nowrap;font-variant-numeric:tabular-nums;}",".lssh-disks-nums strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-free{color:var(--lssh-success);}",".lssh-disks-nums .lssh-disks-pct{min-width:44px;text-align:right;color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-pct.is-warn{color:var(--lssh-warn);}",".lssh-disks-nums .lssh-disks-pct.is-danger{color:var(--lssh-error);}",".lssh-disks-tools{display:flex;align-items:center;gap:10px;flex:none;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-err{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:8px;border:1px solid var(--lssh-error);color:var(--lssh-error);background:var(--lssh-layer1);font-size:11.5px;}",".lssh-chip{display:inline-flex;align-items:center;gap:5px;height:18px;padding:0 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:10.5px;cursor:pointer;white-space:nowrap;}",".lssh-chip:hover{border-color:var(--lssh-line-strong);color:var(--lssh-text);}",".lssh-chip.is-active{border-color:var(--lssh-brand);color:var(--lssh-text);}",".lssh-chip .lssh-chip-bar{position:relative;width:34px;height:5px;border-radius:999px;background:var(--lssh-layer2);overflow:hidden;}",".lssh-chip .lssh-chip-fill{position:absolute;left:0;top:0;bottom:0;background:var(--lssh-brand);}",".lssh-chip .lssh-chip-fill.is-warn{background:var(--lssh-warn);}",".lssh-chip .lssh-chip-fill.is-danger{background:var(--lssh-error);}"].join(`
+`;Xi("editor",RV);var vse=5*1024*1024,CV=1024*1024,yse={js:"jsx",mjs:"jsx",cjs:"jsx",jsx:"jsx",ts:"ts",mts:"ts",cts:"ts",tsx:"tsx",py:"python",pyw:"python",html:"html",htm:"html",vue:"html",css:"css",scss:"css",less:"css",json:"json",jsonc:"json",json5:"json",md:"markdown",markdown:"markdown",mdx:"markdown",xml:"xml",svg:"xml",plist:"xml",csproj:"xml",sql:"sql",c:"cpp",h:"cpp",cc:"cpp",cpp:"cpp",cxx:"cpp",hpp:"cpp",hh:"cpp",java:"java",rs:"rust",go:"go",php:"php",sh:"shell",bash:"shell",zsh:"shell",ksh:"shell",yml:"yaml",yaml:"yaml",toml:"toml",ini:"properties",conf:"properties",cfg:"properties",properties:"properties",gitconfig:"properties",ps1:"powershell",psm1:"powershell",lua:"lua",rb:"ruby",diff:"diff",patch:"diff"},Wg={jsx:{label:"JavaScript",make:()=>xc({jsx:!0})},ts:{label:"TypeScript",make:()=>xc({typescript:!0})},tsx:{label:"TypeScript JSX",make:()=>xc({typescript:!0,jsx:!0})},python:{label:"Python",make:()=>oU()},html:{label:"HTML",make:()=>kc()},css:{label:"CSS",make:()=>vg()},json:{label:"JSON",make:()=>HU()},markdown:{label:"Markdown",make:()=>MY()},xml:{label:"XML",make:()=>eq()},sql:{label:"SQL",make:()=>mq()},cpp:{label:"C/C++",make:()=>wq()},java:{label:"Java",make:()=>bq()},rust:{label:"Rust",make:()=>Yq()},go:{label:"Go",make:()=>Mq()},php:{label:"PHP",make:()=>Hq()},shell:{label:"Shell",make:()=>gs.define(iV)},yaml:{label:"YAML",make:()=>gs.define(rV)},toml:{label:"TOML",make:()=>gs.define(sV)},dockerfile:{label:"Dockerfile",make:()=>gs.define(hV)},powershell:{label:"PowerShell",make:()=>gs.define(QV)},properties:{label:"Properties",make:()=>gs.define($V)},diff:{label:"Diff",make:()=>gs.define(_V)},lua:{label:"Lua",make:()=>gs.define(PV)},ruby:{label:"Ruby",make:()=>gs.define(bV)},nginx:{label:"Nginx",make:()=>gs.define(TV)}},AP=new Map;function Pse(t){if(AP.has(t))return AP.get(t);let e=null;try{let i=Wg[t];e=i?i.make():null}catch(i){V("editor","language build failed",{key:t,message:I(i)}),e=null}return AP.set(t,e),e}function wse(t){if(t==="dockerfile"||t.indexOf("dockerfile.")===0||t.indexOf("dockerfile-")===0)return"dockerfile";if(t==="makefile"||t==="cmakelists.txt"||t==="gemfile"||t==="rakefile")return null;if(/^nginx.*\.conf$/.test(t))return"nginx";if(t===".bashrc"||t===".zshrc"||t===".profile"||t===".bash_profile"||t===".bash_aliases"||t===".zprofile"||t===".zsh_profile"||t===".env"||t.indexOf(".env.")===0)return"shell";if(t===".gitconfig")return"properties"}function YV(t){try{let e=String(t||"");if(!e)return null;let r=(Fi(e)||e).toLowerCase(),s=wse(r);if(s!==void 0)return s;let n=r.lastIndexOf(".");if(n<0||n===r.length-1)return null;let o=r.slice(n+1),a=yse[o];return a&&Wg[a]?a:null}catch(e){return V("editor","language detect failed",{path:String(t||""),message:I(e)}),null}}function MP(t){let e=YV(t);return e?Pse(e):null}function xse(t){let e=YV(t);return e&&Wg[e]?Wg[e].label:null}var zV=xe.theme({"&":{height:"100%",fontSize:"13px",backgroundColor:"transparent"},"&.cm-focused":{outline:"none"},".cm-scroller":{fontFamily:"var(--lssh-mono)",lineHeight:"1.55"},".cm-content":{padding:"6px 0",caretColor:"var(--lssh-text)"},".cm-gutters":{backgroundColor:"var(--lssh-layer1)",color:"var(--lssh-text-2)",border:"none",borderRight:"1px solid var(--lssh-line)"},".cm-activeLine":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 8%, transparent)"},".cm-activeLineGutter":{backgroundColor:"var(--lssh-layer2)",color:"var(--lssh-text)"},".cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 28%, transparent) !important"},".cm-cursor, .cm-dropCursor":{borderLeftColor:"var(--lssh-text)"},".cm-foldPlaceholder":{backgroundColor:"var(--lssh-layer2)",border:"none",color:"var(--lssh-text-2)"},".cm-matchingBracket, &.cm-focused .cm-matchingBracket":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 22%, transparent)",outline:"1px solid var(--lssh-brand)"}}),ZV=og(f4,{fallback:!0});function UV(t){return t?[$Z,ZV,zV]:[ZV,zV]}function bse(){return[Xz(),Tz(),yz(),Z4(),$z(),vz(),Pt.allowMultipleSelections.of(!0),s4(),Q4(),u4(),wz(),xz(),Pz(),zl.of([...uZ,...V4,...O4,dZ])]}function Uc(t){return{phase:"loading",error:null,code:null,content:"",revision:null,size:0,mtime:null,truncated:!1,tooLarge:!1,...t}}function qV(t){let e=t||{},i=e.serverId||"",r=e.path||"",s=e.onClose,n=ne(e.onToast);n.current=e.onToast;let o=H((ye,ge)=>pi(n.current,ye,ge),[]),a=gt(()=>Fi(r)||r||"未命名",[r]),l=gt(()=>{let ye=bn({name:a,path:r,type:"file"});return ye!=="binary"&&ye!=="archive"?ye:MP(r)?"text":ye},[a,r]),O=gt(()=>x1(a),[a]),[c,h]=F(()=>Uc()),[u,d]=F({loading:!1,error:null,size:0,mtime:null}),[f,p]=F(!1),[$,g]=F(!1),[Q,S]=F(null),[v,X]=F(null),[x]=wn(),[Z,U]=F(Ff),L=x==="follow"?Z:Lk(x)==="dark",[N,A]=F({lines:0,chars:0,cursor:"1:1"}),[G,z]=F(0),[y,C]=F(0),[w,b]=pa(),R=c.size>CV||c.content.length>CV,Y=gt(()=>xse(r),[r]),q=ne(null),K=ne(null),de=ne(null),re=ne(null),ce=ne(""),D=ne(null),B=ne(!1);B.current=f;let fe=ne(null);Ze(()=>{h(Uc()),p(!1),X(null),S(null),A({lines:0,chars:0,cursor:"1:1"}),ce.current="",D.current=null,V("editor","pane reset",{serverId:i||null,path:r||null,kind:l})},[i,r,l]),Ze(()=>{if(l!=="text")return;if(!i||!r){h(Uc({phase:"error",error:"缺少 serverId 或 path"}));return}let ye=!0,ge=new AbortController;return h(Uc()),(async()=>{try{let Ie=await Xe("files.readText",{serverId:i,path:r,maxBytes:vse},{signal:ge.signal});if(!ye)return;let Te=typeof Ie.content=="string"?Ie.content:"";ce.current=Te,D.current=Ie.revision||null,h(Uc({phase:"ready",content:Te,revision:Ie.revision||null,size:Number(Ie.size)||0,mtime:Ie.mtime||null,truncated:!!Ie.truncated})),p(!1),V("editor","readText ok",{serverId:i,path:r,size:Ie.size,revision:Ie.revision,truncated:!!Ie.truncated,encoding:Ie.encoding}),Ie.truncated&&o("warn","文件较大，已截断显示；保存会覆盖整个远程文件，请谨慎")}catch(Ie){if(!ye||Ie&&Ie.code==="ABORTED")return;let Te=Ie&&Ie.code,dt=Te==="fs/too-large";V("editor","readText failed",{serverId:i,path:r,code:Te,message:I(Ie)}),h(Uc({phase:"error",error:I(Ie),code:Te,tooLarge:dt,binary:Te==="fs/binary"}))}})(),()=>{ye=!1,ge.abort()}},[i,r,l,G,o]),Ze(()=>{if(l==="text")return;if(!i||!r){d({loading:!1,error:"缺少 serverId 或 path",size:0,mtime:null});return}let ye=!0;return d({loading:!0,error:null,size:0,mtime:null}),Xe("files.stat",{serverId:i,path:r}).then(ge=>{if(!ye)return;let je=ge&&ge.entry||ge||{};d({loading:!1,error:null,size:Number(je.size)||0,mtime:je.mtime||null})}).catch(ge=>{ye&&(V("editor","stat failed",{serverId:i,path:r,code:ge&&ge.code,message:I(ge)}),d({loading:!1,error:I(ge),size:0,mtime:null}))}),()=>{ye=!1}},[i,r,l,G]),Ze(()=>{let ye=()=>U(Ff());ye();let ge=null;try{ge=new MutationObserver(ye);let je={attributes:!0,attributeFilter:["class","style","data-theme","data-dsw-theme"]};ge.observe(document.documentElement,je),document.body&&ge.observe(document.body,je)}catch(je){V("editor","theme observer failed",{message:I(je)})}return()=>{ge&&ge.disconnect()}},[]),Ze(()=>{if(l!=="text"||c.phase!=="ready")return;let ye=K.current;if(!ye)return;let ge=new bl;de.current=ge;let je=new bl;re.current=je;let Ie=(R?null:MP(r))||[],Te=new xe({parent:ye,state:Pt.create({doc:c.content,extensions:[...bse(),xe.updateListener.of(dt=>{if(!dt.docChanged&&!dt.selectionSet)return;let Ai=dt.state,vt=Ai.selection.main.head,xi=Ai.doc.lineAt(vt);A({lines:Ai.doc.lines,chars:Ai.doc.length,cursor:xi.number+":"+(vt-xi.from+1)}),dt.docChanged&&p(Ai.doc.toString()!==ce.current)}),je.of(Ie),ge.of(UV(L))]})});q.current=Te;try{Te.focus(),Te.dispatch({selection:{anchor:0}})}catch{}return V("editor","codemirror ready",{path:r,bytes:c.content.length,language:R?"off(too-large)":Y||"plain",theme:L?"dark":"light"}),()=>{de.current=null,re.current=null,q.current=null;try{Te.destroy()}catch{}}},[l,c.phase,c.content]),Ze(()=>{let ye=q.current,ge=de.current;if(!(!ye||!ge))try{ye.dispatch({effects:ge.reconfigure(UV(L))})}catch(je){V("editor","theme reconfigure failed",{message:I(je)})}},[L]),Ze(()=>{let ye=q.current,ge=re.current;if(!(!ye||!ge))try{ye.dispatch({effects:ge.reconfigure((R?null:MP(r))||[])}),V("editor","language reconfigured",{path:r,language:R?"off(too-large)":Y||"plain"})}catch(je){V("editor","language reconfigure failed",{path:r,message:I(je)})}},[r,R,Y]);let pe=H(async ye=>{!(ye||{}).skipConfirm&&B.current&&!await w({title:"重新载入会丢失本地修改",message:"当前文件有未保存的修改，重新载入后这些修改会丢失。确定继续吗？",danger:!0,confirmText:"丢弃并重新载入",cancelText:"取消"})||(p(!1),z(je=>je+1),C(je=>je+1),V("editor","reload requested",{path:r}))},[w,r]),Ye=H(async ye=>{let ge=ye||{},je=q.current;if(l!=="text")return;if(!je){o("warn","编辑器尚未就绪");return}if(!i||!r){o("error","缺少 serverId 或 path，无法保存");return}let Ie=je.state.doc.toString();if(!ge.force&&Ie===ce.current){o("info","没有需要保存的修改");return}g(!0);try{let Te=await Xe("files.writeText",{serverId:i,path:r,content:Ie,revision:D.current,force:!!ge.force});D.current=Te&&Te.revision?Te.revision:D.current,ce.current=Ie,p(je.state.doc.toString()!==Ie),X({at:Date.now(),size:Te&&Te.size}),h(dt=>({...dt,phase:"ready",error:null,revision:D.current,size:Number(Te&&Te.size)||dt.size,mtime:Te&&Te.mtime||dt.mtime,truncated:!1})),S(null),o("success","已保存 "+a),V("editor","writeText ok",{serverId:i,path:r,size:Te&&Te.size,revision:Te&&Te.revision,forced:!!ge.force})}catch(Te){let dt=Te&&Te.code;V("editor","writeText failed",{serverId:i,path:r,code:dt,message:I(Te)}),dt==="fs/conflict"?(S({current:Te.details&&Te.details.current||null,message:I(Te)}),o("warn","文件已被远程修改，请选择处理方式")):dt==="fs/too-large"?o("error","文件超出宿主限制，无法保存："+I(Te)):o("error","保存失败："+I(Te))}finally{g(!1)}},[l,i,r,a,o]);fe.current=Ye;let We=H(async()=>{if(!(B.current&&!await w({title:"关闭前先保存？",message:"“"+a+"” 有未保存的修改，关闭后修改会丢失。",danger:!0,confirmText:"放弃修改并关闭",cancelText:"继续编辑"})))if(s)try{s()}catch(ye){V("editor","onClose threw",{message:I(ye)})}else o("info","当前外壳没有提供关闭回调")},[w,a,s,o]),Je=ye=>{(ye.ctrlKey||ye.metaKey)&&(ye.key==="s"||ye.key==="S")&&(ye.preventDefault(),l==="text"&&c.phase==="ready"&&Ye())},Fe=H(()=>{Z_({serverId:i,entries:[{path:r,name:a,type:"file"}],onToast:n.current,confirm:w}).catch(ye=>{o("error","下载失败："+I(ye)),V("editor","download fallback failed",{path:r,message:I(ye)})})},[i,r,a,w,o]),qe=u.loading?_("div",{className:"lssh-media-empty"},_(Wt,{size:18}),_("span",null,"加载中…")):l==="image"?_("div",{className:"lssh-media"},_("img",{key:y,className:"lssh-media-image",src:Kf({serverId:i,path:r,revision:y||void 0}),alt:a,draggable:!1,onError:()=>o("error","图片加载失败（宿主可能无法读取该文件）"),onClick:()=>C(ye=>ye+1)})):l==="video"?_("div",{className:"lssh-media"},_("video",{key:y,className:"lssh-media-video",src:Kf({serverId:i,path:r,revision:y||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","视频加载失败")})):l==="audio"?_("div",{className:"lssh-media is-audio"},_(Pe,{name:"audio",size:42}),_("div",{className:"lssh-media-name"},a),_("audio",{key:y,className:"lssh-media-audio",src:Kf({serverId:i,path:r,revision:y||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","音频加载失败")})):null,He=l==="text"?c.phase==="loading"?_("div",{className:"lssh-media-empty"},_(Wt,{size:18}),_("span",null,"读取 "+a+"…")):c.phase==="error"?_("div",{className:"lssh-media-empty"},_(vi,{icon:"alert",title:c.binary?"该类型不支持在线预览":c.tooLarge?"文件过大，无法在线编辑":"无法读取文件",hint:c.error||"",children:_("div",{className:"lssh-editor-empty-actions"},_(ve,{size:"sm",variant:"primary",icon:"download",onClick:Fe},"下载到本地"),_(ve,{size:"sm",variant:"ghost",icon:"refresh",onClick:pe},"重试"))})):_("div",{className:"lssh-editor-host",ref:K}):l==="image"||l==="video"||l==="audio"?u.error?_("div",{className:"lssh-media-empty"},_(vi,{icon:"alert",title:"无法预览",hint:u.error,children:_("div",{className:"lssh-editor-empty-actions"},_(ve,{size:"sm",variant:"primary",icon:"download",onClick:Fe},"下载到本地"))})):qe:_("div",{className:"lssh-media-empty"},_(vi,{icon:"file",title:"该类型不支持在线预览",hint:(O?"."+O+" 文件":"二进制文件")+(u.size?" · "+Ti(u.size):"")+"，可以下载到本地打开。",children:_("div",{className:"lssh-editor-empty-actions"},_(ve,{size:"sm",variant:"primary",icon:"download",onClick:Fe},"下载到本地"))})),Ae=l!=="text"?null:$?_(cr,{tone:"neutral",icon:"clock"},"保存中…"):f?_(cr,{tone:"warn",icon:"edit"},"未保存"):v?_(cr,{tone:"success",icon:"check"},"已保存"):_(cr,{tone:"neutral",icon:"check"},"已同步");return _("div",{className:"lssh-editor",onKeyDown:Je},_("div",{className:"lssh-editor-bar"},_(Pe,{name:l==="text"?"file":l==="image"?"image":l==="video"?"video":l==="audio"?"audio":"file",size:15}),_("span",{className:"lssh-editor-name",title:a},a),l==="text"&&f?_("span",{className:"lssh-editor-dot",title:"有未保存修改"}):null,_("span",{className:"lssh-editor-path",title:r},r),_("span",{className:"lssh-editor-spacer"}),Ae,l==="text"&&c.phase==="ready"?_(ve,{size:"sm",variant:"primary",icon:"save",disabled:!f||$,title:"保存 (Ctrl+S)",onClick:()=>Ye()},"保存"):null,l==="text"?_(Ee,{icon:"refresh",title:"重新载入",onClick:pe}):_(Ee,{icon:"download",title:"下载到本地",onClick:Fe}),s?_(Ee,{icon:"close",title:"关闭",onClick:We}):null),_("div",{className:"lssh-editor-body"},He),l==="text"?_("div",{className:"lssh-editor-foot"},_("span",null,N.lines+" 行"),_("span",null,N.chars+" 字符"),_("span",null,"光标 "+N.cursor),c.phase==="ready"?_("span",{title:"语法高亮"},R?"纯文本":Y||"纯文本"):null,c.phase==="ready"&&R?_("span",{className:"lssh-editor-warn"},"文件较大，已关闭语法高亮以保持流畅"):null,c.truncated?_("span",{className:"lssh-editor-warn"},"已截断显示"):null,_("span",{className:"lssh-editor-spacer"}),c.size?_("span",null,Ti(c.size)):null,c.mtime?_("span",{className:"lssh-editor-mtime",title:ga(c.mtime)},"修改 "+ga(c.mtime)):null,_("span",{title:c.revision?"rev "+c.revision:void 0},"UTF-8")):_("div",{className:"lssh-editor-foot"},_("span",null,l==="image"?"图片预览":l==="video"?"视频预览":l==="audio"?"音频预览":"二进制文件"),u.size?_("span",null,Ti(u.size)):null,u.mtime?_("span",null,"修改 "+ga(u.mtime)):null,_("span",{className:"lssh-editor-spacer"}),_("span",{className:"lssh-editor-path",title:r},r)),Q?_(nn,{title:"文件已冲突",subtitle:"远程文件在你编辑期间被修改过",width:520,onClose:()=>S(null),footer:_(Lr,null,_(ve,{variant:"ghost",onClick:()=>S(null)},"取消"),_(ve,{variant:"soft",icon:"refresh",onClick:()=>{S(null),pe({skipConfirm:!0})}},"重新载入"),_(ve,{variant:"danger",icon:"alert",onClick:()=>{S(null),Ye({force:!0})}},"强制覆盖"))},_("div",{className:"lssh-editor-conflict"},_("p",null,Q.message||"写入时 revision 与宿主持有的版本不一致。"),Q.current&&Q.current.revision?_("p",{className:"lssh-editor-conflict-meta"},"宿主当前 revision："+String(Q.current.revision)):null,_("p",{className:"lssh-editor-conflict-hint"},"重新载入 = 放弃本地修改；强制覆盖 = 用当前编辑器内容覆盖远程文件。"))):null,b)}Xi("files",NO);var kse=120,Xse=300*1e3,VV={running:{label:"进行中",tone:"brand"},done:{label:"已完成",tone:"success"},failed:{label:"失败",tone:"error"},cancelled:{label:"已取消",tone:"neutral"}};function Tse(t){let e={};for(let i of t||[])i&&i.id&&(e[i.id]=i);return e}function Rse(t){let e=Number(t.total)||0,i=Number(t.completed)||0,r=Number(t.failed)||0;return e?Math.max(0,Math.min(100,(i+r)/e*100)):0}function Cse(t){let e=Number(t.totalBytes)||0,i=Number(t.bytes)||0,r=Number(t.speedBps)||0;return!e||!r?null:Math.max(0,(e-i)/r*1e3)}function EV(t,e){let i=t.slice();return i.sort((r,s)=>{let n=r.status==="running",o=s.status==="running";if(n!==o)return n?-1:1;let a=Number(r.endedAt||r.startedAt||0);return Number(s.endedAt||s.startedAt||0)-a}),e==="history"?i.filter(r=>r.status!=="running"):i}function jV(t){let e=t||{},i=ne(e.onToast);i.current=e.onToast;let r=H((D,B)=>pi(i.current,D,B),[]),[s,n]=F({}),[o,a]=F(!1),[l,O]=F("active"),[c,h]=F({}),[u,d]=F(!0),[f,p]=F(null),[$,g]=F({}),[Q,S]=F("connecting"),v=ne(new Map),X=ne(null),x=ne(r);x.current=r;let Z=ne(s);Z.current=s;let U=H(()=>{X.current=null;let D=v.current;D.size&&(v.current=new Map,n(B=>{let fe={...B};return D.forEach((pe,Ye)=>{fe[Ye]=pe}),fe}))},[]),L=H(()=>{X.current||(X.current=setTimeout(U,kse))},[U]),N=H(async D=>{let B=D||{};B.silent||d(!0);try{let fe=await Xe("transfer.list"),pe=Array.isArray(fe.transfers)?fe.transfers:[];n(Tse(pe)),p(null),V("transfers","list ok",{count:pe.length})}catch(fe){p(I(fe)),V("transfers","list failed",{code:fe&&fe.code,message:I(fe)}),B.silent||x.current("error","读取传输列表失败："+I(fe))}finally{B.silent||d(!1)}},[]);Ze(()=>{N({silent:!1});let D=Hf({onEvent:B=>{if(B){if(B.type==="transfer"&&B.transfer&&B.transfer.id){v.current.set(B.transfer.id,B.transfer),L();return}B.type==="hello"&&N({silent:!0})}},onStatus:B=>{S(B),B==="open"&&N({silent:!0})}});return V("transfers","dock mounted",{}),()=>{D(),X.current&&(clearTimeout(X.current),X.current=null)}},[N,L]);let A=gt(()=>Object.keys(s).map(D=>s[D]).filter(Boolean),[s]),G=gt(()=>A.filter(D=>D.status==="running"),[A]),z=gt(()=>{let D=Date.now();return A.filter(B=>B.status!=="running"&&Number(B.endedAt||0)>D-Xse)},[A]),y=gt(()=>EV(A,"history"),[A]),C=gt(()=>EV(G.concat(z),"active"),[G,z]),w=gt(()=>{let D=0,B=0,fe=0,pe=0,Ye=0;for(let We of G)D+=Number(We.bytes)||0,B+=Number(We.totalBytes)||0,fe+=Number(We.speedBps)||0,pe+=Number(We.completed)||0,Ye+=Number(We.total)||0;return{bytes:D,totalBytes:B,speed:fe,completed:pe,total:Ye,percent:Ye?Math.min(100,pe/Ye*100):0}},[G]),b=(D,B)=>g(fe=>({...fe,[D]:B})),R=async D=>{if(!(!D||$[D.id])){b(D.id,!0);try{await Xe("transfer.cancel",{transferId:D.id}),r("info","已取消「"+Lg(D)+"」"),V("transfers","cancel ok",{transferId:D.id,kind:D.kind}),N({silent:!0})}catch(B){r("error","取消失败："+I(B)),V("transfers","cancel failed",{transferId:D.id,code:B&&B.code,message:I(B)})}finally{b(D.id,!1)}}},Y=async D=>{if(!(!D||$[D.id])){b(D.id,!0);try{let B=await Xe("transfer.retry",{transferId:D.id}),fe=B&&B.transfer;fe&&fe.id?n(pe=>({...pe,[fe.id]:fe})):N({silent:!0}),r("info","已重试「"+Lg(D)+"」"),V("transfers","retry ok",{transferId:D.id})}catch(B){r("error","重试失败："+I(B)),V("transfers","retry failed",{transferId:D.id,code:B&&B.code,message:I(B)})}finally{b(D.id,!1)}}},q=async()=>{try{await Xe("transfer.clear",{}),n({}),v.current=new Map,r("success","已清空传输记录"),V("transfers","clear ok",{}),N({silent:!0})}catch(D){r("error","清空失败："+I(D)),V("transfers","clear failed",{code:D&&D.code,message:I(D)})}},K=D=>h(B=>({...B,[D]:!B[D]})),de=l==="history"?y:C,re=D=>{let B=VV[D.status]||VV.running,fe=Rse(D),pe=D.status==="running",Ye=Cse(D),We=Array.isArray(D.items)?D.items:[],Je=We.filter(He=>He.status==="failed"),Fe=!!c[D.id],qe=!!$[D.id];return _("div",{className:"lssh-transfer-card is-"+(D.status||"running"),key:D.id},_("div",{className:"lssh-transfer-row"},_("div",{className:"lssh-transfer-name"},_(Pe,{name:D.kind==="upload"?"upload":"download",size:13}),_("span",{className:"lssh-transfer-title",title:Lg(D)},Lg(D)),D.renamed?_(cr,{tone:"warn"},"已重命名"):null,D.status!=="running"?_(cr,{tone:B.tone},B.label):null),_("div",{className:"lssh-transfer-progress"},_("div",{className:"lssh-transfer-bar"},_("i",{style:{width:fe.toFixed(1)+"%"}})),_("div",{className:"lssh-transfer-meta"},_("span",null,(D.completed||0)+"/"+(D.total||0)+" 项"),_("span",null,Ti(D.bytes||0)+(D.totalBytes?" / "+Ti(D.totalBytes):"")),pe&&D.speedBps?_("span",null,P1(D.speedBps)):null,pe&&Ye!==null?_("span",null,"剩余 "+Jf(Ye)):null,!pe&&D.endedAt?_("span",null,Bk(D.endedAt)):null,D.failed?_("span",{className:"lssh-transfer-failed"},"失败 "+D.failed):null)),_("div",{className:"lssh-transfer-actions"},_(Ee,{icon:Fe?"chevronUp":"chevronDown",title:Fe?"收起明细":"展开明细（"+We.length+" 个条目）",onClick:()=>K(D.id)}),pe?_(Ee,{icon:"stop",title:"取消传输",tone:"danger",disabled:qe,onClick:()=>R(D)}):_(Ee,{icon:"retry",title:D.failed?"重试失败项":"重新传输",disabled:qe,onClick:()=>Y(D)}),qe?_(Wt,{size:12}):null)),Fe?_("div",{className:"lssh-transfer-items"},We.length?We.map(He=>_("div",{className:"lssh-transfer-item is-"+(He.status||"pending"),key:String(He.index)},_(Pe,{name:He.status==="done"?"check":He.status==="failed"?"alert":He.status==="active"?"clock":He.status==="cancelled"?"close":"file",size:11}),_("span",{className:"lssh-transfer-item-name",title:He.relPath||He.remotePath||He.name},He.relPath||He.name),_("span",{className:"lssh-transfer-item-size"},Ti(He.size||He.bytes||0)),He.error?_("span",{className:"lssh-transfer-item-error",title:He.error},He.error):null)):_("div",{className:"lssh-transfer-item is-pending"},"宿主还没有返回条目明细"),Je.length?_("div",{className:"lssh-transfer-items-foot"},_("span",null,Je.length+" 项失败"),_(ve,{size:"sm",variant:"ghost",icon:"retry",onClick:()=>Y(D)},"重试")):null):null)},ce=G.length?G.length+" 个传输进行中"+(w.speed?" · "+P1(w.speed):""):y.length?"没有进行中的传输 · 历史 "+y.length+" 条":"暂无传输记录";return _("div",{className:"lssh-transfers"},_("div",{className:"lssh-transfers-head"},_(Pe,{name:G.length?"upload":"clock",size:13}),_("span",{className:"lssh-transfers-title"},"传输"),G.length?_(cr,{tone:"brand"},String(G.length)):null,_("span",{className:"lssh-transfers-summary",title:ce},ce),G.length?_("span",{className:"lssh-transfers-totalbar",title:w.percent.toFixed(0)+"%"},_("i",{style:{width:w.percent.toFixed(1)+"%"}})):null,Q==="reconnecting"||Q==="closed"?_(Pe,{name:"plugOff",size:12,style:{color:"var(--lssh-warn)"}}):null,_(Ee,{icon:o?"chevronDown":"chevronUp",title:o?"收起传输面板":"展开传输面板",onClick:()=>a(D=>!D)})),o?_("div",{className:"lssh-transfers-body"},_("div",{className:"lssh-transfers-tabs"},_("button",{type:"button",className:"lssh-transfers-tab"+(l==="active"?" is-active":""),onClick:()=>O("active")},"进行中",_("span",{className:"lssh-transfers-count"},String(C.length))),_("button",{type:"button",className:"lssh-transfers-tab"+(l==="history"?" is-active":""),onClick:()=>O("history")},"历史",_("span",{className:"lssh-transfers-count"},String(y.length))),_("span",{className:"lssh-transfers-spacer"}),u?_(Wt,{size:12}):null,_(Ee,{icon:"refresh",title:"刷新传输列表",onClick:()=>N({silent:!1})}),_(Ee,{icon:"trash",title:"清空传输记录",tone:"danger",disabled:!y.length,onClick:q})),f?_("div",{className:"lssh-transfers-error"},_(Pe,{name:"alert",size:13}),_("span",null,f),_(ve,{size:"sm",variant:"ghost",onClick:()=>N({silent:!1})},"重试")):null,de.length?_("div",{className:"lssh-transfers-list"},de.map(re)):_("div",{className:"lssh-transfers-empty"},_(vi,{icon:l==="history"?"clock":"upload",title:l==="history"?"没有传输历史":"没有进行中的传输",hint:l==="history"?"下载/上传完成后会记录在这里":"在文件面板里上传或下载文件即可开始"}))):null)}function Lg(t){if(!t)return"传输";let e=Array.isArray(t.items)&&t.items.length?t.items[0]:null,i=Number(t.total)||(Array.isArray(t.items)?t.items.length:0),r=e&&(e.relPath||e.name||e.remotePath)||"",s=t.kind==="upload"?"上传":"下载";return i>1?s+" "+i+" 项"+(r?"（"+r+" 等）":""):s+(r?" "+r:"")}var zse="dsh-remote-ssh-disks",DP=5e3,Zse=15e3;Xi(zse,[".lssh-disks{display:flex;flex-direction:column;flex:none;min-height:0;max-height:46%;border-top:1px solid var(--lssh-line);background:var(--lssh-layer2);}",".lssh-disks-head{display:flex;align-items:center;gap:8px;flex:none;height:30px;padding:0 8px 0 10px;border-bottom:1px solid var(--lssh-line);color:var(--lssh-text);font-size:12px;}",".lssh-disks-head .lssh-disks-title{font-weight:600;}",".lssh-disks-head .lssh-disks-os{color:var(--lssh-text-2);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}",".lssh-disks-head .lssh-disks-live{display:inline-flex;align-items:center;gap:4px;color:var(--lssh-text-2);font-size:10px;}",".lssh-disks-head .lssh-disks-dot{width:6px;height:6px;border-radius:50%;background:var(--lssh-success);}",".lssh-disks-body{flex:1;min-height:0;overflow:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;}",".lssh-disks-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-sum .lssh-disks-sum-item{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);}",".lssh-disks-sum .lssh-disks-sum-item strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-mem{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-mem-top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-mem-top .lssh-disks-mem-name{color:var(--lssh-text);font-weight:600;font-size:11.5px;}",".lssh-disks-mem-top .lssh-disks-mem-num{margin-left:auto;font-variant-numeric:tabular-nums;}",".lssh-disks-list{display:flex;flex-direction:column;gap:6px;}",".lssh-disks-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-row:hover{border-color:var(--lssh-line-strong);}",".lssh-disks-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--lssh-text);}",".lssh-disks-name .lssh-disks-mount{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}",".lssh-disks-name .lssh-disks-fs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:var(--lssh-text-2);}",".lssh-disks-bar{position:relative;height:8px;border-radius:999px;background:var(--lssh-layer2);border:1px solid var(--lssh-line);overflow:hidden;}",".lssh-disks-bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--lssh-brand);transition:width .3s ease;}",".lssh-disks-bar-fill.is-warn{background:var(--lssh-warn);}",".lssh-disks-bar-fill.is-danger{background:var(--lssh-error);}",".lssh-disks-nums{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);white-space:nowrap;font-variant-numeric:tabular-nums;}",".lssh-disks-nums strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-free{color:var(--lssh-success);}",".lssh-disks-nums .lssh-disks-pct{min-width:44px;text-align:right;color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-pct.is-warn{color:var(--lssh-warn);}",".lssh-disks-nums .lssh-disks-pct.is-danger{color:var(--lssh-error);}",".lssh-disks-tools{display:flex;align-items:center;gap:10px;flex:none;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-err{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:8px;border:1px solid var(--lssh-error);color:var(--lssh-error);background:var(--lssh-layer1);font-size:11.5px;}",".lssh-chip{display:inline-flex;align-items:center;gap:5px;height:18px;padding:0 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:10.5px;cursor:pointer;white-space:nowrap;}",".lssh-chip:hover{border-color:var(--lssh-line-strong);color:var(--lssh-text);}",".lssh-chip.is-active{border-color:var(--lssh-brand);color:var(--lssh-text);}",".lssh-chip .lssh-chip-bar{position:relative;width:34px;height:5px;border-radius:999px;background:var(--lssh-layer2);overflow:hidden;}",".lssh-chip .lssh-chip-fill{position:absolute;left:0;top:0;bottom:0;background:var(--lssh-brand);}",".lssh-chip .lssh-chip-fill.is-warn{background:var(--lssh-warn);}",".lssh-chip .lssh-chip-fill.is-danger{background:var(--lssh-error);}"].join(`
 `));function GP(t){return Number.isFinite(t)?t>=95?"danger":t>=85?"warn":"ok":"ok"}function Ag(t){return Number.isFinite(t)?(t<10?t.toFixed(1):Math.round(t))+"%":"—"}function Fn(t){return Number.isFinite(t)?Ti(t*1024):"—"}function WV(t,e,i=DP){let[r,s]=F(null),[n,o]=F(null),[a,l]=F(!1),[O,c]=F(0),h=ne(!1),u=ne(!0),d=H(async f=>{let p=t;if(!(!p||h.current)){h.current=!0,l(!0);try{let $=await Xe("system.stats",{serverId:p,fresh:!!(f&&f.fresh)});if(!u.current)return;s($||null),o(null),c(Date.now())}catch($){if(!u.current)return;o($),V("disks","读取系统信息失败",{serverId:p,code:$&&$.code,message:I($)})}finally{h.current=!1,u.current&&l(!1)}}},[t]);return Ze(()=>(u.current=!0,()=>{u.current=!1}),[]),Ze(()=>{if(!e||!t){s(null),o(null);return}d({fresh:!0});let f=window.setInterval(()=>{d({})},Math.max(1e3,i));return()=>window.clearInterval(f)},[e,t,i,d]),{data:r,error:n,loading:a,refresh:d,updatedAt:O}}function LV({percent:t}){let e=GP(t),i=Number.isFinite(t)?Math.max(0,Math.min(100,t)):0;return _("div",{className:"lssh-disks-bar"},_("div",{className:"lssh-disks-bar-fill"+(e==="ok"?"":" is-"+e),style:{width:i+"%"}}))}function Use({mem:t}){return t?_("div",{className:"lssh-disks-mem"},_("div",{className:"lssh-disks-mem-top"},_(Pe,{name:"mem",size:12}),_("span",{className:"lssh-disks-mem-name"},"内存"),_("span",{className:"lssh-disks-mem-num"},Fn(t.usedKb)+" / "+Fn(t.totalKb)+" · 可用 "+Fn(t.availableKb)),_("span",{className:"lssh-disks-pct"},Ag(t.usedPercent))),_(LV,{percent:t.usedPercent}),t.swapTotalKb>0?_("div",{className:"lssh-disks-mem-top"},_(Pe,{name:"mem",size:12}),_("span",{className:"lssh-disks-mem-name"},"交换"),_("span",{className:"lssh-disks-mem-num"},Fn(t.swapUsedKb)+" / "+Fn(t.swapTotalKb)),_("span",{className:"lssh-disks-pct"},Ag(t.swapPercent))):null):null}function Yse({disk:t}){let e=GP(t.usedPercent);return _("div",{className:"lssh-disks-row"},_("div",{className:"lssh-disks-name",title:t.mount+"（"+t.filesystem+"）"},_(Pe,{name:t.mount==="/"?"disk":"folder",size:12}),_("div",{style:{minWidth:0,display:"flex",flexDirection:"column"}},_("span",{className:"lssh-disks-mount"},t.mount),_("span",{className:"lssh-disks-fs"},t.filesystem))),_(LV,{percent:t.usedPercent}),_("div",{className:"lssh-disks-nums"},_("span",null,"已用 ",_("strong",null,Fn(t.usedKb))),_("span",{className:"lssh-disks-free"},"可用 "+Fn(t.availKb)),_("span",null,"共 "+Fn(t.sizeKb)),_("span",{className:"lssh-disks-pct"+(e==="ok"?"":" is-"+e)},Ag(t.usedPercent))))}function AV({serverId:t,active:e,open:i,onClick:r}){let{data:s}=WV(t,e,Zse),n=gt(()=>!s||!Array.isArray(s.disks)||s.disks.length===0?null:s.disks.find(a=>a.mount==="/")||s.disks[0],[s]),o=GP(n&&n.usedPercent);return _("span",{className:"lssh-chip"+(i?" is-active":""),role:"button",tabIndex:0,title:n?"根目录 "+n.mount+" 已用 "+Fn(n.usedKb)+" / "+Fn(n.sizeKb)+"（点击"+(i?"收起":"展开")+"磁盘面板）":"远程磁盘（点击展开磁盘面板）",onClick:r,onKeyDown:a=>{(a.key==="Enter"||a.key===" ")&&(a.preventDefault(),r())}},_(Pe,{name:"disk",size:11}),_("span",null,n?Ag(n.usedPercent):"磁盘"),n?_("span",{className:"lssh-chip-bar"},_("span",{className:"lssh-chip-fill"+(o==="ok"?"":" is-"+o),style:{width:Math.max(0,Math.min(100,n.usedPercent||0))+"%"}})):null)}function MV({serverId:t,active:e,onClose:i,onToast:r}){let{data:s,error:n,loading:o,refresh:a,updatedAt:l}=WV(t,e,DP),[O,c]=F(!1),[h,u]=F(()=>Date.now());Ze(()=>{let S=window.setInterval(()=>u(Date.now()),1e3);return()=>window.clearInterval(S)},[]);let d=(s&&Array.isArray(s.disks)?s.disks:[]).filter(S=>O?!0:S.kind==="block"||S.kind==="overlay"||S.kind==="other"),f=s&&s.os?s.os:null,p=s&&s.load?s.load:null,$=s?s.uptimeSec:null,g=l?Math.max(0,Math.round((h-l)/1e3)):null,Q=H(()=>{a({fresh:!0})},[a]);return _("div",{className:"lssh-disks"},_("div",{className:"lssh-disks-head"},_(Pe,{name:"disk",size:13}),_("span",{className:"lssh-disks-title"},"磁盘"),_("span",{className:"lssh-disks-os"},f?[f.system,f.release].filter(Boolean).join(" ")+(f.hostname?" · "+f.hostname:""):e?"正在读取远端系统信息…":"连接服务器后可查看"),_("span",{className:"lssh-disks-live"},_("span",{className:"lssh-disks-dot"}),"每 "+Math.round(DP/1e3)+"s 刷新"+(g===null?"":" · "+g+"s 前")),o?_(Wt,{size:12}):null,_(Ee,{icon:"refresh",title:"立即刷新",onClick:Q}),i?_(Ee,{icon:"close",title:"收起磁盘面板",onClick:i}):null),_("div",{className:"lssh-disks-body"},n?_("div",{className:"lssh-disks-err"},_(Pe,{name:"alert",size:12}),_("span",null,"读取失败："+I(n))):null,!s&&!n?_("div",{className:"lssh-disks-tools"},o?"正在读取…":"暂无数据"):null,s?_(Lr,null,_("div",{className:"lssh-disks-sum"},$!=null?_("span",{className:"lssh-disks-sum-item"},_(Pe,{name:"clock",size:11}),"运行 ",_("strong",null,Jf($*1e3))):null,p?_("span",{className:"lssh-disks-sum-item"},_(Pe,{name:"cpu",size:11}),"负载 ",_("strong",null,p.one.toFixed(2))," / "+p.five.toFixed(2)+" / "+p.fifteen.toFixed(2)):null,_("span",{className:"lssh-disks-sum-item"},_(Pe,{name:"disk",size:11}),"挂载点 ",_("strong",null,String(s.disks.length)))),_(Use,{mem:s.mem}),_("div",{className:"lssh-disks-tools"},_(vr,{checked:O,onChange:c,label:"显示 tmpfs / 虚拟文件系统"})),d.length===0?_(vi,{icon:"disk",title:"没有可显示的挂载点",hint:"这台主机可能只暴露了虚拟文件系统，勾选上方选项后可见。"}):_("div",{className:"lssh-disks-list"},d.map(S=>_(Yse,{key:S.mount+"|"+S.filesystem,disk:S})))):null))}var Yc=4,DV=.08;Xi("shell-workspace",[".lssh-workbench{position:relative;}",".lssh-tabbar{display:flex;align-items:center;gap:4px;flex:none;background:var(--lssh-layer1);border-bottom:1px solid var(--lssh-line);padding-right:6px;}",".lssh-tabbar .lssh-tabs{flex:1;min-width:0;border-bottom:0;background:transparent;}",".lssh-tabbar-actions{display:flex;align-items:center;gap:2px;flex:none;}",".lssh-tab-icon{display:inline-flex;align-items:center;flex:none;color:var(--lssh-idle);}",".lssh-tab.is-active .lssh-tab-icon{color:var(--lssh-brand);}",".lssh-tab-dot{width:5px;height:5px;border-radius:50%;flex:none;background:var(--lssh-warn);}",".lssh-tab-dot.is-error{background:var(--lssh-error);}",".lssh-tab .lssh-input{height:20px;width:112px;font-size:11.5px;padding:0 4px;}",".lssh-split{flex:1;min-height:0;min-width:0;}",".lssh-pane.is-active-pane .lssh-pane-head{box-shadow:inset 0 -1px 0 var(--lssh-brand);}",".lssh-pane-head{display:flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 2px 0 8px;border-bottom:1px solid var(--lssh-line);background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:11px;overflow:hidden;white-space:nowrap;}",".lssh-pane-head .lssh-ico{flex:none;color:var(--lssh-idle);}",".lssh-pane-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",".lssh-pane.is-active-pane .lssh-pane-head .lssh-ico{color:var(--lssh-brand);}",".lssh-pane-head .lssh-icon-btn{width:18px;height:18px;}",".lssh-pane-body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;}",".lssh-pane-empty{padding:26px 16px;}",".lssh-quick{position:absolute;right:12px;bottom:56px;width:440px;max-width:calc(100% - 24px);max-height:62%;display:flex;flex-direction:column;border:1px solid var(--lssh-line-strong);border-radius:12px;background:var(--lssh-overlay);box-shadow:var(--lssh-shadow);z-index:20;overflow:hidden;}",".lssh-quick-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--lssh-line);flex:none;}",".lssh-quick-title{flex:1;min-width:0;font-size:12px;font-weight:600;}",".lssh-quick-list{flex:1;min-height:0;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:3px;}",".lssh-quick-item{display:flex;align-items:flex-start;gap:7px;width:100%;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;}",".lssh-quick-item:hover{border-color:var(--lssh-line-strong);background:var(--lssh-layer2);}",".lssh-quick-text{flex:1;min-width:0;font-family:var(--lssh-mono);font-size:11.5px;line-height:1.45;white-space:pre-wrap;word-break:break-all;}",".lssh-quick-label{font-size:11px;color:var(--lssh-text-2);}",".lssh-quick-form{display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-top:1px solid var(--lssh-line);flex:none;background:var(--lssh-layer1);}",".lssh-quick-row{display:flex;gap:8px;align-items:flex-end;}",".lssh-quick-hint{font-size:11px;color:var(--lssh-text-2);line-height:1.4;}",".lssh-workbench-status{display:flex;align-items:center;gap:8px;flex:none;height:24px;padding:0 6px 0 10px;border-top:1px solid var(--lssh-line);background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:11px;overflow:hidden;white-space:nowrap;}",".lssh-workbench-status .lssh-status-hints{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;}",".lssh-workbench-status .lssh-sep{opacity:.45;}",".lssh-banner .lssh-banner-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}"].join(`
 `));function Mg(t){let e=(t||[]).map(r=>Number.isFinite(r)&&r>0?r:1),i=e.reduce((r,s)=>r+s,0)||1;return e.map(r=>r/i)}var qse="dsh-remote-ssh.layout.",Vse=600;function NV(t){return qse+String(t||"unknown")}function Ese(t){try{let e=window.localStorage.getItem(NV(t));if(!e)return null;let i=JSON.parse(e);return i&&typeof i=="object"?i:null}catch{return null}}function GV(t,e){try{return window.localStorage.setItem(NV(t),JSON.stringify(e)),!0}catch{return!1}}function jse(t,e){if(!t||typeof t!="object")return null;let i=new Set,r=[];for(let O of Array.isArray(t.tabs)?t.tabs:[]){if(!O||typeof O!="object")continue;let c=typeof O.id=="string"&&O.id?O.id:null;if(!c||i.has(c))continue;let h=O.kind==="file"?"file":"term";h==="file"&&(typeof O.path!="string"||!O.path)||(i.add(c),h==="term"?r.push({id:c,kind:h,title:typeof O.title=="string"&&O.title?O.title:"终端",paneKey:c}):r.push({id:c,kind:h,title:typeof O.title=="string"&&O.title?O.title:O.path,path:O.path,fileKind:typeof O.fileKind=="string"?O.fileKind:null}))}if(!r.length)return null;let s=new Set,n=[];(Array.isArray(t.panels)?t.panels:[]).forEach((O,c)=>{if(!O||typeof O!="object")return;let h=typeof O.key=="string"&&O.key?O.key:"p"+(c+1);if(s.has(h))return;s.add(h);let u=typeof O.tabId=="string"&&i.has(O.tabId)?O.tabId:null;n.push({key:h,tabId:u})});let o=Array.isArray(t.ratios)?t.ratios:Array.isArray(t.sizes)?t.sizes:[],a=typeof t.activeKey=="string"?t.activeKey:null,l=IP({tabs:r,panels:n,ratios:o,activeKey:a,makeTerminal:e});return{tabs:l.tabs,panels:l.panels,sizes:l.sizes,activeKey:l.activeKey,direction:t.direction==="column"?"column":"row",repaired:l.repaired}}function IP(t){let e=t.tabs||[],i=t.panels||[],r=t.ratios||[],s=t.makeTerminal,n=t.activeKey;if(!i.length){let u=s(),d="p1";return{tabs:e.concat(u),panels:[{key:d,tabId:u.id}],sizes:[1],activeKey:d,repaired:"empty"}}let o=new Set(e.map(u=>u.id)),a=u=>!!(u.tabId&&o.has(u.tabId)),l=i.filter(a);if(l.length===i.length)return{tabs:e,panels:i,sizes:Mg(r),activeKey:n||i[0].key,repaired:null};if(l.length>0){let u=i.map((p,$)=>({panel:p,ratio:r[$]||1})).filter(p=>a(p.panel)),d=u.map(p=>p.panel),f=d.some(p=>p.key===n)?n:d[0].key;return{tabs:e,panels:d,sizes:Mg(u.map(p=>p.ratio)),activeKey:f,repaired:"collapse"}}let O=e.length?e[0]:null,c=O||s(),h=i.find(u=>u.key===n)||i[0];return{tabs:O?e:e.concat(c),panels:[{key:h.key,tabId:c.id}],sizes:[1],activeKey:h.key,repaired:O?"refill-reuse":"refill"}}function IV(t){return!t||t.kind==="term"?"terminal":t.fileKind==="image"?"image":t.fileKind==="video"?"video":t.fileKind==="audio"?"audio":t.fileKind==="archive"?"zip":"file"}function Wse({serverId:t,onInsert:e,onToast:i,onClose:r}){let[s,n]=F([]),[o,a]=F(!0),[l,O]=F(null),[c,h]=F(""),[u,d]=F(""),[f,p]=F("global"),[$,g]=F(!1),[Q,S]=pa(),v=H(async()=>{a(!0);try{let U=await Xe("quick.list"),L=U&&U.commands||[];n(L),O(null),V("quick","已加载快捷命令",{count:L.length})}catch(U){let L=I(U);O(L),V("quick","加载快捷命令失败",{message:L,code:U&&U.code})}finally{a(!1)}},[]);Ze(()=>{v()},[v]);let X=H(async()=>{let U=String(c||"").trim();if(!U){i&&i.warn("请输入命令内容");return}g(!0);try{await Xe("quick.save",{command:{text:U,label:String(u||"").trim()||void 0,scope:f}}),V("quick","已保存快捷命令",{scope:f,length:U.length}),h(""),d(""),i&&i.success("已保存快捷命令"),v()}catch(L){let N=I(L);V("quick","保存快捷命令失败",{message:N,code:L&&L.code}),i&&i.error("保存失败："+N)}finally{g(!1)}},[c,u,v,i,f]),x=H(async U=>{if(await Q({title:"删除快捷命令",message:"确定删除「"+(U.label||U.text)+"」？",confirmText:"删除",danger:!0}))try{await Xe("quick.delete",{id:U.id}),V("quick","已删除快捷命令",{id:U.id}),v()}catch(N){let A=I(N);V("quick","删除快捷命令失败",{message:A}),i&&i.error("删除失败："+A)}},[Q,v,i]),Z=s.filter(U=>U.scope==="global"||U.scope===t);return P("div",{className:"lssh-quick"},P("div",{className:"lssh-quick-head"},P(Pe,{name:"hist",size:14}),P("span",{className:"lssh-quick-title"},"快捷命令 · 点击填入终端（不执行）"),P(Ee,{icon:"refresh",title:"刷新",onClick:v}),P(Ee,{icon:"close",title:"关闭",onClick:r})),P("div",{className:"lssh-quick-list lssh-scroll"},l?P("div",{className:"lssh-alert is-danger"},P("span",null,"加载失败："+l),P(ve,{size:"sm",variant:"ghost",icon:"retry",onClick:v},"重试")):o?P("div",{style:{display:"flex",justifyContent:"center",padding:14}},P(Wt,{size:15})):Z.length===0?P("div",{className:"lssh-quick-hint",style:{padding:"8px 4px"}},"还没有快捷命令。在下面输入内容并保存，之后点击即可填入当前终端（不会自动执行）。"):Z.map(U=>P("div",{key:U.id,className:"lssh-quick-item",role:"button",tabIndex:0,onClick:()=>e(U.text)},P(Pe,{name:"terminal",size:13}),P("div",{style:{flex:1,minWidth:0}},U.label?P("div",{className:"lssh-quick-label"},U.label):null,P("div",{className:"lssh-quick-text"},U.text)),P("span",{className:"lssh-quick-label"},U.scope==="global"?"全局":"本机"),P(Ee,{icon:"trash",size:13,title:"删除",onClick:L=>{L.stopPropagation(),x(U)}})))),P("div",{className:"lssh-quick-form"},P(If,{value:c,rows:2,placeholder:"例如：tail -f /var/log/nginx/error.log",onChange:h}),P("div",{className:"lssh-quick-row"},P("div",{style:{flex:1,minWidth:0}},P(_i,{value:u,placeholder:"备注（可选）",onInput:d})),P(ve,{size:"sm",variant:f==="global"?"soft":"outline",icon:"server",onClick:()=>p(f==="global"?t:"global")},f==="global"?"全局":"仅本机"),P(ve,{size:"sm",variant:"primary",icon:"save",onClick:X,disabled:$},$?"保存中…":"保存"))),S)}function BV({server:t,state:e,onToast:i,registerOpenFile:r}){let s=t.id,[n,o]=F([]),[a,l]=F([]),[O,c]=F(null),[h,u]=F("row"),[d,f]=F([1]),[p,$]=F(!1),[g,Q]=F(!1),[S,v]=F({}),[X,x]=F(null),[Z]=wn(),[U,L]=F({}),N=ne(n);N.current=n;let A=ne(a);A.current=a;let G=ne(O);G.current=O;let z=ne(d);z.current=d;let y=ne(h);y.current=h;let C=ne(null),w=ne(0),b=ne(0),R=ne(0),Y=ne(!1),q=ne({}),K=ne(new Map),[de,re,ce,D]=fa(),B=()=>(w.current+=1,"t"+w.current+"-"+Math.random().toString(36).slice(2,7)),fe=()=>(b.current+=1,"p"+b.current),pe=()=>{R.current+=1;let j=B();return{id:j,kind:"term",title:"终端 "+R.current,paneKey:j}},Ye=H((j,oe)=>{L(E=>E[j]===oe?E:{...E,[j]:oe})},[]),We=H(j=>{let oe=G.current||A.current[0]&&A.current[0].key;oe&&(l(E=>E.map(J=>J.key===oe?{...J,tabId:j}:J)),c(oe))},[]),Je=H(j=>{j&&(j.tabs&&o(j.tabs),j.panels&&l(j.panels),j.sizes&&j.sizes.length&&f(j.sizes),"activeKey"in j&&c(j.activeKey||null))},[]),Fe=ne(0),qe=ne(null);Ze(()=>{if(Y.current)return;Y.current=!0;let j=Ese(s),oe=jse(j,pe),E=oe;if(!E){let ae=pe(),_e=fe();E={tabs:[ae],panels:[{key:_e,tabId:ae.id}],sizes:[1],activeKey:_e,direction:"row"}}let J=0;E.tabs.forEach(ae=>{let _e=/^t(\d+)-/.exec(ae.id||"");if(_e&&(w.current=Math.max(w.current,Number(_e[1])||0)),ae.kind==="term"){J+=1;let ot=/(\d+)\s*$/.exec(ae.title||"");ot&&(R.current=Math.max(R.current,Number(ot[1])||0))}}),R.current=Math.max(R.current,J),E.panels.forEach(ae=>{let _e=/^p(\d+)$/.exec(ae.key||"");_e&&(b.current=Math.max(b.current,Number(_e[1])||0))}),o(E.tabs),l(E.panels),c(E.activeKey),f(E.sizes),u(E.direction||"row"),V("workspace",oe?"恢复上次布局":"工作台已初始化",{serverId:s,restored:!!oe,repaired:oe?oe.repaired:null,tabs:E.tabs.length,panels:E.panels.length,activeKey:E.activeKey})},[]),Ze(()=>{Y.current&&a.length&&(qe.current={tabs:n.map(j=>({id:j.id,kind:j.kind,title:j.title,path:j.path,fileKind:j.fileKind})),panels:a.map(j=>({key:j.key,tabId:j.tabId})),ratios:d,activeKey:O,direction:h},!Fe.current&&(Fe.current=window.setTimeout(()=>{Fe.current=0;let j=qe.current;j&&GV(s,j)},Vse)))},[n,a,d,O,h,s]),Ze(()=>()=>{Fe.current&&(window.clearTimeout(Fe.current),Fe.current=0);let j=qe.current;j&&GV(s,j)&&V("workspace","布局已保存",{serverId:s,tabs:j.tabs.length,panels:j.panels.length})},[s]);let He=H(()=>{let j=pe();o(oe=>oe.concat(j)),We(j.id),V("workspace","新建终端标签",{serverId:s,tabId:j.id})},[We,s]),Ae=H(j=>{let oe=A.current.find(E=>E.tabId===j);if(oe){c(oe.key);return}We(j)},[We]),ye=H(j=>{let oe=N.current.find(_e=>_e.id===j);oe&&oe.kind==="term"&&R_(j),v(_e=>{if(!(j in _e))return _e;let ot={..._e};return delete ot[j],ot}),delete q.current[j],K.current.delete(j);let E=N.current.filter(_e=>_e.id!==j),J=A.current.map(_e=>_e.tabId===j?{..._e,tabId:null}:_e),ae=IP({tabs:E,panels:J,ratios:z.current.slice(),activeKey:G.current,makeTerminal:pe});Je(ae),V("workspace","关闭标签",{tabId:j,kind:oe&&oe.kind,tabs:ae.tabs.length,panels:ae.panels.length,layout:ae.repaired||"unchanged"})},[Je]),ge=H(j=>{let oe=A.current;if(oe.length<=1)return;let E=oe.find(ze=>ze.key===j),J=N.current;if(E&&E.tabId){let ze=E.tabId,Ne=J.find(et=>et.id===ze);Ne&&Ne.kind==="term"&&R_(ze),v(et=>{if(!(ze in et))return et;let ci={...et};return delete ci[ze],ci}),delete q.current[ze],K.current.delete(ze),J=J.filter(et=>et.id!==ze)}let ae=oe.map((ze,Ne)=>({key:ze.key,ratio:z.current[Ne]||1})).filter(ze=>ze.key!==j).map(ze=>ze.ratio),_e=oe.filter(ze=>ze.key!==j),ot=_e[0]?_e[0].key:null,le=IP({tabs:J,panels:_e,ratios:ae,activeKey:G.current===j?ot:G.current,makeTerminal:pe});Je(le),V("workspace","关闭面板",{panelKey:j,panels:le.panels.length,layout:le.repaired||"unchanged"})},[Je]),je=H(j=>{if(A.current.length>=Yc){i&&i.warn("最多同时显示 "+Yc+" 个面板");return}let oe=pe(),E=fe(),J=j==="column"?"column":"row";o(ae=>ae.concat(oe)),l(ae=>ae.concat({key:E,tabId:oe.id})),u(J),f(Mg(A.current.concat({key:E}).map(()=>1))),c(E),V("workspace","新增分屏面板",{dir:J,panels:A.current.length+1,tabId:oe.id})},[i]),Ie=H((j,oe)=>{if(oe.button!==void 0&&oe.button!==0)return;oe.preventDefault();let E=C.current;if(!E)return;let J=E.getBoundingClientRect(),ae=y.current==="column",_e=ae?J.height:J.width,ot=z.current.slice();if(!_e||ot.length<j+2)return;let le=ae?oe.clientY:oe.clientX,ze=oe.currentTarget;ze&&ze.classList&&ze.classList.add("is-dragging");let Ne=0,et=null,ci=()=>{if(Ne=0,et===null)return;let Yr=(et-le)/_e,Ao=ot.slice();Ao[j]=Math.max(DV,ot[j]+Yr),Ao[j+1]=Math.max(DV,ot[j+1]-Yr),f(Mg(Ao))},Qn=Yr=>{et=ae?Yr.clientY:Yr.clientX,!Ne&&(Ne=window.requestAnimationFrame(ci))},Kl=()=>{window.removeEventListener("mousemove",Qn),window.removeEventListener("mouseup",Kl),Ne&&window.cancelAnimationFrame(Ne),ze&&ze.classList&&ze.classList.remove("is-dragging"),V("workspace","调整分屏比例",{sizes:z.current.map(Yr=>Math.round(Yr*1e3)/1e3)})};window.addEventListener("mousemove",Qn),window.addEventListener("mouseup",Kl)},[]),Te=H(j=>{if(!j||!j.path)return;let oe=N.current.find(J=>J.kind==="file"&&J.path===j.path);if(oe){Ae(oe.id);return}let E={id:B(),kind:"file",title:j.name||Fi(j.path)||j.path,path:j.path,fileKind:j.kind||null};o(J=>J.concat(E)),We(E.id),V("workspace","打开文件标签",{serverId:s,path:j.path,kind:j.kind})},[Ae,We,s]),dt=ne(r);dt.current=r,Ze(()=>{let j=dt.current;if(typeof j!="function")return;let oe=E=>Te(E);try{j(oe)}catch(E){V("workspace","注册打开文件回调失败",{message:String(E&&E.message||E)})}return()=>{try{j(null)}catch{}}},[Te]);let Ai=H(j=>{let oe=K.current,E=oe.get(j);return E||(E=J=>{J?q.current[j]=J:delete q.current[j]},oe.set(j,E)),E},[]),vt=H(j=>{let oe=A.current.find(ae=>ae.key===G.current)||A.current[0],E=oe&&oe.tabId,J=E?q.current[E]:null;if(!J){let ae=N.current.find(_e=>_e.kind==="term"&&q.current[_e.id]);ae&&(J=q.current[ae.id],E=ae.id)}if(!J)return i&&i.warn("请先打开一个终端面板"),!1;try{J.insert(String(j||"")),J.focus()}catch(ae){return V("workspace","填入快捷命令失败",{message:String(ae&&ae.message||ae)}),i&&i.error("填入失败："+I(ae)),!1}return V("workspace","快捷命令已填入终端（未执行）",{tabId:E,length:String(j||"").length}),i&&i.info("已填入终端，按 Enter 才会执行"),!0},[i]),xi=H(j=>{x(oe=>{if(!oe)return null;let E=String(j===void 0?oe.value:j).trim();return E&&(o(J=>J.map(ae=>ae.id===oe.tabId?{...ae,title:E}:ae)),V("workspace","重命名标签",{tabId:oe.tabId,title:E})),null})},[]),ei=e&&e.status||"disconnected",Me=ei==="connected",Vt=RO(ei),Zr=null;ei==="retrying"?Zr=P("div",{className:"lssh-banner is-warn"},P(Wt,{size:13}),P("span",{className:"lssh-banner-text"},"连接已断开，正在重连（第 "+(e&&e.attempt||1)+"/"+(e&&e.maxAttempts||6)+" 次）"),P(ve,{size:"sm",variant:"ghost",icon:"stop",onClick:()=>{Xe("servers.stopRetry",{id:s}).catch(j=>{V("workspace","停止重试失败",{message:I(j)}),i&&i.error("停止重试失败："+I(j))})}},"停止重试")):ei==="error"?Zr=P("div",{className:"lssh-banner is-error"},P(Pe,{name:"alert",size:13}),P("span",{className:"lssh-banner-text"},"连接失败："+(e&&e.error&&e.error.message||"未知错误")),P(ve,{size:"sm",variant:"ghost",icon:"retry",onClick:()=>{Xe("servers.reconnect",{id:s}).catch(j=>{V("workspace","重连失败",{message:I(j)}),i&&i.error("重连失败："+I(j))})}},"重试")):ei==="connecting"||ei==="authenticating"?Zr=P("div",{className:"lssh-banner is-ok"},P(Wt,{size:13}),P("span",{className:"lssh-banner-text"},ei==="authenticating"?"正在认证…":"正在连接服务器…")):ei==="disconnected"&&(Zr=P("div",{className:"lssh-banner is-warn"},P(Pe,{name:"plugOff",size:13}),P("span",{className:"lssh-banner-text"},"尚未连接，终端会在连接成功后自动打开"),P(ve,{size:"sm",variant:"ghost",icon:"plug",onClick:()=>{Xe("servers.connect",{id:s}).catch(j=>{V("workspace","连接失败",{message:I(j)}),i&&i.error("连接失败："+I(j))})}},"连接")));let Hl=[{id:"term",label:"新建终端",icon:"terminal",hint:"标签",onClick:He},{separator:!0},{id:"splitH",label:"左右分屏",icon:"splitH",disabled:a.length>=Yc,onClick:()=>je("row")},{id:"splitV",label:"上下分屏",icon:"splitV",disabled:a.length>=Yc,onClick:()=>je("column")}],Gt=(()=>{let j=a.find(oe=>oe.key===O);return j?j.tabId:null})(),kt=n.find(j=>j.id===Gt)||null,Ur=O&&U[O],Mi=ne(null);Ze(()=>{let j=Mi.current,oe=j?.querySelector(".is-active");if(!oe)return;let E=j.getBoundingClientRect(),J=oe.getBoundingClientRect();J.right>E.right&&(j.scrollLeft+=J.right-E.right),J.left<E.left&&(j.scrollLeft-=E.left-J.left)},[Gt]);let[Hr,Ss]=F(0);Ze(()=>{if(Z!=="follow")return;let j=null;try{j=new MutationObserver(()=>Ss(oe=>oe+1)),j.observe(document.documentElement,{attributes:!0,attributeFilter:["class","style","data-theme","data-dsw-theme","data-color-scheme"]})}catch{}return()=>{j&&j.disconnect()}},[Z]);let Kn=gt(()=>ma(Z),[Z,Hr]).background,gn=j=>{let oe=n.find(E=>E.id===j.tabId)||null;return P("div",{className:"lssh-pane-head"},P(Pe,{name:IV(oe),size:12}),P("span",{className:"lssh-pane-title",title:oe?oe.title:"空面板"},oe?oe.title:"空面板"),P(Ee,{icon:"dots",title:"面板操作",onClick:E=>re(E,()=>[{id:"switch",label:"切换到当前标签",icon:"link",disabled:!Gt||!O||O===j.key,onClick:()=>{Gt&&(l(J=>J.map(ae=>ae.key===j.key?{...ae,tabId:Gt}:ae)),V("workspace","面板切换标签",{panelKey:j.key,tabId:Gt}))}},{id:"term",label:"在本面板新建终端",icon:"terminal",onClick:()=>{let J=pe();o(ae=>ae.concat(J)),l(ae=>ae.map(_e=>_e.key===j.key?{..._e,tabId:J.id}:_e)),c(j.key)}},{separator:!0},{id:"splitH",label:"左右分屏",icon:"splitH",disabled:a.length>=Yc,onClick:()=>je("row")},{id:"splitV",label:"上下分屏",icon:"splitV",disabled:a.length>=Yc,onClick:()=>je("column")},{separator:!0},{id:"closePanel",label:"关闭此面板",icon:"close",danger:!0,disabled:a.length<=1,onClick:()=>ge(j.key)}])}))},Kr=j=>{let oe=n.find(E=>E.id===j.tabId)||null;return oe?oe.kind==="term"?P(lR,{serverId:s,paneKey:oe.id,active:j.key===O,state:e,onToast:i,onFontSize:E=>Ye(j.key,E),registerApi:Ai(oe.id),onStatus:E=>{let J=E&&E.phase;v(ae=>ae[oe.id]===J?ae:{...ae,[oe.id]:J})}}):P(qV,{serverId:s,path:oe.path,onClose:()=>ye(oe.id),onToast:i}):P("div",{className:"lssh-pane-empty"},P(vi,{icon:"terminal",title:"空面板",hint:"从上方标签栏选择标签，或在这里新建终端。"},[P(ve,{key:"term",size:"sm",variant:"soft",icon:"terminal",onClick:()=>{let E=pe();o(J=>J.concat(E)),l(J=>J.map(ae=>ae.key===j.key?{...ae,tabId:E.id}:ae))}},"新建终端")]))};return P("div",{className:"lssh-workbench"},Zr,P("div",{className:"lssh-tabbar"},P("div",{className:"lssh-tabs",ref:Mi,role:"tablist","aria-label":"工作区标签"},n.map(j=>{let oe=j.id===Gt,E=S[j.id];return P("div",{key:j.id,className:"lssh-tab"+(oe?" is-active":""),role:"tab",tabIndex:0,"aria-selected":oe,onKeyDown:J=>{J.target===J.currentTarget&&(J.key==="Enter"||J.key===" "?(J.preventDefault(),Ae(j.id)):J.key==="Delete"&&ye(j.id))},title:Lse(j),onClick:()=>Ae(j.id),onDoubleClick:()=>x({tabId:j.id,value:j.title}),onAuxClick:J=>{J.button===1&&ye(j.id)}},P("span",{className:"lssh-tab-icon"},P(Pe,{name:IV(j),size:12})),X&&X.tabId===j.id?P(_i,{value:X.value,autoFocus:!0,onInput:J=>x({tabId:j.id,value:J}),onKeyDown:J=>{J.key==="Enter"?xi():J.key==="Escape"&&x(null)},onBlur:()=>xi()}):P("span",{className:"lssh-ellipsis"},j.title),E==="error"||E==="exited"?P("span",{className:"lssh-tab-dot"+(E==="error"?" is-error":"")}):null,P("span",{className:"lssh-tab-close",role:"button",title:"关闭标签",onClick:J=>{J.stopPropagation(),ye(j.id)}},P(Pe,{name:"close",size:11})))})),P("div",{className:"lssh-tabbar-actions"},P(Ee,{icon:"plus",title:"新建标签",onClick:j=>re(j,()=>Hl)}),P(Ee,{icon:"splitH",title:"左右分屏",active:h==="row"&&a.length>1,onClick:()=>je("row")}),P(Ee,{icon:"splitV",title:"上下分屏",active:h==="column"&&a.length>1,onClick:()=>je("column")}),P(Ee,{icon:"hist",title:"快捷命令",active:p,onClick:()=>$(j=>!j)}),P(Ee,{icon:"disk",title:g?"收起磁盘面板":"磁盘与内存（实时）",active:g,onClick:()=>Q(j=>!j)}))),P("div",{className:"lssh-split"+(h==="column"?" is-vertical":""),ref:C},a.map((j,oe)=>{let E=n.find(ae=>ae.id===j.tabId)||null,J=!!(E&&E.kind==="term");return P(Pd,{key:j.key},oe>0?P("div",{className:"lssh-gutter",onMouseDown:ae=>Ie(oe-1,ae)}):null,P("div",{className:"lssh-pane"+(j.key===O?" is-active-pane":""),style:{flexGrow:String(d[oe]||1),flexBasis:"0%",minWidth:0,background:J?Kn:void 0},onMouseDownCapture:()=>{G.current!==j.key&&c(j.key)}},a.length>1?gn(j):null,P("div",{className:"lssh-pane-body"},Kr(j))))})),g?P(MV,{serverId:s,active:!!Me,onClose:()=>Q(!1),onToast:i}):null,P("div",{className:"lssh-workbench-status"},P("span",{className:"lssh-status-hints"},P("span",null,"Ctrl+Shift+F 搜索"),P("span",{className:"lssh-sep"},"·"),P("span",null,"Ctrl+Shift+± 字号"+(kt&&kt.kind==="term"&&Ur?" "+Ur+"px":"")),P("span",{className:"lssh-sep"},"·"),P("span",null,"Ctrl+Shift+C/V 复制粘贴"),P("span",{className:"lssh-sep"},"·"),P("span",null,"右键更多")),P(AV,{serverId:s,active:!!Me,open:g,onClick:()=>Q(j=>!j)})),p?P(Wse,{serverId:s,onToast:i,onInsert:j=>vt(j),onClose:()=>$(!1)}):null,P(jV,{onToast:i}),D)}function Lse(t){return t?t.kind==="term"?t.title+"（双击重命名）":t.path||t.title:""}Xi("files",NO);var Ase=28,Mse=26,Dse={mkdir:"新建中…",rename:"重命名中…",remove:"删除中…",chmod:"改权限中…",move:"移动中…"},NP=t=>Dse[t]||"处理中…",Gse=t=>t?String(t.mtime)+":"+String(t.size):"",Ise={begin:!0,queued:!0,uploading:!0,running:!0};function Nse(t){let e=t||{};return!(e.hidden||Number(e.pendingCount)>0||e.uploadPhase&&Ise[e.uploadPhase]||typeof e.lastOpAt=="number"&&e.now-e.lastOpAt<1500)}var FV={position:"absolute",width:1,height:1,opacity:0,pointerEvents:"none",left:"-9999px",top:0},Bse="placeholder",HV=8,BP="application/x-lssh-paths",Fse={name:"名称",size:"大小",mtime:"修改时间",type:"类型"},Hse=["name","size","mtime","type"];function qc(){return{active:!1,query:"",loading:!1,error:null,results:[],truncated:!1,scanned:0,maxDepthHit:!1,elapsed:0}}function KV(t,e){return!t||!t.types?!1:Array.prototype.indexOf.call(t.types,e)>=0}function fd(t){return!!t&&KV(t.dataTransfer,"Files")}function Dg(t){return!!t&&KV(t.dataTransfer,BP)}function Hn(t){return!!(t&&(t.type==="dir"||t.isDirectory))}function JV(t){let e=t||{},i=e.serverId||"",r=e.initialPath,s=e.onOpenFile||e.onEdit,n=!!e.compact,o=n?Mse:Ase,a=ne(e.onToast);a.current=e.onToast;let l=H((k,T)=>pi(a.current,k,T),[]),O=ne(s);O.current=s;let[c,h]=F(()=>r?Yh(r):""),[u,d]=F(0),[f,p]=F({loading:!0,error:null,path:"",parent:"/",home:"",entries:[]}),[$,g]=F(""),[Q,S]=F(qc),[v,X]=F({key:"name",dir:"asc"}),[x,Z]=F([]),[U,L]=F(null),[N,A]=F(null),[G,z]=F(0),[y,C]=F(0),[w,b]=F(null),[R,Y]=F(!1),[q,K,de,re]=fa(),ce=ne(null),D=ne([]),B=ne(null),fe=ne(null),pe=ne(""),Ye=ne(!1),We=H(()=>{Ye.current=!1,d(k=>k+1)},[]),Je=H(()=>{Ye.current=!0,d(k=>k+1)},[]),Fe=ne(null),qe=ne(0),He=ne(0),Ae=ne(!1),ye=H(k=>{if(!k||!k.op){Je();return}if(Fe.current=null,p(T=>{let W=T.entries||[];if(k.op==="mkdir")return k.dir!==T.path||!k.entry||W.some(ee=>ee.path===k.entry.path)?T:{...T,entries:W.concat([k.entry])};if(k.op==="rename"){if(!k.from||!k.entry||k.dir!==T.path)return T;let ee=!1,he=W.map(Re=>Re.path!==k.from?Re:(ee=!0,k.entry));return ee?{...T,entries:he}:T}if(k.op==="remove"){let ee=new Set(k.removed||[]);return ee.size?{...T,entries:W.filter(he=>!ee.has(he.path))}:T}if(k.op==="chmod"){let ee=new Set(k.paths||[]);return!ee.size||typeof k.mode!="number"?T:{...T,entries:W.map(he=>ee.has(he.path)?{...he,mode:k.mode,modeString:im(k.mode,Hn(he))}:he)}}return T}),S(T=>{if(!T.active)return T;if(k.op==="remove"){let W=new Set(k.removed||[]);return{...T,results:T.results.filter(ee=>!W.has(ee.path))}}if(k.op==="rename")return{...T,results:T.results.map(W=>W.path===k.from?k.entry:W)};if(k.op==="chmod"){let W=new Set(k.paths||[]);return{...T,results:T.results.map(ee=>W.has(ee.path)?{...ee,mode:k.mode,modeString:im(k.mode,Hn(ee))}:ee)}}return T}),k.op==="rename"&&k.from&&k.entry){let T=k.from,W=k.entry.path,ee=he=>he===T?W:he;Z(he=>{let Re=he.map(ee);return Te.current=Re,Re}),L(he=>ee(he)),A(he=>ee(he))}if(k.op==="remove"){let T=new Set(k.removed||[]);T.size&&(Z(W=>{let ee=W.filter(he=>!T.has(he));return Te.current=ee,ee}),L(W=>T.has(W)?null:W))}(k.reload||k.failed&&k.failed>0||k.op==="upload"&&k.dir===f.path)&&Je()},[Je,f.path]),ge=uR({serverId:i,home:f.home,onToast:l,onChanged:ye}),je=ne(ge);je.current=ge;let Ie=ne(f);Ie.current=f,Ze(()=>{qe.current=Date.now()},[ge.pending,ge.uploadState]);let Te=ne(x);Te.current=x;let dt=ne(U);dt.current=U;let Ai=ne(N);Ai.current=N;let vt=H(k=>{let T=Array.isArray(k)?k:[];Te.current=T,Z(T)},[]);Ze(()=>{h(r?Yh(r):""),Z([]),L(null),A(null),g(""),S(qc()),X({key:"name",dir:"asc"}),b(null),z(0),p({loading:!0,error:null,path:"",parent:"/",home:"",entries:[]}),V("files","panel reset",{serverId:i||null,initialPath:r||null})},[i,r]),Ze(()=>{if(!i){p({loading:!1,error:"未连接服务器：请先在左侧连接一台服务器",path:"",parent:"/",home:"",entries:[]});return}let k=!0,T=new AbortController;return(async()=>{let ee=c,he=Ye.current;Ye.current=!1,he||p(Re=>({...Re,loading:!0,error:null}));try{if(!ee){let mt=await Xe("files.home",{serverId:i},{signal:T.signal});if(ee=Yh(mt&&mt.home||"/"),!k)return;h(ee);return}let Re=await Xe("files.list",{serverId:i,path:ee},{signal:T.signal});if(!k)return;let Rt=Array.isArray(Re.entries)?Re.entries:[],Ot=Ie.current.entries||[];p({loading:!1,error:null,path:Re.path||ee,parent:Re.parent||Oo(ee),home:Re.home||ee,entries:Rt});let ti=new Set(Rt.map(mt=>mt.path));if(Z(mt=>{let Gi=mt.filter(sr=>ti.has(sr));return Gi.length===mt.length?mt:(Te.current=Gi,Gi)}),L(mt=>mt&&ti.has(mt)?mt:null),A(mt=>mt&&ti.has(mt)?mt:null),Ae.current){Ae.current=!1;let mt=new Set(Ot.map(sr=>sr.path)),Gi=new Set(Rt.map(sr=>sr.path));V("files","检测到目录变化，已自动刷新",{path:Re.path||ee,added:Rt.filter(sr=>!mt.has(sr.path)).length,removed:Ot.filter(sr=>!Gi.has(sr.path)).length})}V("files","list ok",{serverId:i,path:Re.path||ee,count:Rt.length})}catch(Re){if(!k||Re&&Re.code==="ABORTED")return;V("files","list failed",{serverId:i,dir:ee,code:Re&&Re.code,message:I(Re)}),p(Rt=>({...Rt,loading:!1,error:I(Re),path:ee||Rt.path,parent:Oo(ee||Rt.path),entries:Rt.path===ee?Rt.entries:[]}))}})(),()=>{k=!1,T.abort()}},[i,c,u]),Ze(()=>{if(!i||!f.path)return;let k=f.path,T=!1,W=!1;Fe.current=null,Ae.current=!1;let ee=()=>{let Gi=je.current||{},sr=Gi.uploadState&&Gi.uploadState.phase;return!Nse({now:Date.now(),lastOpAt:qe.current,pendingCount:Array.isArray(Gi.pending)?Gi.pending.length:0,uploadPhase:sr||""})},he=async(Gi,sr)=>{if(!(T||W)&&!(typeof document<"u"&&document.visibilityState==="hidden")&&!(!sr&&ee())){W=!0;try{let Do=await Xe("files.stat",{serverId:i,path:k});if(T)return;let Lc=Do&&Do.entry;if(!Lc)return;let Hg=Gse(Lc);if(Fe.current===null){Fe.current=Hg;return}if(Fe.current===Hg)return;Fe.current=Hg,Ae.current=!0,Je(),V("files","目录 stat 变化，触发静默刷新",{path:k,reason:Gi})}catch(Do){if(Do&&Do.code==="ABORTED")return;let Lc=Date.now();Lc-He.current>3e4&&(He.current=Lc,V("files","目录 stat 检查失败",{path:k,code:Do&&Do.code,message:I(Do)}))}finally{W=!1}}};he("enter",!0);let Re=setInterval(()=>he("poll"),3e3),Rt=0,Ot=Gi=>{let sr=Date.now();sr-Rt<1e3||(Rt=sr,he(Gi))},ti=()=>Ot("window-focus"),mt=()=>{document.visibilityState==="visible"&&Ot("visibility")};return window.addEventListener("focus",ti),typeof document<"u"&&document.addEventListener("visibilitychange",mt),()=>{T=!0,clearInterval(Re),window.removeEventListener("focus",ti),typeof document<"u"&&document.removeEventListener("visibilitychange",mt)}},[i,f.path,Je]),Ze(()=>{let k=ce.current;if(!k)return;let T=()=>C(k.clientHeight||0);if(T(),typeof ResizeObserver=="function"){let W=new ResizeObserver(T);return W.observe(k),()=>W.disconnect()}return window.addEventListener("resize",T),()=>window.removeEventListener("resize",T)},[]);let xi=gt(()=>{let k=new Map;for(let T of ge.pending||[])T&&T.path&&k.set(T.path,T);return k},[ge.pending]),ei=gt(()=>{let k=Q.active?Q.results:f.entries;if(Q.active)return k;let T=(ge.pending||[]).filter(W=>W&&W.op==="mkdir"&&Oo(W.path)===f.path&&k.every(ee=>ee.path!==W.path)).map(W=>({name:W.name,path:W.path,type:"dir",size:0,mtime:0,mode:493,isSymlink:!1}));return T.length?k.concat(T):k},[Q.active,Q.results,f.entries,f.path,ge.pending]),Me=gt(()=>{let k=$.trim().toLowerCase(),T=ei;!Q.active&&k&&(T=T.filter(he=>String(he.name||"").toLowerCase().includes(k)));let W=v.dir==="asc"?1:-1,ee=T.slice();return ee.sort((he,Re)=>{let Rt=Hn(he),Ot=Hn(Re);if(Rt!==Ot)return Rt?-1:1;let ti=0;if(v.key==="size")ti=(Number(he.size)||0)-(Number(Re.size)||0);else if(v.key==="mtime")ti=(Number(he.mtime)||0)-(Number(Re.mtime)||0);else if(v.key==="type"){let mt=bn(he),Gi=bn(Re);ti=mt===Gi?0:mt.localeCompare(Gi)}return ti===0&&(ti=String(he.name||"").localeCompare(String(Re.name||""),"zh-Hans-CN",{numeric:!0,sensitivity:"base"})),ti*W}),ee},[ei,$,v,Q.active]),Vt=ne(Me);Vt.current=Me;let Zr=gt(()=>{let k=new Map;for(let T of f.entries)k.set(T.path,T);for(let T of Q.results)k.has(T.path)||k.set(T.path,T);return k},[f.entries,Q.results]),Hl=gt(()=>new Set(x),[x]),Gt=gt(()=>x.map(k=>Zr.get(k)||{path:k,name:Fi(k),type:"file"}),[x,Zr]),kt=gt(()=>Gt.reduce((k,T)=>k+(Number(T.size)||0),0),[Gt]),Ur=Me.length,Mi=Math.max(0,Math.floor(G/o)-HV),Hr=Math.ceil((y||480)/o)+HV*2,Ss=Math.min(Ur,Mi+Hr),Kn=Me.slice(Mi,Ss),gn=H(k=>{let T=ce.current;if(!T||k<0)return;let W=k*o,ee=W+o,he=T.scrollTop,Re=he+T.clientHeight;W<he?T.scrollTop=W:ee>Re&&(T.scrollTop=ee-T.clientHeight)},[o]),Kr=H((k,T)=>{let W=Vt.current;if(!W.length)return;let ee=Math.max(0,Math.min(W.length-1,k)),he=W[ee];if(L(he.path),T){let Re=W.findIndex(ti=>ti.path===Ai.current),Rt=Re<0?ee:Re,Ot=[];for(let ti=Math.min(Rt,ee);ti<=Math.max(Rt,ee);ti+=1)Ot.push(W[ti].path);vt(Ot)}else vt([he.path]),A(he.path);gn(ee)},[gn,vt]),j=H((k,T)=>{let W=Vt.current;if(!W.length)return;let ee=W.findIndex(Re=>Re.path===dt.current),he=ee<0?k>0?0:W.length-1:ee+k;he<0&&(he=0),he>W.length-1&&(he=W.length-1),Kr(he,T)},[Kr]),oe=H(k=>{let T=Yh(k||"/");h(T),Z([]),L(null),A(null),g(""),S(qc()),z(0),ce.current&&(ce.current.scrollTop=0)},[]),E=H(()=>{oe(Oo(f.path||c||"/"))},[oe,f.path,c]),J=H(async()=>{let k=f.home;if(!k)try{let T=await Xe("files.home",{serverId:i});k=T&&T.home}catch(T){l("error","读取主目录失败："+I(T)),V("files","home failed",{message:I(T)});return}k?oe(k):l("warn","宿主未返回主目录")},[oe,i,f.home,l]),ae=H(k=>{if(!k)return;if(xi.has(k.path)){l("info",NP(xi.get(k.path).op));return}if(Hn(k)){oe(k.path);return}let T=O.current;if(!T){l("warn","当前外壳没有提供打开文件的回调，无法打开 "+(k.name||k.path));return}try{T({path:k.path,name:k.name||Fi(k.path),kind:bn(k)}),V("files","open file",{path:k.path,kind:bn(k)})}catch(W){V("files","onOpenFile threw",{message:I(W)}),l("error","打开文件失败："+I(W))}},[oe,l,xi]),_e=H(async()=>{let k=$.trim();if(!k){S(qc());return}if(!i||!f.path){l("error","服务器未连接，无法搜索");return}S({active:!0,query:k,loading:!0,error:null,results:[],truncated:!1,scanned:0,maxDepthHit:!1,elapsed:0});try{let T=await Xe("files.search",{serverId:i,dir:f.path,query:k},{timeoutMs:6e4}),W=Array.isArray(T.results)?T.results:[];S({active:!0,query:k,loading:!1,error:null,results:W,truncated:!!T.truncated,scanned:Number(T.scanned)||0,maxDepthHit:!!T.maxDepthHit,elapsed:Number(T.elapsed)||0}),vt([]),L(null),A(null),V("files","search ok",{dir:f.path,query:k,count:W.length,truncated:!!T.truncated,scanned:T.scanned}),W.length||l("info","没有匹配 “"+k+"” 的文件")}catch(T){S(W=>({...W,active:!0,query:k,loading:!1,error:I(T),results:[]})),l("error","搜索失败："+I(T)),V("files","search failed",{code:T&&T.code,message:I(T)})}},[$,i,f.path,l,vt]),ot=H(()=>{S(qc()),g(""),vt([]),L(null),A(null)},[vt]),le=(k,T)=>{let W=Te.current,ee=W.includes(T.path)&&W.length>1?W.slice():[T.path];D.current=ee;try{k.dataTransfer.setData(BP,JSON.stringify(ee)),k.dataTransfer.setData("text/plain",ee.join(`
 `)),k.dataTransfer.effectAllowed="copyMove"}catch(he){V("files","dragstart 设置数据失败",{message:I(he)})}},ze=k=>{let T=D.current;try{let W=k.dataTransfer.getData(BP);if(W){let ee=JSON.parse(W);Array.isArray(ee)&&ee.length&&(T=ee)}}catch{}return T},Ne=async(k,T)=>{if(Y(!1),b(null),!T){l("warn","没有可用的目标目录");return}await ge.uploadDropped(k,T)},et=async(k,T)=>{if(b(null),!T)return;let W=ze(k);W.length&&await ge.move(W,T)},ci=(k,T)=>{if(fd(k)){k.preventDefault(),k.stopPropagation(),k.dataTransfer.dropEffect="copy",Y(!0),b(Hn(T)?T.path:null);return}!Dg(k)||!Hn(T)||D.current.some(ee=>T.path===ee||T.path.startsWith(ee.replace(/\/+$/,"")+"/"))||(k.preventDefault(),k.stopPropagation(),k.dataTransfer.dropEffect="move",b(T.path))},Qn=async(k,T)=>{k.preventDefault(),k.stopPropagation();let W=Hn(T)?T.path:f.path;if(fd(k)){await Ne(k.dataTransfer,W);return}await et(k,W)},Kl=async(k,T)=>{if(k.preventDefault(),k.stopPropagation(),fd(k)){await Ne(k.dataTransfer,T);return}await et(k,T)},Yr=k=>{if(fd(k)){k.preventDefault(),k.dataTransfer.dropEffect="copy",R||Y(!0);return}Dg(k)&&(k.preventDefault(),k.dataTransfer.dropEffect="move")},Ao=k=>{let T=k.relatedTarget;T&&k.currentTarget.contains(T)||(b(null),Y(!1))},Ec=async k=>{let T=fd(k);if(!(!T&&!Dg(k))){if(k.preventDefault(),k.stopPropagation(),b(null),T){await Ne(k.dataTransfer,f.path);return}await et(k,f.path)}},pd=(k,T,W)=>{let ee=k.ctrlKey||k.metaKey;if(k.shiftKey){let Re=Vt.current,Rt=Re.findIndex(mt=>mt.path===Ai.current),Ot=Rt<0?W:Rt,ti=[];for(let mt=Math.min(Ot,W);mt<=Math.max(Ot,W);mt+=1)ti.push(Re[mt].path);vt(ti),L(T.path);return}if(ee){let Re=new Set(Te.current);Re.has(T.path)?Re.delete(T.path):Re.add(T.path),vt(Array.from(Re)),L(T.path),A(T.path);return}vt([T.path]),L(T.path),A(T.path)},jc=(k,T,W)=>{if(k.button===0){if(k.stopPropagation(),ce.current&&document.activeElement!==ce.current)try{ce.current.focus({preventScroll:!0})}catch{ce.current.focus()}pd(k,T,W)}},ir=()=>{vt([]),L(null),A(null)},Gg=k=>{let T=k.target;if(!(T&&T.closest&&T.closest(".lssh-file-row"))&&(ir(),ce.current))try{ce.current.focus({preventScroll:!0})}catch{}},Ig=k=>{if(!k)return[];let T=Te.current;return T.includes(k.path)&&T.length>1?T.map(W=>Zr.get(W)||{path:W,name:Fi(W),type:"file"}):[k]},md=async k=>{if(k)try{if(navigator.clipboard&&typeof navigator.clipboard.writeText=="function")await navigator.clipboard.writeText(k);else{let T=document.createElement("textarea");T.value=k,T.style.position="fixed",T.style.opacity="0",document.body.appendChild(T),T.select(),document.execCommand("copy"),document.body.removeChild(T)}l("success","已复制路径")}catch(T){l("error","复制失败："+I(T))}},ai=(k,T)=>{Te.current.includes(T.path)||(vt([T.path]),L(T.path),A(T.path)),K(k,()=>Xt(T))},Ng=k=>{let T=k.target;T&&T.closest&&T.closest(".lssh-file-row")||(ir(),K(k,()=>Xt(null)))},gd=k=>{K(k,()=>{let T=Hse.map(W=>({id:"sort-"+W,label:Fse[W]+(v.key===W?v.dir==="asc"?" ↑":" ↓":""),icon:v.key===W?"check":"sort",onClick:()=>X(ee=>ee.key===W?{key:W,dir:ee.dir==="asc"?"desc":"asc"}:{key:W,dir:"asc"})}));return T.push({separator:!0}),T.push({id:"sort-toggle",label:v.dir==="asc"?"切换为降序":"切换为升序",icon:v.dir==="asc"?"chevronDown":"chevronUp",onClick:()=>X(W=>({...W,dir:W.dir==="asc"?"desc":"asc"}))}),T})},Bg=k=>K(k,Fg);function Fg(){let k=Di.length>0,T=Di.length===1?Di[0]:null,W=[{id:"home",label:"主目录",icon:"home",onClick:J},{separator:!0},{id:"mkdir",label:"新建文件夹…",icon:"plus",disabled:!f.path,onClick:()=>ge.mkdir(f.path)},{id:"upload",label:"上传文件…",icon:"upload",disabled:!f.path,onClick:()=>se(f.path)},{id:"upload-folder",label:"上传文件夹…",icon:"folder",disabled:!f.path,onClick:()=>Qe(f.path)},{separator:!0},{id:"download",label:k?Di.length>1?"下载 "+Di.length+" 项":"下载":"下载（先选择文件）",icon:"download",disabled:!k,onClick:De},{id:"chmod",label:"权限…",icon:"lock",hint:k?void 0:"先选择",disabled:!k,onClick:()=>ge.chmod(Di)},{id:"remove",label:k&&Di.length>1?"删除 "+Di.length+" 项":"删除",icon:"trash",hint:"Del",danger:!0,disabled:!k,onClick:()=>ge.remove(Di)},{separator:!0}];return T&&(W.push({id:"rename",label:"重命名…",icon:"edit",hint:"F2",onClick:()=>ge.rename(T)}),W.push({id:"copy",label:"复制路径",icon:"copy",onClick:()=>md(T.path)}),W.push({separator:!0})),W.push({id:"refresh",label:"刷新",icon:"refresh",hint:"F5",onClick:We}),W.push({id:"clear",label:"清空选择",icon:"close",disabled:!Te.current.length,onClick:ir}),W}let M=(k,T)=>{if(!k){l("error","上传控件未就绪，请重试"),V("files","上传选择框打开失败",{kind:T,message:"input ref 为空"});return}try{typeof k.showPicker=="function"?k.showPicker():k.click(),V("files","上传选择框已打开",{kind:T})}catch(W){try{k.click(),V("files","上传选择框已打开（showPicker 回退 click）",{kind:T,name:W&&W.name})}catch(ee){l("error","无法打开文件选择框："+I(ee)),V("files","上传选择框打开失败",{kind:T,message:I(ee)})}}},se=k=>{pe.current=k||f.path,V("files","上传菜单点击",{kind:"files",path:pe.current||""}),M(B.current,"files")},Qe=k=>{pe.current=k||f.path,V("files","上传菜单点击",{kind:"folder",path:pe.current||""}),M(fe.current,"folder")},Ve=k=>{let T=k.target,W=T&&T.files?Array.from(T.files):[],ee=pe.current||f.path;try{T&&(T.value="")}catch{}if(V("files","选择了文件",{count:W.length,hasFiles:W.length>0,dest:ee}),!W.length){l("info","没有选择文件");return}ge.upload(W,ee)},De=()=>{if(!Gt.length){l("warn","请先选择要下载的文件");return}ge.download(Gt)};function Xt(k){let T=Ig(k),W=T.length===1?T[0]:null,ee=Hn(W),he=[];return k?(he.push({id:"open",label:ee?"打开目录":"打开",icon:ee?"folderOpen":"file",onClick:()=>ae(k)}),W&&!ee&&bn(W)==="text"&&he.push({id:"edit",label:"编辑",icon:"edit",onClick:()=>ae(W)}),he.push({id:"download",label:T.length>1?"下载 "+T.length+" 项":"下载",icon:"download",onClick:()=>ge.download(T)}),he.push({separator:!0}),he.push({id:"rename",label:"重命名",icon:"edit",hint:"F2",disabled:T.length!==1,onClick:()=>W&&ge.rename(W)}),he.push({id:"remove",label:T.length>1?"删除 "+T.length+" 项":"删除",icon:"trash",hint:"Del",danger:!0,onClick:()=>ge.remove(T)}),he.push({id:"chmod",label:"权限…",icon:"lock",onClick:()=>ge.chmod(T)}),he.push({separator:!0}),he.push({id:"copy",label:T.length>1?"复制 "+T.length+" 个路径":"复制路径",icon:"copy",onClick:()=>md(T.map(Re=>Re.path).join(`

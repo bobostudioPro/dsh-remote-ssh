@@ -1,1507 +1,1507 @@
-// dsh-remote-ssh 1.3.0 — 由 scripts/build.mjs 生成，请勿手改。
+// dsh-remote-ssh 1.3.1 — 由 scripts/build.mjs 生成，请勿手改。
 window.__ModuleLoader__.load({
   id: "dsh-remote-ssh",
   factory: function (require) {
     var module = { exports: {} };
     var exports = module.exports;
 
-var ru=Object.defineProperty;var m5=Object.getOwnPropertyDescriptor;var g5=Object.getOwnPropertyNames;var Q5=Object.prototype.hasOwnProperty;var $5=(t,e)=>{for(var i in e)ru(t,i,{get:e[i],enumerable:!0})},_5=(t,e,i,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let r of g5(e))!Q5.call(t,r)&&r!==i&&ru(t,r,{get:()=>e[r],enumerable:!(s=m5(e,r))||s.enumerable});return t};var S5=t=>_5(ru({},"__esModule",{value:!0}),t);var H9={};$5(H9,{PanelRoot:()=>p5,apply:()=>F9,inject:()=>B9,injectStyles:()=>f5,name:()=>I9});module.exports=S5(H9);var Cs=require("react"),wn=Cs,_=Cs.createElement,FO=Cs.Fragment,N=Cs.useState,Ce=Cs.useEffect,j$=Cs.useLayoutEffect,re=Cs.useRef,ut=Cs.useMemo,F=Cs.useCallback,E$=Cs.useContext,A$=Cs.createContext,L$=Cs.memo;var Q=wn.createElement,ns=wn.Fragment,M$=new Set;function Oi(t,e){try{let i="lssh-css-"+t;if(M$.has(i)||document.getElementById(i))return;let s=document.createElement("style");s.id=i,s.textContent=String(e||""),document.head.appendChild(s),M$.add(i)}catch(i){console.error("[dsh-remote-ssh] 样式注入失败",t,i)}}var nu={prompt:"M4 6l6 6-6 6M13 18h7",sun:"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",moon:"M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z",desktop:"M3 4h18v13H3ZM12 17v3M8 20h8",server:"M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v2A2.5 2.5 0 0 1 18.5 10h-13A2.5 2.5 0 0 1 3 7.5v-2Zm0 11A2.5 2.5 0 0 1 5.5 14h13a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-2Z M7 6.5h.01M7 17.5h.01",terminal:"M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z M7 9l3 3-3 3M13 15h4",folder:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z",folderOpen:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v1H8l-2.4 7H5a2 2 0 0 1-2-2V7Z M6.5 19l2.6-7H22l-2.6 7H6.5Z",file:"M14 3v5h5 M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z",image:"M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z M8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z m-5.5 8 5-5 3.5 3.5L15 13l6 6",video:"M3 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z m13 4.5 5-3v9l-5-3",audio:"M9 18V6l10-2v12 M9 18a3 3 0 1 0-6 0 3 3 0 0 0 6 0Zm10-2a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z",zip:"M6 3h8l4 4v14H6V3Z m4 0v4h4",up:"M12 19V5m0 0-6 6m6-6 6 6",down:"M12 5v14m0 0 6-6m-6 6-6-6",home:"M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z",refresh:"M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm6.5-1.5L22 22",close:"M6 6l12 12M18 6 6 18",plus:"M12 5v14M5 12h14",minus:"M5 12h14",edit:"M4 20h4l10-10-4-4L4 16v4Zm11-15 4 4",trash:"M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13",download:"M12 4v11m0 0 4-4m-4 4-4-4M4 20h16",upload:"M12 20V9m0 0 4 4m-4-4-4 4M4 4h16",key:"M15 7a4 4 0 1 1-4.6 4L4 17v3h3v-2h2v-2h2l1.4-1.4A4 4 0 0 0 15 7Z",lock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 1 1 6 0v3",unlock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 0 1 5.6-1.5",link:"M10 13a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.6-5.6l-1 1M14 11a4 4 0 0 0-6-.5l-2 2A4 4 0 0 0 11.6 18l1-1",chevronRight:"m9 6 6 6-6 6",chevronDown:"m6 9 6 6 6-6",chevronUp:"m6 15 6-6 6 6",dots:"M4 12h.65M11.7 12h.65M19.35 12H20",splitH:"M4 5h16v14H4V5Zm8 0v14",splitV:"M4 5h16v14H4V5Zm0 7h16",arrowLeft:"M19 12H5m0 0 6-6m-6 6 6 6",sort:"M4 7h10M4 12h7M4 17h4M17 5v14m0 0 3-3m-3 3-3-3",check:"m5 13 4 4L19 7",alert:"M12 3 2 21h20L12 3Zm0 6v6m0 3h.01",plug:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4",plugOff:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-9 5M12 19v2M4 4l16 16",retry:"M4 12a8 8 0 1 0 2.4-5.7M4 20v-4h4",stop:"M6 6h12v12H6z",copy:"M9 9h10v10H9V9Z M5 15V5h10",paste:"M9 4h6v3H9V4Zm-3 3h12v13H6V7Z",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-3a8 8 0 0 0-.2-1.7l2-1.5-2-3.4-2.3 1a8 8 0 0 0-3-1.7L14 2h-4l-.5 2.7a8 8 0 0 0-3 1.7l-2.3-1-2 3.4 2 1.5A8 8 0 0 0 4 12c0 .6.1 1.2.2 1.7l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 3 1.7L10 22h4l.5-2.7a8 8 0 0 0 3-1.7l2.3 1 2-3.4-2-1.5c.1-.5.2-1.1.2-1.7Z",shield:"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l4 2",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0",cols:"M4 5h16v14H4V5Zm5.3 0v14M14.7 5v14",popout:"M14 4h6v6M20 4l-8.5 8.5M18.5 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5",conversation:"M4 5h16v11H9.5L4 19.5V5Z",panelLeft:"M4 5h16v14H4V5Zm5 0v14",hist:"M12 8v5l3 2M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4",eye:"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",save:"M5 4h11l3 3v13H5V4Zm3 0v5h7V4M8 20v-6h8v6",disk:"M4 6h16v5H4V6Zm0 7h16v5H4v-5ZM7 8.5h.01M7 15.5h.01",cpu:"M8 8h8v8H8V8Zm-4 3h4m8 0h4M8 4v4m8 0V4M8 20v-4m8 0v4M4 8h.01M20 8h.01M4 16h.01M20 16h.01",mem:"M4 8h16v8H4V8Zm2 2v4m4-4v4m4-4v4m4-4v4"};function ve({name:t,size:e=16,style:i,className:s}){let r=nu[t]||nu.file,n=String(r).split(" M").map((o,a)=>a===0?o:"M"+o);return Q("svg",{className:"lssh-ico "+(s||""),width:e,height:e,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round",style:i,"aria-hidden":"true"},n.map((o,a)=>Q("path",{key:a,d:o})))}var tD=Object.keys(nu);function Se({variant:t="ghost",size:e="md",icon:i,iconRight:s,children:r,className:n,...o}){let a=["lssh-btn","lssh-btn-"+t,"lssh-btn-"+e,n||""].join(" ");return Q("button",{type:"button",className:a,...o},i?Q(ve,{name:i,size:e==="sm"?13:15}):null,r?Q("span",{className:"lssh-btn-label"},r):null,s?Q(ve,{name:s,size:e==="sm"?13:15}):null)}function Ye({icon:t,title:e,active:i,tone:s,className:r,size:n=15,...o}){let a=["lssh-icon-btn",i?"is-active":"",s?"is-"+s:"",r||""].join(" ");return Q("button",{type:"button",className:a,title:e,"aria-label":e,...o},Q(ve,{name:t,size:n}))}function ms({label:t,hint:e,error:i,children:s,className:r}){return Q("label",{className:"lssh-field "+(r||"")},t?Q("span",{className:"lssh-field-label"},t):null,s,i?Q("span",{className:"lssh-field-error"},i):e?Q("span",{className:"lssh-field-hint"},e):null)}var ou=({value:t,onChange:e,onInput:i,className:s,...r})=>{let n=e||i;return{value:t??"",onChange:n?o=>n(o.target.value):void 0,...r}};function si(t){return Q("input",{type:"text",className:"lssh-input "+(t.className||""),...ou(t)})}function KO(t){let[e,i]=N(!1);return Q("div",{className:"lssh-input-wrap"},Q("input",{type:e?"text":"password",className:"lssh-input "+(t.className||""),...ou(t)}),Q(Ye,{icon:"eye",title:e?"隐藏":"显示",className:"lssh-input-eye",onClick:s=>{s.preventDefault(),s.stopPropagation(),i(r=>!r)}}))}function JO(t){return Q("textarea",{className:"lssh-input lssh-textarea "+(t.className||""),...ou(t),rows:t.rows||4})}function Mi({checked:t,onChange:e,label:i,disabled:s}){return Q("label",{className:"lssh-check"+(s?" is-disabled":"")},Q("input",{type:"checkbox",checked:!!t,disabled:s,onChange:r=>e&&e(r.target.checked)}),Q("span",{className:"lssh-check-box"},t?Q(ve,{name:"check",size:11}):null),i?Q("span",{className:"lssh-check-label"},i):null)}function Ct({size:t=14}){return Q("span",{className:"lssh-spin",style:{width:t,height:t}})}function qi({tone:t="neutral",children:e,icon:i}){return Q("span",{className:"lssh-badge lssh-badge-"+t},i?Q(ve,{name:i,size:11}):null,e)}function ri({icon:t="folder",title:e,hint:i,children:s}){return Q("div",{className:"lssh-empty"},Q("span",{className:"lssh-empty-ico"},Q(ve,{name:t,size:26})),e?Q("div",{className:"lssh-empty-title"},e):null,i?Q("div",{className:"lssh-empty-hint"},i):null,s||null)}function er({title:t,subtitle:e,children:i,footer:s,onClose:r,width:n=520,bodyClassName:o,footerClassName:a}){return Ce(()=>{let l=O=>{O.key==="Escape"&&(O.stopPropagation(),r&&r())};return window.addEventListener("keydown",l,!0),()=>window.removeEventListener("keydown",l,!0)},[r]),Q("div",{className:"lssh-modal-backdrop",onMouseDown:l=>l.target===l.currentTarget&&r&&r()},Q("div",{className:"lssh-modal",style:{width:n},role:"dialog","aria-modal":"true"},Q("div",{className:"lssh-modal-head"},Q("div",{className:"lssh-modal-titles"},Q("div",{className:"lssh-modal-title"},t),e?Q("div",{className:"lssh-modal-sub"},e):null),r?Ye({icon:"close",title:"关闭",onClick:r}):null),Q("div",{className:"lssh-modal-body "+(o||"")},i),s?Q("div",{className:"lssh-modal-foot "+(a||"")},s):null))}function v5({items:t,x:e,y:i,onClose:s,minWidth:r=168}){let n=re(null);wn.useLayoutEffect(()=>{let a=n.current,l=a.getBoundingClientRect(),O=Math.max(6-l.left,Math.min(0,window.innerWidth-l.right-6)),h=Math.max(6-l.top,Math.min(0,window.innerHeight-l.bottom-6));a.style.left=Math.round(e+O)+"px",a.style.top=Math.round(i+h)+"px"},[e,i]),Ce(()=>{let a=h=>{n.current&&!n.current.contains(h.target)&&s&&s()},l=h=>{h.key==="Escape"&&s&&s()},O=setTimeout(()=>document.addEventListener("mousedown",a,!0),0);return window.addEventListener("keydown",l,!0),()=>{clearTimeout(O),document.removeEventListener("mousedown",a,!0),window.removeEventListener("keydown",l,!0)}},[s]);let o=(t||[]).filter(Boolean);return Q("div",{ref:n,className:"lssh-menu",onClick:a=>a.stopPropagation(),style:{left:Math.round(e),top:Math.round(i),minWidth:r},onContextMenu:a=>a.preventDefault()},o.map((a,l)=>a.separator?Q("div",{key:"sep"+l,className:"lssh-menu-sep"}):Q("button",{key:a.id||a.label||l,type:"button",className:"lssh-menu-item"+(a.danger?" is-danger":"")+(a.disabled?" is-disabled":""),disabled:a.disabled,onClick:()=>{a.disabled||(s&&s(),a.onClick&&a.onClick())}},a.icon?Q(ve,{name:a.icon,size:14}):Q("span",{className:"lssh-menu-glyph"}),Q("span",{className:"lssh-menu-text"},a.label),a.hint?Q("span",{className:"lssh-menu-hint"},a.hint):null)))}function xn(){let[t,e]=N(null),i=F((n,o)=>{n.preventDefault(),n.stopPropagation();let a=typeof o=="function"?o():o,l=n.type==="click"&&n.currentTarget?.getBoundingClientRect?.();e({x:l?l.left:n.clientX,y:l?l.bottom+4:n.clientY,items:a})},[]),s=F(()=>e(null),[]),r=t?Q(v5,{items:t.items,x:t.x,y:t.y,onClose:s}):null;return[t,i,s,r]}var G$=A$({push:()=>{}});function D$({children:t}){let[e,i]=N([]),s=F((n,o,a=4200)=>{let l="t"+Date.now()+Math.random().toString(16).slice(2,6);i(O=>O.filter(h=>h.message!==o&&(h.level==="error"||h.level==="warn"||h.level!==n)).concat({id:l,level:n,message:o}).slice(-3)),setTimeout(()=>i(O=>O.filter(h=>h.id!==l)),n==="error"?a:Math.min(a,2800))},[]),r=ut(()=>({push:s,info:n=>s("info",n),warn:n=>s("warn",n),error:n=>s("error",n),success:n=>s("success",n)}),[s]);return Q(G$.Provider,{value:r},t,Q("div",{className:"lssh-toasts","aria-live":"polite"},e.map(n=>Q("div",{key:n.id,className:"lssh-toast is-"+n.level},Q(ve,{name:n.level==="error"?"alert":n.level==="success"?"check":"plug",size:14}),Q("span",null,n.message)))))}function eh(){return E$(G$)}function yn(){let[t,e]=N(null),i=F(n=>new Promise(o=>e({...n,resolve:o})),[]),s=n=>{t&&t.resolve(n),e(null)},r=t?Q(er,{title:t.title||"确认操作",width:t.width||420,onClose:()=>s(!1),footer:Q(ns,null,Q(Se,{onClick:()=>s(!1)},t.cancelText||"取消"),Q(Se,{variant:t.danger?"danger":"primary",onClick:()=>s(!0),autoFocus:!0},t.confirmText||"确定"))},Q("div",{className:"lssh-confirm-body"},t.message)):null;return[i,r]}var HO=class extends wn.Component{constructor(e){super(e),this.state={error:null}}static getDerivedStateFromError(e){return{error:e}}componentDidCatch(e,i){console.error("[dsh-remote-ssh] 面板渲染失败",e,i)}render(){return this.state.error?Q("div",{className:"lssh-crash"},Q(ve,{name:"alert",size:22}),Q("div",{className:"lssh-crash-title"},"远程服务器面板渲染失败"),Q("pre",{className:"lssh-crash-detail"},String(this.state.error&&this.state.error.stack||this.state.error)),Q(Se,{onClick:()=>this.setState({error:null})},"重试渲染")):this.props.children}};var I$="dsh-remote-ssh.appearance",hl=["dark","light","follow"],lu={dark:"深色",light:"浅色",follow:"跟随应用"},b5={background:"#10121d",foreground:"#d8ddef",cursor:"#ffac79",cursorAccent:"#10121d",selectionBackground:"rgba(122, 162, 247, 0.28)",selectionForeground:void 0,black:"#22242b",red:"#f7768e",green:"#9ece6a",yellow:"#e0af68",blue:"#7aa2f7",magenta:"#bb9af7",cyan:"#7dcfff",white:"#c0caf5",brightBlack:"#565f89",brightRed:"#ff9eae",brightGreen:"#b9f27c",brightYellow:"#ffd591",brightBlue:"#9ab8ff",brightMagenta:"#d5b3ff",brightCyan:"#a4e6ff",brightWhite:"#ffffff"},P5={background:"#ffffff",foreground:"#24262b",cursor:"#2b6cf6",cursorAccent:"#ffffff",selectionBackground:"rgba(43, 108, 246, 0.22)",selectionForeground:void 0,black:"#26282e",red:"#b93a3a",green:"#2f7d3a",yellow:"#8a6100",blue:"#1a5fb4",magenta:"#8b2fa8",cyan:"#00707c",white:"#6b6f76",brightBlack:"#5f6470",brightRed:"#d64545",brightGreen:"#3f9950",brightYellow:"#a27000",brightBlue:"#2b74c9",brightMagenta:"#a53fc4",brightCyan:"#00868f",brightWhite:"#1a1a1c"};function w5(t){if(!t)return null;let e=String(t).trim(),i=/^#([0-9a-f]{3,8})$/i.exec(e);if(i){let s=i[1];return s.length===3&&(s=s.split("").map(r=>r+r).join("")),s.length<6?null:[parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)]}return i=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(e),i?[Number(i[1]),Number(i[2]),Number(i[3])].map(s=>Math.round(s)):(i=/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/.exec(e),i?[1,2,3].map(s=>Math.round(Number(i[s])*255)):null)}function x5(t){let e=i=>{let s=i/255;return s<=.03928?s/12.92:Math.pow((s+.055)/1.055,2.4)};return .2126*e(t[0])+.7152*e(t[1])+.0722*e(t[2])}function y5(){let t=null;try{t=document.createElement("div"),t.setAttribute("aria-hidden","true"),t.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";let e=document.createElement("span");return e.style.cssText="background-color:var(--dsw-alias-bg-base, #ffffff)",t.appendChild(e),(document.querySelector(".lssh-root")||document.body).appendChild(t),w5(window.getComputedStyle(e).backgroundColor)}catch{return null}finally{t&&t.parentNode&&t.parentNode.removeChild(t)}}function ih(){let t=y5();return t?x5(t)<.45:!1}function Ou(t){return hl.indexOf(t)>=0?t:"dark"}function X5(){try{return Ou(window.localStorage.getItem(I$))}catch{return"dark"}}var au=new Set,th=null;function B$(){return th===null&&(th=X5()),th}function k5(t){let e=Ou(t);th=e;try{window.localStorage.setItem(I$,e)}catch{}return au.forEach(i=>{try{i(e)}catch{}}),e}function T5(t){return au.add(t),()=>au.delete(t)}function fr(){let[t,e]=N(B$);return Ce(()=>T5(i=>e(i)),[]),[t,k5]}function Ho(t){let e=Ou(t===void 0?B$():t);return e==="dark"?!0:e==="light"?!1:ih()}function Xn(t){return Ho(t)?{...b5}:{...P5}}function N$(t){return Ho(t)?"dark":"light"}var F$=`/* dsh-remote-ssh — 全局样式（Lead 维护）
-   规则：只用 --dsw-alias-* / --dsw-specific-* 主题 token（带 fallback），
-   所有类名以 lssh- 前缀，避免与宿主样式冲突。 */
-
-/* 侧栏入口图标：只决定尺寸与继承色，激活态由宿主按钮自己上色，这里只加粗一档描边。
-   注意：选择器必须只命中 .lssh-panel-icon —— 之前误留了一个 ":root," 前缀，
-   等于把 display:inline-flex / line-height:0 / justify-content:center 施加到 <html> 上，
-   整页布局会被压成一个居中收缩的盒子、背景也不铺满，宿主 UI 全部走样。 */
-.lssh-panel-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
-  color: currentColor;
-}
-
-.lssh-panel-icon.is-active .lssh-ico {
-  stroke-width: 2;
-}
-
-.lssh-root {
-  --lssh-bg: var(--dsw-alias-bg-base, #ffffff);
-  --lssh-layer1: var(--dsw-alias-bg-layer-1, #f7f7f8);
-  --lssh-layer2: var(--dsw-alias-bg-layer-2, #efeff1);
-  --lssh-overlay: var(--dsw-alias-bg-overlay, #ffffff);
-  --lssh-line: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.08));
-  --lssh-line-strong: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));
-  --lssh-brand: var(--dsw-alias-brand-primary, #bd4a1e);
-  --lssh-on-brand: #fff;
-  --lssh-text: var(--dsw-alias-label-primary, #1a1a1c);
-  --lssh-text-2: var(--dsw-alias-label-secondary, #6b6b73);
-  --lssh-error: var(--dsw-alias-state-error-primary, #d64545);
-  --lssh-success: var(--dsw-alias-state-success-primary, #2f9e5f);
-  --lssh-warn: var(--dsw-alias-state-warn-primary, #c8871a);
-  --lssh-idle: var(--dsw-alias-state-idle-primary, #9a9aa3);
-  --lssh-sidebar: var(--dsw-specific-sidebar-fill, var(--lssh-layer1));
-  --lssh-radius: 10px;
-  --lssh-radius-sm: 7px;
-  --lssh-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-  --lssh-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
-.lssh-root[data-mode="dark"] {
-  color-scheme: dark;
-  --lssh-bg: #10121d;
-  --lssh-layer1: #171a28;
-  --lssh-layer2: #222639;
-  --lssh-overlay: #1a1e2d;
-  --lssh-line: #2b2f42;
-  --lssh-line-strong: #3d435b;
-  --lssh-brand: #ffac7a;
-  --lssh-on-brand: #301a14;
-  --lssh-text: #f3f4fc;
-  --lssh-text-2: #aeb5cd;
-  --lssh-idle: #848da9;
-  --lssh-error: #ff8491;
-  --lssh-success: #61dcb7;
-  --lssh-warn: #ffcb73;
-  --lssh-sidebar: var(--lssh-layer1);
-  --lssh-shadow: 0 18px 60px #05061070, 0 3px 12px #05061040;
-}
-
-.lssh-root[data-mode="light"] {
-  color-scheme: light;
-  --lssh-bg: #f5f6fb;
-  --lssh-layer1: #fff;
-  --lssh-layer2: #eef0f8;
-  --lssh-overlay: #fff;
-  --lssh-line: #dfe2ed;
-  --lssh-line-strong: #c9cddd;
-  --lssh-text: #202335;
-  --lssh-text-2: #58617a;
-  --lssh-idle: #737991;
-  --lssh-brand: #bc491b;
-  --lssh-success: #10785b;
-  --lssh-warn: #905409;
-  --lssh-error: #c53246;
-  --lssh-sidebar: var(--lssh-layer1);
-  --lssh-shadow: 0 16px 64px #24264320, 0 2px 8px #24264312;
-}
-
-/* ── 面板底座 ───────────────────────────────────────────────────────────── */
-.lssh-root {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  min-width: 0;
-  background: var(--lssh-bg);
-  color: var(--lssh-text);
-  font-size: 13px;
-  line-height: 1.5;
-  overflow: hidden;
-}
-
-.lssh-root *,
-.lssh-portal * {
-  box-sizing: border-box;
-}
-
-.lssh-root ::-webkit-scrollbar,
-.lssh-scroll::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-.lssh-root ::-webkit-scrollbar-thumb,
-.lssh-scroll::-webkit-scrollbar-thumb {
-  background: var(--lssh-line-strong);
-  border-radius: 999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
-}
-
-.lssh-root ::-webkit-scrollbar-thumb:hover,
-.lssh-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--lssh-idle);
-  background-clip: content-box;
-}
-
-.lssh-ico {
-  flex: none;
-  display: block;
-}
-
-.lssh-muted {
-  color: var(--lssh-text-2);
-}
-
-.lssh-mono {
-  font-family: var(--lssh-mono);
-}
-
-.lssh-ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ── 通用按钮 ───────────────────────────────────────────────────────────── */
-.lssh-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid transparent;
-  border-radius: var(--lssh-radius-sm);
-  background: transparent;
-  color: var(--lssh-text);
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
-}
-
-.lssh-btn-md {
-  height: 34px;
-  padding: 0 14px;
-}
-
-.lssh-btn-sm {
-  height: 24px;
-  padding: 0 8px;
-  font-size: 12px;
-  border-radius: 6px;
-}
-
-.lssh-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.lssh-btn-ghost:hover:not(:disabled) {
-  background: var(--lssh-layer2);
-}
-
-.lssh-btn-outline {
-  border-color: var(--lssh-line-strong);
-  background: var(--lssh-layer1);
-}
-
-.lssh-btn-outline:hover:not(:disabled) {
-  border-color: var(--lssh-idle);
-}
-
-.lssh-btn-primary {
-  background: var(--lssh-brand);
-  color: var(--lssh-on-brand);
-  font-weight: 600;
-}
-
-.lssh-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.06);
-}
-
-.lssh-btn-danger {
-  background: var(--lssh-error);
-  color: var(--lssh-on-brand);
-}
-
-.lssh-btn-danger:hover:not(:disabled) {
-  filter: brightness(1.06);
-}
-
-.lssh-btn-soft {
-  background: var(--lssh-layer2);
-}
-
-.lssh-btn-soft:hover:not(:disabled) {
-  background: var(--lssh-line);
-}
-
-.lssh-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: transparent;
-  color: var(--lssh-text-2);
-  cursor: pointer;
-  transition: background 120ms ease, color 120ms ease;
-}
-
-.lssh-icon-btn:hover:not(:disabled) {
-  background: var(--lssh-layer2);
-  color: var(--lssh-text);
-}
-
-.lssh-icon-btn.is-active {
-  background: var(--lssh-layer2);
-  color: var(--lssh-brand);
-}
-
-.lssh-icon-btn.is-danger:hover {
-  color: var(--lssh-error);
-}
-
-.lssh-icon-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* ── 表单 ───────────────────────────────────────────────────────────────── */
-.lssh-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.lssh-field-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--lssh-text-2);
-}
-
-.lssh-field-hint {
-  font-size: 11.5px;
-  color: var(--lssh-text-2);
-  opacity: 0.9;
-}
-
-.lssh-field-error {
-  font-size: 11.5px;
-  color: var(--lssh-error);
-}
-
-.lssh-input {
-  width: 100%;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: var(--lssh-radius-sm);
-  background: var(--lssh-bg);
-  color: var(--lssh-text);
-  font: inherit;
-  outline: none;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
-}
-
-.lssh-input:focus {
-  border-color: var(--lssh-brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-brand) 18%, transparent);
-}
-
-.lssh-input::placeholder {
-  color: var(--lssh-idle);
-}
-
-.lssh-textarea {
-  height: auto;
-  padding: 8px 10px;
-  resize: vertical;
-  line-height: 1.55;
-}
-
-.lssh-select {
-  cursor: pointer;
-  appearance: none;
-  padding-right: 26px;
-  background-image: linear-gradient(45deg, transparent 50%, var(--lssh-text-2) 50%),
-    linear-gradient(135deg, var(--lssh-text-2) 50%, transparent 50%);
-  background-position: calc(100% - 14px) 13px, calc(100% - 9px) 13px;
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
-}
-
-.lssh-input-wrap {
-  position: relative;
-  display: block;
-}
-
-.lssh-input-wrap .lssh-input {
-  padding-right: 32px;
-}
-
-.lssh-input-eye {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-}
-
-.lssh-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.lssh-check input {
-  position: absolute;
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.lssh-check-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 15px;
-  height: 15px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 4px;
-  background: var(--lssh-bg);
-  color: #fff;
-}
-
-.lssh-check input:checked + .lssh-check-box {
-  color: var(--lssh-on-brand);
-  background: var(--lssh-brand);
-  border-color: var(--lssh-brand);
-}
-
-.lssh-check.is-disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.lssh-check-label {
-  font-size: 12.5px;
-}
-
-/* ── 徽标 / 空态 / 载入 ─────────────────────────────────────────────────── */
-.lssh-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 500;
-  white-space: nowrap;
-  background: var(--lssh-layer2);
-  color: var(--lssh-text-2);
-  border: 1px solid transparent;
-}
-
-.lssh-badge-success {
-  color: var(--lssh-success);
-  border-color: color-mix(in srgb, var(--lssh-success) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-success) 12%, transparent);
-}
-
-.lssh-badge-warn {
-  color: var(--lssh-warn);
-  border-color: color-mix(in srgb, var(--lssh-warn) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-warn) 12%, transparent);
-}
-
-.lssh-badge-error {
-  color: var(--lssh-error);
-  border-color: color-mix(in srgb, var(--lssh-error) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-error) 12%, transparent);
-}
-
-.lssh-badge-brand {
-  color: var(--lssh-brand);
-  border-color: color-mix(in srgb, var(--lssh-brand) 35%, transparent);
-  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
-}
-
-.lssh-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 36px 20px;
-  color: var(--lssh-text-2);
-  text-align: center;
-}
-
-.lssh-empty-ico {
-  color: var(--lssh-idle);
-  opacity: 0.8;
-}
-
-.lssh-empty-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--lssh-text);
-}
-
-.lssh-empty-hint {
-  font-size: 12px;
-  max-width: 420px;
-}
-
-.lssh-spin {
-  display: inline-block;
-  border: 2px solid var(--lssh-line-strong);
-  border-top-color: var(--lssh-brand);
-  border-radius: 50%;
-  animation: lssh-spin 720ms linear infinite;
-}
-
-@keyframes lssh-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.lssh-state-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--lssh-idle);
-  flex: none;
-}
-
-.lssh-state-dot.is-online {
-  background: var(--lssh-success);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-success) 20%, transparent);
-}
-
-.lssh-state-dot.is-retry {
-  background: var(--lssh-warn);
-  animation: lssh-pulse 1.1s ease-in-out infinite;
-}
-
-.lssh-state-dot.is-error {
-  background: var(--lssh-error);
-}
-
-@keyframes lssh-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* ── Modal / Menu / Toast ──────────────────────────────────────────────── */
-.lssh-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(5, 7, 20, .52);
-  backdrop-filter: blur(5px);
-}
-
-.lssh-modal {
-  display: flex;
-  flex-direction: column;
-  max-width: calc(100vw - 48px);
-  max-height: calc(100vh - 64px);
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 14px;
-  background: var(--lssh-overlay);
-  box-shadow: var(--lssh-shadow);
-  overflow: hidden;
-}
-
-.lssh-modal-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 22px 16px;
-}
-
-.lssh-modal-title {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.lssh-modal-sub {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--lssh-text-2);
-}
-
-.lssh-modal-body {
-  flex: 1;
-  min-height: 0;
-  padding: 4px 22px 20px;
-  overflow: auto;
-}
-
-.lssh-modal-foot {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  padding: 14px 22px;
-  border-top: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-}
-
-.lssh-confirm-body {
-  font-size: 13px;
-  color: var(--lssh-text);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.lssh-menu {
-  position: fixed;
-  z-index: 95;
-  padding: 4px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 10px;
-  background: var(--lssh-overlay);
-  box-shadow: var(--lssh-shadow);
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.lssh-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 28px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--lssh-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.lssh-menu-item:hover:not(.is-disabled) {
-  background: var(--lssh-layer2);
-}
-
-.lssh-menu-item.is-danger {
-  color: var(--lssh-error);
-}
-
-.lssh-menu-item.is-disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.lssh-menu-glyph {
-  width: 14px;
-  flex: none;
-}
-
-.lssh-menu-text {
-  flex: 1;
-}
-
-.lssh-menu-hint {
-  color: var(--lssh-text-2);
-  font-size: 11px;
-  font-family: var(--lssh-mono);
-}
-
-.lssh-menu-sep {
-  height: 1px;
-  margin: 4px 6px;
-  background: var(--lssh-line);
-}
-
-.lssh-toasts {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 96;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.lssh-toast {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 380px;
-  padding: 9px 12px;
-  border: 1px solid var(--lssh-line-strong);
-  border-radius: 10px;
-  background: var(--lssh-overlay);
-  box-shadow: var(--lssh-shadow);
-  font-size: 12.5px;
-  animation: lssh-toast-in 160ms ease-out;
-}
-
-.lssh-toast.is-error {
-  color: var(--lssh-error);
-  border-color: color-mix(in srgb, var(--lssh-error) 45%, var(--lssh-line-strong));
-}
-
-.lssh-toast.is-success {
-  color: var(--lssh-success);
-}
-
-.lssh-toast.is-warn {
-  color: var(--lssh-warn);
-}
-
-@keyframes lssh-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-.lssh-crash {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 20px;
-  color: var(--lssh-error);
-}
-
-.lssh-crash-title {
-  font-weight: 600;
-  color: var(--lssh-text);
-}
-
-.lssh-crash-detail {
-  max-width: 100%;
-  max-height: 40vh;
-  overflow: auto;
-  margin: 0;
-  padding: 10px;
-  border-radius: 8px;
-  background: var(--lssh-layer1);
-  color: var(--lssh-text-2);
-  font-family: var(--lssh-mono);
-  font-size: 11.5px;
-  white-space: pre-wrap;
-}
-
-/* ── 工作台骨架（面板头 / 工具条 / 分栏）────────────────────────────────── */
-.lssh-workbench {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 0;
-}
-
-.lssh-topbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 50px;
-  padding: 0 14px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  flex: none;
-}
-
-.lssh-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-bg);
-  flex: none;
-}
-
-.lssh-split {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-}
-
-.lssh-split.is-vertical {
-  flex-direction: column;
-}
-
-.lssh-pane {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
-}
-
-.lssh-gutter {
-  flex: none;
-  background: var(--lssh-line);
-  transition: background 120ms ease;
-}
-
-.lssh-split:not(.is-vertical) > .lssh-gutter {
-  width: 4px;
-  cursor: col-resize;
-}
-
-.lssh-split.is-vertical > .lssh-gutter {
-  height: 4px;
-  cursor: row-resize;
-}
-
-.lssh-gutter:hover,
-.lssh-gutter.is-dragging {
-  background: var(--lssh-brand);
-}
-
-.lssh-tabs {
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  padding: 4px 6px 0;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  overflow-x: auto;
-  flex: none;
-  scrollbar-width: none;
-}
-
-.lssh-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.lssh-tab {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  flex: none;
-  border: 1px solid transparent;
-  border-bottom: 0;
-  border-radius: 8px 8px 0 0;
-  background: transparent;
-  color: var(--lssh-text-2);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  max-width: 220px;
-  white-space: nowrap;
-}
-
-.lssh-tab:hover {
-  background: var(--lssh-layer2);
-  color: var(--lssh-text);
-}
-
-.lssh-tab.is-active {
-  background: var(--lssh-bg);
-  border-color: var(--lssh-line);
-  color: var(--lssh-text);
-  box-shadow: inset 0 2px var(--lssh-brand);
-}
-
-.lssh-tab-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  opacity: 0.6;
-}
-
-.lssh-tab-close:hover {
-  background: var(--lssh-line-strong);
-  opacity: 1;
-}
-
-/* 终端
-   底色 / 前景色必须用「终端自己的配色」（terminal.js 内联 --lssh-term-bg / --lssh-term-fg），
-   不能用 --lssh-bg（那是应用底色）：应用是浅色主题时终端仍是深色，用错会露出大片浅灰。 */
-.lssh-term-host {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  padding: 12px 14px;
-  background: var(--lssh-term-bg, var(--lssh-bg));
-  color: var(--lssh-term-fg, var(--lssh-text));
-}
-
-.lssh-term-host .xterm {
-  height: 100%;
-}
-
-.lssh-term-host .xterm-viewport {
-  scrollbar-width: thin;
-}
-
-.lssh-term-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 24px;
-  background: color-mix(in srgb, var(--lssh-term-bg, var(--lssh-bg)) 86%, transparent);
-  backdrop-filter: blur(3px);
-  text-align: center;
-  color: var(--lssh-term-fg, var(--lssh-text));
-}
-/* overlay 内部文字配色由 terminal.js 的 injectCss('shell-term') 负责（从 --lssh-term-fg 派生）。 */
-
-/* 断点状态条 */
-.lssh-banner {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--lssh-line);
-  font-size: 12px;
-  flex: none;
-}
-
-.lssh-banner.is-warn {
-  background: color-mix(in srgb, var(--lssh-warn) 12%, var(--lssh-bg));
-  color: var(--lssh-warn);
-}
-
-.lssh-banner.is-error {
-  background: color-mix(in srgb, var(--lssh-error) 12%, var(--lssh-bg));
-  color: var(--lssh-error);
-}
-
-.lssh-banner.is-ok {
-  background: color-mix(in srgb, var(--lssh-success) 10%, var(--lssh-bg));
-  color: var(--lssh-success);
-}
-
-/* ── 文件列表 ───────────────────────────────────────────────────────────── */
-.lssh-files {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.lssh-crumbs {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--lssh-line);
-  font-size: 12px;
-  overflow-x: auto;
-  flex: none;
-  scrollbar-width: none;
-}
-
-.lssh-crumb {
-  padding: 2px 6px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--lssh-text-2);
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.lssh-crumb:hover {
-  background: var(--lssh-layer2);
-  color: var(--lssh-text);
-}
-
-.lssh-crumb.is-drop {
-  border-color: var(--lssh-brand);
-  color: var(--lssh-brand);
-  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
-}
-
-.lssh-crumb-sep {
-  color: var(--lssh-idle);
-}
-
-.lssh-file-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px 88px;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 8px 0 10px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  color: var(--lssh-text-2);
-  font-size: 11.5px;
-  font-weight: 500;
-  flex: none;
-  user-select: none;
-}
-
-.lssh-file-head-cell {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 4px;
-  height: 22px;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.lssh-file-head-cell:hover {
-  background: var(--lssh-layer2);
-}
-
-.lssh-file-body {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  outline: none;
-}
-
-.lssh-file-spacer {
-  position: relative;
-  width: 100%;
-}
-
-.lssh-file-row {
-  position: absolute;
-  left: 0;
-  right: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px 88px;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0 8px 0 10px;
-  border: 0;
-  background: transparent;
-  color: var(--lssh-text);
-  font: inherit;
-  font-size: 12.5px;
-  text-align: left;
-  cursor: default;
-  user-select: none;
-}
-
-.lssh-file-row:hover {
-  background: var(--lssh-layer1);
-}
-
-.lssh-file-row.is-selected {
-  background: color-mix(in srgb, var(--lssh-brand) 14%, transparent);
-}
-
-.lssh-file-row.is-focused {
-  outline: 1px solid color-mix(in srgb, var(--lssh-brand) 55%, transparent);
-  outline-offset: -1px;
-}
-
-.lssh-file-row.is-drop-target {
-  background: color-mix(in srgb, var(--lssh-brand) 22%, transparent);
-  outline: 1px dashed var(--lssh-brand);
-  outline-offset: -1px;
-}
-
-.lssh-file-cell {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.lssh-file-cell.is-num {
-  justify-content: flex-end;
-  color: var(--lssh-text-2);
-  font-family: var(--lssh-mono);
-  font-size: 11.5px;
-  padding-right: 4px;
-}
-
-.lssh-file-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lssh-file-row.is-dir .lssh-file-name {
-  font-weight: 500;
-}
-
-.lssh-file-ico {
-  flex: none;
-  color: var(--lssh-text-2);
-}
-
-.lssh-file-ico.is-dir {
-  color: var(--lssh-brand);
-}
-
-.lssh-file-search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  flex: none;
-}
-
-.lssh-file-foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 10px;
-  border-top: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  color: var(--lssh-text-2);
-  font-size: 11.5px;
-  flex: none;
-}
-
-/* 传输进度卡片 */
-.lssh-transfers {
-  flex: none;
-  border-top: 1px solid var(--lssh-line);
-  background: var(--lssh-layer1);
-  max-height: 168px;
-  overflow: auto;
-}
-
-.lssh-transfer-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px 84px 26px;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-  font-size: 12px;
-}
-
-.lssh-transfer-bar {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--lssh-line);
-  overflow: hidden;
-}
-
-.lssh-transfer-bar > i {
-  display: block;
-  height: 100%;
-  background: var(--lssh-brand);
-  transition: width 160ms linear;
-}
-
-/* 权限网格 */
-.lssh-chmod-grid {
-  display: grid;
-  grid-template-columns: 110px repeat(3, 54px);
-  gap: 6px 8px;
-  align-items: center;
-  justify-items: center;
-}
-
-.lssh-chmod-grid .lssh-chmod-label {
-  justify-self: start;
-  color: var(--lssh-text-2);
-  font-size: 12px;
-}
-`;var H$=`/* Navigation */
-.lssh-root button:focus-visible,
-.lssh-check input:focus-visible + .lssh-check-box {
-  outline: 2px solid var(--lssh-brand);
-  outline-offset: 1px;
-}
-
-.lssh-topbar.is-home {
-  height: 58px;
-  padding: 0 26px;
-  background: var(--lssh-bg);
-}
-
-.lssh-wordmark,
-.lssh-host-state,
-.lssh-logo,
-.lssh-first-head,
-.lssh-first-head span,
-.lssh-directory-head,
-.lssh-form-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.lssh-wordmark {
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -.4px;
-  white-space: nowrap;
-}
-
-.lssh-logo {
-  width: 28px;
-  height: 28px;
-  justify-content: center;
-  border-radius: 8px;
-  background: linear-gradient(140deg, #ffcd88, #ff826c);
-  color: #251930;
-}
-
-.lssh-logo .lssh-ico { stroke-width: 2.6; }
-.lssh-host-state { color: var(--lssh-text-2); font-size: 12px; margin-right: 6px; }
-.lssh-host-state.is-success { --lssh-indicator: var(--lssh-success); }
-.lssh-host-state.is-error { --lssh-indicator: var(--lssh-error); }
-.lssh-host-state.is-warn { --lssh-indicator: var(--lssh-warn); }
-.lssh-host-state .lssh-state-dot {
-  background: var(--lssh-indicator);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lssh-indicator) 10%, transparent);
-}
-
-.lssh-topbar .lssh-icon-btn { width: 30px; height: 30px; }
-.lssh-topbar .lssh-ico { width: 17px; height: 17px; }
-.lssh-topbar .lssh-logo .lssh-ico { width: 20px; height: 20px; }
-.lssh-topbar .lssh-badge { flex: none; }
-.lssh-topbar .lssh-disconnect { height: 29px; }
-.lssh-topbar .lssh-disconnect:hover { color: var(--lssh-error); border-color: currentColor; }
-.lssh-topbar .lssh-shell-addr { font-size: 12px; }
-.lssh-shell-fill { background: radial-gradient(ellipse at center, var(--lssh-layer1), transparent 70%); }
-.lssh-shell-fill .lssh-stage-icon { color: var(--lssh-brand); }
-.lssh-shell-fill .lssh-stage-title { font-size: 18px; overflow-wrap: anywhere; }
-.lssh-shell-fill .lssh-stage-actions .lssh-btn { height: 32px; padding: 0 15px; }
-
-/* Server library and first connection */
-.lssh-home {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: clamp(20px, 3.6vw, 46px);
-}
-
-.lssh-home-inner {
-  margin: 0 auto;
-  max-width: 1140px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 26px;
-}
-
-.lssh-hero {
-  background: #1e1e40;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 4.65;
-  min-height: 165px;
-  color: #fff;
-}
-
-.lssh-landscape {
-  width: 100%;
-  object-fit: cover;
-  object-position: right center;
-  height: 100%;
-  position: absolute;
-  right: 0;
-  z-index: -2;
-  image-rendering: pixelated;
-}
-
-.lssh-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, #191b3afc, #1b1b3ad9 22%, #21193970 39%, transparent 58%);
-}
-
-.lssh-hero::after {
-  position: absolute;
-  content: "";
-  inset: 0;
-  border: 1px solid #ffffff14;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.lssh-hero-copy { padding: 0 4.6%; text-shadow: 0 2px 12px #17132770; }
-.lssh-hero h1 {
-  margin: 0;
-  font-size: clamp(28px, 3.1vw, 40px);
-  line-height: 1.25;
-  font-weight: 650;
-  letter-spacing: .04em;
-}
-.lssh-hero p { font-size: 14px; margin: 14px 0 0; color: #ede8ff; }
-.lssh-home h2 { font-size: 18px; letter-spacing: .01em; font-weight: 600; margin: 0; white-space: nowrap; }
-.lssh-first {
-  padding: 24px 30px 22px;
-  background: var(--lssh-layer1);
-  border-radius: 16px;
-  border: 1px solid var(--lssh-line);
-  box-shadow: 0 8px 26px #0b0d2010;
-}
-.lssh-first-head { margin-bottom: 24px; }
-.lssh-first-head > .lssh-ico { color: var(--lssh-brand); }
-.lssh-first-head span { gap: 6px; font-size: 12px; margin-left: auto; color: var(--lssh-text-2); }
-.lssh-server-form,
-.lssh-auth-fields,
-.lssh-connection-fields { display: grid; align-content: start; gap: 16px; min-width: 0; }
-.lssh-server-form { grid-template-columns: minmax(0, 1fr); }
-.lssh-first .lssh-server-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
-.lssh-connection-fields { grid-template-columns: minmax(0, 1.65fr) minmax(90px, 1fr); }
-.lssh-auth-fields { grid-template-columns: minmax(0, 1fr); }
-.lssh-server-form .is-full { grid-column: 1 / -1; }
-.lssh-server-form .lssh-field { gap: 8px; }
-.lssh-server-form .lssh-field-label { color: var(--lssh-text); font-size: 13px; }
-.lssh-server-form .lssh-input:not(.lssh-textarea) { height: 38px; padding-left: 12px; }
-.lssh-server-form .lssh-input { border-color: var(--lssh-line); border-radius: 8px; }
-.lssh-server-form .lssh-input:hover { border-color: var(--lssh-line-strong); }
-.lssh-server-form .lssh-input:focus { border-color: var(--lssh-brand); }
-.lssh-server-form .lssh-input-eye { top: 6px; right: 6px; }
-.lssh-server-form .lssh-key-row { align-items: center; }
-.lssh-auth-switch {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
-  border: 1px solid var(--lssh-line);
-  border-radius: 9px;
-  padding: 3px;
-  background: var(--lssh-bg);
-}
-.lssh-auth-switch .lssh-btn { height: 30px; padding: 0 4px; color: var(--lssh-text-2); font-size: 12px; }
-.lssh-auth-switch .lssh-btn[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--lssh-brand) 13%, var(--lssh-layer1));
-  color: var(--lssh-brand);
-  border-color: color-mix(in srgb, var(--lssh-brand) 30%, transparent);
-}
-.lssh-server-form .lssh-form-note { gap: 7px; font-size: 12px; }
-.lssh-first .lssh-dialog-foot { border-top: 1px solid var(--lssh-line); margin-top: 22px; padding-top: 20px; }
-.lssh-first .lssh-dialog-foot .lssh-btn { height: 38px; padding: 0 18px; }
-.lssh-first .lssh-dialog-foot-left .lssh-btn { border-color: var(--lssh-line-strong); }
-
-.lssh-directory-count {
-  background: var(--lssh-layer2);
-  padding: 1px 7px;
-  font: 12px/18px var(--lssh-mono);
-  color: var(--lssh-text-2);
-  border-radius: 6px;
-}
-
-.lssh-srv-search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  min-width: 0;
-  width: 260px;
-}
-.lssh-srv-search > .lssh-ico { position: absolute; left: 11px; color: var(--lssh-idle); }
-.lssh-srv-search .lssh-input { padding: 0 32px; height: 34px; background: var(--lssh-layer1); }
-.lssh-srv-search .lssh-icon-btn { position: absolute; right: 4px; }
-
-.lssh-home .lssh-side-body {
-  margin-top: 18px;
-  padding: 1px;
-  overflow: visible;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-  gap: 16px;
-}
-.lssh-side-empty { grid-column: 1 / -1; }
-.lssh-side-body .lssh-srv {
-  border-color: var(--lssh-line);
-  border-radius: 13px;
-  padding: 18px;
-  gap: 9px;
-  min-width: 0;
-  transition: border-color .16s, box-shadow .16s;
-}
-.lssh-side-body .lssh-srv:hover {
-  border-color: color-mix(in srgb, var(--lssh-brand) 60%, var(--lssh-line));
-  box-shadow: 0 5px 14px #07091712;
-}
-.lssh-srv .lssh-srv-top { gap: 9px; }
-.lssh-srv .lssh-srv-name {
-  border: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  background: none;
-  font-size: 15px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
-.lssh-srv-symbol {
-  padding: 7px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
-  color: var(--lssh-brand);
-}
-.lssh-srv .lssh-srv-meta { gap: 8px; font-size: 12px; }
-.lssh-srv .lssh-srv-addr { font-size: 13px; color: var(--lssh-text); }
-.lssh-srv .lssh-srv-actions { border-top: 1px solid var(--lssh-line); padding-top: 12px; margin-top: auto; }
-.lssh-srv .lssh-srv-actions .lssh-btn { height: 28px; padding: 0 11px; gap: 6px; font-size: 12px; }
-.lssh-srv-actions .lssh-btn-soft { color: var(--lssh-brand); }
-
-.lssh-shell .lssh-drawer { width: min(330px, 100%); }
-.lssh-drawer .lssh-drawer-head { padding: 12px 14px; }
-.lssh-drawer .lssh-drawer-title { font-size: 14px; color: var(--lssh-text); }
-.lssh-drawer .lssh-drawer-body { display: flex; }
-.lssh-drawer .lssh-srv-search { margin: 12px 12px 0; width: auto; }
-.lssh-drawer .lssh-side-body { padding: 12px; gap: 10px; }
-.lssh-drawer .lssh-srv { padding: 12px; background: var(--lssh-bg); gap: 6px; flex: none; }
-.lssh-drawer .lssh-srv.is-active { border-color: var(--lssh-brand); }
-.lssh-drawer .lssh-srv-name { font-size: 14px; }
-.lssh-drawer .lssh-srv-symbol { padding: 4px; }
-.lssh-drawer .lssh-srv-actions { padding-top: 8px; }
-.lssh-drawer .lssh-side-foot { padding: 12px; }
-
-/* Connected workspace */
-.lssh-files-col .lssh-files { background: var(--lssh-layer1); }
-.lssh-files-col .lssh-files.is-compact .lssh-file-toolbar {
-  height: 39px;
-  padding: 0 9px;
-  background: var(--lssh-layer1);
-  gap: 2px;
-}
-.lssh-files-heading { font-weight: 600; margin-right: auto; white-space: nowrap; }
-.lssh-files-heading ~ .lssh-file-toolbar-spacer { display: none; }
-.lssh-files-col .lssh-file-btn-new .lssh-btn-label { display: none; }
-.lssh-files-col .lssh-file-btn-new { background: transparent; color: var(--lssh-text-2); }
-.lssh-files-col .lssh-files.is-compact .lssh-crumbs { padding: 7px 9px; }
-.lssh-files-col .lssh-files.is-compact .lssh-file-filter { height: 29px; }
-.lssh-files-col .lssh-files.is-compact .lssh-file-search { padding: 7px 10px; }
-.lssh-files-col .lssh-files.is-compact .lssh-file-row { padding: 0 10px; }
-.lssh-files-col .lssh-file-row:hover:not(.is-selected) { background: var(--lssh-layer2); }
-.lssh-file-ico.is-dir svg { fill: currentColor; fill-opacity: .27; }
-.lssh-file-ico.is-image,
-.lssh-file-ico.is-video,
-.lssh-file-ico.is-audio { color: #a083e7; }
-.lssh-file-ico.is-archive { color: var(--lssh-warn); }
-.lssh-files-col .lssh-file-foot { min-height: 30px; }
-.lssh-shell .lssh-files-gutter { background: var(--lssh-line); width: 3px; flex-basis: 3px; }
-.lssh-workbench .lssh-workbench-status { height: 29px; }
-.lssh-workbench .lssh-tabbar-actions { gap: 4px; }
-.lssh-workbench .lssh-pane-head { height: 28px; }
-.lssh-workbench .lssh-disks { background: var(--lssh-bg); container-type: inline-size; }
-.lssh-workbench .lssh-disks-head { height: 36px; }
-.lssh-workbench .lssh-disks-bar { height: 6px; }
-.lssh-disks-bar-fill,
-.lssh-transfer-bar > i { background-image: linear-gradient(90deg, #ffffff35, transparent); }
-.lssh-workbench .lssh-quick-form { padding: 14px; }
-.lssh-workbench .lssh-quick-head { padding: 10px 14px; }
-.lssh-workbench .lssh-editor-bar { padding: 7px 12px; }
-.lssh-workbench .lssh-editor-foot { min-height: 27px; }
-.lssh-workbench .lssh-transfers { max-height: 36%; }
-.lssh-workbench .lssh-transfers-head { min-height: 32px; }
-.lssh-workbench .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; padding: 0; }
-.lssh-workbench .lssh-workbench-status .lssh-status-hints { white-space: nowrap; }
-.lssh-status-hints > span { flex: none; }
-.lssh-root.is-compact-panel .lssh-status-hints > span:nth-child(n + 4),
-.lssh-root.is-narrow-panel .lssh-status-hints > span:nth-child(n + 2) { display: none; }
-.lssh-root.is-compact-panel .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) auto; }
-.lssh-root.is-compact-panel .lssh-transfer-progress { grid-area: 2 / 1 / 3 / 3; }
-.lssh-tab:focus-visible { outline: 1px solid var(--lssh-brand); outline-offset: -2px; }
-.lssh-shell-fill .lssh-stage-meta, .lssh-shell-fill .lssh-stage-text { overflow-wrap: anywhere; max-width: min(460px, 100%); }
-.lssh-shell-fill .lssh-stage-actions .lssh-btn-primary { padding: 0 19px; height: 36px; }
-.lssh-modal .lssh-kv { padding: 12px 14px; gap: 7px 14px; font-size: 12px; }
-.lssh-modal .lssh-kv-val { user-select: all; }
-.lssh-modal .lssh-alert.is-warn, .lssh-modal .lssh-alert.is-danger { padding: 12px; }
-.lssh-modal .lssh-alert.is-warn { background: color-mix(in srgb, var(--lssh-warn) 7%, transparent); }
-.lssh-modal .lssh-alert.is-danger { background: color-mix(in srgb, var(--lssh-error) 7%, transparent); }
-.lssh-workbench .lssh-transfer-card { padding: 10px 14px; }
-.lssh-menu { max-height: calc(100vh - 12px); overflow-y: auto; }
-.lssh-menu > * { flex: none; }
-.lssh-toast { overflow-wrap: anywhere; max-width: min(380px, 90vw); }
-.lssh-editor-bar .lssh-badge { flex: none; white-space: nowrap; }
-.lssh-editor-bar .lssh-editor-path { direction: ltr; }
-.lssh-editor-bar, .lssh-editor-foot { container-type: inline-size; }
-.lssh-editor .lssh-editor-foot { overflow-x: auto; scrollbar-width: none; }
-.lssh-files-col .lssh-file-toolbar:has(.lssh-file-toolbar-count) .lssh-files-heading { display: none; }
-.lssh-files-col .lssh-file-toolbar-count { margin-left: auto; }
-.lssh-files-col .lssh-file-search .lssh-ico { color: var(--lssh-idle); }
-
-@container (max-width: 540px) {
-  .lssh-workbench .lssh-disks-row { grid-template-columns: 90px 1fr; }
-  .lssh-workbench .lssh-disks-nums { grid-column: 1 / -1; flex-wrap: wrap; }
-  .lssh-workbench .lssh-disks-pct { margin-left: auto; }
-  .lssh-editor .lssh-editor-path, .lssh-editor .lssh-editor-mtime { display: none; }
-}
-@container (max-width: 310px) {
-  .lssh-editor-bar .lssh-btn-label, .lssh-editor-bar .lssh-editor-name { display: none; }
-  .lssh-editor-bar .lssh-icon-btn { flex: none; }
-}
-@media (max-width: 470px) {
-  .lssh-modal-backdrop { padding: 10px; }
-  .lssh-modal { max-width: calc(100vw - 20px); }
-  .lssh-modal .lssh-modal-head, .lssh-modal .lssh-modal-foot { padding: 12px; }
-  .lssh-modal .lssh-modal-body { padding: 6px 12px 12px; }
-  .lssh-modal .lssh-dialog-foot .lssh-btn { padding: 0 7px; }
-  .lssh-modal .lssh-dialog-foot .lssh-ico { display: none; }
-}
-.lssh-menu .lssh-menu-item { height: 31px; gap: 10px; }
-
-.lssh-root.is-compact-panel .lssh-home { padding: 20px; }
-.lssh-root.is-compact-panel .lssh-first .lssh-server-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.lssh-root.is-compact-panel .lssh-shell-addr,
-.lssh-root.is-compact-panel .lssh-host-state span + span { display: none; }
-.lssh-shell .lssh-files-col { max-width: 48%; }
-.lssh-root.is-compact-panel .lssh-tabbar-actions { gap: 0; }
-.lssh-root.is-compact-panel .lssh-hero p { max-width: 200px; }
-.lssh-root.is-compact-panel .lssh-hero::before { background: linear-gradient(90deg, #191b3afc, #191b3a99 34%, transparent 64%); }
-.lssh-root.is-narrow-panel .lssh-topbar { padding: 0 9px; gap: 3px; }
-.lssh-root.is-narrow-panel .lssh-shell-tools { gap: 2px; }
-.lssh-root.is-narrow-panel .lssh-disconnect .lssh-btn-label,
-.lssh-root.is-narrow-panel .lssh-topbar .lssh-badge,
-.lssh-root.is-narrow-panel .lssh-topbar-sep,
-.lssh-root.is-narrow-panel .lssh-first-head span,
-.lssh-root.is-narrow-panel .lssh-auth-switch .lssh-ico { display: none; }
-.lssh-root.is-narrow-panel .lssh-home { padding: 12px; }
-.lssh-root.is-narrow-panel .lssh-home-inner { gap: 16px; }
-.lssh-root.is-narrow-panel .lssh-first { padding: 16px; }
-.lssh-root.is-narrow-panel .lssh-hero { min-height: 137px; }
-.lssh-root.is-narrow-panel .lssh-hero p { font-size: 12px; max-width: 155px; }
-.lssh-root.is-narrow-panel .lssh-landscape { width: calc(100% + 52px); right: -52px; }
-.lssh-root.is-narrow-panel .lssh-directory-head { flex-wrap: wrap; }
-.lssh-root.is-narrow-panel .lssh-directory-count { margin-right: auto; }
-.lssh-root.is-narrow-panel .lssh-srv-search { order: 1; width: 100%; }
-.lssh-root.is-narrow-panel .lssh-first .lssh-dialog-foot .lssh-btn { padding: 0 10px; }
-.lssh-root.is-narrow-panel .lssh-drawer .lssh-srv-search { order: 0; width: auto; }
-.lssh-root.is-narrow-panel .lssh-files-col {
-  position: absolute;
-  inset: 50px auto 0 0;
-  max-width: 94%;
-  z-index: 12;
-  box-shadow: var(--lssh-shadow);
-}
-.lssh-root.is-narrow-panel .lssh-files-gutter { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .lssh-root *, .lssh-root *::before, .lssh-root *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+var ru=Object.defineProperty;var m5=Object.getOwnPropertyDescriptor;var g5=Object.getOwnPropertyNames;var Q5=Object.prototype.hasOwnProperty;var $5=(t,e)=>{for(var i in e)ru(t,i,{get:e[i],enumerable:!0})},_5=(t,e,i,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let r of g5(e))!Q5.call(t,r)&&r!==i&&ru(t,r,{get:()=>e[r],enumerable:!(s=m5(e,r))||s.enumerable});return t};var S5=t=>_5(ru({},"__esModule",{value:!0}),t);var H9={};$5(H9,{PanelRoot:()=>p5,apply:()=>F9,inject:()=>B9,injectStyles:()=>f5,name:()=>I9});module.exports=S5(H9);var Cs=require("react"),wn=Cs,_=Cs.createElement,FO=Cs.Fragment,N=Cs.useState,Ce=Cs.useEffect,j$=Cs.useLayoutEffect,re=Cs.useRef,ut=Cs.useMemo,F=Cs.useCallback,E$=Cs.useContext,A$=Cs.createContext,L$=Cs.memo;var Q=wn.createElement,ns=wn.Fragment,M$=new Set;function Oi(t,e){try{let i="lssh-css-"+t;if(M$.has(i)||document.getElementById(i))return;let s=document.createElement("style");s.id=i,s.textContent=String(e||""),document.head.appendChild(s),M$.add(i)}catch(i){console.error("[dsh-remote-ssh] 样式注入失败",t,i)}}var nu={prompt:"M4 6l6 6-6 6M13 18h7",sun:"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0",moon:"M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z",desktop:"M3 4h18v13H3ZM12 17v3M8 20h8",server:"M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v2A2.5 2.5 0 0 1 18.5 10h-13A2.5 2.5 0 0 1 3 7.5v-2Zm0 11A2.5 2.5 0 0 1 5.5 14h13a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-2Z M7 6.5h.01M7 17.5h.01",terminal:"M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z M7 9l3 3-3 3M13 15h4",folder:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z",folderOpen:"M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v1H8l-2.4 7H5a2 2 0 0 1-2-2V7Z M6.5 19l2.6-7H22l-2.6 7H6.5Z",file:"M14 3v5h5 M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z",image:"M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Z M8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z m-5.5 8 5-5 3.5 3.5L15 13l6 6",video:"M3 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z m13 4.5 5-3v9l-5-3",audio:"M9 18V6l10-2v12 M9 18a3 3 0 1 0-6 0 3 3 0 0 0 6 0Zm10-2a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z",zip:"M6 3h8l4 4v14H6V3Z m4 0v4h4",up:"M12 19V5m0 0-6 6m6-6 6 6",down:"M12 5v14m0 0 6-6m-6 6-6-6",home:"M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z",refresh:"M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm6.5-1.5L22 22",close:"M6 6l12 12M18 6 6 18",plus:"M12 5v14M5 12h14",minus:"M5 12h14",edit:"M4 20h4l10-10-4-4L4 16v4Zm11-15 4 4",trash:"M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13",download:"M12 4v11m0 0 4-4m-4 4-4-4M4 20h16",upload:"M12 20V9m0 0 4 4m-4-4-4 4M4 4h16",key:"M15 7a4 4 0 1 1-4.6 4L4 17v3h3v-2h2v-2h2l1.4-1.4A4 4 0 0 0 15 7Z",lock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 1 1 6 0v3",unlock:"M6 11h12v9H6v-9Zm3 0V8a3 3 0 0 1 5.6-1.5",link:"M10 13a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.6-5.6l-1 1M14 11a4 4 0 0 0-6-.5l-2 2A4 4 0 0 0 11.6 18l1-1",chevronRight:"m9 6 6 6-6 6",chevronDown:"m6 9 6 6 6-6",chevronUp:"m6 15 6-6 6 6",dots:"M4 12h.65M11.7 12h.65M19.35 12H20",splitH:"M4 5h16v14H4V5Zm8 0v14",splitV:"M4 5h16v14H4V5Zm0 7h16",arrowLeft:"M19 12H5m0 0 6-6m-6 6 6 6",sort:"M4 7h10M4 12h7M4 17h4M17 5v14m0 0 3-3m-3 3-3-3",check:"m5 13 4 4L19 7",alert:"M12 3 2 21h20L12 3Zm0 6v6m0 3h.01",plug:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4",plugOff:"M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-9 5M12 19v2M4 4l16 16",retry:"M4 12a8 8 0 1 0 2.4-5.7M4 20v-4h4",stop:"M6 6h12v12H6z",copy:"M9 9h10v10H9V9Z M5 15V5h10",paste:"M9 4h6v3H9V4Zm-3 3h12v13H6V7Z",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8-3a8 8 0 0 0-.2-1.7l2-1.5-2-3.4-2.3 1a8 8 0 0 0-3-1.7L14 2h-4l-.5 2.7a8 8 0 0 0-3 1.7l-2.3-1-2 3.4 2 1.5A8 8 0 0 0 4 12c0 .6.1 1.2.2 1.7l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 3 1.7L10 22h4l.5-2.7a8 8 0 0 0 3-1.7l2.3 1 2-3.4-2-1.5c.1-.5.2-1.1.2-1.7Z",shield:"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v5l4 2",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9a8 8 0 0 1 16 0",cols:"M4 5h16v14H4V5Zm5.3 0v14M14.7 5v14",popout:"M14 4h6v6M20 4l-8.5 8.5M18.5 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4.5",conversation:"M4 5h16v11H9.5L4 19.5V5Z",panelLeft:"M4 5h16v14H4V5Zm5 0v14",hist:"M12 8v5l3 2M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4",eye:"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Zm10 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",save:"M5 4h11l3 3v13H5V4Zm3 0v5h7V4M8 20v-6h8v6",disk:"M4 6h16v5H4V6Zm0 7h16v5H4v-5ZM7 8.5h.01M7 15.5h.01",cpu:"M8 8h8v8H8V8Zm-4 3h4m8 0h4M8 4v4m8 0V4M8 20v-4m8 0v4M4 8h.01M20 8h.01M4 16h.01M20 16h.01",mem:"M4 8h16v8H4V8Zm2 2v4m4-4v4m4-4v4m4-4v4"};function ve({name:t,size:e=16,style:i,className:s}){let r=nu[t]||nu.file,n=String(r).split(" M").map((o,a)=>a===0?o:"M"+o);return Q("svg",{className:"lssh-ico "+(s||""),width:e,height:e,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round",strokeLinejoin:"round",style:i,"aria-hidden":"true"},n.map((o,a)=>Q("path",{key:a,d:o})))}var tD=Object.keys(nu);function Se({variant:t="ghost",size:e="md",icon:i,iconRight:s,children:r,className:n,...o}){let a=["lssh-btn","lssh-btn-"+t,"lssh-btn-"+e,n||""].join(" ");return Q("button",{type:"button",className:a,...o},i?Q(ve,{name:i,size:e==="sm"?13:15}):null,r?Q("span",{className:"lssh-btn-label"},r):null,s?Q(ve,{name:s,size:e==="sm"?13:15}):null)}function Ye({icon:t,title:e,active:i,tone:s,className:r,size:n=15,...o}){let a=["lssh-icon-btn",i?"is-active":"",s?"is-"+s:"",r||""].join(" ");return Q("button",{type:"button",className:a,title:e,"aria-label":e,...o},Q(ve,{name:t,size:n}))}function ms({label:t,hint:e,error:i,children:s,className:r}){return Q("label",{className:"lssh-field "+(r||"")},t?Q("span",{className:"lssh-field-label"},t):null,s,i?Q("span",{className:"lssh-field-error"},i):e?Q("span",{className:"lssh-field-hint"},e):null)}var ou=({value:t,onChange:e,onInput:i,className:s,...r})=>{let n=e||i;return{value:t??"",onChange:n?o=>n(o.target.value):void 0,...r}};function si(t){return Q("input",{type:"text",className:"lssh-input "+(t.className||""),...ou(t)})}function KO(t){let[e,i]=N(!1);return Q("div",{className:"lssh-input-wrap"},Q("input",{type:e?"text":"password",className:"lssh-input "+(t.className||""),...ou(t)}),Q(Ye,{icon:"eye",title:e?"隐藏":"显示",className:"lssh-input-eye",onClick:s=>{s.preventDefault(),s.stopPropagation(),i(r=>!r)}}))}function JO(t){return Q("textarea",{className:"lssh-input lssh-textarea "+(t.className||""),...ou(t),rows:t.rows||4})}function Mi({checked:t,onChange:e,label:i,disabled:s}){return Q("label",{className:"lssh-check"+(s?" is-disabled":"")},Q("input",{type:"checkbox",checked:!!t,disabled:s,onChange:r=>e&&e(r.target.checked)}),Q("span",{className:"lssh-check-box"},t?Q(ve,{name:"check",size:11}):null),i?Q("span",{className:"lssh-check-label"},i):null)}function Ct({size:t=14}){return Q("span",{className:"lssh-spin",style:{width:t,height:t}})}function qi({tone:t="neutral",children:e,icon:i}){return Q("span",{className:"lssh-badge lssh-badge-"+t},i?Q(ve,{name:i,size:11}):null,e)}function ri({icon:t="folder",title:e,hint:i,children:s}){return Q("div",{className:"lssh-empty"},Q("span",{className:"lssh-empty-ico"},Q(ve,{name:t,size:26})),e?Q("div",{className:"lssh-empty-title"},e):null,i?Q("div",{className:"lssh-empty-hint"},i):null,s||null)}function er({title:t,subtitle:e,children:i,footer:s,onClose:r,width:n=520,bodyClassName:o,footerClassName:a}){return Ce(()=>{let l=O=>{O.key==="Escape"&&(O.stopPropagation(),r&&r())};return window.addEventListener("keydown",l,!0),()=>window.removeEventListener("keydown",l,!0)},[r]),Q("div",{className:"lssh-modal-backdrop",onMouseDown:l=>l.target===l.currentTarget&&r&&r()},Q("div",{className:"lssh-modal",style:{width:n},role:"dialog","aria-modal":"true"},Q("div",{className:"lssh-modal-head"},Q("div",{className:"lssh-modal-titles"},Q("div",{className:"lssh-modal-title"},t),e?Q("div",{className:"lssh-modal-sub"},e):null),r?Ye({icon:"close",title:"关闭",onClick:r}):null),Q("div",{className:"lssh-modal-body "+(o||"")},i),s?Q("div",{className:"lssh-modal-foot "+(a||"")},s):null))}function v5({items:t,x:e,y:i,onClose:s,minWidth:r=168}){let n=re(null);wn.useLayoutEffect(()=>{let a=n.current,l=a.getBoundingClientRect(),O=Math.max(6-l.left,Math.min(0,window.innerWidth-l.right-6)),h=Math.max(6-l.top,Math.min(0,window.innerHeight-l.bottom-6));a.style.left=Math.round(e+O)+"px",a.style.top=Math.round(i+h)+"px"},[e,i]),Ce(()=>{let a=h=>{n.current&&!n.current.contains(h.target)&&s&&s()},l=h=>{h.key==="Escape"&&s&&s()},O=setTimeout(()=>document.addEventListener("mousedown",a,!0),0);return window.addEventListener("keydown",l,!0),()=>{clearTimeout(O),document.removeEventListener("mousedown",a,!0),window.removeEventListener("keydown",l,!0)}},[s]);let o=(t||[]).filter(Boolean);return Q("div",{ref:n,className:"lssh-menu",onClick:a=>a.stopPropagation(),style:{left:Math.round(e),top:Math.round(i),minWidth:r},onContextMenu:a=>a.preventDefault()},o.map((a,l)=>a.separator?Q("div",{key:"sep"+l,className:"lssh-menu-sep"}):Q("button",{key:a.id||a.label||l,type:"button",className:"lssh-menu-item"+(a.danger?" is-danger":"")+(a.disabled?" is-disabled":""),disabled:a.disabled,onClick:()=>{a.disabled||(s&&s(),a.onClick&&a.onClick())}},a.icon?Q(ve,{name:a.icon,size:14}):Q("span",{className:"lssh-menu-glyph"}),Q("span",{className:"lssh-menu-text"},a.label),a.hint?Q("span",{className:"lssh-menu-hint"},a.hint):null)))}function xn(){let[t,e]=N(null),i=F((n,o)=>{n.preventDefault(),n.stopPropagation();let a=typeof o=="function"?o():o,l=n.type==="click"&&n.currentTarget?.getBoundingClientRect?.();e({x:l?l.left:n.clientX,y:l?l.bottom+4:n.clientY,items:a})},[]),s=F(()=>e(null),[]),r=t?Q(v5,{items:t.items,x:t.x,y:t.y,onClose:s}):null;return[t,i,s,r]}var G$=A$({push:()=>{}});function D$({children:t}){let[e,i]=N([]),s=F((n,o,a=4200)=>{let l="t"+Date.now()+Math.random().toString(16).slice(2,6);i(O=>O.filter(h=>h.message!==o&&(h.level==="error"||h.level==="warn"||h.level!==n)).concat({id:l,level:n,message:o}).slice(-3)),setTimeout(()=>i(O=>O.filter(h=>h.id!==l)),n==="error"?a:Math.min(a,2800))},[]),r=ut(()=>({push:s,info:n=>s("info",n),warn:n=>s("warn",n),error:n=>s("error",n),success:n=>s("success",n)}),[s]);return Q(G$.Provider,{value:r},t,Q("div",{className:"lssh-toasts","aria-live":"polite"},e.map(n=>Q("div",{key:n.id,className:"lssh-toast is-"+n.level},Q(ve,{name:n.level==="error"?"alert":n.level==="success"?"check":"plug",size:14}),Q("span",null,n.message)))))}function eh(){return E$(G$)}function yn(){let[t,e]=N(null),i=F(n=>new Promise(o=>e({...n,resolve:o})),[]),s=n=>{t&&t.resolve(n),e(null)},r=t?Q(er,{title:t.title||"确认操作",width:t.width||420,onClose:()=>s(!1),footer:Q(ns,null,Q(Se,{onClick:()=>s(!1)},t.cancelText||"取消"),Q(Se,{variant:t.danger?"danger":"primary",onClick:()=>s(!0),autoFocus:!0},t.confirmText||"确定"))},Q("div",{className:"lssh-confirm-body"},t.message)):null;return[i,r]}var HO=class extends wn.Component{constructor(e){super(e),this.state={error:null}}static getDerivedStateFromError(e){return{error:e}}componentDidCatch(e,i){console.error("[dsh-remote-ssh] 面板渲染失败",e,i)}render(){return this.state.error?Q("div",{className:"lssh-crash"},Q(ve,{name:"alert",size:22}),Q("div",{className:"lssh-crash-title"},"远程服务器面板渲染失败"),Q("pre",{className:"lssh-crash-detail"},String(this.state.error&&this.state.error.stack||this.state.error)),Q(Se,{onClick:()=>this.setState({error:null})},"重试渲染")):this.props.children}};var I$="dsh-remote-ssh.appearance",hl=["dark","light","follow"],lu={dark:"深色",light:"浅色",follow:"跟随应用"},b5={background:"#10121d",foreground:"#d8ddef",cursor:"#ffac79",cursorAccent:"#10121d",selectionBackground:"rgba(122, 162, 247, 0.28)",selectionForeground:void 0,black:"#22242b",red:"#f7768e",green:"#9ece6a",yellow:"#e0af68",blue:"#7aa2f7",magenta:"#bb9af7",cyan:"#7dcfff",white:"#c0caf5",brightBlack:"#565f89",brightRed:"#ff9eae",brightGreen:"#b9f27c",brightYellow:"#ffd591",brightBlue:"#9ab8ff",brightMagenta:"#d5b3ff",brightCyan:"#a4e6ff",brightWhite:"#ffffff"},P5={background:"#ffffff",foreground:"#24262b",cursor:"#2b6cf6",cursorAccent:"#ffffff",selectionBackground:"rgba(43, 108, 246, 0.22)",selectionForeground:void 0,black:"#26282e",red:"#b93a3a",green:"#2f7d3a",yellow:"#8a6100",blue:"#1a5fb4",magenta:"#8b2fa8",cyan:"#00707c",white:"#6b6f76",brightBlack:"#5f6470",brightRed:"#d64545",brightGreen:"#3f9950",brightYellow:"#a27000",brightBlue:"#2b74c9",brightMagenta:"#a53fc4",brightCyan:"#00868f",brightWhite:"#1a1a1c"};function w5(t){if(!t)return null;let e=String(t).trim(),i=/^#([0-9a-f]{3,8})$/i.exec(e);if(i){let s=i[1];return s.length===3&&(s=s.split("").map(r=>r+r).join("")),s.length<6?null:[parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)]}return i=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(e),i?[Number(i[1]),Number(i[2]),Number(i[3])].map(s=>Math.round(s)):(i=/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/.exec(e),i?[1,2,3].map(s=>Math.round(Number(i[s])*255)):null)}function x5(t){let e=i=>{let s=i/255;return s<=.03928?s/12.92:Math.pow((s+.055)/1.055,2.4)};return .2126*e(t[0])+.7152*e(t[1])+.0722*e(t[2])}function y5(){let t=null;try{t=document.createElement("div"),t.setAttribute("aria-hidden","true"),t.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";let e=document.createElement("span");return e.style.cssText="background-color:var(--dsw-alias-bg-base, #ffffff)",t.appendChild(e),(document.querySelector(".lssh-root")||document.body).appendChild(t),w5(window.getComputedStyle(e).backgroundColor)}catch{return null}finally{t&&t.parentNode&&t.parentNode.removeChild(t)}}function ih(){let t=y5();return t?x5(t)<.45:!1}function Ou(t){return hl.indexOf(t)>=0?t:"dark"}function X5(){try{return Ou(window.localStorage.getItem(I$))}catch{return"dark"}}var au=new Set,th=null;function B$(){return th===null&&(th=X5()),th}function k5(t){let e=Ou(t);th=e;try{window.localStorage.setItem(I$,e)}catch{}return au.forEach(i=>{try{i(e)}catch{}}),e}function T5(t){return au.add(t),()=>au.delete(t)}function fr(){let[t,e]=N(B$);return Ce(()=>T5(i=>e(i)),[]),[t,k5]}function Ho(t){let e=Ou(t===void 0?B$():t);return e==="dark"?!0:e==="light"?!1:ih()}function Xn(t){return Ho(t)?{...b5}:{...P5}}function N$(t){return Ho(t)?"dark":"light"}var F$=`/* dsh-remote-ssh — 全局样式（Lead 维护）\r
+   规则：只用 --dsw-alias-* / --dsw-specific-* 主题 token（带 fallback），\r
+   所有类名以 lssh- 前缀，避免与宿主样式冲突。 */\r
+\r
+/* 侧栏入口图标：只决定尺寸与继承色，激活态由宿主按钮自己上色，这里只加粗一档描边。\r
+   注意：选择器必须只命中 .lssh-panel-icon —— 之前误留了一个 ":root," 前缀，\r
+   等于把 display:inline-flex / line-height:0 / justify-content:center 施加到 <html> 上，\r
+   整页布局会被压成一个居中收缩的盒子、背景也不铺满，宿主 UI 全部走样。 */\r
+.lssh-panel-icon {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  line-height: 0;\r
+  color: currentColor;\r
+}\r
+\r
+.lssh-panel-icon.is-active .lssh-ico {\r
+  stroke-width: 2;\r
+}\r
+\r
+.lssh-root {\r
+  --lssh-bg: var(--dsw-alias-bg-base, #ffffff);\r
+  --lssh-layer1: var(--dsw-alias-bg-layer-1, #f7f7f8);\r
+  --lssh-layer2: var(--dsw-alias-bg-layer-2, #efeff1);\r
+  --lssh-overlay: var(--dsw-alias-bg-overlay, #ffffff);\r
+  --lssh-line: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.08));\r
+  --lssh-line-strong: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));\r
+  --lssh-brand: var(--dsw-alias-brand-primary, #bd4a1e);\r
+  --lssh-on-brand: #fff;\r
+  --lssh-text: var(--dsw-alias-label-primary, #1a1a1c);\r
+  --lssh-text-2: var(--dsw-alias-label-secondary, #6b6b73);\r
+  --lssh-error: var(--dsw-alias-state-error-primary, #d64545);\r
+  --lssh-success: var(--dsw-alias-state-success-primary, #2f9e5f);\r
+  --lssh-warn: var(--dsw-alias-state-warn-primary, #c8871a);\r
+  --lssh-idle: var(--dsw-alias-state-idle-primary, #9a9aa3);\r
+  --lssh-sidebar: var(--dsw-specific-sidebar-fill, var(--lssh-layer1));\r
+  --lssh-radius: 10px;\r
+  --lssh-radius-sm: 7px;\r
+  --lssh-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;\r
+  --lssh-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);\r
+}\r
+\r
+.lssh-root[data-mode="dark"] {\r
+  color-scheme: dark;\r
+  --lssh-bg: #10121d;\r
+  --lssh-layer1: #171a28;\r
+  --lssh-layer2: #222639;\r
+  --lssh-overlay: #1a1e2d;\r
+  --lssh-line: #2b2f42;\r
+  --lssh-line-strong: #3d435b;\r
+  --lssh-brand: #ffac7a;\r
+  --lssh-on-brand: #301a14;\r
+  --lssh-text: #f3f4fc;\r
+  --lssh-text-2: #aeb5cd;\r
+  --lssh-idle: #848da9;\r
+  --lssh-error: #ff8491;\r
+  --lssh-success: #61dcb7;\r
+  --lssh-warn: #ffcb73;\r
+  --lssh-sidebar: var(--lssh-layer1);\r
+  --lssh-shadow: 0 18px 60px #05061070, 0 3px 12px #05061040;\r
+}\r
+\r
+.lssh-root[data-mode="light"] {\r
+  color-scheme: light;\r
+  --lssh-bg: #f5f6fb;\r
+  --lssh-layer1: #fff;\r
+  --lssh-layer2: #eef0f8;\r
+  --lssh-overlay: #fff;\r
+  --lssh-line: #dfe2ed;\r
+  --lssh-line-strong: #c9cddd;\r
+  --lssh-text: #202335;\r
+  --lssh-text-2: #58617a;\r
+  --lssh-idle: #737991;\r
+  --lssh-brand: #bc491b;\r
+  --lssh-success: #10785b;\r
+  --lssh-warn: #905409;\r
+  --lssh-error: #c53246;\r
+  --lssh-sidebar: var(--lssh-layer1);\r
+  --lssh-shadow: 0 16px 64px #24264320, 0 2px 8px #24264312;\r
+}\r
+\r
+/* ── 面板底座 ───────────────────────────────────────────────────────────── */\r
+.lssh-root {\r
+  display: flex;\r
+  flex-direction: column;\r
+  height: 100%;\r
+  min-height: 0;\r
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;\r
+  min-width: 0;\r
+  background: var(--lssh-bg);\r
+  color: var(--lssh-text);\r
+  font-size: 13px;\r
+  line-height: 1.5;\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-root *,\r
+.lssh-portal * {\r
+  box-sizing: border-box;\r
+}\r
+\r
+.lssh-root ::-webkit-scrollbar,\r
+.lssh-scroll::-webkit-scrollbar {\r
+  width: 10px;\r
+  height: 10px;\r
+}\r
+\r
+.lssh-root ::-webkit-scrollbar-thumb,\r
+.lssh-scroll::-webkit-scrollbar-thumb {\r
+  background: var(--lssh-line-strong);\r
+  border-radius: 999px;\r
+  border: 3px solid transparent;\r
+  background-clip: content-box;\r
+}\r
+\r
+.lssh-root ::-webkit-scrollbar-thumb:hover,\r
+.lssh-scroll::-webkit-scrollbar-thumb:hover {\r
+  background: var(--lssh-idle);\r
+  background-clip: content-box;\r
+}\r
+\r
+.lssh-ico {\r
+  flex: none;\r
+  display: block;\r
+}\r
+\r
+.lssh-muted {\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-mono {\r
+  font-family: var(--lssh-mono);\r
+}\r
+\r
+.lssh-ellipsis {\r
+  overflow: hidden;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+\r
+/* ── 通用按钮 ───────────────────────────────────────────────────────────── */\r
+.lssh-btn {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 6px;\r
+  border: 1px solid transparent;\r
+  border-radius: var(--lssh-radius-sm);\r
+  background: transparent;\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  font-weight: 500;\r
+  cursor: pointer;\r
+  white-space: nowrap;\r
+  user-select: none;\r
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;\r
+}\r
+\r
+.lssh-btn-md {\r
+  height: 34px;\r
+  padding: 0 14px;\r
+}\r
+\r
+.lssh-btn-sm {\r
+  height: 24px;\r
+  padding: 0 8px;\r
+  font-size: 12px;\r
+  border-radius: 6px;\r
+}\r
+\r
+.lssh-btn:disabled {\r
+  opacity: 0.45;\r
+  cursor: not-allowed;\r
+}\r
+\r
+.lssh-btn-ghost:hover:not(:disabled) {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-btn-outline {\r
+  border-color: var(--lssh-line-strong);\r
+  background: var(--lssh-layer1);\r
+}\r
+\r
+.lssh-btn-outline:hover:not(:disabled) {\r
+  border-color: var(--lssh-idle);\r
+}\r
+\r
+.lssh-btn-primary {\r
+  background: var(--lssh-brand);\r
+  color: var(--lssh-on-brand);\r
+  font-weight: 600;\r
+}\r
+\r
+.lssh-btn-primary:hover:not(:disabled) {\r
+  filter: brightness(1.06);\r
+}\r
+\r
+.lssh-btn-danger {\r
+  background: var(--lssh-error);\r
+  color: var(--lssh-on-brand);\r
+}\r
+\r
+.lssh-btn-danger:hover:not(:disabled) {\r
+  filter: brightness(1.06);\r
+}\r
+\r
+.lssh-btn-soft {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-btn-soft:hover:not(:disabled) {\r
+  background: var(--lssh-line);\r
+}\r
+\r
+.lssh-icon-btn {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 26px;\r
+  height: 26px;\r
+  padding: 0;\r
+  border: 1px solid transparent;\r
+  border-radius: 7px;\r
+  background: transparent;\r
+  color: var(--lssh-text-2);\r
+  cursor: pointer;\r
+  transition: background 120ms ease, color 120ms ease;\r
+}\r
+\r
+.lssh-icon-btn:hover:not(:disabled) {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-icon-btn.is-active {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-brand);\r
+}\r
+\r
+.lssh-icon-btn.is-danger:hover {\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-icon-btn:disabled {\r
+  opacity: 0.4;\r
+  cursor: not-allowed;\r
+}\r
+\r
+/* ── 表单 ───────────────────────────────────────────────────────────────── */\r
+.lssh-field {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 6px;\r
+  min-width: 0;\r
+}\r
+\r
+.lssh-field-label {\r
+  font-size: 12px;\r
+  font-weight: 500;\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-field-hint {\r
+  font-size: 11.5px;\r
+  color: var(--lssh-text-2);\r
+  opacity: 0.9;\r
+}\r
+\r
+.lssh-field-error {\r
+  font-size: 11.5px;\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-input {\r
+  width: 100%;\r
+  height: 30px;\r
+  padding: 0 10px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: var(--lssh-radius-sm);\r
+  background: var(--lssh-bg);\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  outline: none;\r
+  transition: border-color 120ms ease, box-shadow 120ms ease;\r
+}\r
+\r
+.lssh-input:focus {\r
+  border-color: var(--lssh-brand);\r
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-brand) 18%, transparent);\r
+}\r
+\r
+.lssh-input::placeholder {\r
+  color: var(--lssh-idle);\r
+}\r
+\r
+.lssh-textarea {\r
+  height: auto;\r
+  padding: 8px 10px;\r
+  resize: vertical;\r
+  line-height: 1.55;\r
+}\r
+\r
+.lssh-select {\r
+  cursor: pointer;\r
+  appearance: none;\r
+  padding-right: 26px;\r
+  background-image: linear-gradient(45deg, transparent 50%, var(--lssh-text-2) 50%),\r
+    linear-gradient(135deg, var(--lssh-text-2) 50%, transparent 50%);\r
+  background-position: calc(100% - 14px) 13px, calc(100% - 9px) 13px;\r
+  background-size: 5px 5px, 5px 5px;\r
+  background-repeat: no-repeat;\r
+}\r
+\r
+.lssh-input-wrap {\r
+  position: relative;\r
+  display: block;\r
+}\r
+\r
+.lssh-input-wrap .lssh-input {\r
+  padding-right: 32px;\r
+}\r
+\r
+.lssh-input-eye {\r
+  position: absolute;\r
+  top: 2px;\r
+  right: 2px;\r
+}\r
+\r
+.lssh-check {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 7px;\r
+  cursor: pointer;\r
+  user-select: none;\r
+}\r
+\r
+.lssh-check input {\r
+  position: absolute;\r
+  opacity: 0;\r
+  width: 0;\r
+  height: 0;\r
+}\r
+\r
+.lssh-check-box {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 15px;\r
+  height: 15px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 4px;\r
+  background: var(--lssh-bg);\r
+  color: #fff;\r
+}\r
+\r
+.lssh-check input:checked + .lssh-check-box {\r
+  color: var(--lssh-on-brand);\r
+  background: var(--lssh-brand);\r
+  border-color: var(--lssh-brand);\r
+}\r
+\r
+.lssh-check.is-disabled {\r
+  opacity: 0.5;\r
+  cursor: not-allowed;\r
+}\r
+\r
+.lssh-check-label {\r
+  font-size: 12.5px;\r
+}\r
+\r
+/* ── 徽标 / 空态 / 载入 ─────────────────────────────────────────────────── */\r
+.lssh-badge {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  padding: 1px 7px;\r
+  border-radius: 999px;\r
+  font-size: 11px;\r
+  font-weight: 500;\r
+  white-space: nowrap;\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text-2);\r
+  border: 1px solid transparent;\r
+}\r
+\r
+.lssh-badge-success {\r
+  color: var(--lssh-success);\r
+  border-color: color-mix(in srgb, var(--lssh-success) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-success) 12%, transparent);\r
+}\r
+\r
+.lssh-badge-warn {\r
+  color: var(--lssh-warn);\r
+  border-color: color-mix(in srgb, var(--lssh-warn) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-warn) 12%, transparent);\r
+}\r
+\r
+.lssh-badge-error {\r
+  color: var(--lssh-error);\r
+  border-color: color-mix(in srgb, var(--lssh-error) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-error) 12%, transparent);\r
+}\r
+\r
+.lssh-badge-brand {\r
+  color: var(--lssh-brand);\r
+  border-color: color-mix(in srgb, var(--lssh-brand) 35%, transparent);\r
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);\r
+}\r
+\r
+.lssh-empty {\r
+  display: flex;\r
+  flex-direction: column;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 8px;\r
+  padding: 36px 20px;\r
+  color: var(--lssh-text-2);\r
+  text-align: center;\r
+}\r
+\r
+.lssh-empty-ico {\r
+  color: var(--lssh-idle);\r
+  opacity: 0.8;\r
+}\r
+\r
+.lssh-empty-title {\r
+  font-size: 13px;\r
+  font-weight: 600;\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-empty-hint {\r
+  font-size: 12px;\r
+  max-width: 420px;\r
+}\r
+\r
+.lssh-spin {\r
+  display: inline-block;\r
+  border: 2px solid var(--lssh-line-strong);\r
+  border-top-color: var(--lssh-brand);\r
+  border-radius: 50%;\r
+  animation: lssh-spin 720ms linear infinite;\r
+}\r
+\r
+@keyframes lssh-spin {\r
+  to {\r
+    transform: rotate(360deg);\r
+  }\r
+}\r
+\r
+.lssh-state-dot {\r
+  width: 7px;\r
+  height: 7px;\r
+  border-radius: 50%;\r
+  background: var(--lssh-idle);\r
+  flex: none;\r
+}\r
+\r
+.lssh-state-dot.is-online {\r
+  background: var(--lssh-success);\r
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lssh-success) 20%, transparent);\r
+}\r
+\r
+.lssh-state-dot.is-retry {\r
+  background: var(--lssh-warn);\r
+  animation: lssh-pulse 1.1s ease-in-out infinite;\r
+}\r
+\r
+.lssh-state-dot.is-error {\r
+  background: var(--lssh-error);\r
+}\r
+\r
+@keyframes lssh-pulse {\r
+  50% {\r
+    opacity: 0.35;\r
+  }\r
+}\r
+\r
+/* ── Modal / Menu / Toast ──────────────────────────────────────────────── */\r
+.lssh-modal-backdrop {\r
+  position: fixed;\r
+  inset: 0;\r
+  z-index: 90;\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  padding: 24px;\r
+  background: rgba(5, 7, 20, .52);\r
+  backdrop-filter: blur(5px);\r
+}\r
+\r
+.lssh-modal {\r
+  display: flex;\r
+  flex-direction: column;\r
+  max-width: calc(100vw - 48px);\r
+  max-height: calc(100vh - 64px);\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 14px;\r
+  background: var(--lssh-overlay);\r
+  box-shadow: var(--lssh-shadow);\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-modal-head {\r
+  display: flex;\r
+  align-items: flex-start;\r
+  justify-content: space-between;\r
+  gap: 12px;\r
+  padding: 20px 22px 16px;\r
+}\r
+\r
+.lssh-modal-title {\r
+  font-size: 17px;\r
+  font-weight: 600;\r
+}\r
+\r
+.lssh-modal-sub {\r
+  margin-top: 2px;\r
+  font-size: 12px;\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-modal-body {\r
+  flex: 1;\r
+  min-height: 0;\r
+  padding: 4px 22px 20px;\r
+  overflow: auto;\r
+}\r
+\r
+.lssh-modal-foot {\r
+  display: flex;\r
+  align-items: center;\r
+  justify-content: flex-end;\r
+  gap: 8px;\r
+  padding: 14px 22px;\r
+  border-top: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+}\r
+\r
+.lssh-confirm-body {\r
+  font-size: 13px;\r
+  color: var(--lssh-text);\r
+  white-space: pre-wrap;\r
+  word-break: break-word;\r
+}\r
+\r
+.lssh-menu {\r
+  position: fixed;\r
+  z-index: 95;\r
+  padding: 4px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 10px;\r
+  background: var(--lssh-overlay);\r
+  box-shadow: var(--lssh-shadow);\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 1px;\r
+}\r
+\r
+.lssh-menu-item {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  height: 28px;\r
+  padding: 0 8px;\r
+  border: 0;\r
+  border-radius: 6px;\r
+  background: transparent;\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  text-align: left;\r
+  cursor: pointer;\r
+}\r
+\r
+.lssh-menu-item:hover:not(.is-disabled) {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-menu-item.is-danger {\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-menu-item.is-disabled {\r
+  opacity: 0.4;\r
+  cursor: not-allowed;\r
+}\r
+\r
+.lssh-menu-glyph {\r
+  width: 14px;\r
+  flex: none;\r
+}\r
+\r
+.lssh-menu-text {\r
+  flex: 1;\r
+}\r
+\r
+.lssh-menu-hint {\r
+  color: var(--lssh-text-2);\r
+  font-size: 11px;\r
+  font-family: var(--lssh-mono);\r
+}\r
+\r
+.lssh-menu-sep {\r
+  height: 1px;\r
+  margin: 4px 6px;\r
+  background: var(--lssh-line);\r
+}\r
+\r
+.lssh-toasts {\r
+  position: fixed;\r
+  right: 16px;\r
+  bottom: 16px;\r
+  z-index: 96;\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 8px;\r
+  pointer-events: none;\r
+}\r
+\r
+.lssh-toast {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  max-width: 380px;\r
+  padding: 9px 12px;\r
+  border: 1px solid var(--lssh-line-strong);\r
+  border-radius: 10px;\r
+  background: var(--lssh-overlay);\r
+  box-shadow: var(--lssh-shadow);\r
+  font-size: 12.5px;\r
+  animation: lssh-toast-in 160ms ease-out;\r
+}\r
+\r
+.lssh-toast.is-error {\r
+  color: var(--lssh-error);\r
+  border-color: color-mix(in srgb, var(--lssh-error) 45%, var(--lssh-line-strong));\r
+}\r
+\r
+.lssh-toast.is-success {\r
+  color: var(--lssh-success);\r
+}\r
+\r
+.lssh-toast.is-warn {\r
+  color: var(--lssh-warn);\r
+}\r
+\r
+@keyframes lssh-toast-in {\r
+  from {\r
+    opacity: 0;\r
+    transform: translateY(6px);\r
+  }\r
+}\r
+\r
+.lssh-crash {\r
+  display: flex;\r
+  flex-direction: column;\r
+  gap: 10px;\r
+  align-items: flex-start;\r
+  padding: 20px;\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-crash-title {\r
+  font-weight: 600;\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-crash-detail {\r
+  max-width: 100%;\r
+  max-height: 40vh;\r
+  overflow: auto;\r
+  margin: 0;\r
+  padding: 10px;\r
+  border-radius: 8px;\r
+  background: var(--lssh-layer1);\r
+  color: var(--lssh-text-2);\r
+  font-family: var(--lssh-mono);\r
+  font-size: 11.5px;\r
+  white-space: pre-wrap;\r
+}\r
+\r
+/* ── 工作台骨架（面板头 / 工具条 / 分栏）────────────────────────────────── */\r
+.lssh-workbench {\r
+  display: flex;\r
+  flex-direction: column;\r
+  height: 100%;\r
+  min-height: 0;\r
+}\r
+\r
+.lssh-topbar {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  height: 50px;\r
+  padding: 0 14px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  flex: none;\r
+}\r
+\r
+.lssh-toolbar {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  padding: 6px 10px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-bg);\r
+  flex: none;\r
+}\r
+\r
+.lssh-split {\r
+  display: flex;\r
+  flex: 1;\r
+  min-height: 0;\r
+  min-width: 0;\r
+}\r
+\r
+.lssh-split.is-vertical {\r
+  flex-direction: column;\r
+}\r
+\r
+.lssh-pane {\r
+  position: relative;\r
+  display: flex;\r
+  flex-direction: column;\r
+  min-width: 0;\r
+  min-height: 0;\r
+  flex: 1;\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-gutter {\r
+  flex: none;\r
+  background: var(--lssh-line);\r
+  transition: background 120ms ease;\r
+}\r
+\r
+.lssh-split:not(.is-vertical) > .lssh-gutter {\r
+  width: 4px;\r
+  cursor: col-resize;\r
+}\r
+\r
+.lssh-split.is-vertical > .lssh-gutter {\r
+  height: 4px;\r
+  cursor: row-resize;\r
+}\r
+\r
+.lssh-gutter:hover,\r
+.lssh-gutter.is-dragging {\r
+  background: var(--lssh-brand);\r
+}\r
+\r
+.lssh-tabs {\r
+  display: flex;\r
+  align-items: stretch;\r
+  gap: 2px;\r
+  padding: 4px 6px 0;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  overflow-x: auto;\r
+  flex: none;\r
+  scrollbar-width: none;\r
+}\r
+\r
+.lssh-tabs::-webkit-scrollbar {\r
+  display: none;\r
+}\r
+\r
+.lssh-tab {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  height: 34px;\r
+  padding: 0 12px;\r
+  flex: none;\r
+  border: 1px solid transparent;\r
+  border-bottom: 0;\r
+  border-radius: 8px 8px 0 0;\r
+  background: transparent;\r
+  color: var(--lssh-text-2);\r
+  font: inherit;\r
+  font-size: 12.5px;\r
+  cursor: pointer;\r
+  max-width: 220px;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-tab:hover {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-tab.is-active {\r
+  background: var(--lssh-bg);\r
+  border-color: var(--lssh-line);\r
+  color: var(--lssh-text);\r
+  box-shadow: inset 0 2px var(--lssh-brand);\r
+}\r
+\r
+.lssh-tab-close {\r
+  display: inline-flex;\r
+  align-items: center;\r
+  justify-content: center;\r
+  width: 16px;\r
+  height: 16px;\r
+  border-radius: 4px;\r
+  opacity: 0.6;\r
+}\r
+\r
+.lssh-tab-close:hover {\r
+  background: var(--lssh-line-strong);\r
+  opacity: 1;\r
+}\r
+\r
+/* 终端\r
+   底色 / 前景色必须用「终端自己的配色」（terminal.js 内联 --lssh-term-bg / --lssh-term-fg），\r
+   不能用 --lssh-bg（那是应用底色）：应用是浅色主题时终端仍是深色，用错会露出大片浅灰。 */\r
+.lssh-term-host {\r
+  position: relative;\r
+  flex: 1;\r
+  min-height: 0;\r
+  padding: 12px 14px;\r
+  background: var(--lssh-term-bg, var(--lssh-bg));\r
+  color: var(--lssh-term-fg, var(--lssh-text));\r
+}\r
+\r
+.lssh-term-host .xterm {\r
+  height: 100%;\r
+}\r
+\r
+.lssh-term-host .xterm-viewport {\r
+  scrollbar-width: thin;\r
+}\r
+\r
+.lssh-term-overlay {\r
+  position: absolute;\r
+  inset: 0;\r
+  z-index: 3;\r
+  display: flex;\r
+  flex-direction: column;\r
+  align-items: center;\r
+  justify-content: center;\r
+  gap: 10px;\r
+  padding: 24px;\r
+  background: color-mix(in srgb, var(--lssh-term-bg, var(--lssh-bg)) 86%, transparent);\r
+  backdrop-filter: blur(3px);\r
+  text-align: center;\r
+  color: var(--lssh-term-fg, var(--lssh-text));\r
+}\r
+/* overlay 内部文字配色由 terminal.js 的 injectCss('shell-term') 负责（从 --lssh-term-fg 派生）。 */\r
+\r
+/* 断点状态条 */\r
+.lssh-banner {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 8px;\r
+  padding: 6px 10px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  font-size: 12px;\r
+  flex: none;\r
+}\r
+\r
+.lssh-banner.is-warn {\r
+  background: color-mix(in srgb, var(--lssh-warn) 12%, var(--lssh-bg));\r
+  color: var(--lssh-warn);\r
+}\r
+\r
+.lssh-banner.is-error {\r
+  background: color-mix(in srgb, var(--lssh-error) 12%, var(--lssh-bg));\r
+  color: var(--lssh-error);\r
+}\r
+\r
+.lssh-banner.is-ok {\r
+  background: color-mix(in srgb, var(--lssh-success) 10%, var(--lssh-bg));\r
+  color: var(--lssh-success);\r
+}\r
+\r
+/* ── 文件列表 ───────────────────────────────────────────────────────────── */\r
+.lssh-files {\r
+  display: flex;\r
+  flex-direction: column;\r
+  flex: 1;\r
+  min-height: 0;\r
+}\r
+\r
+.lssh-crumbs {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 2px;\r
+  padding: 6px 8px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  font-size: 12px;\r
+  overflow-x: auto;\r
+  flex: none;\r
+  scrollbar-width: none;\r
+}\r
+\r
+.lssh-crumb {\r
+  padding: 2px 6px;\r
+  border: 1px solid transparent;\r
+  border-radius: 6px;\r
+  background: transparent;\r
+  color: var(--lssh-text-2);\r
+  font: inherit;\r
+  cursor: pointer;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-crumb:hover {\r
+  background: var(--lssh-layer2);\r
+  color: var(--lssh-text);\r
+}\r
+\r
+.lssh-crumb.is-drop {\r
+  border-color: var(--lssh-brand);\r
+  color: var(--lssh-brand);\r
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);\r
+}\r
+\r
+.lssh-crumb-sep {\r
+  color: var(--lssh-idle);\r
+}\r
+\r
+.lssh-file-head {\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr) 104px 88px;\r
+  align-items: center;\r
+  gap: 4px;\r
+  height: 28px;\r
+  padding: 0 8px 0 10px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  color: var(--lssh-text-2);\r
+  font-size: 11.5px;\r
+  font-weight: 500;\r
+  flex: none;\r
+  user-select: none;\r
+}\r
+\r
+.lssh-file-head-cell {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 4px;\r
+  padding: 0 4px;\r
+  height: 22px;\r
+  border: 0;\r
+  border-radius: 5px;\r
+  background: transparent;\r
+  color: inherit;\r
+  font: inherit;\r
+  cursor: pointer;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-file-head-cell:hover {\r
+  background: var(--lssh-layer2);\r
+}\r
+\r
+.lssh-file-body {\r
+  position: relative;\r
+  flex: 1;\r
+  min-height: 0;\r
+  overflow: auto;\r
+  outline: none;\r
+}\r
+\r
+.lssh-file-spacer {\r
+  position: relative;\r
+  width: 100%;\r
+}\r
+\r
+.lssh-file-row {\r
+  position: absolute;\r
+  left: 0;\r
+  right: 0;\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr) 104px 88px;\r
+  align-items: center;\r
+  gap: 4px;\r
+  height: 28px;\r
+  padding: 0 8px 0 10px;\r
+  border: 0;\r
+  background: transparent;\r
+  color: var(--lssh-text);\r
+  font: inherit;\r
+  font-size: 12.5px;\r
+  text-align: left;\r
+  cursor: default;\r
+  user-select: none;\r
+}\r
+\r
+.lssh-file-row:hover {\r
+  background: var(--lssh-layer1);\r
+}\r
+\r
+.lssh-file-row.is-selected {\r
+  background: color-mix(in srgb, var(--lssh-brand) 14%, transparent);\r
+}\r
+\r
+.lssh-file-row.is-focused {\r
+  outline: 1px solid color-mix(in srgb, var(--lssh-brand) 55%, transparent);\r
+  outline-offset: -1px;\r
+}\r
+\r
+.lssh-file-row.is-drop-target {\r
+  background: color-mix(in srgb, var(--lssh-brand) 22%, transparent);\r
+  outline: 1px dashed var(--lssh-brand);\r
+  outline-offset: -1px;\r
+}\r
+\r
+.lssh-file-cell {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 7px;\r
+  min-width: 0;\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-file-cell.is-num {\r
+  justify-content: flex-end;\r
+  color: var(--lssh-text-2);\r
+  font-family: var(--lssh-mono);\r
+  font-size: 11.5px;\r
+  padding-right: 4px;\r
+}\r
+\r
+.lssh-file-name {\r
+  overflow: hidden;\r
+  text-overflow: ellipsis;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-file-row.is-dir .lssh-file-name {\r
+  font-weight: 500;\r
+}\r
+\r
+.lssh-file-ico {\r
+  flex: none;\r
+  color: var(--lssh-text-2);\r
+}\r
+\r
+.lssh-file-ico.is-dir {\r
+  color: var(--lssh-brand);\r
+}\r
+\r
+.lssh-file-search {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 6px;\r
+  padding: 6px 8px;\r
+  border-bottom: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  flex: none;\r
+}\r
+\r
+.lssh-file-foot {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 10px;\r
+  padding: 4px 10px;\r
+  border-top: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  color: var(--lssh-text-2);\r
+  font-size: 11.5px;\r
+  flex: none;\r
+}\r
+\r
+/* 传输进度卡片 */\r
+.lssh-transfers {\r
+  flex: none;\r
+  border-top: 1px solid var(--lssh-line);\r
+  background: var(--lssh-layer1);\r
+  max-height: 168px;\r
+  overflow: auto;\r
+}\r
+\r
+.lssh-transfer-row {\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr) 120px 84px 26px;\r
+  align-items: center;\r
+  gap: 8px;\r
+  padding: 5px 10px;\r
+  font-size: 12px;\r
+}\r
+\r
+.lssh-transfer-bar {\r
+  height: 4px;\r
+  border-radius: 999px;\r
+  background: var(--lssh-line);\r
+  overflow: hidden;\r
+}\r
+\r
+.lssh-transfer-bar > i {\r
+  display: block;\r
+  height: 100%;\r
+  background: var(--lssh-brand);\r
+  transition: width 160ms linear;\r
+}\r
+\r
+/* 权限网格 */\r
+.lssh-chmod-grid {\r
+  display: grid;\r
+  grid-template-columns: 110px repeat(3, 54px);\r
+  gap: 6px 8px;\r
+  align-items: center;\r
+  justify-items: center;\r
+}\r
+\r
+.lssh-chmod-grid .lssh-chmod-label {\r
+  justify-self: start;\r
+  color: var(--lssh-text-2);\r
+  font-size: 12px;\r
+}\r
+`;var H$=`/* Navigation */\r
+.lssh-root button:focus-visible,\r
+.lssh-check input:focus-visible + .lssh-check-box {\r
+  outline: 2px solid var(--lssh-brand);\r
+  outline-offset: 1px;\r
+}\r
+\r
+.lssh-topbar.is-home {\r
+  height: 58px;\r
+  padding: 0 26px;\r
+  background: var(--lssh-bg);\r
+}\r
+\r
+.lssh-wordmark,\r
+.lssh-host-state,\r
+.lssh-logo,\r
+.lssh-first-head,\r
+.lssh-first-head span,\r
+.lssh-directory-head,\r
+.lssh-form-note {\r
+  display: flex;\r
+  align-items: center;\r
+  gap: 10px;\r
+}\r
+\r
+.lssh-wordmark {\r
+  font-size: 17px;\r
+  font-weight: 650;\r
+  letter-spacing: -.4px;\r
+  white-space: nowrap;\r
+}\r
+\r
+.lssh-logo {\r
+  width: 28px;\r
+  height: 28px;\r
+  justify-content: center;\r
+  border-radius: 8px;\r
+  background: linear-gradient(140deg, #ffcd88, #ff826c);\r
+  color: #251930;\r
+}\r
+\r
+.lssh-logo .lssh-ico { stroke-width: 2.6; }\r
+.lssh-host-state { color: var(--lssh-text-2); font-size: 12px; margin-right: 6px; }\r
+.lssh-host-state.is-success { --lssh-indicator: var(--lssh-success); }\r
+.lssh-host-state.is-error { --lssh-indicator: var(--lssh-error); }\r
+.lssh-host-state.is-warn { --lssh-indicator: var(--lssh-warn); }\r
+.lssh-host-state .lssh-state-dot {\r
+  background: var(--lssh-indicator);\r
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lssh-indicator) 10%, transparent);\r
+}\r
+\r
+.lssh-topbar .lssh-icon-btn { width: 30px; height: 30px; }\r
+.lssh-topbar .lssh-ico { width: 17px; height: 17px; }\r
+.lssh-topbar .lssh-logo .lssh-ico { width: 20px; height: 20px; }\r
+.lssh-topbar .lssh-badge { flex: none; }\r
+.lssh-topbar .lssh-disconnect { height: 29px; }\r
+.lssh-topbar .lssh-disconnect:hover { color: var(--lssh-error); border-color: currentColor; }\r
+.lssh-topbar .lssh-shell-addr { font-size: 12px; }\r
+.lssh-shell-fill { background: radial-gradient(ellipse at center, var(--lssh-layer1), transparent 70%); }\r
+.lssh-shell-fill .lssh-stage-icon { color: var(--lssh-brand); }\r
+.lssh-shell-fill .lssh-stage-title { font-size: 18px; overflow-wrap: anywhere; }\r
+.lssh-shell-fill .lssh-stage-actions .lssh-btn { height: 32px; padding: 0 15px; }\r
+\r
+/* Server library and first connection */\r
+.lssh-home {\r
+  flex: 1;\r
+  min-height: 0;\r
+  overflow: auto;\r
+  padding: clamp(20px, 3.6vw, 46px);\r
+}\r
+\r
+.lssh-home-inner {\r
+  margin: 0 auto;\r
+  max-width: 1140px;\r
+  display: grid;\r
+  grid-template-columns: minmax(0, 1fr);\r
+  gap: 26px;\r
+}\r
+\r
+.lssh-hero {\r
+  background: #1e1e40;\r
+  isolation: isolate;\r
+  display: flex;\r
+  align-items: center;\r
+  position: relative;\r
+  overflow: hidden;\r
+  border-radius: 18px;\r
+  width: 100%;\r
+  min-width: 0;\r
+  aspect-ratio: 4.65;\r
+  min-height: 165px;\r
+  color: #fff;\r
+}\r
+\r
+.lssh-landscape {\r
+  width: 100%;\r
+  object-fit: cover;\r
+  object-position: right center;\r
+  height: 100%;\r
+  position: absolute;\r
+  right: 0;\r
+  z-index: -2;\r
+  image-rendering: pixelated;\r
+}\r
+\r
+.lssh-hero::before {\r
+  content: "";\r
+  position: absolute;\r
+  inset: 0;\r
+  z-index: -1;\r
+  background: linear-gradient(90deg, #191b3afc, #1b1b3ad9 22%, #21193970 39%, transparent 58%);\r
+}\r
+\r
+.lssh-hero::after {\r
+  position: absolute;\r
+  content: "";\r
+  inset: 0;\r
+  border: 1px solid #ffffff14;\r
+  border-radius: inherit;\r
+  pointer-events: none;\r
+}\r
+\r
+.lssh-hero-copy { padding: 0 4.6%; text-shadow: 0 2px 12px #17132770; }\r
+.lssh-hero h1 {\r
+  margin: 0;\r
+  font-size: clamp(28px, 3.1vw, 40px);\r
+  line-height: 1.25;\r
+  font-weight: 650;\r
+  letter-spacing: .04em;\r
+}\r
+.lssh-hero p { font-size: 14px; margin: 14px 0 0; color: #ede8ff; }\r
+.lssh-home h2 { font-size: 18px; letter-spacing: .01em; font-weight: 600; margin: 0; white-space: nowrap; }\r
+.lssh-first {\r
+  padding: 24px 30px 22px;\r
+  background: var(--lssh-layer1);\r
+  border-radius: 16px;\r
+  border: 1px solid var(--lssh-line);\r
+  box-shadow: 0 8px 26px #0b0d2010;\r
+}\r
+.lssh-first-head { margin-bottom: 24px; }\r
+.lssh-first-head > .lssh-ico { color: var(--lssh-brand); }\r
+.lssh-first-head span { gap: 6px; font-size: 12px; margin-left: auto; color: var(--lssh-text-2); }\r
+.lssh-server-form,\r
+.lssh-auth-fields,\r
+.lssh-connection-fields { display: grid; align-content: start; gap: 16px; min-width: 0; }\r
+.lssh-server-form { grid-template-columns: minmax(0, 1fr); }\r
+.lssh-first .lssh-server-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }\r
+.lssh-connection-fields { grid-template-columns: minmax(0, 1.65fr) minmax(90px, 1fr); }\r
+.lssh-auth-fields { grid-template-columns: minmax(0, 1fr); }\r
+.lssh-server-form .is-full { grid-column: 1 / -1; }\r
+.lssh-server-form .lssh-field { gap: 8px; }\r
+.lssh-server-form .lssh-field-label { color: var(--lssh-text); font-size: 13px; }\r
+.lssh-server-form .lssh-input:not(.lssh-textarea) { height: 38px; padding-left: 12px; }\r
+.lssh-server-form .lssh-input { border-color: var(--lssh-line); border-radius: 8px; }\r
+.lssh-server-form .lssh-input:hover { border-color: var(--lssh-line-strong); }\r
+.lssh-server-form .lssh-input:focus { border-color: var(--lssh-brand); }\r
+.lssh-server-form .lssh-input-eye { top: 6px; right: 6px; }\r
+.lssh-server-form .lssh-key-row { align-items: center; }\r
+.lssh-auth-switch {\r
+  display: grid;\r
+  grid-template-columns: repeat(3, minmax(0, 1fr));\r
+  gap: 3px;\r
+  border: 1px solid var(--lssh-line);\r
+  border-radius: 9px;\r
+  padding: 3px;\r
+  background: var(--lssh-bg);\r
+}\r
+.lssh-auth-switch .lssh-btn { height: 30px; padding: 0 4px; color: var(--lssh-text-2); font-size: 12px; }\r
+.lssh-auth-switch .lssh-btn[aria-pressed="true"] {\r
+  background: color-mix(in srgb, var(--lssh-brand) 13%, var(--lssh-layer1));\r
+  color: var(--lssh-brand);\r
+  border-color: color-mix(in srgb, var(--lssh-brand) 30%, transparent);\r
+}\r
+.lssh-server-form .lssh-form-note { gap: 7px; font-size: 12px; }\r
+.lssh-first .lssh-dialog-foot { border-top: 1px solid var(--lssh-line); margin-top: 22px; padding-top: 20px; }\r
+.lssh-first .lssh-dialog-foot .lssh-btn { height: 38px; padding: 0 18px; }\r
+.lssh-first .lssh-dialog-foot-left .lssh-btn { border-color: var(--lssh-line-strong); }\r
+\r
+.lssh-directory-count {\r
+  background: var(--lssh-layer2);\r
+  padding: 1px 7px;\r
+  font: 12px/18px var(--lssh-mono);\r
+  color: var(--lssh-text-2);\r
+  border-radius: 6px;\r
+}\r
+\r
+.lssh-srv-search {\r
+  position: relative;\r
+  display: flex;\r
+  align-items: center;\r
+  margin-left: auto;\r
+  min-width: 0;\r
+  width: 260px;\r
+}\r
+.lssh-srv-search > .lssh-ico { position: absolute; left: 11px; color: var(--lssh-idle); }\r
+.lssh-srv-search .lssh-input { padding: 0 32px; height: 34px; background: var(--lssh-layer1); }\r
+.lssh-srv-search .lssh-icon-btn { position: absolute; right: 4px; }\r
+\r
+.lssh-home .lssh-side-body {\r
+  margin-top: 18px;\r
+  padding: 1px;\r
+  overflow: visible;\r
+  display: grid;\r
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));\r
+  gap: 16px;\r
+}\r
+.lssh-side-empty { grid-column: 1 / -1; }\r
+.lssh-side-body .lssh-srv {\r
+  border-color: var(--lssh-line);\r
+  border-radius: 13px;\r
+  padding: 18px;\r
+  gap: 9px;\r
+  min-width: 0;\r
+  transition: border-color .16s, box-shadow .16s;\r
+}\r
+.lssh-side-body .lssh-srv:hover {\r
+  border-color: color-mix(in srgb, var(--lssh-brand) 60%, var(--lssh-line));\r
+  box-shadow: 0 5px 14px #07091712;\r
+}\r
+.lssh-srv .lssh-srv-top { gap: 9px; }\r
+.lssh-srv .lssh-srv-name {\r
+  border: 0;\r
+  padding: 0;\r
+  color: inherit;\r
+  font: inherit;\r
+  background: none;\r
+  font-size: 15px;\r
+  font-weight: 600;\r
+  text-align: left;\r
+  cursor: pointer;\r
+}\r
+.lssh-srv-symbol {\r
+  padding: 7px;\r
+  border-radius: 9px;\r
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);\r
+  color: var(--lssh-brand);\r
+}\r
+.lssh-srv .lssh-srv-meta { gap: 8px; font-size: 12px; }\r
+.lssh-srv .lssh-srv-addr { font-size: 13px; color: var(--lssh-text); }\r
+.lssh-srv .lssh-srv-actions { border-top: 1px solid var(--lssh-line); padding-top: 12px; margin-top: auto; }\r
+.lssh-srv .lssh-srv-actions .lssh-btn { height: 28px; padding: 0 11px; gap: 6px; font-size: 12px; }\r
+.lssh-srv-actions .lssh-btn-soft { color: var(--lssh-brand); }\r
+\r
+.lssh-shell .lssh-drawer { width: min(330px, 100%); }\r
+.lssh-drawer .lssh-drawer-head { padding: 12px 14px; }\r
+.lssh-drawer .lssh-drawer-title { font-size: 14px; color: var(--lssh-text); }\r
+.lssh-drawer .lssh-drawer-body { display: flex; }\r
+.lssh-drawer .lssh-srv-search { margin: 12px 12px 0; width: auto; }\r
+.lssh-drawer .lssh-side-body { padding: 12px; gap: 10px; }\r
+.lssh-drawer .lssh-srv { padding: 12px; background: var(--lssh-bg); gap: 6px; flex: none; }\r
+.lssh-drawer .lssh-srv.is-active { border-color: var(--lssh-brand); }\r
+.lssh-drawer .lssh-srv-name { font-size: 14px; }\r
+.lssh-drawer .lssh-srv-symbol { padding: 4px; }\r
+.lssh-drawer .lssh-srv-actions { padding-top: 8px; }\r
+.lssh-drawer .lssh-side-foot { padding: 12px; }\r
+\r
+/* Connected workspace */\r
+.lssh-files-col .lssh-files { background: var(--lssh-layer1); }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-toolbar {\r
+  height: 39px;\r
+  padding: 0 9px;\r
+  background: var(--lssh-layer1);\r
+  gap: 2px;\r
+}\r
+.lssh-files-heading { font-weight: 600; margin-right: auto; white-space: nowrap; }\r
+.lssh-files-heading ~ .lssh-file-toolbar-spacer { display: none; }\r
+.lssh-files-col .lssh-file-btn-new .lssh-btn-label { display: none; }\r
+.lssh-files-col .lssh-file-btn-new { background: transparent; color: var(--lssh-text-2); }\r
+.lssh-files-col .lssh-files.is-compact .lssh-crumbs { padding: 7px 9px; }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-filter { height: 29px; }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-search { padding: 7px 10px; }\r
+.lssh-files-col .lssh-files.is-compact .lssh-file-row { padding: 0 10px; }\r
+.lssh-files-col .lssh-file-row:hover:not(.is-selected) { background: var(--lssh-layer2); }\r
+.lssh-file-ico.is-dir svg { fill: currentColor; fill-opacity: .27; }\r
+.lssh-file-ico.is-image,\r
+.lssh-file-ico.is-video,\r
+.lssh-file-ico.is-audio { color: #a083e7; }\r
+.lssh-file-ico.is-archive { color: var(--lssh-warn); }\r
+.lssh-files-col .lssh-file-foot { min-height: 30px; }\r
+.lssh-shell .lssh-files-gutter { background: var(--lssh-line); width: 3px; flex-basis: 3px; }\r
+.lssh-workbench .lssh-workbench-status { height: 29px; }\r
+.lssh-workbench .lssh-tabbar-actions { gap: 4px; }\r
+.lssh-workbench .lssh-pane-head { height: 28px; }\r
+.lssh-workbench .lssh-disks { background: var(--lssh-bg); container-type: inline-size; }\r
+.lssh-workbench .lssh-disks-head { height: 36px; }\r
+.lssh-workbench .lssh-disks-bar { height: 6px; }\r
+.lssh-disks-bar-fill,\r
+.lssh-transfer-bar > i { background-image: linear-gradient(90deg, #ffffff35, transparent); }\r
+.lssh-workbench .lssh-quick-form { padding: 14px; }\r
+.lssh-workbench .lssh-quick-head { padding: 10px 14px; }\r
+.lssh-workbench .lssh-editor-bar { padding: 7px 12px; }\r
+.lssh-workbench .lssh-editor-foot { min-height: 27px; }\r
+.lssh-workbench .lssh-transfers { max-height: 36%; }\r
+.lssh-workbench .lssh-transfers-head { min-height: 32px; }\r
+.lssh-workbench .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; padding: 0; }\r
+.lssh-workbench .lssh-workbench-status .lssh-status-hints { white-space: nowrap; }\r
+.lssh-status-hints > span { flex: none; }\r
+.lssh-root.is-compact-panel .lssh-status-hints > span:nth-child(n + 4),\r
+.lssh-root.is-narrow-panel .lssh-status-hints > span:nth-child(n + 2) { display: none; }\r
+.lssh-root.is-compact-panel .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) auto; }\r
+.lssh-root.is-compact-panel .lssh-transfer-progress { grid-area: 2 / 1 / 3 / 3; }\r
+.lssh-tab:focus-visible { outline: 1px solid var(--lssh-brand); outline-offset: -2px; }\r
+.lssh-shell-fill .lssh-stage-meta, .lssh-shell-fill .lssh-stage-text { overflow-wrap: anywhere; max-width: min(460px, 100%); }\r
+.lssh-shell-fill .lssh-stage-actions .lssh-btn-primary { padding: 0 19px; height: 36px; }\r
+.lssh-modal .lssh-kv { padding: 12px 14px; gap: 7px 14px; font-size: 12px; }\r
+.lssh-modal .lssh-kv-val { user-select: all; }\r
+.lssh-modal .lssh-alert.is-warn, .lssh-modal .lssh-alert.is-danger { padding: 12px; }\r
+.lssh-modal .lssh-alert.is-warn { background: color-mix(in srgb, var(--lssh-warn) 7%, transparent); }\r
+.lssh-modal .lssh-alert.is-danger { background: color-mix(in srgb, var(--lssh-error) 7%, transparent); }\r
+.lssh-workbench .lssh-transfer-card { padding: 10px 14px; }\r
+.lssh-menu { max-height: calc(100vh - 12px); overflow-y: auto; }\r
+.lssh-menu > * { flex: none; }\r
+.lssh-toast { overflow-wrap: anywhere; max-width: min(380px, 90vw); }\r
+.lssh-editor-bar .lssh-badge { flex: none; white-space: nowrap; }\r
+.lssh-editor-bar .lssh-editor-path { direction: ltr; }\r
+.lssh-editor-bar, .lssh-editor-foot { container-type: inline-size; }\r
+.lssh-editor .lssh-editor-foot { overflow-x: auto; scrollbar-width: none; }\r
+.lssh-files-col .lssh-file-toolbar:has(.lssh-file-toolbar-count) .lssh-files-heading { display: none; }\r
+.lssh-files-col .lssh-file-toolbar-count { margin-left: auto; }\r
+.lssh-files-col .lssh-file-search .lssh-ico { color: var(--lssh-idle); }\r
+\r
+@container (max-width: 540px) {\r
+  .lssh-workbench .lssh-disks-row { grid-template-columns: 90px 1fr; }\r
+  .lssh-workbench .lssh-disks-nums { grid-column: 1 / -1; flex-wrap: wrap; }\r
+  .lssh-workbench .lssh-disks-pct { margin-left: auto; }\r
+  .lssh-editor .lssh-editor-path, .lssh-editor .lssh-editor-mtime { display: none; }\r
+}\r
+@container (max-width: 310px) {\r
+  .lssh-editor-bar .lssh-btn-label, .lssh-editor-bar .lssh-editor-name { display: none; }\r
+  .lssh-editor-bar .lssh-icon-btn { flex: none; }\r
+}\r
+@media (max-width: 470px) {\r
+  .lssh-modal-backdrop { padding: 10px; }\r
+  .lssh-modal { max-width: calc(100vw - 20px); }\r
+  .lssh-modal .lssh-modal-head, .lssh-modal .lssh-modal-foot { padding: 12px; }\r
+  .lssh-modal .lssh-modal-body { padding: 6px 12px 12px; }\r
+  .lssh-modal .lssh-dialog-foot .lssh-btn { padding: 0 7px; }\r
+  .lssh-modal .lssh-dialog-foot .lssh-ico { display: none; }\r
+}\r
+.lssh-menu .lssh-menu-item { height: 31px; gap: 10px; }\r
+\r
+.lssh-root.is-compact-panel .lssh-home { padding: 20px; }\r
+.lssh-root.is-compact-panel .lssh-first .lssh-server-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }\r
+.lssh-root.is-compact-panel .lssh-shell-addr,\r
+.lssh-root.is-compact-panel .lssh-host-state span + span { display: none; }\r
+.lssh-shell .lssh-files-col { max-width: 48%; }\r
+.lssh-root.is-compact-panel .lssh-tabbar-actions { gap: 0; }\r
+.lssh-root.is-compact-panel .lssh-hero p { max-width: 200px; }\r
+.lssh-root.is-compact-panel .lssh-hero::before { background: linear-gradient(90deg, #191b3afc, #191b3a99 34%, transparent 64%); }\r
+.lssh-root.is-narrow-panel .lssh-topbar { padding: 0 9px; gap: 3px; }\r
+.lssh-root.is-narrow-panel .lssh-shell-tools { gap: 2px; }\r
+.lssh-root.is-narrow-panel .lssh-disconnect .lssh-btn-label,\r
+.lssh-root.is-narrow-panel .lssh-topbar .lssh-badge,\r
+.lssh-root.is-narrow-panel .lssh-topbar-sep,\r
+.lssh-root.is-narrow-panel .lssh-first-head span,\r
+.lssh-root.is-narrow-panel .lssh-auth-switch .lssh-ico { display: none; }\r
+.lssh-root.is-narrow-panel .lssh-home { padding: 12px; }\r
+.lssh-root.is-narrow-panel .lssh-home-inner { gap: 16px; }\r
+.lssh-root.is-narrow-panel .lssh-first { padding: 16px; }\r
+.lssh-root.is-narrow-panel .lssh-hero { min-height: 137px; }\r
+.lssh-root.is-narrow-panel .lssh-hero p { font-size: 12px; max-width: 155px; }\r
+.lssh-root.is-narrow-panel .lssh-landscape { width: calc(100% + 52px); right: -52px; }\r
+.lssh-root.is-narrow-panel .lssh-directory-head { flex-wrap: wrap; }\r
+.lssh-root.is-narrow-panel .lssh-directory-count { margin-right: auto; }\r
+.lssh-root.is-narrow-panel .lssh-srv-search { order: 1; width: 100%; }\r
+.lssh-root.is-narrow-panel .lssh-first .lssh-dialog-foot .lssh-btn { padding: 0 10px; }\r
+.lssh-root.is-narrow-panel .lssh-drawer .lssh-srv-search { order: 0; width: auto; }\r
+.lssh-root.is-narrow-panel .lssh-files-col {\r
+  position: absolute;\r
+  inset: 50px auto 0 0;\r
+  max-width: 94%;\r
+  z-index: 12;\r
+  box-shadow: var(--lssh-shadow);\r
+}\r
+.lssh-root.is-narrow-panel .lssh-files-gutter { display: none; }\r
+\r
+@media (prefers-reduced-motion: reduce) {\r
+  .lssh-root *, .lssh-root *::before, .lssh-root *::after {\r
+    animation-duration: .01ms !important;\r
+    animation-iteration-count: 1 !important;\r
+    transition-duration: .01ms !important;\r
+  }\r
+}\r
 `;var K$=`/**
  * Copyright (c) 2014 The xterm.js authors. All rights reserved.
  * Copyright (c) 2012-2013, Christopher Jeffrey (MIT License)
@@ -2938,7 +2938,7 @@ void main() {
   color: var(--lssh-warn);\r
   font-size: 11.5px;\r
 }\r
-`;Oi("editor",VT);var O9=5*1024*1024,WT=1024*1024,h9={js:"jsx",mjs:"jsx",cjs:"jsx",jsx:"jsx",ts:"ts",mts:"ts",cts:"ts",tsx:"tsx",py:"python",pyw:"python",html:"html",htm:"html",vue:"html",css:"css",scss:"css",less:"css",json:"json",jsonc:"json",json5:"json",md:"markdown",markdown:"markdown",mdx:"markdown",xml:"xml",svg:"xml",plist:"xml",csproj:"xml",sql:"sql",c:"cpp",h:"cpp",cc:"cpp",cpp:"cpp",cxx:"cpp",hpp:"cpp",hh:"cpp",java:"java",rs:"rust",go:"go",php:"php",sh:"shell",bash:"shell",zsh:"shell",ksh:"shell",yml:"yaml",yaml:"yaml",toml:"toml",ini:"properties",conf:"properties",cfg:"properties",properties:"properties",gitconfig:"properties",ps1:"powershell",psm1:"powershell",lua:"lua",rb:"ruby",diff:"diff",patch:"diff"},Id={jsx:{label:"JavaScript",make:()=>Ia({jsx:!0})},ts:{label:"TypeScript",make:()=>Ia({typescript:!0})},tsx:{label:"TypeScript JSX",make:()=>Ia({typescript:!0,jsx:!0})},python:{label:"Python",make:()=>uy()},html:{label:"HTML",make:()=>Na()},css:{label:"CSS",make:()=>Xd()},json:{label:"JSON",make:()=>rX()},markdown:{label:"Markdown",make:()=>HX()},xml:{label:"XML",make:()=>ak()},sql:{label:"SQL",make:()=>bk()},cpp:{label:"C/C++",make:()=>Ck()},java:{label:"Java",make:()=>Zk()},rust:{label:"Rust",make:()=>Lk()},go:{label:"Go",make:()=>Hk()},php:{label:"PHP",make:()=>rT()},shell:{label:"Shell",make:()=>Xs.define(OT)},yaml:{label:"YAML",make:()=>Xs.define(hT)},toml:{label:"TOML",make:()=>Xs.define(cT)},dockerfile:{label:"Dockerfile",make:()=>Xs.define(QT)},powershell:{label:"PowerShell",make:()=>Xs.define(wT)},properties:{label:"Properties",make:()=>Xs.define(xT)},diff:{label:"Diff",make:()=>Xs.define(XT)},lua:{label:"Lua",make:()=>Xs.define(RT)},ruby:{label:"Ruby",make:()=>Xs.define(ZT)},nginx:{label:"Nginx",make:()=>Xs.define(YT)}},R$=new Map;function c9(t){if(R$.has(t))return R$.get(t);let e=null;try{let i=Id[t];e=i?i.make():null}catch(i){q("editor","language build failed",{key:t,message:D(i)}),e=null}return R$.set(t,e),e}function d9(t){if(t==="dockerfile"||t.indexOf("dockerfile.")===0||t.indexOf("dockerfile-")===0)return"dockerfile";if(t==="makefile"||t==="cmakelists.txt"||t==="gemfile"||t==="rakefile")return null;if(/^nginx.*\.conf$/.test(t))return"nginx";if(t===".bashrc"||t===".zshrc"||t===".profile"||t===".bash_profile"||t===".bash_aliases"||t===".zprofile"||t===".zsh_profile"||t===".env"||t.indexOf(".env.")===0)return"shell";if(t===".gitconfig")return"properties"}function LT(t){try{let e=String(t||"");if(!e)return null;let s=(yi(e)||e).toLowerCase(),r=d9(s);if(r!==void 0)return r;let n=s.lastIndexOf(".");if(n<0||n===s.length-1)return null;let o=s.slice(n+1),a=h9[o];return a&&Id[a]?a:null}catch(e){return q("editor","language detect failed",{path:String(t||""),message:D(e)}),null}}function C$(t){let e=LT(t);return e?c9(e):null}function u9(t){let e=LT(t);return e&&Id[e]?Id[e].label:null}var jT=we.theme({"&":{height:"100%",fontSize:"13px",backgroundColor:"transparent"},"&.cm-focused":{outline:"none"},".cm-scroller":{fontFamily:"var(--lssh-mono)",lineHeight:"1.55"},".cm-content":{padding:"6px 0",caretColor:"var(--lssh-text)"},".cm-gutters":{backgroundColor:"var(--lssh-layer1)",color:"var(--lssh-text-2)",border:"none",borderRight:"1px solid var(--lssh-line)"},".cm-activeLine":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 8%, transparent)"},".cm-activeLineGutter":{backgroundColor:"var(--lssh-layer2)",color:"var(--lssh-text)"},".cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 28%, transparent) !important"},".cm-cursor, .cm-dropCursor":{borderLeftColor:"var(--lssh-text)"},".cm-foldPlaceholder":{backgroundColor:"var(--lssh-layer2)",border:"none",color:"var(--lssh-text-2)"},".cm-matchingBracket, &.cm-focused .cm-matchingBracket":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 22%, transparent)",outline:"1px solid var(--lssh-brand)"}}),ET=dd(Sw,{fallback:!0});function AT(t){return t?[xx,ET,jT]:[ET,jT]}function f9(){return[qP(),YP(),TP(),Ew(),xP(),kP(),$t.allowMultipleSelections.of(!0),cw(),ww(),$w(),CP(),zP(),RP(),To.of([...$x,...Gw,...mw,_x])]}function il(t){return{phase:"loading",error:null,code:null,content:"",revision:null,size:0,mtime:null,truncated:!1,tooLarge:!1,...t}}function MT(t){let e=t||{},i=e.serverId||"",s=e.path||"",r=e.onClose,n=re(e.onToast);n.current=e.onToast;let o=F((be,me)=>Jt(n.current,be,me),[]),a=ut(()=>yi(s)||s||"未命名",[s]),l=ut(()=>{let be=mr({name:a,path:s,type:"file"});return be!=="binary"&&be!=="archive"?be:C$(s)?"text":be},[a,s]),O=ut(()=>uu(a),[a]),[h,c]=N(()=>il()),[d,u]=N({loading:!1,error:null,size:0,mtime:null}),[f,m]=N(!1),[g,v]=N(!1),[k,R]=N(null),[x,z]=N(null),[T]=fr(),[U,W]=N(ih),M=T==="follow"?U:N$(T)==="dark",[le,A]=N({lines:0,chars:0,cursor:"1:1"}),[I,C]=N(0),[$,X]=N(0),[S,b]=yn(),y=h.size>WT||h.content.length>WT,Z=ut(()=>u9(s),[s]),Y=re(null),H=re(null),de=re(null),ie=re(null),Oe=re(""),G=re(null),B=re(!1);B.current=f;let ue=re(null);Ce(()=>{c(il()),m(!1),z(null),R(null),A({lines:0,chars:0,cursor:"1:1"}),Oe.current="",G.current=null,q("editor","pane reset",{serverId:i||null,path:s||null,kind:l})},[i,s,l]),Ce(()=>{if(l!=="text")return;if(!i||!s){c(il({phase:"error",error:"缺少 serverId 或 path"}));return}let be=!0,me=new AbortController;return c(il()),(async()=>{try{let Ge=await ye("files.readText",{serverId:i,path:s,maxBytes:O9},{signal:me.signal});if(!be)return;let Xe=typeof Ge.content=="string"?Ge.content:"";Oe.current=Xe,G.current=Ge.revision||null,c(il({phase:"ready",content:Xe,revision:Ge.revision||null,size:Number(Ge.size)||0,mtime:Ge.mtime||null,truncated:!!Ge.truncated})),m(!1),q("editor","readText ok",{serverId:i,path:s,size:Ge.size,revision:Ge.revision,truncated:!!Ge.truncated,encoding:Ge.encoding}),Ge.truncated&&o("warn","文件较大，已截断显示；保存会覆盖整个远程文件，请谨慎")}catch(Ge){if(!be||Ge&&Ge.code==="ABORTED")return;let Xe=Ge&&Ge.code,Ot=Xe==="fs/too-large";q("editor","readText failed",{serverId:i,path:s,code:Xe,message:D(Ge)}),c(il({phase:"error",error:D(Ge),code:Xe,tooLarge:Ot,binary:Xe==="fs/binary"}))}})(),()=>{be=!1,me.abort()}},[i,s,l,I,o]),Ce(()=>{if(l==="text")return;if(!i||!s){u({loading:!1,error:"缺少 serverId 或 path",size:0,mtime:null});return}let be=!0;return u({loading:!0,error:null,size:0,mtime:null}),ye("files.stat",{serverId:i,path:s}).then(me=>{if(!be)return;let Ve=me&&me.entry||me||{};u({loading:!1,error:null,size:Number(Ve.size)||0,mtime:Ve.mtime||null})}).catch(me=>{be&&(q("editor","stat failed",{serverId:i,path:s,code:me&&me.code,message:D(me)}),u({loading:!1,error:D(me),size:0,mtime:null}))}),()=>{be=!1}},[i,s,l,I]),Ce(()=>{let be=()=>W(ih());be();let me=null;try{me=new MutationObserver(be);let Ve={attributes:!0,attributeFilter:["class","style","data-theme","data-dsw-theme"]};me.observe(document.documentElement,Ve),document.body&&me.observe(document.body,Ve)}catch(Ve){q("editor","theme observer failed",{message:D(Ve)})}return()=>{me&&me.disconnect()}},[]),Ce(()=>{if(l!=="text"||h.phase!=="ready")return;let be=H.current;if(!be)return;let me=new Po;de.current=me;let Ve=new Po;ie.current=Ve;let Ge=y?null:C$(s),Xe=new we({parent:be,state:$t.create({doc:h.content,extensions:[...f9(),we.updateListener.of(Ot=>{if(!Ot.docChanged&&!Ot.selectionSet)return;let bi=Ot.state,gt=bi.selection.main.head,li=bi.doc.lineAt(gt);A({lines:bi.doc.lines,chars:bi.doc.length,cursor:li.number+":"+(gt-li.from+1)}),Ot.docChanged&&m(bi.doc.toString()!==Oe.current)}),Ve.of(Ge),me.of(AT(M))]})});Y.current=Xe;try{Xe.focus(),Xe.dispatch({selection:{anchor:0}})}catch{}return q("editor","codemirror ready",{path:s,bytes:h.content.length,language:y?"off(too-large)":Z||"plain",theme:M?"dark":"light"}),()=>{de.current=null,ie.current=null,Y.current=null;try{Xe.destroy()}catch{}}},[l,h.phase,h.content]),Ce(()=>{let be=Y.current,me=de.current;if(!(!be||!me))try{be.dispatch({effects:me.reconfigure(AT(M))})}catch(Ve){q("editor","theme reconfigure failed",{message:D(Ve)})}},[M]),Ce(()=>{let be=Y.current,me=ie.current;if(!(!be||!me))try{be.dispatch({effects:me.reconfigure(y?null:C$(s))}),q("editor","language reconfigured",{path:s,language:y?"off(too-large)":Z||"plain"})}catch(Ve){q("editor","language reconfigure failed",{path:s,message:D(Ve)})}},[s,y,Z]);let fe=F(async be=>{!(be||{}).skipConfirm&&B.current&&!await S({title:"重新载入会丢失本地修改",message:"当前文件有未保存的修改，重新载入后这些修改会丢失。确定继续吗？",danger:!0,confirmText:"丢弃并重新载入",cancelText:"取消"})||(m(!1),C(Ve=>Ve+1),X(Ve=>Ve+1),q("editor","reload requested",{path:s}))},[S,s]),Ze=F(async be=>{let me=be||{},Ve=Y.current;if(l!=="text")return;if(!Ve){o("warn","编辑器尚未就绪");return}if(!i||!s){o("error","缺少 serverId 或 path，无法保存");return}let Ge=Ve.state.doc.toString();if(!me.force&&Ge===Oe.current){o("info","没有需要保存的修改");return}v(!0);try{let Xe=await ye("files.writeText",{serverId:i,path:s,content:Ge,revision:G.current,force:!!me.force});G.current=Xe&&Xe.revision?Xe.revision:G.current,Oe.current=Ge,m(Ve.state.doc.toString()!==Ge),z({at:Date.now(),size:Xe&&Xe.size}),c(Ot=>({...Ot,phase:"ready",error:null,revision:G.current,size:Number(Xe&&Xe.size)||Ot.size,mtime:Xe&&Xe.mtime||Ot.mtime,truncated:!1})),R(null),o("success","已保存 "+a),q("editor","writeText ok",{serverId:i,path:s,size:Xe&&Xe.size,revision:Xe&&Xe.revision,forced:!!me.force})}catch(Xe){let Ot=Xe&&Xe.code;q("editor","writeText failed",{serverId:i,path:s,code:Ot,message:D(Xe)}),Ot==="fs/conflict"?(R({current:Xe.details&&Xe.details.current||null,message:D(Xe)}),o("warn","文件已被远程修改，请选择处理方式")):Ot==="fs/too-large"?o("error","文件超出宿主限制，无法保存："+D(Xe)):o("error","保存失败："+D(Xe))}finally{v(!1)}},[l,i,s,a,o]);ue.current=Ze;let We=F(async()=>{if(!(B.current&&!await S({title:"关闭前先保存？",message:"“"+a+"” 有未保存的修改，关闭后修改会丢失。",danger:!0,confirmText:"放弃修改并关闭",cancelText:"继续编辑"})))if(r)try{r()}catch(be){q("editor","onClose threw",{message:D(be)})}else o("info","当前外壳没有提供关闭回调")},[S,a,r,o]),He=be=>{(be.ctrlKey||be.metaKey)&&(be.key==="s"||be.key==="S")&&(be.preventDefault(),l==="text"&&h.phase==="ready"&&Ze())},Be=F(()=>{vp({serverId:i,entries:[{path:s,name:a,type:"file"}],onToast:n.current,confirm:S}).catch(be=>{o("error","下载失败："+D(be)),q("editor","download fallback failed",{path:s,message:D(be)})})},[i,s,a,S,o]),Ue=d.loading?Q("div",{className:"lssh-media-empty"},Q(Ct,{size:18}),Q("span",null,"加载中…")):l==="image"?Q("div",{className:"lssh-media"},Q("img",{key:$,className:"lssh-media-image",src:rh({serverId:i,path:s,revision:$||void 0}),alt:a,draggable:!1,onError:()=>o("error","图片加载失败（宿主可能无法读取该文件）"),onClick:()=>X(be=>be+1)})):l==="video"?Q("div",{className:"lssh-media"},Q("video",{key:$,className:"lssh-media-video",src:rh({serverId:i,path:s,revision:$||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","视频加载失败")})):l==="audio"?Q("div",{className:"lssh-media is-audio"},Q(ve,{name:"audio",size:42}),Q("div",{className:"lssh-media-name"},a),Q("audio",{key:$,className:"lssh-media-audio",src:rh({serverId:i,path:s,revision:$||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","音频加载失败")})):null,Ne=l==="text"?h.phase==="loading"?Q("div",{className:"lssh-media-empty"},Q(Ct,{size:18}),Q("span",null,"读取 "+a+"…")):h.phase==="error"?Q("div",{className:"lssh-media-empty"},Q(ri,{icon:"alert",title:h.binary?"该类型不支持在线预览":h.tooLarge?"文件过大，无法在线编辑":"无法读取文件",hint:h.error||"",children:Q("div",{className:"lssh-editor-empty-actions"},Q(Se,{size:"sm",variant:"primary",icon:"download",onClick:Be},"下载到本地"),Q(Se,{size:"sm",variant:"ghost",icon:"refresh",onClick:fe},"重试"))})):Q("div",{className:"lssh-editor-host",ref:H}):l==="image"||l==="video"||l==="audio"?d.error?Q("div",{className:"lssh-media-empty"},Q(ri,{icon:"alert",title:"无法预览",hint:d.error,children:Q("div",{className:"lssh-editor-empty-actions"},Q(Se,{size:"sm",variant:"primary",icon:"download",onClick:Be},"下载到本地"))})):Ue:Q("div",{className:"lssh-media-empty"},Q(ri,{icon:"file",title:"该类型不支持在线预览",hint:(O?"."+O+" 文件":"二进制文件")+(d.size?" · "+hi(d.size):"")+"，可以下载到本地打开。",children:Q("div",{className:"lssh-editor-empty-actions"},Q(Se,{size:"sm",variant:"primary",icon:"download",onClick:Be},"下载到本地"))})),Ee=l!=="text"?null:g?Q(qi,{tone:"neutral",icon:"clock"},"保存中…"):f?Q(qi,{tone:"warn",icon:"edit"},"未保存"):x?Q(qi,{tone:"success",icon:"check"},"已保存"):Q(qi,{tone:"neutral",icon:"check"},"已同步");return Q("div",{className:"lssh-editor",onKeyDown:He},Q("div",{className:"lssh-editor-bar"},Q(ve,{name:l==="text"?"file":l==="image"?"image":l==="video"?"video":l==="audio"?"audio":"file",size:15}),Q("span",{className:"lssh-editor-name",title:a},a),l==="text"&&f?Q("span",{className:"lssh-editor-dot",title:"有未保存修改"}):null,Q("span",{className:"lssh-editor-path",title:s},s),Q("span",{className:"lssh-editor-spacer"}),Ee,l==="text"&&h.phase==="ready"?Q(Se,{size:"sm",variant:"primary",icon:"save",disabled:!f||g,title:"保存 (Ctrl+S)",onClick:()=>Ze()},"保存"):null,l==="text"?Q(Ye,{icon:"refresh",title:"重新载入",onClick:fe}):Q(Ye,{icon:"download",title:"下载到本地",onClick:Be}),r?Q(Ye,{icon:"close",title:"关闭",onClick:We}):null),Q("div",{className:"lssh-editor-body"},Ne),l==="text"?Q("div",{className:"lssh-editor-foot"},Q("span",null,le.lines+" 行"),Q("span",null,le.chars+" 字符"),Q("span",null,"光标 "+le.cursor),h.phase==="ready"?Q("span",{title:"语法高亮"},y?"纯文本":Z||"纯文本"):null,h.phase==="ready"&&y?Q("span",{className:"lssh-editor-warn"},"文件较大，已关闭语法高亮以保持流畅"):null,h.truncated?Q("span",{className:"lssh-editor-warn"},"已截断显示"):null,Q("span",{className:"lssh-editor-spacer"}),h.size?Q("span",null,hi(h.size)):null,h.mtime?Q("span",{className:"lssh-editor-mtime",title:kn(h.mtime)},"修改 "+kn(h.mtime)):null,Q("span",{title:h.revision?"rev "+h.revision:void 0},"UTF-8")):Q("div",{className:"lssh-editor-foot"},Q("span",null,l==="image"?"图片预览":l==="video"?"视频预览":l==="audio"?"音频预览":"二进制文件"),d.size?Q("span",null,hi(d.size)):null,d.mtime?Q("span",null,"修改 "+kn(d.mtime)):null,Q("span",{className:"lssh-editor-spacer"}),Q("span",{className:"lssh-editor-path",title:s},s)),k?Q(er,{title:"文件已冲突",subtitle:"远程文件在你编辑期间被修改过",width:520,onClose:()=>R(null),footer:Q(ns,null,Q(Se,{variant:"ghost",onClick:()=>R(null)},"取消"),Q(Se,{variant:"soft",icon:"refresh",onClick:()=>{R(null),fe({skipConfirm:!0})}},"重新载入"),Q(Se,{variant:"danger",icon:"alert",onClick:()=>{R(null),Ze({force:!0})}},"强制覆盖"))},Q("div",{className:"lssh-editor-conflict"},Q("p",null,k.message||"写入时 revision 与宿主持有的版本不一致。"),k.current&&k.current.revision?Q("p",{className:"lssh-editor-conflict-meta"},"宿主当前 revision："+String(k.current.revision)):null,Q("p",{className:"lssh-editor-conflict-hint"},"重新载入 = 放弃本地修改；强制覆盖 = 用当前编辑器内容覆盖远程文件。"))):null,b)}Oi("files",pa);var p9=120,m9=300*1e3,GT={running:{label:"进行中",tone:"brand"},done:{label:"已完成",tone:"success"},failed:{label:"失败",tone:"error"},cancelled:{label:"已取消",tone:"neutral"}};function g9(t){let e={};for(let i of t||[])i&&i.id&&(e[i.id]=i);return e}function Q9(t){let e=Number(t.total)||0,i=Number(t.completed)||0,s=Number(t.failed)||0;return e?Math.max(0,Math.min(100,(i+s)/e*100)):0}function $9(t){let e=Number(t.totalBytes)||0,i=Number(t.bytes)||0,s=Number(t.speedBps)||0;return!e||!s?null:Math.max(0,(e-i)/s*1e3)}function DT(t,e){let i=t.slice();return i.sort((s,r)=>{let n=s.status==="running",o=r.status==="running";if(n!==o)return n?-1:1;let a=Number(s.endedAt||s.startedAt||0);return Number(r.endedAt||r.startedAt||0)-a}),e==="history"?i.filter(s=>s.status!=="running"):i}function IT(t){let e=t||{},i=re(e.onToast);i.current=e.onToast;let s=F((G,B)=>Jt(i.current,G,B),[]),[r,n]=N({}),[o,a]=N(!1),[l,O]=N("active"),[h,c]=N({}),[d,u]=N(!0),[f,m]=N(null),[g,v]=N({}),[k,R]=N("connecting"),x=re(new Map),z=re(null),T=re(s);T.current=s;let U=re(r);U.current=r;let W=F(()=>{z.current=null;let G=x.current;G.size&&(x.current=new Map,n(B=>{let ue={...B};return G.forEach((fe,Ze)=>{ue[Ze]=fe}),ue}))},[]),M=F(()=>{z.current||(z.current=setTimeout(W,p9))},[W]),le=F(async G=>{let B=G||{};B.silent||u(!0);try{let ue=await ye("transfer.list"),fe=Array.isArray(ue.transfers)?ue.transfers:[];n(g9(fe)),m(null),q("transfers","list ok",{count:fe.length})}catch(ue){m(D(ue)),q("transfers","list failed",{code:ue&&ue.code,message:D(ue)}),B.silent||T.current("error","读取传输列表失败："+D(ue))}finally{B.silent||u(!1)}},[]);Ce(()=>{le({silent:!1});let G=sh({onEvent:B=>{if(B){if(B.type==="transfer"&&B.transfer&&B.transfer.id){x.current.set(B.transfer.id,B.transfer),M();return}B.type==="hello"&&le({silent:!0})}},onStatus:B=>{R(B),B==="open"&&le({silent:!0})}});return q("transfers","dock mounted",{}),()=>{G(),z.current&&(clearTimeout(z.current),z.current=null)}},[le,M]);let A=ut(()=>Object.keys(r).map(G=>r[G]).filter(Boolean),[r]),I=ut(()=>A.filter(G=>G.status==="running"),[A]),C=ut(()=>{let G=Date.now();return A.filter(B=>B.status!=="running"&&Number(B.endedAt||0)>G-m9)},[A]),$=ut(()=>DT(A,"history"),[A]),X=ut(()=>DT(I.concat(C),"active"),[I,C]),S=ut(()=>{let G=0,B=0,ue=0,fe=0,Ze=0;for(let We of I)G+=Number(We.bytes)||0,B+=Number(We.totalBytes)||0,ue+=Number(We.speedBps)||0,fe+=Number(We.completed)||0,Ze+=Number(We.total)||0;return{bytes:G,totalBytes:B,speed:ue,completed:fe,total:Ze,percent:Ze?Math.min(100,fe/Ze*100):0}},[I]),b=(G,B)=>v(ue=>({...ue,[G]:B})),y=async G=>{if(!(!G||g[G.id])){b(G.id,!0);try{await ye("transfer.cancel",{transferId:G.id}),s("info","已取消「"+Bd(G)+"」"),q("transfers","cancel ok",{transferId:G.id,kind:G.kind}),le({silent:!0})}catch(B){s("error","取消失败："+D(B)),q("transfers","cancel failed",{transferId:G.id,code:B&&B.code,message:D(B)})}finally{b(G.id,!1)}}},Z=async G=>{if(!(!G||g[G.id])){b(G.id,!0);try{let B=await ye("transfer.retry",{transferId:G.id}),ue=B&&B.transfer;ue&&ue.id?n(fe=>({...fe,[ue.id]:ue})):le({silent:!0}),s("info","已重试「"+Bd(G)+"」"),q("transfers","retry ok",{transferId:G.id})}catch(B){s("error","重试失败："+D(B)),q("transfers","retry failed",{transferId:G.id,code:B&&B.code,message:D(B)})}finally{b(G.id,!1)}}},Y=async()=>{try{await ye("transfer.clear",{}),n({}),x.current=new Map,s("success","已清空传输记录"),q("transfers","clear ok",{}),le({silent:!0})}catch(G){s("error","清空失败："+D(G)),q("transfers","clear failed",{code:G&&G.code,message:D(G)})}},H=G=>c(B=>({...B,[G]:!B[G]})),de=l==="history"?$:X,ie=G=>{let B=GT[G.status]||GT.running,ue=Q9(G),fe=G.status==="running",Ze=$9(G),We=Array.isArray(G.items)?G.items:[],He=We.filter(Ne=>Ne.status==="failed"),Be=!!h[G.id],Ue=!!g[G.id];return Q("div",{className:"lssh-transfer-card is-"+(G.status||"running"),key:G.id},Q("div",{className:"lssh-transfer-row"},Q("div",{className:"lssh-transfer-name"},Q(ve,{name:G.kind==="upload"?"upload":"download",size:13}),Q("span",{className:"lssh-transfer-title",title:Bd(G)},Bd(G)),G.renamed?Q(qi,{tone:"warn"},"已重命名"):null,G.status!=="running"?Q(qi,{tone:B.tone},B.label):null),Q("div",{className:"lssh-transfer-progress"},Q("div",{className:"lssh-transfer-bar"},Q("i",{style:{width:ue.toFixed(1)+"%"}})),Q("div",{className:"lssh-transfer-meta"},Q("span",null,(G.completed||0)+"/"+(G.total||0)+" 项"),Q("span",null,hi(G.bytes||0)+(G.totalBytes?" / "+hi(G.totalBytes):"")),fe&&G.speedBps?Q("span",null,cu(G.speedBps)):null,fe&&Ze!==null?Q("span",null,"剩余 "+nh(Ze)):null,!fe&&G.endedAt?Q("span",null,i_(G.endedAt)):null,G.failed?Q("span",{className:"lssh-transfer-failed"},"失败 "+G.failed):null)),Q("div",{className:"lssh-transfer-actions"},Q(Ye,{icon:Be?"chevronUp":"chevronDown",title:Be?"收起明细":"展开明细（"+We.length+" 个条目）",onClick:()=>H(G.id)}),fe?Q(Ye,{icon:"stop",title:"取消传输",tone:"danger",disabled:Ue,onClick:()=>y(G)}):Q(Ye,{icon:"retry",title:G.failed?"重试失败项":"重新传输",disabled:Ue,onClick:()=>Z(G)}),Ue?Q(Ct,{size:12}):null)),Be?Q("div",{className:"lssh-transfer-items"},We.length?We.map(Ne=>Q("div",{className:"lssh-transfer-item is-"+(Ne.status||"pending"),key:String(Ne.index)},Q(ve,{name:Ne.status==="done"?"check":Ne.status==="failed"?"alert":Ne.status==="active"?"clock":Ne.status==="cancelled"?"close":"file",size:11}),Q("span",{className:"lssh-transfer-item-name",title:Ne.relPath||Ne.remotePath||Ne.name},Ne.relPath||Ne.name),Q("span",{className:"lssh-transfer-item-size"},hi(Ne.size||Ne.bytes||0)),Ne.error?Q("span",{className:"lssh-transfer-item-error",title:Ne.error},Ne.error):null)):Q("div",{className:"lssh-transfer-item is-pending"},"宿主还没有返回条目明细"),He.length?Q("div",{className:"lssh-transfer-items-foot"},Q("span",null,He.length+" 项失败"),Q(Se,{size:"sm",variant:"ghost",icon:"retry",onClick:()=>Z(G)},"重试")):null):null)},Oe=I.length?I.length+" 个传输进行中"+(S.speed?" · "+cu(S.speed):""):$.length?"没有进行中的传输 · 历史 "+$.length+" 条":"暂无传输记录";return Q("div",{className:"lssh-transfers"},Q("div",{className:"lssh-transfers-head"},Q(ve,{name:I.length?"upload":"clock",size:13}),Q("span",{className:"lssh-transfers-title"},"传输"),I.length?Q(qi,{tone:"brand"},String(I.length)):null,Q("span",{className:"lssh-transfers-summary",title:Oe},Oe),I.length?Q("span",{className:"lssh-transfers-totalbar",title:S.percent.toFixed(0)+"%"},Q("i",{style:{width:S.percent.toFixed(1)+"%"}})):null,k==="reconnecting"||k==="closed"?Q(ve,{name:"plugOff",size:12,style:{color:"var(--lssh-warn)"}}):null,Q(Ye,{icon:o?"chevronDown":"chevronUp",title:o?"收起传输面板":"展开传输面板",onClick:()=>a(G=>!G)})),o?Q("div",{className:"lssh-transfers-body"},Q("div",{className:"lssh-transfers-tabs"},Q("button",{type:"button",className:"lssh-transfers-tab"+(l==="active"?" is-active":""),onClick:()=>O("active")},"进行中",Q("span",{className:"lssh-transfers-count"},String(X.length))),Q("button",{type:"button",className:"lssh-transfers-tab"+(l==="history"?" is-active":""),onClick:()=>O("history")},"历史",Q("span",{className:"lssh-transfers-count"},String($.length))),Q("span",{className:"lssh-transfers-spacer"}),d?Q(Ct,{size:12}):null,Q(Ye,{icon:"refresh",title:"刷新传输列表",onClick:()=>le({silent:!1})}),Q(Ye,{icon:"trash",title:"清空传输记录",tone:"danger",disabled:!$.length,onClick:Y})),f?Q("div",{className:"lssh-transfers-error"},Q(ve,{name:"alert",size:13}),Q("span",null,f),Q(Se,{size:"sm",variant:"ghost",onClick:()=>le({silent:!1})},"重试")):null,de.length?Q("div",{className:"lssh-transfers-list"},de.map(ie)):Q("div",{className:"lssh-transfers-empty"},Q(ri,{icon:l==="history"?"clock":"upload",title:l==="history"?"没有传输历史":"没有进行中的传输",hint:l==="history"?"下载/上传完成后会记录在这里":"在文件面板里上传或下载文件即可开始"}))):null)}function Bd(t){if(!t)return"传输";let e=Array.isArray(t.items)&&t.items.length?t.items[0]:null,i=Number(t.total)||(Array.isArray(t.items)?t.items.length:0),s=e&&(e.relPath||e.name||e.remotePath)||"",r=t.kind==="upload"?"上传":"下载";return i>1?r+" "+i+" 项"+(s?"（"+s+" 等）":""):r+(s?" "+s:"")}var _9="dsh-remote-ssh-disks",z$=5e3,S9=15e3;Oi(_9,[".lssh-disks{display:flex;flex-direction:column;flex:none;min-height:0;max-height:46%;border-top:1px solid var(--lssh-line);background:var(--lssh-layer2);}",".lssh-disks-head{display:flex;align-items:center;gap:8px;flex:none;height:30px;padding:0 8px 0 10px;border-bottom:1px solid var(--lssh-line);color:var(--lssh-text);font-size:12px;}",".lssh-disks-head .lssh-disks-title{font-weight:600;}",".lssh-disks-head .lssh-disks-os{color:var(--lssh-text-2);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}",".lssh-disks-head .lssh-disks-live{display:inline-flex;align-items:center;gap:4px;color:var(--lssh-text-2);font-size:10px;}",".lssh-disks-head .lssh-disks-dot{width:6px;height:6px;border-radius:50%;background:var(--lssh-success);}",".lssh-disks-body{flex:1;min-height:0;overflow:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;}",".lssh-disks-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-sum .lssh-disks-sum-item{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);}",".lssh-disks-sum .lssh-disks-sum-item strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-mem{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-mem-top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-mem-top .lssh-disks-mem-name{color:var(--lssh-text);font-weight:600;font-size:11.5px;}",".lssh-disks-mem-top .lssh-disks-mem-num{margin-left:auto;font-variant-numeric:tabular-nums;}",".lssh-disks-list{display:flex;flex-direction:column;gap:6px;}",".lssh-disks-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-row:hover{border-color:var(--lssh-line-strong);}",".lssh-disks-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--lssh-text);}",".lssh-disks-name .lssh-disks-mount{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}",".lssh-disks-name .lssh-disks-fs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:var(--lssh-text-2);}",".lssh-disks-bar{position:relative;height:8px;border-radius:999px;background:var(--lssh-layer2);border:1px solid var(--lssh-line);overflow:hidden;}",".lssh-disks-bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--lssh-brand);transition:width .3s ease;}",".lssh-disks-bar-fill.is-warn{background:var(--lssh-warn);}",".lssh-disks-bar-fill.is-danger{background:var(--lssh-error);}",".lssh-disks-nums{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);white-space:nowrap;font-variant-numeric:tabular-nums;}",".lssh-disks-nums strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-free{color:var(--lssh-success);}",".lssh-disks-nums .lssh-disks-pct{min-width:44px;text-align:right;color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-pct.is-warn{color:var(--lssh-warn);}",".lssh-disks-nums .lssh-disks-pct.is-danger{color:var(--lssh-error);}",".lssh-disks-tools{display:flex;align-items:center;gap:10px;flex:none;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-err{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:8px;border:1px solid var(--lssh-error);color:var(--lssh-error);background:var(--lssh-layer1);font-size:11.5px;}",".lssh-chip{display:inline-flex;align-items:center;gap:5px;height:18px;padding:0 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:10.5px;cursor:pointer;white-space:nowrap;}",".lssh-chip:hover{border-color:var(--lssh-line-strong);color:var(--lssh-text);}",".lssh-chip.is-active{border-color:var(--lssh-brand);color:var(--lssh-text);}",".lssh-chip .lssh-chip-bar{position:relative;width:34px;height:5px;border-radius:999px;background:var(--lssh-layer2);overflow:hidden;}",".lssh-chip .lssh-chip-fill{position:absolute;left:0;top:0;bottom:0;background:var(--lssh-brand);}",".lssh-chip .lssh-chip-fill.is-warn{background:var(--lssh-warn);}",".lssh-chip .lssh-chip-fill.is-danger{background:var(--lssh-error);}"].join(`
+`;Oi("editor",VT);var O9=5*1024*1024,WT=1024*1024,h9={js:"jsx",mjs:"jsx",cjs:"jsx",jsx:"jsx",ts:"ts",mts:"ts",cts:"ts",tsx:"tsx",py:"python",pyw:"python",html:"html",htm:"html",vue:"html",css:"css",scss:"css",less:"css",json:"json",jsonc:"json",json5:"json",md:"markdown",markdown:"markdown",mdx:"markdown",xml:"xml",svg:"xml",plist:"xml",csproj:"xml",sql:"sql",c:"cpp",h:"cpp",cc:"cpp",cpp:"cpp",cxx:"cpp",hpp:"cpp",hh:"cpp",java:"java",rs:"rust",go:"go",php:"php",sh:"shell",bash:"shell",zsh:"shell",ksh:"shell",yml:"yaml",yaml:"yaml",toml:"toml",ini:"properties",conf:"properties",cfg:"properties",properties:"properties",gitconfig:"properties",ps1:"powershell",psm1:"powershell",lua:"lua",rb:"ruby",diff:"diff",patch:"diff"},Id={jsx:{label:"JavaScript",make:()=>Ia({jsx:!0})},ts:{label:"TypeScript",make:()=>Ia({typescript:!0})},tsx:{label:"TypeScript JSX",make:()=>Ia({typescript:!0,jsx:!0})},python:{label:"Python",make:()=>uy()},html:{label:"HTML",make:()=>Na()},css:{label:"CSS",make:()=>Xd()},json:{label:"JSON",make:()=>rX()},markdown:{label:"Markdown",make:()=>HX()},xml:{label:"XML",make:()=>ak()},sql:{label:"SQL",make:()=>bk()},cpp:{label:"C/C++",make:()=>Ck()},java:{label:"Java",make:()=>Zk()},rust:{label:"Rust",make:()=>Lk()},go:{label:"Go",make:()=>Hk()},php:{label:"PHP",make:()=>rT()},shell:{label:"Shell",make:()=>Xs.define(OT)},yaml:{label:"YAML",make:()=>Xs.define(hT)},toml:{label:"TOML",make:()=>Xs.define(cT)},dockerfile:{label:"Dockerfile",make:()=>Xs.define(QT)},powershell:{label:"PowerShell",make:()=>Xs.define(wT)},properties:{label:"Properties",make:()=>Xs.define(xT)},diff:{label:"Diff",make:()=>Xs.define(XT)},lua:{label:"Lua",make:()=>Xs.define(RT)},ruby:{label:"Ruby",make:()=>Xs.define(ZT)},nginx:{label:"Nginx",make:()=>Xs.define(YT)}},R$=new Map;function c9(t){if(R$.has(t))return R$.get(t);let e=null;try{let i=Id[t];e=i?i.make():null}catch(i){q("editor","language build failed",{key:t,message:D(i)}),e=null}return R$.set(t,e),e}function d9(t){if(t==="dockerfile"||t.indexOf("dockerfile.")===0||t.indexOf("dockerfile-")===0)return"dockerfile";if(t==="makefile"||t==="cmakelists.txt"||t==="gemfile"||t==="rakefile")return null;if(/^nginx.*\.conf$/.test(t))return"nginx";if(t===".bashrc"||t===".zshrc"||t===".profile"||t===".bash_profile"||t===".bash_aliases"||t===".zprofile"||t===".zsh_profile"||t===".env"||t.indexOf(".env.")===0)return"shell";if(t===".gitconfig")return"properties"}function LT(t){try{let e=String(t||"");if(!e)return null;let s=(yi(e)||e).toLowerCase(),r=d9(s);if(r!==void 0)return r;let n=s.lastIndexOf(".");if(n<0||n===s.length-1)return null;let o=s.slice(n+1),a=h9[o];return a&&Id[a]?a:null}catch(e){return q("editor","language detect failed",{path:String(t||""),message:D(e)}),null}}function C$(t){let e=LT(t);return e?c9(e):null}function u9(t){let e=LT(t);return e&&Id[e]?Id[e].label:null}var jT=we.theme({"&":{height:"100%",fontSize:"13px",backgroundColor:"transparent"},"&.cm-focused":{outline:"none"},".cm-scroller":{fontFamily:"var(--lssh-mono)",lineHeight:"1.55"},".cm-content":{padding:"6px 0",caretColor:"var(--lssh-text)"},".cm-gutters":{backgroundColor:"var(--lssh-layer1)",color:"var(--lssh-text-2)",border:"none",borderRight:"1px solid var(--lssh-line)"},".cm-activeLine":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 8%, transparent)"},".cm-activeLineGutter":{backgroundColor:"var(--lssh-layer2)",color:"var(--lssh-text)"},".cm-selectionBackground, &.cm-focused .cm-selectionBackground, .cm-content ::selection":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 28%, transparent) !important"},".cm-cursor, .cm-dropCursor":{borderLeftColor:"var(--lssh-text)"},".cm-foldPlaceholder":{backgroundColor:"var(--lssh-layer2)",border:"none",color:"var(--lssh-text-2)"},".cm-matchingBracket, &.cm-focused .cm-matchingBracket":{backgroundColor:"color-mix(in srgb, var(--lssh-brand) 22%, transparent)",outline:"1px solid var(--lssh-brand)"}}),ET=dd(Sw,{fallback:!0});function AT(t){return t?[xx,ET,jT]:[ET,jT]}function f9(){return[qP(),YP(),TP(),Ew(),xP(),kP(),$t.allowMultipleSelections.of(!0),cw(),ww(),$w(),CP(),zP(),RP(),To.of([...$x,...Gw,...mw,_x])]}function il(t){return{phase:"loading",error:null,code:null,content:"",revision:null,size:0,mtime:null,truncated:!1,tooLarge:!1,...t}}function MT(t){let e=t||{},i=e.serverId||"",s=e.path||"",r=e.onClose,n=re(e.onToast);n.current=e.onToast;let o=F((be,me)=>Jt(n.current,be,me),[]),a=ut(()=>yi(s)||s||"未命名",[s]),l=ut(()=>{let be=mr({name:a,path:s,type:"file"});return be!=="binary"&&be!=="archive"?be:C$(s)?"text":be},[a,s]),O=ut(()=>uu(a),[a]),[h,c]=N(()=>il()),[d,u]=N({loading:!1,error:null,size:0,mtime:null}),[f,m]=N(!1),[g,v]=N(!1),[k,R]=N(null),[x,z]=N(null),[T]=fr(),[U,W]=N(ih),M=T==="follow"?U:N$(T)==="dark",[le,A]=N({lines:0,chars:0,cursor:"1:1"}),[I,C]=N(0),[$,X]=N(0),[S,b]=yn(),y=h.size>WT||h.content.length>WT,Z=ut(()=>u9(s),[s]),Y=re(null),H=re(null),de=re(null),ie=re(null),Oe=re(""),G=re(null),B=re(!1);B.current=f;let ue=re(null);Ce(()=>{c(il()),m(!1),z(null),R(null),A({lines:0,chars:0,cursor:"1:1"}),Oe.current="",G.current=null,q("editor","pane reset",{serverId:i||null,path:s||null,kind:l})},[i,s,l]),Ce(()=>{if(l!=="text")return;if(!i||!s){c(il({phase:"error",error:"缺少 serverId 或 path"}));return}let be=!0,me=new AbortController;return c(il()),(async()=>{try{let Ge=await ye("files.readText",{serverId:i,path:s,maxBytes:O9},{signal:me.signal});if(!be)return;let Xe=typeof Ge.content=="string"?Ge.content:"";Oe.current=Xe,G.current=Ge.revision||null,c(il({phase:"ready",content:Xe,revision:Ge.revision||null,size:Number(Ge.size)||0,mtime:Ge.mtime||null,truncated:!!Ge.truncated})),m(!1),q("editor","readText ok",{serverId:i,path:s,size:Ge.size,revision:Ge.revision,truncated:!!Ge.truncated,encoding:Ge.encoding}),Ge.truncated&&o("warn","文件较大，已截断显示；保存会覆盖整个远程文件，请谨慎")}catch(Ge){if(!be||Ge&&Ge.code==="ABORTED")return;let Xe=Ge&&Ge.code,Ot=Xe==="fs/too-large";q("editor","readText failed",{serverId:i,path:s,code:Xe,message:D(Ge)}),c(il({phase:"error",error:D(Ge),code:Xe,tooLarge:Ot,binary:Xe==="fs/binary"}))}})(),()=>{be=!1,me.abort()}},[i,s,l,I,o]),Ce(()=>{if(l==="text")return;if(!i||!s){u({loading:!1,error:"缺少 serverId 或 path",size:0,mtime:null});return}let be=!0;return u({loading:!0,error:null,size:0,mtime:null}),ye("files.stat",{serverId:i,path:s}).then(me=>{if(!be)return;let Ve=me&&me.entry||me||{};u({loading:!1,error:null,size:Number(Ve.size)||0,mtime:Ve.mtime||null})}).catch(me=>{be&&(q("editor","stat failed",{serverId:i,path:s,code:me&&me.code,message:D(me)}),u({loading:!1,error:D(me),size:0,mtime:null}))}),()=>{be=!1}},[i,s,l,I]),Ce(()=>{let be=()=>W(ih());be();let me=null;try{me=new MutationObserver(be);let Ve={attributes:!0,attributeFilter:["class","style","data-theme","data-dsw-theme"]};me.observe(document.documentElement,Ve),document.body&&me.observe(document.body,Ve)}catch(Ve){q("editor","theme observer failed",{message:D(Ve)})}return()=>{me&&me.disconnect()}},[]),Ce(()=>{if(l!=="text"||h.phase!=="ready")return;let be=H.current;if(!be)return;let me=new Po;de.current=me;let Ve=new Po;ie.current=Ve;let Ge=(y?null:C$(s))||[],Xe=new we({parent:be,state:$t.create({doc:h.content,extensions:[...f9(),we.updateListener.of(Ot=>{if(!Ot.docChanged&&!Ot.selectionSet)return;let bi=Ot.state,gt=bi.selection.main.head,li=bi.doc.lineAt(gt);A({lines:bi.doc.lines,chars:bi.doc.length,cursor:li.number+":"+(gt-li.from+1)}),Ot.docChanged&&m(bi.doc.toString()!==Oe.current)}),Ve.of(Ge),me.of(AT(M))]})});Y.current=Xe;try{Xe.focus(),Xe.dispatch({selection:{anchor:0}})}catch{}return q("editor","codemirror ready",{path:s,bytes:h.content.length,language:y?"off(too-large)":Z||"plain",theme:M?"dark":"light"}),()=>{de.current=null,ie.current=null,Y.current=null;try{Xe.destroy()}catch{}}},[l,h.phase,h.content]),Ce(()=>{let be=Y.current,me=de.current;if(!(!be||!me))try{be.dispatch({effects:me.reconfigure(AT(M))})}catch(Ve){q("editor","theme reconfigure failed",{message:D(Ve)})}},[M]),Ce(()=>{let be=Y.current,me=ie.current;if(!(!be||!me))try{be.dispatch({effects:me.reconfigure((y?null:C$(s))||[])}),q("editor","language reconfigured",{path:s,language:y?"off(too-large)":Z||"plain"})}catch(Ve){q("editor","language reconfigure failed",{path:s,message:D(Ve)})}},[s,y,Z]);let fe=F(async be=>{!(be||{}).skipConfirm&&B.current&&!await S({title:"重新载入会丢失本地修改",message:"当前文件有未保存的修改，重新载入后这些修改会丢失。确定继续吗？",danger:!0,confirmText:"丢弃并重新载入",cancelText:"取消"})||(m(!1),C(Ve=>Ve+1),X(Ve=>Ve+1),q("editor","reload requested",{path:s}))},[S,s]),Ze=F(async be=>{let me=be||{},Ve=Y.current;if(l!=="text")return;if(!Ve){o("warn","编辑器尚未就绪");return}if(!i||!s){o("error","缺少 serverId 或 path，无法保存");return}let Ge=Ve.state.doc.toString();if(!me.force&&Ge===Oe.current){o("info","没有需要保存的修改");return}v(!0);try{let Xe=await ye("files.writeText",{serverId:i,path:s,content:Ge,revision:G.current,force:!!me.force});G.current=Xe&&Xe.revision?Xe.revision:G.current,Oe.current=Ge,m(Ve.state.doc.toString()!==Ge),z({at:Date.now(),size:Xe&&Xe.size}),c(Ot=>({...Ot,phase:"ready",error:null,revision:G.current,size:Number(Xe&&Xe.size)||Ot.size,mtime:Xe&&Xe.mtime||Ot.mtime,truncated:!1})),R(null),o("success","已保存 "+a),q("editor","writeText ok",{serverId:i,path:s,size:Xe&&Xe.size,revision:Xe&&Xe.revision,forced:!!me.force})}catch(Xe){let Ot=Xe&&Xe.code;q("editor","writeText failed",{serverId:i,path:s,code:Ot,message:D(Xe)}),Ot==="fs/conflict"?(R({current:Xe.details&&Xe.details.current||null,message:D(Xe)}),o("warn","文件已被远程修改，请选择处理方式")):Ot==="fs/too-large"?o("error","文件超出宿主限制，无法保存："+D(Xe)):o("error","保存失败："+D(Xe))}finally{v(!1)}},[l,i,s,a,o]);ue.current=Ze;let We=F(async()=>{if(!(B.current&&!await S({title:"关闭前先保存？",message:"“"+a+"” 有未保存的修改，关闭后修改会丢失。",danger:!0,confirmText:"放弃修改并关闭",cancelText:"继续编辑"})))if(r)try{r()}catch(be){q("editor","onClose threw",{message:D(be)})}else o("info","当前外壳没有提供关闭回调")},[S,a,r,o]),He=be=>{(be.ctrlKey||be.metaKey)&&(be.key==="s"||be.key==="S")&&(be.preventDefault(),l==="text"&&h.phase==="ready"&&Ze())},Be=F(()=>{vp({serverId:i,entries:[{path:s,name:a,type:"file"}],onToast:n.current,confirm:S}).catch(be=>{o("error","下载失败："+D(be)),q("editor","download fallback failed",{path:s,message:D(be)})})},[i,s,a,S,o]),Ue=d.loading?Q("div",{className:"lssh-media-empty"},Q(Ct,{size:18}),Q("span",null,"加载中…")):l==="image"?Q("div",{className:"lssh-media"},Q("img",{key:$,className:"lssh-media-image",src:rh({serverId:i,path:s,revision:$||void 0}),alt:a,draggable:!1,onError:()=>o("error","图片加载失败（宿主可能无法读取该文件）"),onClick:()=>X(be=>be+1)})):l==="video"?Q("div",{className:"lssh-media"},Q("video",{key:$,className:"lssh-media-video",src:rh({serverId:i,path:s,revision:$||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","视频加载失败")})):l==="audio"?Q("div",{className:"lssh-media is-audio"},Q(ve,{name:"audio",size:42}),Q("div",{className:"lssh-media-name"},a),Q("audio",{key:$,className:"lssh-media-audio",src:rh({serverId:i,path:s,revision:$||void 0}),controls:!0,preload:"metadata",onError:()=>o("error","音频加载失败")})):null,Ne=l==="text"?h.phase==="loading"?Q("div",{className:"lssh-media-empty"},Q(Ct,{size:18}),Q("span",null,"读取 "+a+"…")):h.phase==="error"?Q("div",{className:"lssh-media-empty"},Q(ri,{icon:"alert",title:h.binary?"该类型不支持在线预览":h.tooLarge?"文件过大，无法在线编辑":"无法读取文件",hint:h.error||"",children:Q("div",{className:"lssh-editor-empty-actions"},Q(Se,{size:"sm",variant:"primary",icon:"download",onClick:Be},"下载到本地"),Q(Se,{size:"sm",variant:"ghost",icon:"refresh",onClick:fe},"重试"))})):Q("div",{className:"lssh-editor-host",ref:H}):l==="image"||l==="video"||l==="audio"?d.error?Q("div",{className:"lssh-media-empty"},Q(ri,{icon:"alert",title:"无法预览",hint:d.error,children:Q("div",{className:"lssh-editor-empty-actions"},Q(Se,{size:"sm",variant:"primary",icon:"download",onClick:Be},"下载到本地"))})):Ue:Q("div",{className:"lssh-media-empty"},Q(ri,{icon:"file",title:"该类型不支持在线预览",hint:(O?"."+O+" 文件":"二进制文件")+(d.size?" · "+hi(d.size):"")+"，可以下载到本地打开。",children:Q("div",{className:"lssh-editor-empty-actions"},Q(Se,{size:"sm",variant:"primary",icon:"download",onClick:Be},"下载到本地"))})),Ee=l!=="text"?null:g?Q(qi,{tone:"neutral",icon:"clock"},"保存中…"):f?Q(qi,{tone:"warn",icon:"edit"},"未保存"):x?Q(qi,{tone:"success",icon:"check"},"已保存"):Q(qi,{tone:"neutral",icon:"check"},"已同步");return Q("div",{className:"lssh-editor",onKeyDown:He},Q("div",{className:"lssh-editor-bar"},Q(ve,{name:l==="text"?"file":l==="image"?"image":l==="video"?"video":l==="audio"?"audio":"file",size:15}),Q("span",{className:"lssh-editor-name",title:a},a),l==="text"&&f?Q("span",{className:"lssh-editor-dot",title:"有未保存修改"}):null,Q("span",{className:"lssh-editor-path",title:s},s),Q("span",{className:"lssh-editor-spacer"}),Ee,l==="text"&&h.phase==="ready"?Q(Se,{size:"sm",variant:"primary",icon:"save",disabled:!f||g,title:"保存 (Ctrl+S)",onClick:()=>Ze()},"保存"):null,l==="text"?Q(Ye,{icon:"refresh",title:"重新载入",onClick:fe}):Q(Ye,{icon:"download",title:"下载到本地",onClick:Be}),r?Q(Ye,{icon:"close",title:"关闭",onClick:We}):null),Q("div",{className:"lssh-editor-body"},Ne),l==="text"?Q("div",{className:"lssh-editor-foot"},Q("span",null,le.lines+" 行"),Q("span",null,le.chars+" 字符"),Q("span",null,"光标 "+le.cursor),h.phase==="ready"?Q("span",{title:"语法高亮"},y?"纯文本":Z||"纯文本"):null,h.phase==="ready"&&y?Q("span",{className:"lssh-editor-warn"},"文件较大，已关闭语法高亮以保持流畅"):null,h.truncated?Q("span",{className:"lssh-editor-warn"},"已截断显示"):null,Q("span",{className:"lssh-editor-spacer"}),h.size?Q("span",null,hi(h.size)):null,h.mtime?Q("span",{className:"lssh-editor-mtime",title:kn(h.mtime)},"修改 "+kn(h.mtime)):null,Q("span",{title:h.revision?"rev "+h.revision:void 0},"UTF-8")):Q("div",{className:"lssh-editor-foot"},Q("span",null,l==="image"?"图片预览":l==="video"?"视频预览":l==="audio"?"音频预览":"二进制文件"),d.size?Q("span",null,hi(d.size)):null,d.mtime?Q("span",null,"修改 "+kn(d.mtime)):null,Q("span",{className:"lssh-editor-spacer"}),Q("span",{className:"lssh-editor-path",title:s},s)),k?Q(er,{title:"文件已冲突",subtitle:"远程文件在你编辑期间被修改过",width:520,onClose:()=>R(null),footer:Q(ns,null,Q(Se,{variant:"ghost",onClick:()=>R(null)},"取消"),Q(Se,{variant:"soft",icon:"refresh",onClick:()=>{R(null),fe({skipConfirm:!0})}},"重新载入"),Q(Se,{variant:"danger",icon:"alert",onClick:()=>{R(null),Ze({force:!0})}},"强制覆盖"))},Q("div",{className:"lssh-editor-conflict"},Q("p",null,k.message||"写入时 revision 与宿主持有的版本不一致。"),k.current&&k.current.revision?Q("p",{className:"lssh-editor-conflict-meta"},"宿主当前 revision："+String(k.current.revision)):null,Q("p",{className:"lssh-editor-conflict-hint"},"重新载入 = 放弃本地修改；强制覆盖 = 用当前编辑器内容覆盖远程文件。"))):null,b)}Oi("files",pa);var p9=120,m9=300*1e3,GT={running:{label:"进行中",tone:"brand"},done:{label:"已完成",tone:"success"},failed:{label:"失败",tone:"error"},cancelled:{label:"已取消",tone:"neutral"}};function g9(t){let e={};for(let i of t||[])i&&i.id&&(e[i.id]=i);return e}function Q9(t){let e=Number(t.total)||0,i=Number(t.completed)||0,s=Number(t.failed)||0;return e?Math.max(0,Math.min(100,(i+s)/e*100)):0}function $9(t){let e=Number(t.totalBytes)||0,i=Number(t.bytes)||0,s=Number(t.speedBps)||0;return!e||!s?null:Math.max(0,(e-i)/s*1e3)}function DT(t,e){let i=t.slice();return i.sort((s,r)=>{let n=s.status==="running",o=r.status==="running";if(n!==o)return n?-1:1;let a=Number(s.endedAt||s.startedAt||0);return Number(r.endedAt||r.startedAt||0)-a}),e==="history"?i.filter(s=>s.status!=="running"):i}function IT(t){let e=t||{},i=re(e.onToast);i.current=e.onToast;let s=F((G,B)=>Jt(i.current,G,B),[]),[r,n]=N({}),[o,a]=N(!1),[l,O]=N("active"),[h,c]=N({}),[d,u]=N(!0),[f,m]=N(null),[g,v]=N({}),[k,R]=N("connecting"),x=re(new Map),z=re(null),T=re(s);T.current=s;let U=re(r);U.current=r;let W=F(()=>{z.current=null;let G=x.current;G.size&&(x.current=new Map,n(B=>{let ue={...B};return G.forEach((fe,Ze)=>{ue[Ze]=fe}),ue}))},[]),M=F(()=>{z.current||(z.current=setTimeout(W,p9))},[W]),le=F(async G=>{let B=G||{};B.silent||u(!0);try{let ue=await ye("transfer.list"),fe=Array.isArray(ue.transfers)?ue.transfers:[];n(g9(fe)),m(null),q("transfers","list ok",{count:fe.length})}catch(ue){m(D(ue)),q("transfers","list failed",{code:ue&&ue.code,message:D(ue)}),B.silent||T.current("error","读取传输列表失败："+D(ue))}finally{B.silent||u(!1)}},[]);Ce(()=>{le({silent:!1});let G=sh({onEvent:B=>{if(B){if(B.type==="transfer"&&B.transfer&&B.transfer.id){x.current.set(B.transfer.id,B.transfer),M();return}B.type==="hello"&&le({silent:!0})}},onStatus:B=>{R(B),B==="open"&&le({silent:!0})}});return q("transfers","dock mounted",{}),()=>{G(),z.current&&(clearTimeout(z.current),z.current=null)}},[le,M]);let A=ut(()=>Object.keys(r).map(G=>r[G]).filter(Boolean),[r]),I=ut(()=>A.filter(G=>G.status==="running"),[A]),C=ut(()=>{let G=Date.now();return A.filter(B=>B.status!=="running"&&Number(B.endedAt||0)>G-m9)},[A]),$=ut(()=>DT(A,"history"),[A]),X=ut(()=>DT(I.concat(C),"active"),[I,C]),S=ut(()=>{let G=0,B=0,ue=0,fe=0,Ze=0;for(let We of I)G+=Number(We.bytes)||0,B+=Number(We.totalBytes)||0,ue+=Number(We.speedBps)||0,fe+=Number(We.completed)||0,Ze+=Number(We.total)||0;return{bytes:G,totalBytes:B,speed:ue,completed:fe,total:Ze,percent:Ze?Math.min(100,fe/Ze*100):0}},[I]),b=(G,B)=>v(ue=>({...ue,[G]:B})),y=async G=>{if(!(!G||g[G.id])){b(G.id,!0);try{await ye("transfer.cancel",{transferId:G.id}),s("info","已取消「"+Bd(G)+"」"),q("transfers","cancel ok",{transferId:G.id,kind:G.kind}),le({silent:!0})}catch(B){s("error","取消失败："+D(B)),q("transfers","cancel failed",{transferId:G.id,code:B&&B.code,message:D(B)})}finally{b(G.id,!1)}}},Z=async G=>{if(!(!G||g[G.id])){b(G.id,!0);try{let B=await ye("transfer.retry",{transferId:G.id}),ue=B&&B.transfer;ue&&ue.id?n(fe=>({...fe,[ue.id]:ue})):le({silent:!0}),s("info","已重试「"+Bd(G)+"」"),q("transfers","retry ok",{transferId:G.id})}catch(B){s("error","重试失败："+D(B)),q("transfers","retry failed",{transferId:G.id,code:B&&B.code,message:D(B)})}finally{b(G.id,!1)}}},Y=async()=>{try{await ye("transfer.clear",{}),n({}),x.current=new Map,s("success","已清空传输记录"),q("transfers","clear ok",{}),le({silent:!0})}catch(G){s("error","清空失败："+D(G)),q("transfers","clear failed",{code:G&&G.code,message:D(G)})}},H=G=>c(B=>({...B,[G]:!B[G]})),de=l==="history"?$:X,ie=G=>{let B=GT[G.status]||GT.running,ue=Q9(G),fe=G.status==="running",Ze=$9(G),We=Array.isArray(G.items)?G.items:[],He=We.filter(Ne=>Ne.status==="failed"),Be=!!h[G.id],Ue=!!g[G.id];return Q("div",{className:"lssh-transfer-card is-"+(G.status||"running"),key:G.id},Q("div",{className:"lssh-transfer-row"},Q("div",{className:"lssh-transfer-name"},Q(ve,{name:G.kind==="upload"?"upload":"download",size:13}),Q("span",{className:"lssh-transfer-title",title:Bd(G)},Bd(G)),G.renamed?Q(qi,{tone:"warn"},"已重命名"):null,G.status!=="running"?Q(qi,{tone:B.tone},B.label):null),Q("div",{className:"lssh-transfer-progress"},Q("div",{className:"lssh-transfer-bar"},Q("i",{style:{width:ue.toFixed(1)+"%"}})),Q("div",{className:"lssh-transfer-meta"},Q("span",null,(G.completed||0)+"/"+(G.total||0)+" 项"),Q("span",null,hi(G.bytes||0)+(G.totalBytes?" / "+hi(G.totalBytes):"")),fe&&G.speedBps?Q("span",null,cu(G.speedBps)):null,fe&&Ze!==null?Q("span",null,"剩余 "+nh(Ze)):null,!fe&&G.endedAt?Q("span",null,i_(G.endedAt)):null,G.failed?Q("span",{className:"lssh-transfer-failed"},"失败 "+G.failed):null)),Q("div",{className:"lssh-transfer-actions"},Q(Ye,{icon:Be?"chevronUp":"chevronDown",title:Be?"收起明细":"展开明细（"+We.length+" 个条目）",onClick:()=>H(G.id)}),fe?Q(Ye,{icon:"stop",title:"取消传输",tone:"danger",disabled:Ue,onClick:()=>y(G)}):Q(Ye,{icon:"retry",title:G.failed?"重试失败项":"重新传输",disabled:Ue,onClick:()=>Z(G)}),Ue?Q(Ct,{size:12}):null)),Be?Q("div",{className:"lssh-transfer-items"},We.length?We.map(Ne=>Q("div",{className:"lssh-transfer-item is-"+(Ne.status||"pending"),key:String(Ne.index)},Q(ve,{name:Ne.status==="done"?"check":Ne.status==="failed"?"alert":Ne.status==="active"?"clock":Ne.status==="cancelled"?"close":"file",size:11}),Q("span",{className:"lssh-transfer-item-name",title:Ne.relPath||Ne.remotePath||Ne.name},Ne.relPath||Ne.name),Q("span",{className:"lssh-transfer-item-size"},hi(Ne.size||Ne.bytes||0)),Ne.error?Q("span",{className:"lssh-transfer-item-error",title:Ne.error},Ne.error):null)):Q("div",{className:"lssh-transfer-item is-pending"},"宿主还没有返回条目明细"),He.length?Q("div",{className:"lssh-transfer-items-foot"},Q("span",null,He.length+" 项失败"),Q(Se,{size:"sm",variant:"ghost",icon:"retry",onClick:()=>Z(G)},"重试")):null):null)},Oe=I.length?I.length+" 个传输进行中"+(S.speed?" · "+cu(S.speed):""):$.length?"没有进行中的传输 · 历史 "+$.length+" 条":"暂无传输记录";return Q("div",{className:"lssh-transfers"},Q("div",{className:"lssh-transfers-head"},Q(ve,{name:I.length?"upload":"clock",size:13}),Q("span",{className:"lssh-transfers-title"},"传输"),I.length?Q(qi,{tone:"brand"},String(I.length)):null,Q("span",{className:"lssh-transfers-summary",title:Oe},Oe),I.length?Q("span",{className:"lssh-transfers-totalbar",title:S.percent.toFixed(0)+"%"},Q("i",{style:{width:S.percent.toFixed(1)+"%"}})):null,k==="reconnecting"||k==="closed"?Q(ve,{name:"plugOff",size:12,style:{color:"var(--lssh-warn)"}}):null,Q(Ye,{icon:o?"chevronDown":"chevronUp",title:o?"收起传输面板":"展开传输面板",onClick:()=>a(G=>!G)})),o?Q("div",{className:"lssh-transfers-body"},Q("div",{className:"lssh-transfers-tabs"},Q("button",{type:"button",className:"lssh-transfers-tab"+(l==="active"?" is-active":""),onClick:()=>O("active")},"进行中",Q("span",{className:"lssh-transfers-count"},String(X.length))),Q("button",{type:"button",className:"lssh-transfers-tab"+(l==="history"?" is-active":""),onClick:()=>O("history")},"历史",Q("span",{className:"lssh-transfers-count"},String($.length))),Q("span",{className:"lssh-transfers-spacer"}),d?Q(Ct,{size:12}):null,Q(Ye,{icon:"refresh",title:"刷新传输列表",onClick:()=>le({silent:!1})}),Q(Ye,{icon:"trash",title:"清空传输记录",tone:"danger",disabled:!$.length,onClick:Y})),f?Q("div",{className:"lssh-transfers-error"},Q(ve,{name:"alert",size:13}),Q("span",null,f),Q(Se,{size:"sm",variant:"ghost",onClick:()=>le({silent:!1})},"重试")):null,de.length?Q("div",{className:"lssh-transfers-list"},de.map(ie)):Q("div",{className:"lssh-transfers-empty"},Q(ri,{icon:l==="history"?"clock":"upload",title:l==="history"?"没有传输历史":"没有进行中的传输",hint:l==="history"?"下载/上传完成后会记录在这里":"在文件面板里上传或下载文件即可开始"}))):null)}function Bd(t){if(!t)return"传输";let e=Array.isArray(t.items)&&t.items.length?t.items[0]:null,i=Number(t.total)||(Array.isArray(t.items)?t.items.length:0),s=e&&(e.relPath||e.name||e.remotePath)||"",r=t.kind==="upload"?"上传":"下载";return i>1?r+" "+i+" 项"+(s?"（"+s+" 等）":""):r+(s?" "+s:"")}var _9="dsh-remote-ssh-disks",z$=5e3,S9=15e3;Oi(_9,[".lssh-disks{display:flex;flex-direction:column;flex:none;min-height:0;max-height:46%;border-top:1px solid var(--lssh-line);background:var(--lssh-layer2);}",".lssh-disks-head{display:flex;align-items:center;gap:8px;flex:none;height:30px;padding:0 8px 0 10px;border-bottom:1px solid var(--lssh-line);color:var(--lssh-text);font-size:12px;}",".lssh-disks-head .lssh-disks-title{font-weight:600;}",".lssh-disks-head .lssh-disks-os{color:var(--lssh-text-2);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}",".lssh-disks-head .lssh-disks-live{display:inline-flex;align-items:center;gap:4px;color:var(--lssh-text-2);font-size:10px;}",".lssh-disks-head .lssh-disks-dot{width:6px;height:6px;border-radius:50%;background:var(--lssh-success);}",".lssh-disks-body{flex:1;min-height:0;overflow:auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;}",".lssh-disks-sum{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-sum .lssh-disks-sum-item{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);}",".lssh-disks-sum .lssh-disks-sum-item strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-mem{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-mem-top{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-mem-top .lssh-disks-mem-name{color:var(--lssh-text);font-weight:600;font-size:11.5px;}",".lssh-disks-mem-top .lssh-disks-mem-num{margin-left:auto;font-variant-numeric:tabular-nums;}",".lssh-disks-list{display:flex;flex-direction:column;gap:6px;}",".lssh-disks-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:6px 9px;border:1px solid var(--lssh-line);border-radius:8px;background:var(--lssh-layer1);}",".lssh-disks-row:hover{border-color:var(--lssh-line-strong);}",".lssh-disks-name{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--lssh-text);}",".lssh-disks-name .lssh-disks-mount{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}",".lssh-disks-name .lssh-disks-fs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;color:var(--lssh-text-2);}",".lssh-disks-bar{position:relative;height:8px;border-radius:999px;background:var(--lssh-layer2);border:1px solid var(--lssh-line);overflow:hidden;}",".lssh-disks-bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--lssh-brand);transition:width .3s ease;}",".lssh-disks-bar-fill.is-warn{background:var(--lssh-warn);}",".lssh-disks-bar-fill.is-danger{background:var(--lssh-error);}",".lssh-disks-nums{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--lssh-text-2);white-space:nowrap;font-variant-numeric:tabular-nums;}",".lssh-disks-nums strong{color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-free{color:var(--lssh-success);}",".lssh-disks-nums .lssh-disks-pct{min-width:44px;text-align:right;color:var(--lssh-text);font-weight:600;}",".lssh-disks-nums .lssh-disks-pct.is-warn{color:var(--lssh-warn);}",".lssh-disks-nums .lssh-disks-pct.is-danger{color:var(--lssh-error);}",".lssh-disks-tools{display:flex;align-items:center;gap:10px;flex:none;font-size:11px;color:var(--lssh-text-2);}",".lssh-disks-err{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:8px;border:1px solid var(--lssh-error);color:var(--lssh-error);background:var(--lssh-layer1);font-size:11.5px;}",".lssh-chip{display:inline-flex;align-items:center;gap:5px;height:18px;padding:0 7px;border:1px solid var(--lssh-line);border-radius:999px;background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:10.5px;cursor:pointer;white-space:nowrap;}",".lssh-chip:hover{border-color:var(--lssh-line-strong);color:var(--lssh-text);}",".lssh-chip.is-active{border-color:var(--lssh-brand);color:var(--lssh-text);}",".lssh-chip .lssh-chip-bar{position:relative;width:34px;height:5px;border-radius:999px;background:var(--lssh-layer2);overflow:hidden;}",".lssh-chip .lssh-chip-fill{position:absolute;left:0;top:0;bottom:0;background:var(--lssh-brand);}",".lssh-chip .lssh-chip-fill.is-warn{background:var(--lssh-warn);}",".lssh-chip .lssh-chip-fill.is-danger{background:var(--lssh-error);}"].join(`
 `));function Z$(t){return Number.isFinite(t)?t>=95?"danger":t>=85?"warn":"ok":"ok"}function Nd(t){return Number.isFinite(t)?(t<10?t.toFixed(1):Math.round(t))+"%":"—"}function Wr(t){return Number.isFinite(t)?hi(t*1024):"—"}function BT(t,e,i=z$){let[s,r]=N(null),[n,o]=N(null),[a,l]=N(!1),[O,h]=N(0),c=re(!1),d=re(!0),u=F(async f=>{let m=t;if(!(!m||c.current)){c.current=!0,l(!0);try{let g=await ye("system.stats",{serverId:m,fresh:!!(f&&f.fresh)});if(!d.current)return;r(g||null),o(null),h(Date.now())}catch(g){if(!d.current)return;o(g),q("disks","读取系统信息失败",{serverId:m,code:g&&g.code,message:D(g)})}finally{c.current=!1,d.current&&l(!1)}}},[t]);return Ce(()=>(d.current=!0,()=>{d.current=!1}),[]),Ce(()=>{if(!e||!t){r(null),o(null);return}u({fresh:!0});let f=window.setInterval(()=>{u({})},Math.max(1e3,i));return()=>window.clearInterval(f)},[e,t,i,u]),{data:s,error:n,loading:a,refresh:u,updatedAt:O}}function NT({percent:t}){let e=Z$(t),i=Number.isFinite(t)?Math.max(0,Math.min(100,t)):0;return Q("div",{className:"lssh-disks-bar"},Q("div",{className:"lssh-disks-bar-fill"+(e==="ok"?"":" is-"+e),style:{width:i+"%"}}))}function v9({mem:t}){return t?Q("div",{className:"lssh-disks-mem"},Q("div",{className:"lssh-disks-mem-top"},Q(ve,{name:"mem",size:12}),Q("span",{className:"lssh-disks-mem-name"},"内存"),Q("span",{className:"lssh-disks-mem-num"},Wr(t.usedKb)+" / "+Wr(t.totalKb)+" · 可用 "+Wr(t.availableKb)),Q("span",{className:"lssh-disks-pct"},Nd(t.usedPercent))),Q(NT,{percent:t.usedPercent}),t.swapTotalKb>0?Q("div",{className:"lssh-disks-mem-top"},Q(ve,{name:"mem",size:12}),Q("span",{className:"lssh-disks-mem-name"},"交换"),Q("span",{className:"lssh-disks-mem-num"},Wr(t.swapUsedKb)+" / "+Wr(t.swapTotalKb)),Q("span",{className:"lssh-disks-pct"},Nd(t.swapPercent))):null):null}function b9({disk:t}){let e=Z$(t.usedPercent);return Q("div",{className:"lssh-disks-row"},Q("div",{className:"lssh-disks-name",title:t.mount+"（"+t.filesystem+"）"},Q(ve,{name:t.mount==="/"?"disk":"folder",size:12}),Q("div",{style:{minWidth:0,display:"flex",flexDirection:"column"}},Q("span",{className:"lssh-disks-mount"},t.mount),Q("span",{className:"lssh-disks-fs"},t.filesystem))),Q(NT,{percent:t.usedPercent}),Q("div",{className:"lssh-disks-nums"},Q("span",null,"已用 ",Q("strong",null,Wr(t.usedKb))),Q("span",{className:"lssh-disks-free"},"可用 "+Wr(t.availKb)),Q("span",null,"共 "+Wr(t.sizeKb)),Q("span",{className:"lssh-disks-pct"+(e==="ok"?"":" is-"+e)},Nd(t.usedPercent))))}function FT({serverId:t,active:e,open:i,onClick:s}){let{data:r}=BT(t,e,S9),n=ut(()=>!r||!Array.isArray(r.disks)||r.disks.length===0?null:r.disks.find(a=>a.mount==="/")||r.disks[0],[r]),o=Z$(n&&n.usedPercent);return Q("span",{className:"lssh-chip"+(i?" is-active":""),role:"button",tabIndex:0,title:n?"根目录 "+n.mount+" 已用 "+Wr(n.usedKb)+" / "+Wr(n.sizeKb)+"（点击"+(i?"收起":"展开")+"磁盘面板）":"远程磁盘（点击展开磁盘面板）",onClick:s,onKeyDown:a=>{(a.key==="Enter"||a.key===" ")&&(a.preventDefault(),s())}},Q(ve,{name:"disk",size:11}),Q("span",null,n?Nd(n.usedPercent):"磁盘"),n?Q("span",{className:"lssh-chip-bar"},Q("span",{className:"lssh-chip-fill"+(o==="ok"?"":" is-"+o),style:{width:Math.max(0,Math.min(100,n.usedPercent||0))+"%"}})):null)}function HT({serverId:t,active:e,onClose:i,onToast:s}){let{data:r,error:n,loading:o,refresh:a,updatedAt:l}=BT(t,e,z$),[O,h]=N(!1),[c,d]=N(()=>Date.now());Ce(()=>{let R=window.setInterval(()=>d(Date.now()),1e3);return()=>window.clearInterval(R)},[]);let u=(r&&Array.isArray(r.disks)?r.disks:[]).filter(R=>O?!0:R.kind==="block"||R.kind==="overlay"||R.kind==="other"),f=r&&r.os?r.os:null,m=r&&r.load?r.load:null,g=r?r.uptimeSec:null,v=l?Math.max(0,Math.round((c-l)/1e3)):null,k=F(()=>{a({fresh:!0})},[a]);return Q("div",{className:"lssh-disks"},Q("div",{className:"lssh-disks-head"},Q(ve,{name:"disk",size:13}),Q("span",{className:"lssh-disks-title"},"磁盘"),Q("span",{className:"lssh-disks-os"},f?[f.system,f.release].filter(Boolean).join(" ")+(f.hostname?" · "+f.hostname:""):e?"正在读取远端系统信息…":"连接服务器后可查看"),Q("span",{className:"lssh-disks-live"},Q("span",{className:"lssh-disks-dot"}),"每 "+Math.round(z$/1e3)+"s 刷新"+(v===null?"":" · "+v+"s 前")),o?Q(Ct,{size:12}):null,Q(Ye,{icon:"refresh",title:"立即刷新",onClick:k}),i?Q(Ye,{icon:"close",title:"收起磁盘面板",onClick:i}):null),Q("div",{className:"lssh-disks-body"},n?Q("div",{className:"lssh-disks-err"},Q(ve,{name:"alert",size:12}),Q("span",null,"读取失败："+D(n))):null,!r&&!n?Q("div",{className:"lssh-disks-tools"},o?"正在读取…":"暂无数据"):null,r?Q(ns,null,Q("div",{className:"lssh-disks-sum"},g!=null?Q("span",{className:"lssh-disks-sum-item"},Q(ve,{name:"clock",size:11}),"运行 ",Q("strong",null,nh(g*1e3))):null,m?Q("span",{className:"lssh-disks-sum-item"},Q(ve,{name:"cpu",size:11}),"负载 ",Q("strong",null,m.one.toFixed(2))," / "+m.five.toFixed(2)+" / "+m.fifteen.toFixed(2)):null,Q("span",{className:"lssh-disks-sum-item"},Q(ve,{name:"disk",size:11}),"挂载点 ",Q("strong",null,String(r.disks.length)))),Q(v9,{mem:r.mem}),Q("div",{className:"lssh-disks-tools"},Q(Mi,{checked:O,onChange:h,label:"显示 tmpfs / 虚拟文件系统"})),u.length===0?Q(ri,{icon:"disk",title:"没有可显示的挂载点",hint:"这台主机可能只暴露了虚拟文件系统，勾选上方选项后可见。"}):Q("div",{className:"lssh-disks-list"},u.map(R=>Q(b9,{key:R.mount+"|"+R.filesystem,disk:R})))):null))}var sl=4,KT=.08;Oi("shell-workspace",[".lssh-workbench{position:relative;}",".lssh-tabbar{display:flex;align-items:center;gap:4px;flex:none;background:var(--lssh-layer1);border-bottom:1px solid var(--lssh-line);padding-right:6px;}",".lssh-tabbar .lssh-tabs{flex:1;min-width:0;border-bottom:0;background:transparent;}",".lssh-tabbar-actions{display:flex;align-items:center;gap:2px;flex:none;}",".lssh-tab-icon{display:inline-flex;align-items:center;flex:none;color:var(--lssh-idle);}",".lssh-tab.is-active .lssh-tab-icon{color:var(--lssh-brand);}",".lssh-tab-dot{width:5px;height:5px;border-radius:50%;flex:none;background:var(--lssh-warn);}",".lssh-tab-dot.is-error{background:var(--lssh-error);}",".lssh-tab .lssh-input{height:20px;width:112px;font-size:11.5px;padding:0 4px;}",".lssh-split{flex:1;min-height:0;min-width:0;}",".lssh-pane.is-active-pane .lssh-pane-head{box-shadow:inset 0 -1px 0 var(--lssh-brand);}",".lssh-pane-head{display:flex;align-items:center;gap:5px;flex:none;height:22px;padding:0 2px 0 8px;border-bottom:1px solid var(--lssh-line);background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:11px;overflow:hidden;white-space:nowrap;}",".lssh-pane-head .lssh-ico{flex:none;color:var(--lssh-idle);}",".lssh-pane-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",".lssh-pane.is-active-pane .lssh-pane-head .lssh-ico{color:var(--lssh-brand);}",".lssh-pane-head .lssh-icon-btn{width:18px;height:18px;}",".lssh-pane-body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;}",".lssh-pane-empty{padding:26px 16px;}",".lssh-quick{position:absolute;right:12px;bottom:56px;width:440px;max-width:calc(100% - 24px);max-height:62%;display:flex;flex-direction:column;border:1px solid var(--lssh-line-strong);border-radius:12px;background:var(--lssh-overlay);box-shadow:var(--lssh-shadow);z-index:20;overflow:hidden;}",".lssh-quick-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--lssh-line);flex:none;}",".lssh-quick-title{flex:1;min-width:0;font-size:12px;font-weight:600;}",".lssh-quick-list{flex:1;min-height:0;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:3px;}",".lssh-quick-item{display:flex;align-items:flex-start;gap:7px;width:100%;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;}",".lssh-quick-item:hover{border-color:var(--lssh-line-strong);background:var(--lssh-layer2);}",".lssh-quick-text{flex:1;min-width:0;font-family:var(--lssh-mono);font-size:11.5px;line-height:1.45;white-space:pre-wrap;word-break:break-all;}",".lssh-quick-label{font-size:11px;color:var(--lssh-text-2);}",".lssh-quick-form{display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-top:1px solid var(--lssh-line);flex:none;background:var(--lssh-layer1);}",".lssh-quick-row{display:flex;gap:8px;align-items:flex-end;}",".lssh-quick-hint{font-size:11px;color:var(--lssh-text-2);line-height:1.4;}",".lssh-workbench-status{display:flex;align-items:center;gap:8px;flex:none;height:24px;padding:0 6px 0 10px;border-top:1px solid var(--lssh-line);background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:11px;overflow:hidden;white-space:nowrap;}",".lssh-workbench-status .lssh-status-hints{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;}",".lssh-workbench-status .lssh-sep{opacity:.45;}",".lssh-banner .lssh-banner-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}"].join(`
 `));function Fd(t){let e=(t||[]).map(s=>Number.isFinite(s)&&s>0?s:1),i=e.reduce((s,r)=>s+r,0)||1;return e.map(s=>s/i)}var P9="dsh-remote-ssh.layout.",w9=600;function t5(t){return P9+String(t||"unknown")}function x9(t){try{let e=window.localStorage.getItem(t5(t));if(!e)return null;let i=JSON.parse(e);return i&&typeof i=="object"?i:null}catch{return null}}function JT(t,e){try{return window.localStorage.setItem(t5(t),JSON.stringify(e)),!0}catch{return!1}}function y9(t,e){if(!t||typeof t!="object")return null;let i=new Set,s=[];for(let O of Array.isArray(t.tabs)?t.tabs:[]){if(!O||typeof O!="object")continue;let h=typeof O.id=="string"&&O.id?O.id:null;if(!h||i.has(h))continue;let c=O.kind==="file"?"file":"term";c==="file"&&(typeof O.path!="string"||!O.path)||(i.add(h),c==="term"?s.push({id:h,kind:c,title:typeof O.title=="string"&&O.title?O.title:"终端",paneKey:h}):s.push({id:h,kind:c,title:typeof O.title=="string"&&O.title?O.title:O.path,path:O.path,fileKind:typeof O.fileKind=="string"?O.fileKind:null}))}if(!s.length)return null;let r=new Set,n=[];(Array.isArray(t.panels)?t.panels:[]).forEach((O,h)=>{if(!O||typeof O!="object")return;let c=typeof O.key=="string"&&O.key?O.key:"p"+(h+1);if(r.has(c))return;r.add(c);let d=typeof O.tabId=="string"&&i.has(O.tabId)?O.tabId:null;n.push({key:c,tabId:d})});let o=Array.isArray(t.ratios)?t.ratios:Array.isArray(t.sizes)?t.sizes:[],a=typeof t.activeKey=="string"?t.activeKey:null,l=U$({tabs:s,panels:n,ratios:o,activeKey:a,makeTerminal:e});return{tabs:l.tabs,panels:l.panels,sizes:l.sizes,activeKey:l.activeKey,direction:t.direction==="column"?"column":"row",repaired:l.repaired}}function U$(t){let e=t.tabs||[],i=t.panels||[],s=t.ratios||[],r=t.makeTerminal,n=t.activeKey;if(!i.length){let d=r(),u="p1";return{tabs:e.concat(d),panels:[{key:u,tabId:d.id}],sizes:[1],activeKey:u,repaired:"empty"}}let o=new Set(e.map(d=>d.id)),a=d=>!!(d.tabId&&o.has(d.tabId)),l=i.filter(a);if(l.length===i.length)return{tabs:e,panels:i,sizes:Fd(s),activeKey:n||i[0].key,repaired:null};if(l.length>0){let d=i.map((m,g)=>({panel:m,ratio:s[g]||1})).filter(m=>a(m.panel)),u=d.map(m=>m.panel),f=u.some(m=>m.key===n)?n:u[0].key;return{tabs:e,panels:u,sizes:Fd(d.map(m=>m.ratio)),activeKey:f,repaired:"collapse"}}let O=e.length?e[0]:null,h=O||r(),c=i.find(d=>d.key===n)||i[0];return{tabs:O?e:e.concat(h),panels:[{key:c.key,tabId:h.id}],sizes:[1],activeKey:c.key,repaired:O?"refill-reuse":"refill"}}function e5(t){return!t||t.kind==="term"?"terminal":t.fileKind==="image"?"image":t.fileKind==="video"?"video":t.fileKind==="audio"?"audio":t.fileKind==="archive"?"zip":"file"}function X9({serverId:t,onInsert:e,onToast:i,onClose:s}){let[r,n]=N([]),[o,a]=N(!0),[l,O]=N(null),[h,c]=N(""),[d,u]=N(""),[f,m]=N("global"),[g,v]=N(!1),[k,R]=yn(),x=F(async()=>{a(!0);try{let W=await ye("quick.list"),M=W&&W.commands||[];n(M),O(null),q("quick","已加载快捷命令",{count:M.length})}catch(W){let M=D(W);O(M),q("quick","加载快捷命令失败",{message:M,code:W&&W.code})}finally{a(!1)}},[]);Ce(()=>{x()},[x]);let z=F(async()=>{let W=String(h||"").trim();if(!W){i&&i.warn("请输入命令内容");return}v(!0);try{await ye("quick.save",{command:{text:W,label:String(d||"").trim()||void 0,scope:f}}),q("quick","已保存快捷命令",{scope:f,length:W.length}),c(""),u(""),i&&i.success("已保存快捷命令"),x()}catch(M){let le=D(M);q("quick","保存快捷命令失败",{message:le,code:M&&M.code}),i&&i.error("保存失败："+le)}finally{v(!1)}},[h,d,x,i,f]),T=F(async W=>{if(await k({title:"删除快捷命令",message:"确定删除「"+(W.label||W.text)+"」？",confirmText:"删除",danger:!0}))try{await ye("quick.delete",{id:W.id}),q("quick","已删除快捷命令",{id:W.id}),x()}catch(le){let A=D(le);q("quick","删除快捷命令失败",{message:A}),i&&i.error("删除失败："+A)}},[k,x,i]),U=r.filter(W=>W.scope==="global"||W.scope===t);return _("div",{className:"lssh-quick"},_("div",{className:"lssh-quick-head"},_(ve,{name:"hist",size:14}),_("span",{className:"lssh-quick-title"},"快捷命令 · 点击填入终端（不执行）"),_(Ye,{icon:"refresh",title:"刷新",onClick:x}),_(Ye,{icon:"close",title:"关闭",onClick:s})),_("div",{className:"lssh-quick-list lssh-scroll"},l?_("div",{className:"lssh-alert is-danger"},_("span",null,"加载失败："+l),_(Se,{size:"sm",variant:"ghost",icon:"retry",onClick:x},"重试")):o?_("div",{style:{display:"flex",justifyContent:"center",padding:14}},_(Ct,{size:15})):U.length===0?_("div",{className:"lssh-quick-hint",style:{padding:"8px 4px"}},"还没有快捷命令。在下面输入内容并保存，之后点击即可填入当前终端（不会自动执行）。"):U.map(W=>_("div",{key:W.id,className:"lssh-quick-item",role:"button",tabIndex:0,onClick:()=>e(W.text)},_(ve,{name:"terminal",size:13}),_("div",{style:{flex:1,minWidth:0}},W.label?_("div",{className:"lssh-quick-label"},W.label):null,_("div",{className:"lssh-quick-text"},W.text)),_("span",{className:"lssh-quick-label"},W.scope==="global"?"全局":"本机"),_(Ye,{icon:"trash",size:13,title:"删除",onClick:M=>{M.stopPropagation(),T(W)}})))),_("div",{className:"lssh-quick-form"},_(JO,{value:h,rows:2,placeholder:"例如：tail -f /var/log/nginx/error.log",onChange:c}),_("div",{className:"lssh-quick-row"},_("div",{style:{flex:1,minWidth:0}},_(si,{value:d,placeholder:"备注（可选）",onInput:u})),_(Se,{size:"sm",variant:f==="global"?"soft":"outline",icon:"server",onClick:()=>m(f==="global"?t:"global")},f==="global"?"全局":"仅本机"),_(Se,{size:"sm",variant:"primary",icon:"save",onClick:z,disabled:g},g?"保存中…":"保存"))),R)}function i5({server:t,state:e,onToast:i,registerOpenFile:s}){let r=t.id,[n,o]=N([]),[a,l]=N([]),[O,h]=N(null),[c,d]=N("row"),[u,f]=N([1]),[m,g]=N(!1),[v,k]=N(!1),[R,x]=N({}),[z,T]=N(null),[U]=fr(),[W,M]=N({}),le=re(n);le.current=n;let A=re(a);A.current=a;let I=re(O);I.current=O;let C=re(u);C.current=u;let $=re(c);$.current=c;let X=re(null),S=re(0),b=re(0),y=re(0),Z=re(!1),Y=re({}),H=re(new Map),[de,ie,Oe,G]=xn(),B=()=>(S.current+=1,"t"+S.current+"-"+Math.random().toString(36).slice(2,7)),ue=()=>(b.current+=1,"p"+b.current),fe=()=>{y.current+=1;let j=B();return{id:j,kind:"term",title:"终端 "+y.current,paneKey:j}},Ze=F((j,ne)=>{M(V=>V[j]===ne?V:{...V,[j]:ne})},[]),We=F(j=>{let ne=I.current||A.current[0]&&A.current[0].key;ne&&(l(V=>V.map(K=>K.key===ne?{...K,tabId:j}:K)),h(ne))},[]),He=F(j=>{j&&(j.tabs&&o(j.tabs),j.panels&&l(j.panels),j.sizes&&j.sizes.length&&f(j.sizes),"activeKey"in j&&h(j.activeKey||null))},[]),Be=re(0),Ue=re(null);Ce(()=>{if(Z.current)return;Z.current=!0;let j=x9(r),ne=y9(j,fe),V=ne;if(!V){let oe=fe(),_e=ue();V={tabs:[oe],panels:[{key:_e,tabId:oe.id}],sizes:[1],activeKey:_e,direction:"row"}}let K=0;V.tabs.forEach(oe=>{let _e=/^t(\d+)-/.exec(oe.id||"");if(_e&&(S.current=Math.max(S.current,Number(_e[1])||0)),oe.kind==="term"){K+=1;let rt=/(\d+)\s*$/.exec(oe.title||"");rt&&(y.current=Math.max(y.current,Number(rt[1])||0))}}),y.current=Math.max(y.current,K),V.panels.forEach(oe=>{let _e=/^p(\d+)$/.exec(oe.key||"");_e&&(b.current=Math.max(b.current,Number(_e[1])||0))}),o(V.tabs),l(V.panels),h(V.activeKey),f(V.sizes),d(V.direction||"row"),q("workspace",ne?"恢复上次布局":"工作台已初始化",{serverId:r,restored:!!ne,repaired:ne?ne.repaired:null,tabs:V.tabs.length,panels:V.panels.length,activeKey:V.activeKey})},[]),Ce(()=>{Z.current&&a.length&&(Ue.current={tabs:n.map(j=>({id:j.id,kind:j.kind,title:j.title,path:j.path,fileKind:j.fileKind})),panels:a.map(j=>({key:j.key,tabId:j.tabId})),ratios:u,activeKey:O,direction:c},!Be.current&&(Be.current=window.setTimeout(()=>{Be.current=0;let j=Ue.current;j&&JT(r,j)},w9)))},[n,a,u,O,c,r]),Ce(()=>()=>{Be.current&&(window.clearTimeout(Be.current),Be.current=0);let j=Ue.current;j&&JT(r,j)&&q("workspace","布局已保存",{serverId:r,tabs:j.tabs.length,panels:j.panels.length})},[r]);let Ne=F(()=>{let j=fe();o(ne=>ne.concat(j)),We(j.id),q("workspace","新建终端标签",{serverId:r,tabId:j.id})},[We,r]),Ee=F(j=>{let ne=A.current.find(V=>V.tabId===j);if(ne){h(ne.key);return}We(j)},[We]),be=F(j=>{let ne=le.current.find(_e=>_e.id===j);ne&&ne.kind==="term"&&$p(j),x(_e=>{if(!(j in _e))return _e;let rt={..._e};return delete rt[j],rt}),delete Y.current[j],H.current.delete(j);let V=le.current.filter(_e=>_e.id!==j),K=A.current.map(_e=>_e.tabId===j?{..._e,tabId:null}:_e),oe=U$({tabs:V,panels:K,ratios:C.current.slice(),activeKey:I.current,makeTerminal:fe});He(oe),q("workspace","关闭标签",{tabId:j,kind:ne&&ne.kind,tabs:oe.tabs.length,panels:oe.panels.length,layout:oe.repaired||"unchanged"})},[He]),me=F(j=>{let ne=A.current;if(ne.length<=1)return;let V=ne.find(Re=>Re.key===j),K=le.current;if(V&&V.tabId){let Re=V.tabId,De=K.find(Ke=>Ke.id===Re);De&&De.kind==="term"&&$p(Re),x(Ke=>{if(!(Re in Ke))return Ke;let Nt={...Ke};return delete Nt[Re],Nt}),delete Y.current[Re],H.current.delete(Re),K=K.filter(Ke=>Ke.id!==Re)}let oe=ne.map((Re,De)=>({key:Re.key,ratio:C.current[De]||1})).filter(Re=>Re.key!==j).map(Re=>Re.ratio),_e=ne.filter(Re=>Re.key!==j),rt=_e[0]?_e[0].key:null,ae=U$({tabs:K,panels:_e,ratios:oe,activeKey:I.current===j?rt:I.current,makeTerminal:fe});He(ae),q("workspace","关闭面板",{panelKey:j,panels:ae.panels.length,layout:ae.repaired||"unchanged"})},[He]),Ve=F(j=>{if(A.current.length>=sl){i&&i.warn("最多同时显示 "+sl+" 个面板");return}let ne=fe(),V=ue(),K=j==="column"?"column":"row";o(oe=>oe.concat(ne)),l(oe=>oe.concat({key:V,tabId:ne.id})),d(K),f(Fd(A.current.concat({key:V}).map(()=>1))),h(V),q("workspace","新增分屏面板",{dir:K,panels:A.current.length+1,tabId:ne.id})},[i]),Ge=F((j,ne)=>{if(ne.button!==void 0&&ne.button!==0)return;ne.preventDefault();let V=X.current;if(!V)return;let K=V.getBoundingClientRect(),oe=$.current==="column",_e=oe?K.height:K.width,rt=C.current.slice();if(!_e||rt.length<j+2)return;let ae=oe?ne.clientY:ne.clientX,Re=ne.currentTarget;Re&&Re.classList&&Re.classList.add("is-dragging");let De=0,Ke=null,Nt=()=>{if(De=0,Ke===null)return;let rs=(Ke-ae)/_e,vn=rt.slice();vn[j]=Math.max(KT,rt[j]+rs),vn[j+1]=Math.max(KT,rt[j+1]-rs),f(Fd(vn))},ur=rs=>{Ke=oe?rs.clientY:rs.clientX,!De&&(De=window.requestAnimationFrame(Nt))},No=()=>{window.removeEventListener("mousemove",ur),window.removeEventListener("mouseup",No),De&&window.cancelAnimationFrame(De),Re&&Re.classList&&Re.classList.remove("is-dragging"),q("workspace","调整分屏比例",{sizes:C.current.map(rs=>Math.round(rs*1e3)/1e3)})};window.addEventListener("mousemove",ur),window.addEventListener("mouseup",No)},[]),Xe=F(j=>{if(!j||!j.path)return;let ne=le.current.find(K=>K.kind==="file"&&K.path===j.path);if(ne){Ee(ne.id);return}let V={id:B(),kind:"file",title:j.name||yi(j.path)||j.path,path:j.path,fileKind:j.kind||null};o(K=>K.concat(V)),We(V.id),q("workspace","打开文件标签",{serverId:r,path:j.path,kind:j.kind})},[Ee,We,r]),Ot=re(s);Ot.current=s,Ce(()=>{let j=Ot.current;if(typeof j!="function")return;let ne=V=>Xe(V);try{j(ne)}catch(V){q("workspace","注册打开文件回调失败",{message:String(V&&V.message||V)})}return()=>{try{j(null)}catch{}}},[Xe]);let bi=F(j=>{let ne=H.current,V=ne.get(j);return V||(V=K=>{K?Y.current[j]=K:delete Y.current[j]},ne.set(j,V)),V},[]),gt=F(j=>{let ne=A.current.find(oe=>oe.key===I.current)||A.current[0],V=ne&&ne.tabId,K=V?Y.current[V]:null;if(!K){let oe=le.current.find(_e=>_e.kind==="term"&&Y.current[_e.id]);oe&&(K=Y.current[oe.id],V=oe.id)}if(!K)return i&&i.warn("请先打开一个终端面板"),!1;try{K.insert(String(j||"")),K.focus()}catch(oe){return q("workspace","填入快捷命令失败",{message:String(oe&&oe.message||oe)}),i&&i.error("填入失败："+D(oe)),!1}return q("workspace","快捷命令已填入终端（未执行）",{tabId:V,length:String(j||"").length}),i&&i.info("已填入终端，按 Enter 才会执行"),!0},[i]),li=F(j=>{T(ne=>{if(!ne)return null;let V=String(j===void 0?ne.value:j).trim();return V&&(o(K=>K.map(oe=>oe.id===ne.tabId?{...oe,title:V}:oe)),q("workspace","重命名标签",{tabId:ne.tabId,title:V})),null})},[]),Et=e&&e.status||"disconnected",Ae=Et==="connected",Rt=Ko(Et),is=null;Et==="retrying"?is=_("div",{className:"lssh-banner is-warn"},_(Ct,{size:13}),_("span",{className:"lssh-banner-text"},"连接已断开，正在重连（第 "+(e&&e.attempt||1)+"/"+(e&&e.maxAttempts||6)+" 次）"),_(Se,{size:"sm",variant:"ghost",icon:"stop",onClick:()=>{ye("servers.stopRetry",{id:r}).catch(j=>{q("workspace","停止重试失败",{message:D(j)}),i&&i.error("停止重试失败："+D(j))})}},"停止重试")):Et==="error"?is=_("div",{className:"lssh-banner is-error"},_(ve,{name:"alert",size:13}),_("span",{className:"lssh-banner-text"},"连接失败："+(e&&e.error&&e.error.message||"未知错误")),_(Se,{size:"sm",variant:"ghost",icon:"retry",onClick:()=>{ye("servers.reconnect",{id:r}).catch(j=>{q("workspace","重连失败",{message:D(j)}),i&&i.error("重连失败："+D(j))})}},"重试")):Et==="connecting"||Et==="authenticating"?is=_("div",{className:"lssh-banner is-ok"},_(Ct,{size:13}),_("span",{className:"lssh-banner-text"},Et==="authenticating"?"正在认证…":"正在连接服务器…")):Et==="disconnected"&&(is=_("div",{className:"lssh-banner is-warn"},_(ve,{name:"plugOff",size:13}),_("span",{className:"lssh-banner-text"},"尚未连接，终端会在连接成功后自动打开"),_(Se,{size:"sm",variant:"ghost",icon:"plug",onClick:()=>{ye("servers.connect",{id:r}).catch(j=>{q("workspace","连接失败",{message:D(j)}),i&&i.error("连接失败："+D(j))})}},"连接")));let Bo=[{id:"term",label:"新建终端",icon:"terminal",hint:"标签",onClick:Ne},{separator:!0},{id:"splitH",label:"左右分屏",icon:"splitH",disabled:a.length>=sl,onClick:()=>Ve("row")},{id:"splitV",label:"上下分屏",icon:"splitV",disabled:a.length>=sl,onClick:()=>Ve("column")}],qt=(()=>{let j=a.find(ne=>ne.key===O);return j?j.tabId:null})(),bt=n.find(j=>j.id===qt)||null,ss=O&&W[O],Pi=re(null);Ce(()=>{let j=Pi.current,ne=j?.querySelector(".is-active");if(!ne)return;let V=j.getBoundingClientRect(),K=ne.getBoundingClientRect();K.right>V.right&&(j.scrollLeft+=K.right-V.right),K.left<V.left&&(j.scrollLeft-=V.left-K.left)},[qt]);let[fs,Rs]=N(0);Ce(()=>{if(U!=="follow")return;let j=null;try{j=new MutationObserver(()=>Rs(ne=>ne+1)),j.observe(document.documentElement,{attributes:!0,attributeFilter:["class","style","data-theme","data-dsw-theme","data-color-scheme"]})}catch{}return()=>{j&&j.disconnect()}},[U]);let Er=ut(()=>Xn(U),[U,fs]).background,dr=j=>{let ne=n.find(V=>V.id===j.tabId)||null;return _("div",{className:"lssh-pane-head"},_(ve,{name:e5(ne),size:12}),_("span",{className:"lssh-pane-title",title:ne?ne.title:"空面板"},ne?ne.title:"空面板"),_(Ye,{icon:"dots",title:"面板操作",onClick:V=>ie(V,()=>[{id:"switch",label:"切换到当前标签",icon:"link",disabled:!qt||!O||O===j.key,onClick:()=>{qt&&(l(K=>K.map(oe=>oe.key===j.key?{...oe,tabId:qt}:oe)),q("workspace","面板切换标签",{panelKey:j.key,tabId:qt}))}},{id:"term",label:"在本面板新建终端",icon:"terminal",onClick:()=>{let K=fe();o(oe=>oe.concat(K)),l(oe=>oe.map(_e=>_e.key===j.key?{..._e,tabId:K.id}:_e)),h(j.key)}},{separator:!0},{id:"splitH",label:"左右分屏",icon:"splitH",disabled:a.length>=sl,onClick:()=>Ve("row")},{id:"splitV",label:"上下分屏",icon:"splitV",disabled:a.length>=sl,onClick:()=>Ve("column")},{separator:!0},{id:"closePanel",label:"关闭此面板",icon:"close",danger:!0,disabled:a.length<=1,onClick:()=>me(j.key)}])}))},ps=j=>{let ne=n.find(V=>V.id===j.tabId)||null;return ne?ne.kind==="term"?_(pb,{serverId:r,paneKey:ne.id,active:j.key===O,state:e,onToast:i,onFontSize:V=>Ze(j.key,V),registerApi:bi(ne.id),onStatus:V=>{let K=V&&V.phase;x(oe=>oe[ne.id]===K?oe:{...oe,[ne.id]:K})}}):_(MT,{serverId:r,path:ne.path,onClose:()=>be(ne.id),onToast:i}):_("div",{className:"lssh-pane-empty"},_(ri,{icon:"terminal",title:"空面板",hint:"从上方标签栏选择标签，或在这里新建终端。"},[_(Se,{key:"term",size:"sm",variant:"soft",icon:"terminal",onClick:()=>{let V=fe();o(K=>K.concat(V)),l(K=>K.map(oe=>oe.key===j.key?{...oe,tabId:V.id}:oe))}},"新建终端")]))};return _("div",{className:"lssh-workbench"},is,_("div",{className:"lssh-tabbar"},_("div",{className:"lssh-tabs",ref:Pi,role:"tablist","aria-label":"工作区标签"},n.map(j=>{let ne=j.id===qt,V=R[j.id];return _("div",{key:j.id,className:"lssh-tab"+(ne?" is-active":""),role:"tab",tabIndex:0,"aria-selected":ne,onKeyDown:K=>{K.target===K.currentTarget&&(K.key==="Enter"||K.key===" "?(K.preventDefault(),Ee(j.id)):K.key==="Delete"&&be(j.id))},title:k9(j),onClick:()=>Ee(j.id),onDoubleClick:()=>T({tabId:j.id,value:j.title}),onAuxClick:K=>{K.button===1&&be(j.id)}},_("span",{className:"lssh-tab-icon"},_(ve,{name:e5(j),size:12})),z&&z.tabId===j.id?_(si,{value:z.value,autoFocus:!0,onInput:K=>T({tabId:j.id,value:K}),onKeyDown:K=>{K.key==="Enter"?li():K.key==="Escape"&&T(null)},onBlur:()=>li()}):_("span",{className:"lssh-ellipsis"},j.title),V==="error"||V==="exited"?_("span",{className:"lssh-tab-dot"+(V==="error"?" is-error":"")}):null,_("span",{className:"lssh-tab-close",role:"button",title:"关闭标签",onClick:K=>{K.stopPropagation(),be(j.id)}},_(ve,{name:"close",size:11})))})),_("div",{className:"lssh-tabbar-actions"},_(Ye,{icon:"plus",title:"新建标签",onClick:j=>ie(j,()=>Bo)}),_(Ye,{icon:"splitH",title:"左右分屏",active:c==="row"&&a.length>1,onClick:()=>Ve("row")}),_(Ye,{icon:"splitV",title:"上下分屏",active:c==="column"&&a.length>1,onClick:()=>Ve("column")}),_(Ye,{icon:"hist",title:"快捷命令",active:m,onClick:()=>g(j=>!j)}),_(Ye,{icon:"disk",title:v?"收起磁盘面板":"磁盘与内存（实时）",active:v,onClick:()=>k(j=>!j)}))),_("div",{className:"lssh-split"+(c==="column"?" is-vertical":""),ref:X},a.map((j,ne)=>{let V=n.find(oe=>oe.id===j.tabId)||null,K=!!(V&&V.kind==="term");return _(FO,{key:j.key},ne>0?_("div",{className:"lssh-gutter",onMouseDown:oe=>Ge(ne-1,oe)}):null,_("div",{className:"lssh-pane"+(j.key===O?" is-active-pane":""),style:{flexGrow:String(u[ne]||1),flexBasis:"0%",minWidth:0,background:K?Er:void 0},onMouseDownCapture:()=>{I.current!==j.key&&h(j.key)}},a.length>1?dr(j):null,_("div",{className:"lssh-pane-body"},ps(j))))})),v?_(HT,{serverId:r,active:!!Ae,onClose:()=>k(!1),onToast:i}):null,_("div",{className:"lssh-workbench-status"},_("span",{className:"lssh-status-hints"},_("span",null,"Ctrl+Shift+F 搜索"),_("span",{className:"lssh-sep"},"·"),_("span",null,"Ctrl+Shift+± 字号"+(bt&&bt.kind==="term"&&ss?" "+ss+"px":"")),_("span",{className:"lssh-sep"},"·"),_("span",null,"Ctrl+Shift+C/V 复制粘贴"),_("span",{className:"lssh-sep"},"·"),_("span",null,"右键更多")),_(FT,{serverId:r,active:!!Ae,open:v,onClick:()=>k(j=>!j)})),m?_(X9,{serverId:r,onToast:i,onInsert:j=>gt(j),onClose:()=>g(!1)}):null,_(IT,{onToast:i}),G)}function k9(t){return t?t.kind==="term"?t.title+"（双击重命名）":t.path||t.title:""}Oi("files",pa);var T9=28,R9=26,C9={mkdir:"新建中…",rename:"重命名中…",remove:"删除中…",chmod:"改权限中…",move:"移动中…"},q$=t=>C9[t]||"处理中…",z9=t=>t?String(t.mtime)+":"+String(t.size):"",Z9={begin:!0,queued:!0,uploading:!0,running:!0};function U9(t){let e=t||{};return!(e.hidden||Number(e.pendingCount)>0||e.uploadPhase&&Z9[e.uploadPhase]||typeof e.lastOpAt=="number"&&e.now-e.lastOpAt<1500)}var s5={position:"absolute",width:1,height:1,opacity:0,pointerEvents:"none",left:"-9999px",top:0},q9="placeholder",r5=8,Y$="application/x-lssh-paths",Y9={name:"名称",size:"大小",mtime:"修改时间",type:"类型"},V9=["name","size","mtime","type"];function rl(){return{active:!1,query:"",loading:!1,error:null,results:[],truncated:!1,scanned:0,maxDepthHit:!1,elapsed:0}}function n5(t,e){return!t||!t.types?!1:Array.prototype.indexOf.call(t.types,e)>=0}function LO(t){return!!t&&n5(t.dataTransfer,"Files")}function Hd(t){return!!t&&n5(t.dataTransfer,Y$)}function jr(t){return!!(t&&(t.type==="dir"||t.isDirectory))}function o5(t){let e=t||{},i=e.serverId||"",s=e.initialPath,r=e.onOpenFile||e.onEdit,n=!!e.compact,o=n?R9:T9,a=re(e.onToast);a.current=e.onToast;let l=F((P,w)=>Jt(a.current,P,w),[]),O=re(r);O.current=r;let[h,c]=N(()=>s?cl(s):""),[d,u]=N(0),[f,m]=N({loading:!0,error:null,path:"",parent:"/",home:"",entries:[]}),[g,v]=N(""),[k,R]=N(rl),[x,z]=N({key:"name",dir:"asc"}),[T,U]=N([]),[W,M]=N(null),[le,A]=N(null),[I,C]=N(0),[$,X]=N(0),[S,b]=N(null),[y,Z]=N(!1),[Y,H,de,ie]=xn(),Oe=re(null),G=re([]),B=re(null),ue=re(null),fe=re(""),Ze=re(!1),We=F(()=>{Ze.current=!1,u(P=>P+1)},[]),He=F(()=>{Ze.current=!0,u(P=>P+1)},[]),Be=re(null),Ue=re(0),Ne=re(0),Ee=re(!1),be=F(P=>{if(!P||!P.op){He();return}if(Be.current=null,m(w=>{let E=w.entries||[];if(P.op==="mkdir")return P.dir!==w.path||!P.entry||E.some(J=>J.path===P.entry.path)?w:{...w,entries:E.concat([P.entry])};if(P.op==="rename"){if(!P.from||!P.entry||P.dir!==w.path)return w;let J=!1,he=E.map(ke=>ke.path!==P.from?ke:(J=!0,P.entry));return J?{...w,entries:he}:w}if(P.op==="remove"){let J=new Set(P.removed||[]);return J.size?{...w,entries:E.filter(he=>!J.has(he.path))}:w}if(P.op==="chmod"){let J=new Set(P.paths||[]);return!J.size||typeof P.mode!="number"?w:{...w,entries:E.map(he=>J.has(he.path)?{...he,mode:P.mode,modeString:lc(P.mode,jr(he))}:he)}}return w}),R(w=>{if(!w.active)return w;if(P.op==="remove"){let E=new Set(P.removed||[]);return{...w,results:w.results.filter(J=>!E.has(J.path))}}if(P.op==="rename")return{...w,results:w.results.map(E=>E.path===P.from?P.entry:E)};if(P.op==="chmod"){let E=new Set(P.paths||[]);return{...w,results:w.results.map(J=>E.has(J.path)?{...J,mode:P.mode,modeString:lc(P.mode,jr(J))}:J)}}return w}),P.op==="rename"&&P.from&&P.entry){let w=P.from,E=P.entry.path,J=he=>he===w?E:he;U(he=>{let ke=he.map(J);return Xe.current=ke,ke}),M(he=>J(he)),A(he=>J(he))}if(P.op==="remove"){let w=new Set(P.removed||[]);w.size&&(U(E=>{let J=E.filter(he=>!w.has(he));return Xe.current=J,J}),M(E=>w.has(E)?null:E))}(P.reload||P.failed&&P.failed>0||P.op==="upload"&&P.dir===f.path)&&He()},[He,f.path]),me=$b({serverId:i,home:f.home,onToast:l,onChanged:be}),Ve=re(me);Ve.current=me;let Ge=re(f);Ge.current=f,Ce(()=>{Ue.current=Date.now()},[me.pending,me.uploadState]);let Xe=re(T);Xe.current=T;let Ot=re(W);Ot.current=W;let bi=re(le);bi.current=le;let gt=F(P=>{let w=Array.isArray(P)?P:[];Xe.current=w,U(w)},[]);Ce(()=>{c(s?cl(s):""),U([]),M(null),A(null),v(""),R(rl()),z({key:"name",dir:"asc"}),b(null),C(0),m({loading:!0,error:null,path:"",parent:"/",home:"",entries:[]}),q("files","panel reset",{serverId:i||null,initialPath:s||null})},[i,s]),Ce(()=>{if(!i){m({loading:!1,error:"未连接服务器：请先在左侧连接一台服务器",path:"",parent:"/",home:"",entries:[]});return}let P=!0,w=new AbortController;return(async()=>{let J=h,he=Ze.current;Ze.current=!1,he||m(ke=>({...ke,loading:!0,error:null}));try{if(!J){let dt=await ye("files.home",{serverId:i},{signal:w.signal});if(J=cl(dt&&dt.home||"/"),!P)return;c(J);return}let ke=await ye("files.list",{serverId:i,path:J},{signal:w.signal});if(!P)return;let xt=Array.isArray(ke.entries)?ke.entries:[],ot=Ge.current.entries||[];m({loading:!1,error:null,path:ke.path||J,parent:ke.parent||Ar(J),home:ke.home||J,entries:xt});let At=new Set(xt.map(dt=>dt.path));if(U(dt=>{let xi=dt.filter(Ui=>At.has(Ui));return xi.length===dt.length?dt:(Xe.current=xi,xi)}),M(dt=>dt&&At.has(dt)?dt:null),A(dt=>dt&&At.has(dt)?dt:null),Ee.current){Ee.current=!1;let dt=new Set(ot.map(Ui=>Ui.path)),xi=new Set(xt.map(Ui=>Ui.path));q("files","检测到目录变化，已自动刷新",{path:ke.path||J,added:xt.filter(Ui=>!dt.has(Ui.path)).length,removed:ot.filter(Ui=>!xi.has(Ui.path)).length})}q("files","list ok",{serverId:i,path:ke.path||J,count:xt.length})}catch(ke){if(!P||ke&&ke.code==="ABORTED")return;q("files","list failed",{serverId:i,dir:J,code:ke&&ke.code,message:D(ke)}),m(xt=>({...xt,loading:!1,error:D(ke),path:J||xt.path,parent:Ar(J||xt.path),entries:xt.path===J?xt.entries:[]}))}})(),()=>{P=!1,w.abort()}},[i,h,d]),Ce(()=>{if(!i||!f.path)return;let P=f.path,w=!1,E=!1;Be.current=null,Ee.current=!1;let J=()=>{let xi=Ve.current||{},Ui=xi.uploadState&&xi.uploadState.phase;return!U9({now:Date.now(),lastOpAt:Ue.current,pendingCount:Array.isArray(xi.pending)?xi.pending.length:0,uploadPhase:Ui||""})},he=async(xi,Ui)=>{if(!(w||E)&&!(typeof document<"u"&&document.visibilityState==="hidden")&&!(!Ui&&J())){E=!0;try{let Pn=await ye("files.stat",{serverId:i,path:P});if(w)return;let Ol=Pn&&Pn.entry;if(!Ol)return;let su=z9(Ol);if(Be.current===null){Be.current=su;return}if(Be.current===su)return;Be.current=su,Ee.current=!0,He(),q("files","目录 stat 变化，触发静默刷新",{path:P,reason:xi})}catch(Pn){if(Pn&&Pn.code==="ABORTED")return;let Ol=Date.now();Ol-Ne.current>3e4&&(Ne.current=Ol,q("files","目录 stat 检查失败",{path:P,code:Pn&&Pn.code,message:D(Pn)}))}finally{E=!1}}};he("enter",!0);let ke=setInterval(()=>he("poll"),3e3),xt=0,ot=xi=>{let Ui=Date.now();Ui-xt<1e3||(xt=Ui,he(xi))},At=()=>ot("window-focus"),dt=()=>{document.visibilityState==="visible"&&ot("visibility")};return window.addEventListener("focus",At),typeof document<"u"&&document.addEventListener("visibilitychange",dt),()=>{w=!0,clearInterval(ke),window.removeEventListener("focus",At),typeof document<"u"&&document.removeEventListener("visibilitychange",dt)}},[i,f.path,He]),Ce(()=>{let P=Oe.current;if(!P)return;let w=()=>X(P.clientHeight||0);if(w(),typeof ResizeObserver=="function"){let E=new ResizeObserver(w);return E.observe(P),()=>E.disconnect()}return window.addEventListener("resize",w),()=>window.removeEventListener("resize",w)},[]);let li=ut(()=>{let P=new Map;for(let w of me.pending||[])w&&w.path&&P.set(w.path,w);return P},[me.pending]),Et=ut(()=>{let P=k.active?k.results:f.entries;if(k.active)return P;let w=(me.pending||[]).filter(E=>E&&E.op==="mkdir"&&Ar(E.path)===f.path&&P.every(J=>J.path!==E.path)).map(E=>({name:E.name,path:E.path,type:"dir",size:0,mtime:0,mode:493,isSymlink:!1}));return w.length?P.concat(w):P},[k.active,k.results,f.entries,f.path,me.pending]),Ae=ut(()=>{let P=g.trim().toLowerCase(),w=Et;!k.active&&P&&(w=w.filter(he=>String(he.name||"").toLowerCase().includes(P)));let E=x.dir==="asc"?1:-1,J=w.slice();return J.sort((he,ke)=>{let xt=jr(he),ot=jr(ke);if(xt!==ot)return xt?-1:1;let At=0;if(x.key==="size")At=(Number(he.size)||0)-(Number(ke.size)||0);else if(x.key==="mtime")At=(Number(he.mtime)||0)-(Number(ke.mtime)||0);else if(x.key==="type"){let dt=mr(he),xi=mr(ke);At=dt===xi?0:dt.localeCompare(xi)}return At===0&&(At=String(he.name||"").localeCompare(String(ke.name||""),"zh-Hans-CN",{numeric:!0,sensitivity:"base"})),At*E}),J},[Et,g,x,k.active]),Rt=re(Ae);Rt.current=Ae;let is=ut(()=>{let P=new Map;for(let w of f.entries)P.set(w.path,w);for(let w of k.results)P.has(w.path)||P.set(w.path,w);return P},[f.entries,k.results]),Bo=ut(()=>new Set(T),[T]),qt=ut(()=>T.map(P=>is.get(P)||{path:P,name:yi(P),type:"file"}),[T,is]),bt=ut(()=>qt.reduce((P,w)=>P+(Number(w.size)||0),0),[qt]),ss=Ae.length,Pi=Math.max(0,Math.floor(I/o)-r5),fs=Math.ceil(($||480)/o)+r5*2,Rs=Math.min(ss,Pi+fs),Er=Ae.slice(Pi,Rs),dr=F(P=>{let w=Oe.current;if(!w||P<0)return;let E=P*o,J=E+o,he=w.scrollTop,ke=he+w.clientHeight;E<he?w.scrollTop=E:J>ke&&(w.scrollTop=J-w.clientHeight)},[o]),ps=F((P,w)=>{let E=Rt.current;if(!E.length)return;let J=Math.max(0,Math.min(E.length-1,P)),he=E[J];if(M(he.path),w){let ke=E.findIndex(At=>At.path===bi.current),xt=ke<0?J:ke,ot=[];for(let At=Math.min(xt,J);At<=Math.max(xt,J);At+=1)ot.push(E[At].path);gt(ot)}else gt([he.path]),A(he.path);dr(J)},[dr,gt]),j=F((P,w)=>{let E=Rt.current;if(!E.length)return;let J=E.findIndex(ke=>ke.path===Ot.current),he=J<0?P>0?0:E.length-1:J+P;he<0&&(he=0),he>E.length-1&&(he=E.length-1),ps(he,w)},[ps]),ne=F(P=>{let w=cl(P||"/");c(w),U([]),M(null),A(null),v(""),R(rl()),C(0),Oe.current&&(Oe.current.scrollTop=0)},[]),V=F(()=>{ne(Ar(f.path||h||"/"))},[ne,f.path,h]),K=F(async()=>{let P=f.home;if(!P)try{let w=await ye("files.home",{serverId:i});P=w&&w.home}catch(w){l("error","读取主目录失败："+D(w)),q("files","home failed",{message:D(w)});return}P?ne(P):l("warn","宿主未返回主目录")},[ne,i,f.home,l]),oe=F(P=>{if(!P)return;if(li.has(P.path)){l("info",q$(li.get(P.path).op));return}if(jr(P)){ne(P.path);return}let w=O.current;if(!w){l("warn","当前外壳没有提供打开文件的回调，无法打开 "+(P.name||P.path));return}try{w({path:P.path,name:P.name||yi(P.path),kind:mr(P)}),q("files","open file",{path:P.path,kind:mr(P)})}catch(E){q("files","onOpenFile threw",{message:D(E)}),l("error","打开文件失败："+D(E))}},[ne,l,li]),_e=F(async()=>{let P=g.trim();if(!P){R(rl());return}if(!i||!f.path){l("error","服务器未连接，无法搜索");return}R({active:!0,query:P,loading:!0,error:null,results:[],truncated:!1,scanned:0,maxDepthHit:!1,elapsed:0});try{let w=await ye("files.search",{serverId:i,dir:f.path,query:P},{timeoutMs:6e4}),E=Array.isArray(w.results)?w.results:[];R({active:!0,query:P,loading:!1,error:null,results:E,truncated:!!w.truncated,scanned:Number(w.scanned)||0,maxDepthHit:!!w.maxDepthHit,elapsed:Number(w.elapsed)||0}),gt([]),M(null),A(null),q("files","search ok",{dir:f.path,query:P,count:E.length,truncated:!!w.truncated,scanned:w.scanned}),E.length||l("info","没有匹配 “"+P+"” 的文件")}catch(w){R(E=>({...E,active:!0,query:P,loading:!1,error:D(w),results:[]})),l("error","搜索失败："+D(w)),q("files","search failed",{code:w&&w.code,message:D(w)})}},[g,i,f.path,l,gt]),rt=F(()=>{R(rl()),v(""),gt([]),M(null),A(null)},[gt]),ae=(P,w)=>{let E=Xe.current,J=E.includes(w.path)&&E.length>1?E.slice():[w.path];G.current=J;try{P.dataTransfer.setData(Y$,JSON.stringify(J)),P.dataTransfer.setData("text/plain",J.join(`
 `)),P.dataTransfer.effectAllowed="copyMove"}catch(he){q("files","dragstart 设置数据失败",{message:D(he)})}},Re=P=>{let w=G.current;try{let E=P.dataTransfer.getData(Y$);if(E){let J=JSON.parse(E);Array.isArray(J)&&J.length&&(w=J)}}catch{}return w},De=async(P,w)=>{if(Z(!1),b(null),!w){l("warn","没有可用的目标目录");return}await me.uploadDropped(P,w)},Ke=async(P,w)=>{if(b(null),!w)return;let E=Re(P);E.length&&await me.move(E,w)},Nt=(P,w)=>{if(LO(P)){P.preventDefault(),P.stopPropagation(),P.dataTransfer.dropEffect="copy",Z(!0),b(jr(w)?w.path:null);return}!Hd(P)||!jr(w)||G.current.some(J=>w.path===J||w.path.startsWith(J.replace(/\/+$/,"")+"/"))||(P.preventDefault(),P.stopPropagation(),P.dataTransfer.dropEffect="move",b(w.path))},ur=async(P,w)=>{P.preventDefault(),P.stopPropagation();let E=jr(w)?w.path:f.path;if(LO(P)){await De(P.dataTransfer,E);return}await Ke(P,E)},No=async(P,w)=>{if(P.preventDefault(),P.stopPropagation(),LO(P)){await De(P.dataTransfer,w);return}await Ke(P,w)},rs=P=>{if(LO(P)){P.preventDefault(),P.dataTransfer.dropEffect="copy",y||Z(!0);return}Hd(P)&&(P.preventDefault(),P.dataTransfer.dropEffect="move")},vn=P=>{let w=P.relatedTarget;w&&P.currentTarget.contains(w)||(b(null),Z(!1))},ol=async P=>{let w=LO(P);if(!(!w&&!Hd(P))){if(P.preventDefault(),P.stopPropagation(),b(null),w){await De(P.dataTransfer,f.path);return}await Ke(P,f.path)}},MO=(P,w,E)=>{let J=P.ctrlKey||P.metaKey;if(P.shiftKey){let ke=Rt.current,xt=ke.findIndex(dt=>dt.path===bi.current),ot=xt<0?E:xt,At=[];for(let dt=Math.min(ot,E);dt<=Math.max(ot,E);dt+=1)At.push(ke[dt].path);gt(At),M(w.path);return}if(J){let ke=new Set(Xe.current);ke.has(w.path)?ke.delete(w.path):ke.add(w.path),gt(Array.from(ke)),M(w.path),A(w.path);return}gt([w.path]),M(w.path),A(w.path)},al=(P,w,E)=>{if(P.button===0){if(P.stopPropagation(),Oe.current&&document.activeElement!==Oe.current)try{Oe.current.focus({preventScroll:!0})}catch{Oe.current.focus()}MO(P,w,E)}},zi=()=>{gt([]),M(null),A(null)},Kd=P=>{let w=P.target;if(!(w&&w.closest&&w.closest(".lssh-file-row"))&&(zi(),Oe.current))try{Oe.current.focus({preventScroll:!0})}catch{}},Jd=P=>{if(!P)return[];let w=Xe.current;return w.includes(P.path)&&w.length>1?w.map(E=>is.get(E)||{path:E,name:yi(E),type:"file"}):[P]},GO=async P=>{if(P)try{if(navigator.clipboard&&typeof navigator.clipboard.writeText=="function")await navigator.clipboard.writeText(P);else{let w=document.createElement("textarea");w.value=P,w.style.position="fixed",w.style.opacity="0",document.body.appendChild(w),w.select(),document.execCommand("copy"),document.body.removeChild(w)}l("success","已复制路径")}catch(w){l("error","复制失败："+D(w))}},It=(P,w)=>{Xe.current.includes(w.path)||(gt([w.path]),M(w.path),A(w.path)),H(P,()=>Pt(w))},eu=P=>{let w=P.target;w&&w.closest&&w.closest(".lssh-file-row")||(zi(),H(P,()=>Pt(null)))},DO=P=>{H(P,()=>{let w=V9.map(E=>({id:"sort-"+E,label:Y9[E]+(x.key===E?x.dir==="asc"?" ↑":" ↓":""),icon:x.key===E?"check":"sort",onClick:()=>z(J=>J.key===E?{key:E,dir:J.dir==="asc"?"desc":"asc"}:{key:E,dir:"asc"})}));return w.push({separator:!0}),w.push({id:"sort-toggle",label:x.dir==="asc"?"切换为降序":"切换为升序",icon:x.dir==="asc"?"chevronDown":"chevronUp",onClick:()=>z(E=>({...E,dir:E.dir==="asc"?"desc":"asc"}))}),w})},tu=P=>H(P,iu);function iu(){let P=wi.length>0,w=wi.length===1?wi[0]:null,E=[{id:"home",label:"主目录",icon:"home",onClick:K},{separator:!0},{id:"mkdir",label:"新建文件夹…",icon:"plus",disabled:!f.path,onClick:()=>me.mkdir(f.path)},{id:"upload",label:"上传文件…",icon:"upload",disabled:!f.path,onClick:()=>se(f.path)},{id:"upload-folder",label:"上传文件夹…",icon:"folder",disabled:!f.path,onClick:()=>ge(f.path)},{separator:!0},{id:"download",label:P?wi.length>1?"下载 "+wi.length+" 项":"下载":"下载（先选择文件）",icon:"download",disabled:!P,onClick:Le},{id:"chmod",label:"权限…",icon:"lock",hint:P?void 0:"先选择",disabled:!P,onClick:()=>me.chmod(wi)},{id:"remove",label:P&&wi.length>1?"删除 "+wi.length+" 项":"删除",icon:"trash",hint:"Del",danger:!0,disabled:!P,onClick:()=>me.remove(wi)},{separator:!0}];return w&&(E.push({id:"rename",label:"重命名…",icon:"edit",hint:"F2",onClick:()=>me.rename(w)}),E.push({id:"copy",label:"复制路径",icon:"copy",onClick:()=>GO(w.path)}),E.push({separator:!0})),E.push({id:"refresh",label:"刷新",icon:"refresh",hint:"F5",onClick:We}),E.push({id:"clear",label:"清空选择",icon:"close",disabled:!Xe.current.length,onClick:zi}),E}let L=(P,w)=>{if(!P){l("error","上传控件未就绪，请重试"),q("files","上传选择框打开失败",{kind:w,message:"input ref 为空"});return}try{typeof P.showPicker=="function"?P.showPicker():P.click(),q("files","上传选择框已打开",{kind:w})}catch(E){try{P.click(),q("files","上传选择框已打开（showPicker 回退 click）",{kind:w,name:E&&E.name})}catch(J){l("error","无法打开文件选择框："+D(J)),q("files","上传选择框打开失败",{kind:w,message:D(J)})}}},se=P=>{fe.current=P||f.path,q("files","上传菜单点击",{kind:"files",path:fe.current||""}),L(B.current,"files")},ge=P=>{fe.current=P||f.path,q("files","上传菜单点击",{kind:"folder",path:fe.current||""}),L(ue.current,"folder")},qe=P=>{let w=P.target,E=w&&w.files?Array.from(w.files):[],J=fe.current||f.path;try{w&&(w.value="")}catch{}if(q("files","选择了文件",{count:E.length,hasFiles:E.length>0,dest:J}),!E.length){l("info","没有选择文件");return}me.upload(E,J)},Le=()=>{if(!qt.length){l("warn","请先选择要下载的文件");return}me.download(qt)};function Pt(P){let w=Jd(P),E=w.length===1?w[0]:null,J=jr(E),he=[];return P?(he.push({id:"open",label:J?"打开目录":"打开",icon:J?"folderOpen":"file",onClick:()=>oe(P)}),E&&!J&&mr(E)==="text"&&he.push({id:"edit",label:"编辑",icon:"edit",onClick:()=>oe(E)}),he.push({id:"download",label:w.length>1?"下载 "+w.length+" 项":"下载",icon:"download",onClick:()=>me.download(w)}),he.push({separator:!0}),he.push({id:"rename",label:"重命名",icon:"edit",hint:"F2",disabled:w.length!==1,onClick:()=>E&&me.rename(E)}),he.push({id:"remove",label:w.length>1?"删除 "+w.length+" 项":"删除",icon:"trash",hint:"Del",danger:!0,onClick:()=>me.remove(w)}),he.push({id:"chmod",label:"权限…",icon:"lock",onClick:()=>me.chmod(w)}),he.push({separator:!0}),he.push({id:"copy",label:w.length>1?"复制 "+w.length+" 个路径":"复制路径",icon:"copy",onClick:()=>GO(w.map(ke=>ke.path).join(`
