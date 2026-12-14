@@ -914,18 +914,7 @@ export function FilesPanel(props) {
     })
   }
 
-  const openMoreMenu = (event) => {
-    const node = event && event.currentTarget
-    const rect = node && typeof node.getBoundingClientRect === 'function' ? node.getBoundingClientRect() : null
-    if (!rect) {
-      openMenu(event, moreMenuItems)
-      return
-    }
-    openMenu(
-      { preventDefault() {}, stopPropagation() {}, clientX: rect.left, clientY: rect.bottom + 4 },
-      moreMenuItems
-    )
-  }
+  const openMoreMenu = (event) => openMenu(event, moreMenuItems)
 
   function moreMenuItems() {
     const hasTargets = targets.length > 0
@@ -1294,7 +1283,7 @@ export function FilesPanel(props) {
         { className: 'lssh-file-cell' },
         pendingInfo
           ? e('span', { className: 'lssh-file-ico is-pending-ico' }, e(Spinner, { size: 12 }))
-          : e('span', { className: 'lssh-file-ico' + (isDir ? ' is-dir' : '') }, e(Icon, { name: fileIconName(isDir ? 'dir' : fileKind(entry)), size: 15 })),
+          : e('span', { className: 'lssh-file-ico' + (isDir ? ' is-dir' : ' is-' + fileKind(entry)) }, e(Icon, { name: fileIconName(isDir ? 'dir' : fileKind(entry)), size: 15 })),
         e('span', { className: 'lssh-file-name' }, entry.name || baseNameRemote(entry.path)),
         pendingInfo ? e('span', { className: 'lssh-file-pending-label' }, pendingLabel(pendingInfo.op)) : null,
         entry.isSymlink ? e(Icon, { name: 'link', size: 11, className: 'lssh-file-link-arrow' }) : null
@@ -1360,6 +1349,7 @@ export function FilesPanel(props) {
       ? e(
           'div',
           { className: 'lssh-toolbar lssh-file-toolbar is-compact' },
+          e('span', { className: 'lssh-files-heading' }, '远程文件'),
           e(IconBtn, { icon: 'arrowLeft', title: '上一级 (Backspace)', onClick: goUp, disabled: atRoot }),
           e(IconBtn, { icon: 'refresh', title: '刷新 (F5)', onClick: refresh }),
           e(
@@ -1369,6 +1359,7 @@ export function FilesPanel(props) {
               variant: 'soft',
               icon: 'plus',
               className: 'lssh-file-btn-new',
+              'aria-label': '新建文件夹',
               title: '新建文件夹',
               onClick: () => ops.mkdir(view.path),
               disabled: !view.path

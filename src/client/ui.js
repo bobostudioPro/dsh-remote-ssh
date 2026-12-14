@@ -30,6 +30,10 @@ export function injectCss(id, css) {
 
 // ── 图标（24×24 线性图标，stroke=currentColor）─────────────────────────────
 const P = {
+  prompt: 'M4 6l6 6-6 6M13 18h7',
+  sun: 'M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
+  moon: 'M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z',
+  desktop: 'M3 4h18v13H3ZM12 17v3M8 20h8',
   server: 'M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v2A2.5 2.5 0 0 1 18.5 10h-13A2.5 2.5 0 0 1 3 7.5v-2Zm0 11A2.5 2.5 0 0 1 5.5 14h13a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-2Z M7 6.5h.01M7 17.5h.01',
   terminal: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z M7 9l3 3-3 3M13 15h4',
   folder: 'M3 7a2 2 0 0 1 2-2h3.6a2 2 0 0 1 1.6.8L11.5 7H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z',
@@ -58,7 +62,7 @@ const P = {
   chevronRight: 'm9 6 6 6-6 6',
   chevronDown: 'm6 9 6 6 6-6',
   chevronUp: 'm6 15 6-6 6 6',
-  dots: 'M6 12h.01M12 12h.01M18 12h.01',
+  dots: 'M4 12h.65M11.7 12h.65M19.35 12H20',
   splitH: 'M4 5h16v14H4V5Zm8 0v14',
   splitV: 'M4 5h16v14H4V5Zm0 7h16',
   arrowLeft: 'M19 12H5m0 0 6-6m-6 6 6 6',
@@ -147,7 +151,7 @@ export function Field({ label, hint, error, children, className }) {
 // （onKeyDown / onSelect / onBlur 之类仍是原生事件，原样透传。）
 // 曾经这里把 onChange 原样挂到 DOM 上，调用方拿到的是 SyntheticEvent，
 // 于是表单里存进 state 的是事件对象，保存时 JSON.stringify 撞上 React fiber 的循环引用。
-const inputProps = ({ value, onChange, onInput, ...rest }) => {
+const inputProps = ({ value, onChange, onInput, className, ...rest }) => {
   const handler = onChange || onInput
   return {
     value: value === undefined || value === null ? '' : value,
@@ -262,6 +266,14 @@ export function Modal({ title, subtitle, children, footer, onClose, width = 520,
 // ── 下拉 / 右键菜单 ─────────────────────────────────────────────────────────
 export function Menu({ items, x, y, onClose, minWidth = 168 }) {
   const ref = useRef(null)
+  React.useLayoutEffect(() => {
+    const menu = ref.current
+    const bounds = menu.getBoundingClientRect()
+    const dx = Math.max(6 - bounds.left, Math.min(0, window.innerWidth - bounds.right - 6))
+    const dy = Math.max(6 - bounds.top, Math.min(0, window.innerHeight - bounds.bottom - 6))
+    menu.style.left = Math.round(x + dx) + 'px'
+    menu.style.top = Math.round(y + dy) + 'px'
+  }, [x, y])
   useEffect(() => {
     const onDown = (event) => {
       if (ref.current && !ref.current.contains(event.target)) onClose && onClose()
@@ -283,6 +295,7 @@ export function Menu({ items, x, y, onClose, minWidth = 168 }) {
     {
       ref,
       className: 'lssh-menu',
+      onClick: (event) => event.stopPropagation(),
       style: { left: Math.round(x), top: Math.round(y), minWidth },
       onContextMenu: (event) => event.preventDefault()
     },
@@ -317,7 +330,8 @@ export function useMenu() {
     event.preventDefault()
     event.stopPropagation()
     const items = typeof builder === 'function' ? builder() : builder
-    setState({ x: event.clientX, y: event.clientY, items })
+    const anchor = event.type === 'click' && event.currentTarget?.getBoundingClientRect?.()
+    setState({ x: anchor ? anchor.left : event.clientX, y: anchor ? anchor.bottom + 4 : event.clientY, items })
   }, [])
   const close = useCallback(() => setState(null), [])
   const node = state
@@ -333,8 +347,10 @@ export function ToastProvider({ children }) {
   const [items, setItems] = useState([])
   const push = useCallback((level, message, ttl = 4200) => {
     const toastId = 't' + Date.now() + Math.random().toString(16).slice(2, 6)
-    setItems((prev) => prev.concat({ id: toastId, level, message }))
-    setTimeout(() => setItems((prev) => prev.filter((item) => item.id !== toastId)), ttl)
+    setItems((prev) => prev
+      .filter((item) => item.message !== message && (item.level === 'error' || item.level === 'warn' || item.level !== level))
+      .concat({ id: toastId, level, message }).slice(-3))
+    setTimeout(() => setItems((prev) => prev.filter((item) => item.id !== toastId)), level === 'error' ? ttl : Math.min(ttl, 2800))
   }, [])
   const api = useMemo(
     () => ({ push, info: (m) => push('info', m), warn: (m) => push('warn', m), error: (m) => push('error', m), success: (m) => push('success', m) }),
@@ -346,7 +362,7 @@ export function ToastProvider({ children }) {
     children,
     e(
       'div',
-      { className: 'lssh-toasts' },
+      { className: 'lssh-toasts', 'aria-live': 'polite' },
       items.map((item) =>
         e(
           'div',

@@ -25,7 +25,8 @@
   --lssh-overlay: var(--dsw-alias-bg-overlay, #ffffff);
   --lssh-line: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.08));
   --lssh-line-strong: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));
-  --lssh-brand: var(--dsw-alias-brand-primary, #4f6bff);
+  --lssh-brand: var(--dsw-alias-brand-primary, #bd4a1e);
+  --lssh-on-brand: #fff;
   --lssh-text: var(--dsw-alias-label-primary, #1a1a1c);
   --lssh-text-2: var(--dsw-alias-label-secondary, #6b6b73);
   --lssh-error: var(--dsw-alias-state-error-primary, #d64545);
@@ -39,12 +40,52 @@
   --lssh-shadow: 0 8px 28px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
+.lssh-root[data-mode="dark"] {
+  color-scheme: dark;
+  --lssh-bg: #10121d;
+  --lssh-layer1: #171a28;
+  --lssh-layer2: #222639;
+  --lssh-overlay: #1a1e2d;
+  --lssh-line: #2b2f42;
+  --lssh-line-strong: #3d435b;
+  --lssh-brand: #ffac7a;
+  --lssh-on-brand: #301a14;
+  --lssh-text: #f3f4fc;
+  --lssh-text-2: #aeb5cd;
+  --lssh-idle: #848da9;
+  --lssh-error: #ff8491;
+  --lssh-success: #61dcb7;
+  --lssh-warn: #ffcb73;
+  --lssh-sidebar: var(--lssh-layer1);
+  --lssh-shadow: 0 18px 60px #05061070, 0 3px 12px #05061040;
+}
+
+.lssh-root[data-mode="light"] {
+  color-scheme: light;
+  --lssh-bg: #f5f6fb;
+  --lssh-layer1: #fff;
+  --lssh-layer2: #eef0f8;
+  --lssh-overlay: #fff;
+  --lssh-line: #dfe2ed;
+  --lssh-line-strong: #c9cddd;
+  --lssh-text: #202335;
+  --lssh-text-2: #58617a;
+  --lssh-idle: #737991;
+  --lssh-brand: #bc491b;
+  --lssh-success: #10785b;
+  --lssh-warn: #905409;
+  --lssh-error: #c53246;
+  --lssh-sidebar: var(--lssh-layer1);
+  --lssh-shadow: 0 16px 64px #24264320, 0 2px 8px #24264312;
+}
+
 /* ── 面板底座 ───────────────────────────────────────────────────────────── */
 .lssh-root {
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 100%;
+  min-height: 0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
   min-width: 0;
   background: var(--lssh-bg);
   color: var(--lssh-text);
@@ -116,8 +157,8 @@
 }
 
 .lssh-btn-md {
-  height: 30px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 14px;
 }
 
 .lssh-btn-sm {
@@ -147,7 +188,8 @@
 
 .lssh-btn-primary {
   background: var(--lssh-brand);
-  color: #fff;
+  color: var(--lssh-on-brand);
+  font-weight: 600;
 }
 
 .lssh-btn-primary:hover:not(:disabled) {
@@ -156,7 +198,7 @@
 
 .lssh-btn-danger {
   background: var(--lssh-error);
-  color: #fff;
+  color: var(--lssh-on-brand);
 }
 
 .lssh-btn-danger:hover:not(:disabled) {
@@ -313,6 +355,7 @@
 }
 
 .lssh-check input:checked + .lssh-check-box {
+  color: var(--lssh-on-brand);
   background: var(--lssh-brand);
   border-color: var(--lssh-brand);
 }
@@ -335,6 +378,7 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 500;
+  white-space: nowrap;
   background: var(--lssh-layer2);
   color: var(--lssh-text-2);
   border: 1px solid transparent;
@@ -442,8 +486,8 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(0, 0, 0, 0.36);
-  backdrop-filter: blur(2px);
+  background: rgba(5, 7, 20, .52);
+  backdrop-filter: blur(5px);
 }
 
 .lssh-modal {
@@ -463,11 +507,11 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 16px 10px;
+  padding: 20px 22px 16px;
 }
 
 .lssh-modal-title {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -480,7 +524,7 @@
 .lssh-modal-body {
   flex: 1;
   min-height: 0;
-  padding: 4px 16px 14px;
+  padding: 4px 22px 20px;
   overflow: auto;
 }
 
@@ -489,7 +533,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 14px 22px;
   border-top: 1px solid var(--lssh-line);
   background: var(--lssh-layer1);
 }
@@ -648,8 +692,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 10px;
+  height: 50px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--lssh-line);
   background: var(--lssh-layer1);
   flex: none;
@@ -727,8 +771,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding: 0 8px;
+  height: 34px;
+  padding: 0 12px;
+  flex: none;
   border: 1px solid transparent;
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
@@ -750,7 +795,7 @@
   background: var(--lssh-bg);
   border-color: var(--lssh-line);
   color: var(--lssh-text);
-  margin-bottom: -1px;
+  box-shadow: inset 0 2px var(--lssh-brand);
 }
 
 .lssh-tab-close {
@@ -775,7 +820,7 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  padding: 6px 8px;
+  padding: 12px 14px;
   background: var(--lssh-term-bg, var(--lssh-bg));
   color: var(--lssh-term-fg, var(--lssh-text));
 }

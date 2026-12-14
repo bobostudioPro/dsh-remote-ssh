@@ -15,7 +15,6 @@ import {
   Input,
   Modal,
   PasswordInput,
-  Select,
   Spinner,
   Textarea,
   injectCss,
@@ -28,8 +27,6 @@ injectCss(
   'shell-servers',
   [
     '.lssh-side-inner{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;}',
-    '.lssh-side-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--lssh-line);flex:none;}',
-    '.lssh-side-title{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--lssh-text-2);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
     '.lssh-side-body{flex:1;min-height:0;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:6px;}',
     '.lssh-side-foot{padding:8px;border-top:1px solid var(--lssh-line);flex:none;}',
     '.lssh-side-foot .lssh-btn{width:100%;}',
@@ -47,8 +44,6 @@ injectCss(
     '.lssh-srv-actions{display:flex;align-items:center;gap:4px;margin-top:3px;}',
     '.lssh-srv-actions .lssh-btn{height:22px;padding:0 7px;font-size:11.5px;gap:3px;}',
     '.lssh-srv-err{font-size:11px;color:var(--lssh-error);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}',
-    '.lssh-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;}',
-    '.lssh-form-grid .is-full{grid-column:1 / -1;}',
     '.lssh-form-note{font-size:11.5px;color:var(--lssh-text-2);line-height:1.5;}',
     '.lssh-key-row{display:flex;gap:6px;align-items:flex-start;}',
     '.lssh-key-row > *:first-child{flex:1;min-width:0;}',
@@ -119,7 +114,7 @@ function sortServers(servers) {
 function ServerCard({ server, state, selected, onSelect, onAction, onEdit, onRemove, onCopyAddress }) {
   const status = (state && state.status) || 'disconnected'
   const meta = statusMeta(status)
-  const [menuState, openMenu, closeMenu, menuNode] = useMenu()
+  const [, openMenu, , menuNode] = useMenu()
   const busy = meta.busy
 
   const address = (server.username || '') + '@' + (server.host || '') + ':' + (server.port || 22)
@@ -154,25 +149,18 @@ function ServerCard({ server, state, selected, onSelect, onAction, onEdit, onRem
     'div',
     {
       className: 'lssh-srv' + (selected ? ' is-active' : ''),
-      role: 'button',
-      tabIndex: 0,
+      role: 'group',
       title: address,
-      onClick: () => onSelect(server),
-      onKeyDown: (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          onSelect(server)
-        }
+      onClick: (event) => {
+        if (!event.target.closest('button, .lssh-menu, .lssh-srv-actions')) onSelect(server)
       }
     },
     e(
       'div',
       { className: 'lssh-srv-top' },
-      e('span', {
-        className: 'lssh-state-dot ' + meta.dot,
-        title: meta.label
-      }),
-      e('span', { className: 'lssh-srv-name' }, server.name || server.host || '(未命名)'),
+      e('span', { className: 'lssh-srv-symbol' }, e(Icon, { name: 'server', size: 18 })),
+      e('button', { type: 'button', className: 'lssh-srv-name', onClick: () => onSelect(server) },
+        server.name || server.host || '(未命名)'),
       server.hostFingerprint
         ? e(
             'span',
@@ -201,6 +189,7 @@ function ServerCard({ server, state, selected, onSelect, onAction, onEdit, onRem
     e(
       'div',
       { className: 'lssh-srv-meta' },
+      e('span', { className: 'lssh-state-dot ' + meta.dot }),
       e('span', { className: 'lssh-srv-meta-text' }, meta.label),
       e('span', { className: 'lssh-srv-meta-text' }, '·'),
       e('span', { className: 'lssh-srv-meta-text' }, formatLastConnected(server))
@@ -215,7 +204,7 @@ function ServerCard({ server, state, selected, onSelect, onAction, onEdit, onRem
           size: 'sm',
           variant: status === 'connected' ? 'outline' : 'soft',
           icon: primary.icon,
-          onClick: () => onAction(primary.endpoint, server, primary.verb)
+          onClick: () => primary.endpoint === 'servers.connect' ? onSelect(server) : onAction(primary.endpoint, server, primary.verb)
         },
         primary.label
       ),
@@ -252,14 +241,31 @@ export function ServersPage(props) {
   // headless：嵌在 app.js 的服务器抽屉里时用，头部由抽屉自己渲染（避免两套「服务器 · N」标题）
   const { servers, states, selectedId, loading, error, onSelect, onReload, onToast, headless } = props
   const [dialog, setDialog] = useState(null)
-  const [pendingServerId, setPendingServerId] = useState(null)
+  const [query, setQuery] = useState('')
   const [confirm, confirmNode] = useConfirm()
 
-  const sorted = useMemo(() => sortServers(servers), [servers])
+  const sorted = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    return sortServers(servers).filter((item) =>
+      [item.name, item.username + '@' + item.host + ':' + item.port].some((value) => value?.toLowerCase().includes(term))
+    )
+  }, [servers, query])
+  const search = !!servers.length && e('div', { className: 'lssh-srv-search' },
+    e(Icon, { name: 'search', size: 15 }),
+    e(Input, {
+      value: query, placeholder: '搜索名称、地址或用户', 'aria-label': '搜索服务器',
+      onChange: setQuery, onKeyDown: (event) => {
+        if (event.key === 'Escape' && query) {
+          event.stopPropagation()
+          setQuery('')
+        }
+      }
+    }),
+    query && e(IconBtn, { icon: 'close', title: '清空搜索', onClick: () => setQuery('') })
+  )
 
   const callAction = useCallback(
     async (endpoint, server, verb) => {
-      setPendingServerId(server.id)
       try {
         await rpc(endpoint, { id: server.id })
         report('servers', verb + ' 请求已发送', { serverId: server.id, endpoint })
@@ -267,8 +273,6 @@ export function ServersPage(props) {
         const message = errorText(error)
         report('servers', verb + '失败', { serverId: server.id, endpoint, message, code: error && error.code })
         if (onToast) onToast.error(verb + '失败：' + message)
-      } finally {
-        setPendingServerId(null)
       }
     },
     [onToast]
@@ -318,8 +322,8 @@ export function ServersPage(props) {
           { className: 'lssh-side-empty' },
           e(Empty, {
             icon: 'server',
-            title: '还没有服务器',
-            hint: '添加第一台服务器后即可连接并打开 SSH 终端。'
+            title: query ? '没有匹配的服务器' : '还没有服务器',
+            hint: query ? '试试其他名称、地址或用户名。' : '添加第一台服务器后即可打开 SSH 终端。'
           })
         )
       : sorted.map((server) =>
@@ -339,15 +343,13 @@ export function ServersPage(props) {
   return e(
     'div',
     { className: 'lssh-side-inner' },
-    headless
-      ? null
-      : e(
-          'div',
-          { className: 'lssh-side-head' },
-          e(Icon, { name: 'server', size: 14 }),
-          e('span', { className: 'lssh-side-title' }, '服务器' + (sorted.length ? ' · ' + sorted.length : '')),
-          e(IconBtn, { icon: 'refresh', title: '刷新列表', onClick: () => onReload && onReload() })
-        ),
+    headless ? search : e('div', { className: 'lssh-directory-head' },
+      e('h2', null, '我的服务器'),
+      e('span', { className: 'lssh-directory-count' }, servers.length),
+      search,
+      e(IconBtn, { icon: 'refresh', title: '刷新列表', onClick: onReload }),
+      e(Btn, { variant: 'primary', icon: 'plus', onClick: () => setDialog({ mode: 'create' }) }, '添加服务器')
+    ),
     error
       ? e(
           'div',
@@ -357,8 +359,8 @@ export function ServersPage(props) {
           e(Btn, { size: 'sm', variant: 'ghost', icon: 'retry', onClick: () => onReload && onReload() }, '重试')
         )
       : null,
-    e('div', { className: 'lssh-side-body lssh-scroll' }, body, pendingServerId ? null : null),
-    e(
+    e('div', { className: 'lssh-side-body lssh-scroll' }, body),
+    headless && e(
       'div',
       { className: 'lssh-side-foot' },
       e(
@@ -421,8 +423,20 @@ function buildSavePayload(form, isEdit, server) {
 }
 
 /** props: { mode:'create'|'edit', server, onClose, onSaved(server, mode), onToast } */
+function FirstServer({ title, children, footer }) {
+  return e('section', { className: 'lssh-first' },
+    e('div', { className: 'lssh-first-head' },
+      e(Icon, { name: 'server', size: 20 }),
+      e('h2', null, title),
+      e('span', null, e(Icon, { name: 'lock', size: 14 }), '凭据加密保存在本地')
+    ),
+    children,
+    footer
+  )
+}
+
 export function ServerDialog(props) {
-  const { mode, server, onClose, onSaved, onToast } = props
+  const { mode, server, onClose, onSaved, onToast, inline } = props
   const isEdit = mode === 'edit' && !!server
 
   const [form, setForm] = useState(() => {
@@ -450,6 +464,8 @@ export function ServerDialog(props) {
 
   const patch = useCallback((changes) => {
     setForm((current) => ({ ...current, ...changes }))
+    setTestResult(null)
+    setSubmitError(null)
   }, [])
 
   const hasStoredSecrets = !!(isEdit && server && (server.passwordSet || server.passphraseSet || server.hasStoredKey))
@@ -520,7 +536,7 @@ export function ServerDialog(props) {
         privateKeyChanged: !!payload.privateKeyText,
         cleared: !!form.clearStored
       })
-      if (onToast) onToast.success(isEdit ? '已保存「' + serverPayload.name + '」' : '已添加「' + serverPayload.name + '」')
+      if (onToast && isEdit) onToast.success('已保存「' + serverPayload.name + '」')
       if (onSaved) onSaved(saved, mode)
     } catch (error) {
       const message = errorText(error)
@@ -567,17 +583,16 @@ export function ServerDialog(props) {
         hostKeyAlgo: value.hostKeyAlgo,
         trusted: value.trusted
       })
-      if (onToast) onToast.success('连接成功（' + ms + 'ms）')
     } catch (error) {
       const message = errorText(error)
       setTestResult({ ok: false, message })
       report('servers', '测试连接失败', { message, code: error && error.code })
-      if (onToast) onToast.error('测试失败：' + message)
     } finally {
       setTesting(false)
     }
   }, [busy, form, isEdit, onToast, server, testing, validate])
 
+  const canConnect = form.auth !== 'password' || !!form.password
   const footer = e(
     'div',
     { className: 'lssh-dialog-foot' },
@@ -600,17 +615,17 @@ export function ServerDialog(props) {
     e(
       'div',
       { className: 'lssh-dialog-foot-right' },
-      e(Btn, { variant: 'ghost', onClick: busy ? undefined : onClose, disabled: busy }, '取消'),
+      !inline && e(Btn, { variant: 'ghost', onClick: busy ? undefined : onClose, disabled: busy }, '取消'),
       e(
         Btn,
-        { variant: 'primary', icon: 'save', onClick: submit, disabled: busy || testing },
-        busy ? '保存中…' : '保存'
+        { variant: 'primary', icon: isEdit || !canConnect ? 'save' : 'plug', onClick: submit, disabled: busy || testing },
+        busy ? '保存中…' : isEdit || !canConnect ? '保存' : '保存并连接'
       )
     )
   )
 
   return e(
-    Modal,
+    inline ? FirstServer : Modal,
     {
       title: isEdit ? '编辑服务器' : '添加服务器',
       subtitle: isEdit ? '保存时密码 / 口令 / 私钥留空表示不修改' : '填写连接信息，密码等凭据会加密保存在本地',
@@ -640,14 +655,14 @@ export function ServerDialog(props) {
                     (testResult.hostKeyAlgo ? ' · ' + testResult.hostKeyAlgo : '')
                 ),
                 testResult.sha256
-                  ? e('div', { className: 'lssh-alert-sub' }, 'SHA256:' + testResult.sha256)
+                  ? e('div', { className: 'lssh-alert-sub' }, testResult.sha256.startsWith('SHA256:') ? testResult.sha256 : 'SHA256:' + testResult.sha256)
                   : null,
                 testResult.trusted
                   ? null
                   : e(
                       'div',
                       { className: 'lssh-alert-note' },
-                      '首次连接，保存后将在首次连接时确认并锁定指纹'
+                      '连接时请核对并确认主机指纹'
                     )
               )
             )
@@ -673,122 +688,128 @@ export function ServerDialog(props) {
         : null,
       e(
         'div',
-        { className: 'lssh-form-grid' },
-        e(Field, { label: '名称', error: errors.name }, e(Input, {
-          value: form.name,
-          autoFocus: true,
-          placeholder: '例如：生产数据库',
-          onInput: (value) => patch({ name: value })
-        })),
-        e(Field, { label: '用户名', error: errors.username }, e(Input, {
-          value: form.username,
-          placeholder: 'root',
-          onInput: (value) => patch({ username: value })
-        })),
-        e(Field, { label: '主机地址', error: errors.host }, e(Input, {
-          value: form.host,
-          placeholder: 'example.com 或 192.168.1.10',
-          onInput: (value) => patch({ host: value })
-        })),
-        e(Field, { label: '端口', error: errors.port }, e(Input, {
-          value: form.port,
-          type: 'number',
-          placeholder: '22',
-          onInput: (value) => patch({ port: value })
-        })),
-        e(
-          Field,
-          { label: '认证方式', className: 'is-full' },
-          e(Select, {
-            value: form.auth,
-            options: AUTH_OPTIONS,
-            onChange: (value) => patch({ auth: value })
-          })
+        { className: 'lssh-server-form' },
+        e('div', { className: 'lssh-connection-fields' },
+          e(Field, { label: '服务器名称', error: errors.name }, e(Input, {
+            value: form.name,
+            autoFocus: !inline,
+            placeholder: '开发服务器',
+            onInput: (value) => patch({ name: value })
+          })),
+          e(Field, { label: '用户名', error: errors.username }, e(Input, {
+            value: form.username,
+            placeholder: 'root',
+            onInput: (value) => patch({ username: value })
+          })),
+          e(Field, { label: '主机地址', error: errors.host }, e(Input, {
+            value: form.host,
+            placeholder: 'example.com 或 192.168.1.10',
+            onInput: (value) => patch({ host: value })
+          })),
+          e(Field, { label: '端口', error: errors.port }, e(Input, {
+            value: form.port,
+            type: 'number',
+            placeholder: '22',
+            onInput: (value) => patch({ port: value })
+          }))
         ),
-        form.auth === 'password'
-          ? e(
-              Field,
-              {
-                label: '密码',
-                className: 'is-full',
-                hint: isEdit && server && server.passwordSet ? '已保存密码；留空表示不修改' : undefined
-              },
-              e(PasswordInput, {
-                value: form.password,
-                autoComplete: 'new-password',
-                placeholder: isEdit && server && server.passwordSet ? '已保存，留空不修改' : '登录密码',
-                onChange: (value) => patch({ password: value })
-              })
+        e('div', { className: 'lssh-auth-fields' },
+          e('div', { className: 'lssh-field' },
+            e('span', { className: 'lssh-field-label' }, '认证方式'),
+            e('div', { className: 'lssh-auth-switch', role: 'group', 'aria-label': '认证方式' },
+              AUTH_OPTIONS.map(({ value, label }) => e(Btn, {
+                key: value, 'aria-pressed': form.auth === value,
+                icon: value === 'password' ? 'lock' : value === 'key' ? 'key' : 'paste',
+                onClick: () => patch({ auth: value })
+              }, label))
             )
-          : null,
-        form.auth === 'key'
-          ? e(
-              Field,
-              { label: '私钥文件', error: errors.keyPath, className: 'is-full' },
-              e(
-                'div',
-                { className: 'lssh-key-row' },
-                e(Input, {
-                  value: form.keyPath,
-                  placeholder: '~/.ssh/id_ed25519',
-                  onInput: (value) => patch({ keyPath: value })
-                }),
+          ),
+          form.auth === 'password'
+            ? e(
+                Field,
+                {
+                  label: '密码',
+                  className: 'is-full',
+                  hint: isEdit && server && server.passwordSet ? '已保存密码；留空表示不修改' : undefined
+                },
+                e(PasswordInput, {
+                  value: form.password,
+                  autoComplete: 'new-password',
+                  placeholder: isEdit && server && server.passwordSet ? '已保存，留空不修改' : '登录密码',
+                  onChange: (value) => patch({ password: value })
+                })
+              )
+            : null,
+          form.auth === 'key'
+            ? e(
+                Field,
+                { label: '私钥文件', error: errors.keyPath, className: 'is-full' },
                 e(
-                  Btn,
-                  { variant: 'outline', icon: 'folderOpen', onClick: pickKeyFile, disabled: picking },
-                  picking ? '选择中…' : '浏览…'
+                  'div',
+                  { className: 'lssh-key-row' },
+                  e(Input, {
+                    value: form.keyPath,
+                    placeholder: '~/.ssh/id_ed25519',
+                    onInput: (value) => patch({ keyPath: value })
+                  }),
+                  e(
+                    Btn,
+                    { variant: 'outline', icon: 'folderOpen', onClick: pickKeyFile, disabled: picking },
+                    picking ? '选择中…' : '浏览…'
+                  )
                 )
               )
-            )
-          : null,
-        form.auth === 'keytext'
-          ? e(
-              Field,
-              {
-                label: '私钥内容',
-                error: errors.privateKeyText,
-                className: 'is-full',
-                hint: isEdit && server && server.hasStoredKey ? '已保存私钥；留空表示不修改' : '粘贴 PEM / OpenSSH 格式的私钥全文'
-              },
-              e(Textarea, {
-                value: form.privateKeyText,
-                rows: 5,
-                placeholder: '-----BEGIN OPENSSH PRIVATE KEY-----',
-                onChange: (value) => patch({ privateKeyText: value })
-              })
-            )
-          : null,
-        form.auth !== 'password'
-          ? e(
-              Field,
-              {
-                label: '私钥口令',
-                className: 'is-full',
-                hint: isEdit && server && server.passphraseSet ? '已保存口令；留空表示不修改' : '私钥没有口令可留空'
-              },
-              e(PasswordInput, {
-                value: form.passphrase,
-                autoComplete: 'new-password',
-                placeholder: isEdit && server && server.passphraseSet ? '已保存，留空不修改' : '私钥口令（可选）',
-                onChange: (value) => patch({ passphrase: value })
-              })
-            )
-          : null,
-        hasStoredSecrets
-          ? e(
-              'div',
-              { className: 'is-full' },
-              e(Checkbox, {
-                checked: form.clearStored,
-                label: '清除已保存的凭据（保存后需要重新填写）',
-                onChange: (checked) => patch({ clearStored: checked })
-              })
-            )
-          : null,
+            : null,
+          form.auth === 'keytext'
+            ? e(
+                Field,
+                {
+                  label: '私钥内容',
+                  error: errors.privateKeyText,
+                  className: 'is-full',
+                  hint: isEdit && server && server.hasStoredKey ? '已保存私钥；留空表示不修改' : '粘贴 PEM / OpenSSH 格式的私钥全文'
+                },
+                e(Textarea, {
+                  value: form.privateKeyText,
+                  rows: 5,
+                  placeholder: '-----BEGIN OPENSSH PRIVATE KEY-----',
+                  onChange: (value) => patch({ privateKeyText: value })
+                })
+              )
+            : null,
+          form.auth !== 'password'
+            ? e(
+                Field,
+                {
+                  label: '私钥口令',
+                  className: 'is-full',
+                  hint: isEdit && server && server.passphraseSet ? '已保存口令；留空表示不修改' : '私钥没有口令可留空'
+                },
+                e(PasswordInput, {
+                  value: form.passphrase,
+                  autoComplete: 'new-password',
+                  placeholder: isEdit && server && server.passphraseSet ? '已保存，留空不修改' : '私钥口令（可选）',
+                  onChange: (value) => patch({ passphrase: value })
+                })
+              )
+            : null,
+          hasStoredSecrets
+            ? e(
+                'div',
+                { className: 'is-full' },
+                e(Checkbox, {
+                  checked: form.clearStored,
+                  label: '清除已保存的凭据（保存后需要重新填写）',
+                  onChange: (checked) => patch({ clearStored: checked })
+                })
+              )
+            : null
+        ),
         e(
           'div',
           { className: 'lssh-form-note is-full' },
-          '首次连接时会显示主机指纹确认；确认后指纹会锁定，若服务器指纹变化会高亮告警。'
+          e(Icon, { name: 'shield', size: 15 }),
+          '首次连接时请核对主机指纹。已保存的指纹发生变化时，系统会发出警告。'
         )
       )
     )
@@ -853,7 +874,7 @@ export function HostKeyDialog(props) {
     e('span', { key: 'host-value', className: 'lssh-kv-val' }, hostLine + (serverName ? '（' + serverName + '）' : '')),
     e('span', { key: 'algo-label', className: 'lssh-kv-key' }, '算法'),
     e('span', { key: 'algo-value', className: 'lssh-kv-val' }, pending.algo || '未知'),
-    e('span', { key: 'sha-label', className: 'lssh-kv-key' }, changed ? '新指纹' : 'SHA256'),
+    e('span', { key: 'sha-label', className: 'lssh-kv-key' }, changed ? '新指纹' : '指纹'),
     e(
       'span',
       { key: 'sha-value', className: 'lssh-kv-val' + (changed ? ' is-new' : '') },

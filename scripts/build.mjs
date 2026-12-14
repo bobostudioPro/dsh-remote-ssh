@@ -58,7 +58,7 @@ const size = statSync(outFile).size
 
 // 守卫：插件注入的 CSS 会进入宿主页面全局作用域，任何未加 .lssh 前缀的选择器都会污染整个 UI
 // （曾经因此把 display:inline-flex / line-height:0 打到 <html> 上，整页被压成居中收缩的盒子）。
-const cssSources = ['src/client/styles.css', 'src/client/styles-files.css', 'src/client/styles-editor.css']
+const cssSources = ['src/client/styles.css', 'src/client/styles-panel.css', 'src/client/styles-files.css', 'src/client/styles-editor.css']
 for (const rel of cssSources) {
   let css = ''
   try {
@@ -117,7 +117,7 @@ const popoutResult = await build({
 
 // popout 是独立文档，可以写 html/body 级样式（不会注入宿主 UI）。
 const popoutCss = `/* ${pkg.name} ${pkg.version} — 独立窗口基础样式（生成物，请勿手改） */
-html, body { margin: 0; padding: 0; height: 100%; background: #111318; color: #c6ccd8; }
+html, body { margin: 0; padding: 0; height: 100%; background: #10121d; color: #d8ddef; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif; font-size: 13px; overflow: hidden; }
 #root { height: 100%; display: flex; flex-direction: column; min-height: 0; }
 `

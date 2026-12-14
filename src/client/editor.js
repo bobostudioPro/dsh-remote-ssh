@@ -18,7 +18,7 @@ import {
   baseNameRemote
 } from './api.js'
 import { downloadEntries, emitToast } from './file-ops.js'
-import { useAppearance, editorThemeName, MODES, MODE_LABELS } from './appearance.js'
+import { useAppearance, editorThemeName, hostIsDark } from './appearance.js'
 import { EditorState, Compartment } from '@codemirror/state'
 import {
   EditorView,
@@ -227,60 +227,6 @@ export function languageLabelForPath(path) {
   return key && LANG_SPECS[key] ? LANG_SPECS[key].label : null
 }
 
-// ── 主题探测（宿主暗色/亮色）─────────────────────────────────────────────
-function parseColor(raw) {
-  const value = String(raw || '').trim()
-  if (!value) return null
-  let match = /^#([0-9a-f]{3,8})$/i.exec(value)
-  if (match) {
-    const hex = match[1]
-    if (hex.length === 3) {
-      return [parseInt(hex[0] + hex[0], 16), parseInt(hex[1] + hex[1], 16), parseInt(hex[2] + hex[2], 16)]
-    }
-    if (hex.length >= 6) {
-      return [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)]
-    }
-    return null
-  }
-  match = /^rgba?\(([^)]+)\)$/i.exec(value)
-  if (match) {
-    const parts = match[1].split(/[\s,/]+/).filter(Boolean).map((piece) => parseFloat(piece))
-    if (parts.length >= 3) return [parts[0], parts[1], parts[2]]
-  }
-  return null
-}
-
-function luminance(rgb) {
-  if (!rgb) return 1
-  const channel = (value) => {
-    const norm = Math.max(0, Math.min(255, value)) / 255
-    return norm <= 0.03928 ? norm / 12.92 : Math.pow((norm + 0.055) / 1.055, 2.4)
-  }
-  return 0.2126 * channel(rgb[0]) + 0.7152 * channel(rgb[1]) + 0.0722 * channel(rgb[2])
-}
-
-function detectDark() {
-  try {
-    const root = document.documentElement
-    const computed = getComputedStyle(root)
-    const tokens = [
-      '--dsw-alias-bg-base',
-      '--dsw-alias-bg-layer-1',
-      '--lssh-bg',
-      '--lssh-layer1',
-      'background-color'
-    ]
-    for (const token of tokens) {
-      const color = parseColor(computed.getPropertyValue(token))
-      if (color) return luminance(color) < 0.35
-    }
-    if (root.classList.contains('dark') || (document.body && document.body.classList.contains('dark'))) return true
-  } catch (error) {
-    /* 探测失败按亮色处理 */
-  }
-  return false
-}
-
 // ── CodeMirror 主题（沿用宿主 token）──────────────────────────────────────
 const cmTheme = EditorView.theme({
   '&': { height: '100%', fontSize: '13px', backgroundColor: 'transparent' },
@@ -307,26 +253,6 @@ const cmTheme = EditorView.theme({
 })
 
 const fallbackHighlight = syntaxHighlighting(defaultHighlightStyle, { fallback: true })
-
-// oneDark 自带底色 #282c34；浅色走默认高亮 + 白底。
-// 深色时同时把宿主 --lssh-* 变量在编辑器子树内改写，否则「宿主是浅色主题 + 编辑器选深色」
-// 会出现浅色 gutter / 浅色状态条压在深色底上的低对比问题（styles.css / styles-editor.css 都读这些变量）。
-const EDITOR_SURFACE = {
-  dark: {
-    background: '#282c34',
-    color: '#c8cedb',
-    vars: {
-      '--lssh-bg': '#282c34',
-      '--lssh-layer1': '#21252b',
-      '--lssh-layer2': '#2c313a',
-      '--lssh-line': '#3b4048',
-      '--lssh-line-strong': '#4b525c',
-      '--lssh-text': '#c8cedb',
-      '--lssh-text-2': '#8b93a3'
-    }
-  },
-  light: { background: '#ffffff', color: undefined, vars: {} }
-}
 
 function themeExtension(dark) {
   // 未知语言时 defaultHighlightStyle 作为 fallback 仍然着色（注释/字符串/数字…）
@@ -395,8 +321,8 @@ export function EditorPane(props) {
   const [conflict, setConflict] = useState(null)
   const [lastSaved, setLastSaved] = useState(null)
   // 配色与终端共用同一份设置（默认深色，跟随模式看宿主）
-  const [mode, cycleModeAppearance] = useAppearance()
-  const [hostDark, setHostDark] = useState(detectDark)
+  const [mode] = useAppearance()
+  const [hostDark, setHostDark] = useState(hostIsDark)
   const dark = mode === 'follow' ? hostDark : editorThemeName(mode) === 'dark'
   const [stats, setStats] = useState({ lines: 0, chars: 0, cursor: '1:1' })
   const [loadToken, setLoadToken] = useState(0)
@@ -509,7 +435,7 @@ export function EditorPane(props) {
 
   // 宿主主题跟随（只有「跟随应用」模式用得到）
   useEffect(() => {
-    const update = () => setHostDark(detectDark())
+    const update = () => setHostDark(hostIsDark())
     update()
     let observer = null
     try {
@@ -725,21 +651,6 @@ export function EditorPane(props) {
     }
   }, [confirm, name, onClose, notify])
 
-  // 顶栏配色控件：深色 → 浅色 → 跟随应用（与终端底部控件共用同一份设置）
-  const cycleTheme = () => {
-    try {
-      const index = MODES.indexOf(mode)
-      const next = MODES[(index + 1 + MODES.length) % MODES.length]
-      cycleModeAppearance(next)
-      report('editor', 'appearance cycled', { from: mode, to: next })
-    } catch (error) {
-      report('editor', 'appearance cycle failed', { message: errorText(error) })
-    }
-  }
-  const surface = dark ? EDITOR_SURFACE.dark : EDITOR_SURFACE.light
-  const surfaceStyle = { background: surface.background, color: surface.color, ...surface.vars }
-  const surfaceBodyStyle = { background: surface.background }
-
   const onKeyDown = (event) => {
     if ((event.ctrlKey || event.metaKey) && (event.key === 's' || event.key === 'S')) {
       event.preventDefault()
@@ -875,7 +786,7 @@ export function EditorPane(props) {
 
   return e(
     'div',
-    { className: 'lssh-editor', onKeyDown, style: surfaceStyle },
+    { className: 'lssh-editor', onKeyDown },
     e(
       'div',
       { className: 'lssh-editor-bar' },
@@ -884,17 +795,6 @@ export function EditorPane(props) {
       kind === 'text' && dirty ? e('span', { className: 'lssh-editor-dot', title: '有未保存修改' }) : null,
       e('span', { className: 'lssh-editor-path', title: path }, path),
       e('span', { className: 'lssh-editor-spacer' }),
-      e(
-        Btn,
-        {
-          size: 'sm',
-          variant: 'ghost',
-          icon: 'eye',
-          title: '切换配色：深色 → 浅色 → 跟随应用（与终端同步）',
-          onClick: cycleTheme
-        },
-        '主题：' + (MODE_LABELS[mode] || MODE_LABELS.dark)
-      ),
       statusBadge,
       kind === 'text' && doc.phase === 'ready'
         ? e(Btn, {
@@ -911,7 +811,7 @@ export function EditorPane(props) {
         : e(IconBtn, { icon: 'download', title: '下载到本地', onClick: download }),
       onClose ? e(IconBtn, { icon: 'close', title: '关闭', onClick: requestClose }) : null
     ),
-    e('div', { className: 'lssh-editor-body', style: surfaceBodyStyle }, body),
+    e('div', { className: 'lssh-editor-body' }, body),
     kind === 'text'
       ? e(
           'div',
@@ -928,9 +828,8 @@ export function EditorPane(props) {
           doc.truncated ? e('span', { className: 'lssh-editor-warn' }, '已截断显示') : null,
           e('span', { className: 'lssh-editor-spacer' }),
           doc.size ? e('span', null, fmtBytes(doc.size)) : null,
-          doc.mtime ? e('span', { title: fmtAbsTime(doc.mtime) }, '修改 ' + fmtAbsTime(doc.mtime)) : null,
-          doc.revision ? e('span', { className: 'lssh-editor-rev', title: 'revision' }, 'rev ' + String(doc.revision)) : null,
-          e('span', null, 'UTF-8')
+          doc.mtime ? e('span', { className: 'lssh-editor-mtime', title: fmtAbsTime(doc.mtime) }, '修改 ' + fmtAbsTime(doc.mtime)) : null,
+          e('span', { title: doc.revision ? 'rev ' + doc.revision : undefined }, 'UTF-8')
         )
       : e(
           'div',

@@ -1,15 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Lumina SSH">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Remote SSH">
   <defs>
-    <linearGradient id="lsshGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5b7cff"/>
-      <stop offset="1" stop-color="#24c39a"/>
+    <linearGradient id="sunset" x1="12" y1="3" x2="50" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffcd88"/>
+      <stop offset="1" stop-color="#ff826c"/>
     </linearGradient>
   </defs>
-  <rect x="5" y="6" width="54" height="22" rx="7" fill="url(#lsshGrad)"/>
-  <rect x="5" y="36" width="54" height="22" rx="7" fill="url(#lsshGrad)" opacity="0.72"/>
-  <circle cx="15" cy="17" r="3" fill="#ffffff"/>
-  <circle cx="15" cy="47" r="3" fill="#ffffff"/>
-  <path d="M23 47h5M32 47h5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-  <path d="M27 13l6 4-6 4" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M37 17h11" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#sunset)"/>
+  <path d="m17 20 12 12-12 12m17 0h14" stroke="#251930" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
