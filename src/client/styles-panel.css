@@ -1,0 +1,383 @@
+/* Navigation */
+.lssh-root button:focus-visible,
+.lssh-check input:focus-visible + .lssh-check-box {
+  outline: 2px solid var(--lssh-brand);
+  outline-offset: 1px;
+}
+
+.lssh-topbar.is-home {
+  height: 58px;
+  padding: 0 26px;
+  background: var(--lssh-bg);
+}
+
+.lssh-wordmark,
+.lssh-host-state,
+.lssh-logo,
+.lssh-first-head,
+.lssh-first-head span,
+.lssh-directory-head,
+.lssh-form-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lssh-wordmark {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.4px;
+  white-space: nowrap;
+}
+
+.lssh-logo {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #ffcd88, #ff826c);
+  color: #251930;
+}
+
+.lssh-logo .lssh-ico { stroke-width: 2.6; }
+.lssh-host-state { color: var(--lssh-text-2); font-size: 12px; margin-right: 6px; }
+.lssh-host-state.is-success { --lssh-indicator: var(--lssh-success); }
+.lssh-host-state.is-error { --lssh-indicator: var(--lssh-error); }
+.lssh-host-state.is-warn { --lssh-indicator: var(--lssh-warn); }
+.lssh-host-state .lssh-state-dot {
+  background: var(--lssh-indicator);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lssh-indicator) 10%, transparent);
+}
+
+.lssh-topbar .lssh-icon-btn { width: 30px; height: 30px; }
+.lssh-topbar .lssh-ico { width: 17px; height: 17px; }
+.lssh-topbar .lssh-logo .lssh-ico { width: 20px; height: 20px; }
+.lssh-topbar .lssh-badge { flex: none; }
+.lssh-topbar .lssh-disconnect { height: 29px; }
+.lssh-topbar .lssh-disconnect:hover { color: var(--lssh-error); border-color: currentColor; }
+.lssh-topbar .lssh-shell-addr { font-size: 12px; }
+.lssh-shell-fill { background: radial-gradient(ellipse at center, var(--lssh-layer1), transparent 70%); }
+.lssh-shell-fill .lssh-stage-icon { color: var(--lssh-brand); }
+.lssh-shell-fill .lssh-stage-title { font-size: 18px; overflow-wrap: anywhere; }
+.lssh-shell-fill .lssh-stage-actions .lssh-btn { height: 32px; padding: 0 15px; }
+
+/* Server library and first connection */
+.lssh-home {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(20px, 3.6vw, 46px);
+}
+
+.lssh-home-inner {
+  margin: 0 auto;
+  max-width: 1140px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+
+.lssh-hero {
+  background: #1e1e40;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4.65;
+  min-height: 165px;
+  color: #fff;
+}
+
+.lssh-landscape {
+  width: 100%;
+  object-fit: cover;
+  object-position: right center;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  z-index: -2;
+  image-rendering: pixelated;
+}
+
+.lssh-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #191b3afc, #1b1b3ad9 22%, #21193970 39%, transparent 58%);
+}
+
+.lssh-hero::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border: 1px solid #ffffff14;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lssh-hero-copy { padding: 0 4.6%; text-shadow: 0 2px 12px #17132770; }
+.lssh-hero h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.1vw, 40px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+.lssh-hero p { font-size: 14px; margin: 14px 0 0; color: #ede8ff; }
+.lssh-home h2 { font-size: 18px; letter-spacing: .01em; font-weight: 600; margin: 0; white-space: nowrap; }
+.lssh-first {
+  padding: 24px 30px 22px;
+  background: var(--lssh-layer1);
+  border-radius: 16px;
+  border: 1px solid var(--lssh-line);
+  box-shadow: 0 8px 26px #0b0d2010;
+}
+.lssh-first-head { margin-bottom: 24px; }
+.lssh-first-head > .lssh-ico { color: var(--lssh-brand); }
+.lssh-first-head span { gap: 6px; font-size: 12px; margin-left: auto; color: var(--lssh-text-2); }
+.lssh-server-form,
+.lssh-auth-fields,
+.lssh-connection-fields { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.lssh-server-form { grid-template-columns: minmax(0, 1fr); }
+.lssh-first .lssh-server-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
+.lssh-connection-fields { grid-template-columns: minmax(0, 1.65fr) minmax(90px, 1fr); }
+.lssh-auth-fields { grid-template-columns: minmax(0, 1fr); }
+.lssh-server-form .is-full { grid-column: 1 / -1; }
+.lssh-server-form .lssh-field { gap: 8px; }
+.lssh-server-form .lssh-field-label { color: var(--lssh-text); font-size: 13px; }
+.lssh-server-form .lssh-input:not(.lssh-textarea) { height: 38px; padding-left: 12px; }
+.lssh-server-form .lssh-input { border-color: var(--lssh-line); border-radius: 8px; }
+.lssh-server-form .lssh-input:hover { border-color: var(--lssh-line-strong); }
+.lssh-server-form .lssh-input:focus { border-color: var(--lssh-brand); }
+.lssh-server-form .lssh-input-eye { top: 6px; right: 6px; }
+.lssh-server-form .lssh-key-row { align-items: center; }
+.lssh-auth-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  border: 1px solid var(--lssh-line);
+  border-radius: 9px;
+  padding: 3px;
+  background: var(--lssh-bg);
+}
+.lssh-auth-switch .lssh-btn { height: 30px; padding: 0 4px; color: var(--lssh-text-2); font-size: 12px; }
+.lssh-auth-switch .lssh-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--lssh-brand) 13%, var(--lssh-layer1));
+  color: var(--lssh-brand);
+  border-color: color-mix(in srgb, var(--lssh-brand) 30%, transparent);
+}
+.lssh-server-form .lssh-form-note { gap: 7px; font-size: 12px; }
+.lssh-first .lssh-dialog-foot { border-top: 1px solid var(--lssh-line); margin-top: 22px; padding-top: 20px; }
+.lssh-first .lssh-dialog-foot .lssh-btn { height: 38px; padding: 0 18px; }
+.lssh-first .lssh-dialog-foot-left .lssh-btn { border-color: var(--lssh-line-strong); }
+
+.lssh-directory-count {
+  background: var(--lssh-layer2);
+  padding: 1px 7px;
+  font: 12px/18px var(--lssh-mono);
+  color: var(--lssh-text-2);
+  border-radius: 6px;
+}
+
+.lssh-srv-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  min-width: 0;
+  width: 260px;
+}
+.lssh-srv-search > .lssh-ico { position: absolute; left: 11px; color: var(--lssh-idle); }
+.lssh-srv-search .lssh-input { padding: 0 32px; height: 34px; background: var(--lssh-layer1); }
+.lssh-srv-search .lssh-icon-btn { position: absolute; right: 4px; }
+
+.lssh-home .lssh-side-body {
+  margin-top: 18px;
+  padding: 1px;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.lssh-side-empty { grid-column: 1 / -1; }
+.lssh-side-body .lssh-srv {
+  border-color: var(--lssh-line);
+  border-radius: 13px;
+  padding: 18px;
+  gap: 9px;
+  min-width: 0;
+  transition: border-color .16s, box-shadow .16s;
+}
+.lssh-side-body .lssh-srv:hover {
+  border-color: color-mix(in srgb, var(--lssh-brand) 60%, var(--lssh-line));
+  box-shadow: 0 5px 14px #07091712;
+}
+.lssh-srv .lssh-srv-top { gap: 9px; }
+.lssh-srv .lssh-srv-name {
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.lssh-srv-symbol {
+  padding: 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--lssh-brand) 12%, transparent);
+  color: var(--lssh-brand);
+}
+.lssh-srv .lssh-srv-meta { gap: 8px; font-size: 12px; }
+.lssh-srv .lssh-srv-addr { font-size: 13px; color: var(--lssh-text); }
+.lssh-srv .lssh-srv-actions { border-top: 1px solid var(--lssh-line); padding-top: 12px; margin-top: auto; }
+.lssh-srv .lssh-srv-actions .lssh-btn { height: 28px; padding: 0 11px; gap: 6px; font-size: 12px; }
+.lssh-srv-actions .lssh-btn-soft { color: var(--lssh-brand); }
+
+.lssh-shell .lssh-drawer { width: min(330px, 100%); }
+.lssh-drawer .lssh-drawer-head { padding: 12px 14px; }
+.lssh-drawer .lssh-drawer-title { font-size: 14px; color: var(--lssh-text); }
+.lssh-drawer .lssh-drawer-body { display: flex; }
+.lssh-drawer .lssh-srv-search { margin: 12px 12px 0; width: auto; }
+.lssh-drawer .lssh-side-body { padding: 12px; gap: 10px; }
+.lssh-drawer .lssh-srv { padding: 12px; background: var(--lssh-bg); gap: 6px; flex: none; }
+.lssh-drawer .lssh-srv.is-active { border-color: var(--lssh-brand); }
+.lssh-drawer .lssh-srv-name { font-size: 14px; }
+.lssh-drawer .lssh-srv-symbol { padding: 4px; }
+.lssh-drawer .lssh-srv-actions { padding-top: 8px; }
+.lssh-drawer .lssh-side-foot { padding: 12px; }
+
+/* Connected workspace */
+.lssh-files-col .lssh-files { background: var(--lssh-layer1); }
+.lssh-files-col .lssh-files.is-compact .lssh-file-toolbar {
+  height: 39px;
+  padding: 0 9px;
+  background: var(--lssh-layer1);
+  gap: 2px;
+}
+.lssh-files-heading { font-weight: 600; margin-right: auto; white-space: nowrap; }
+.lssh-files-heading ~ .lssh-file-toolbar-spacer { display: none; }
+.lssh-files-col .lssh-file-btn-new .lssh-btn-label { display: none; }
+.lssh-files-col .lssh-file-btn-new { background: transparent; color: var(--lssh-text-2); }
+.lssh-files-col .lssh-files.is-compact .lssh-crumbs { padding: 7px 9px; }
+.lssh-files-col .lssh-files.is-compact .lssh-file-filter { height: 29px; }
+.lssh-files-col .lssh-files.is-compact .lssh-file-search { padding: 7px 10px; }
+.lssh-files-col .lssh-files.is-compact .lssh-file-row { padding: 0 10px; }
+.lssh-files-col .lssh-file-row:hover:not(.is-selected) { background: var(--lssh-layer2); }
+.lssh-file-ico.is-dir svg { fill: currentColor; fill-opacity: .27; }
+.lssh-file-ico.is-image,
+.lssh-file-ico.is-video,
+.lssh-file-ico.is-audio { color: #a083e7; }
+.lssh-file-ico.is-archive { color: var(--lssh-warn); }
+.lssh-files-col .lssh-file-foot { min-height: 30px; }
+.lssh-shell .lssh-files-gutter { background: var(--lssh-line); width: 3px; flex-basis: 3px; }
+.lssh-workbench .lssh-workbench-status { height: 29px; }
+.lssh-workbench .lssh-tabbar-actions { gap: 4px; }
+.lssh-workbench .lssh-pane-head { height: 28px; }
+.lssh-workbench .lssh-disks { background: var(--lssh-bg); container-type: inline-size; }
+.lssh-workbench .lssh-disks-head { height: 36px; }
+.lssh-workbench .lssh-disks-bar { height: 6px; }
+.lssh-disks-bar-fill,
+.lssh-transfer-bar > i { background-image: linear-gradient(90deg, #ffffff35, transparent); }
+.lssh-workbench .lssh-quick-form { padding: 14px; }
+.lssh-workbench .lssh-quick-head { padding: 10px 14px; }
+.lssh-workbench .lssh-editor-bar { padding: 7px 12px; }
+.lssh-workbench .lssh-editor-foot { min-height: 27px; }
+.lssh-workbench .lssh-transfers { max-height: 36%; }
+.lssh-workbench .lssh-transfers-head { min-height: 32px; }
+.lssh-workbench .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; padding: 0; }
+.lssh-workbench .lssh-workbench-status .lssh-status-hints { white-space: nowrap; }
+.lssh-status-hints > span { flex: none; }
+.lssh-root.is-compact-panel .lssh-status-hints > span:nth-child(n + 4),
+.lssh-root.is-narrow-panel .lssh-status-hints > span:nth-child(n + 2) { display: none; }
+.lssh-root.is-compact-panel .lssh-transfer-row { grid-template-columns: minmax(0, 1fr) auto; }
+.lssh-root.is-compact-panel .lssh-transfer-progress { grid-area: 2 / 1 / 3 / 3; }
+.lssh-tab:focus-visible { outline: 1px solid var(--lssh-brand); outline-offset: -2px; }
+.lssh-shell-fill .lssh-stage-meta, .lssh-shell-fill .lssh-stage-text { overflow-wrap: anywhere; max-width: min(460px, 100%); }
+.lssh-shell-fill .lssh-stage-actions .lssh-btn-primary { padding: 0 19px; height: 36px; }
+.lssh-modal .lssh-kv { padding: 12px 14px; gap: 7px 14px; font-size: 12px; }
+.lssh-modal .lssh-kv-val { user-select: all; }
+.lssh-modal .lssh-alert.is-warn, .lssh-modal .lssh-alert.is-danger { padding: 12px; }
+.lssh-modal .lssh-alert.is-warn { background: color-mix(in srgb, var(--lssh-warn) 7%, transparent); }
+.lssh-modal .lssh-alert.is-danger { background: color-mix(in srgb, var(--lssh-error) 7%, transparent); }
+.lssh-workbench .lssh-transfer-card { padding: 10px 14px; }
+.lssh-menu { max-height: calc(100vh - 12px); overflow-y: auto; }
+.lssh-menu > * { flex: none; }
+.lssh-toast { overflow-wrap: anywhere; max-width: min(380px, 90vw); }
+.lssh-editor-bar .lssh-badge { flex: none; white-space: nowrap; }
+.lssh-editor-bar .lssh-editor-path { direction: ltr; }
+.lssh-editor-bar, .lssh-editor-foot { container-type: inline-size; }
+.lssh-editor .lssh-editor-foot { overflow-x: auto; scrollbar-width: none; }
+.lssh-files-col .lssh-file-toolbar:has(.lssh-file-toolbar-count) .lssh-files-heading { display: none; }
+.lssh-files-col .lssh-file-toolbar-count { margin-left: auto; }
+.lssh-files-col .lssh-file-search .lssh-ico { color: var(--lssh-idle); }
+
+@container (max-width: 540px) {
+  .lssh-workbench .lssh-disks-row { grid-template-columns: 90px 1fr; }
+  .lssh-workbench .lssh-disks-nums { grid-column: 1 / -1; flex-wrap: wrap; }
+  .lssh-workbench .lssh-disks-pct { margin-left: auto; }
+  .lssh-editor .lssh-editor-path, .lssh-editor .lssh-editor-mtime { display: none; }
+}
+@container (max-width: 310px) {
+  .lssh-editor-bar .lssh-btn-label, .lssh-editor-bar .lssh-editor-name { display: none; }
+  .lssh-editor-bar .lssh-icon-btn { flex: none; }
+}
+@media (max-width: 470px) {
+  .lssh-modal-backdrop { padding: 10px; }
+  .lssh-modal { max-width: calc(100vw - 20px); }
+  .lssh-modal .lssh-modal-head, .lssh-modal .lssh-modal-foot { padding: 12px; }
+  .lssh-modal .lssh-modal-body { padding: 6px 12px 12px; }
+  .lssh-modal .lssh-dialog-foot .lssh-btn { padding: 0 7px; }
+  .lssh-modal .lssh-dialog-foot .lssh-ico { display: none; }
+}
+.lssh-menu .lssh-menu-item { height: 31px; gap: 10px; }
+
+.lssh-root.is-compact-panel .lssh-home { padding: 20px; }
+.lssh-root.is-compact-panel .lssh-first .lssh-server-form { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.lssh-root.is-compact-panel .lssh-shell-addr,
+.lssh-root.is-compact-panel .lssh-host-state span + span { display: none; }
+.lssh-shell .lssh-files-col { max-width: 48%; }
+.lssh-root.is-compact-panel .lssh-tabbar-actions { gap: 0; }
+.lssh-root.is-compact-panel .lssh-hero p { max-width: 200px; }
+.lssh-root.is-compact-panel .lssh-hero::before { background: linear-gradient(90deg, #191b3afc, #191b3a99 34%, transparent 64%); }
+.lssh-root.is-narrow-panel .lssh-topbar { padding: 0 9px; gap: 3px; }
+.lssh-root.is-narrow-panel .lssh-shell-tools { gap: 2px; }
+.lssh-root.is-narrow-panel .lssh-disconnect .lssh-btn-label,
+.lssh-root.is-narrow-panel .lssh-topbar .lssh-badge,
+.lssh-root.is-narrow-panel .lssh-topbar-sep,
+.lssh-root.is-narrow-panel .lssh-first-head span,
+.lssh-root.is-narrow-panel .lssh-auth-switch .lssh-ico { display: none; }
+.lssh-root.is-narrow-panel .lssh-home { padding: 12px; }
+.lssh-root.is-narrow-panel .lssh-home-inner { gap: 16px; }
+.lssh-root.is-narrow-panel .lssh-first { padding: 16px; }
+.lssh-root.is-narrow-panel .lssh-hero { min-height: 137px; }
+.lssh-root.is-narrow-panel .lssh-hero p { font-size: 12px; max-width: 155px; }
+.lssh-root.is-narrow-panel .lssh-landscape { width: calc(100% + 52px); right: -52px; }
+.lssh-root.is-narrow-panel .lssh-directory-head { flex-wrap: wrap; }
+.lssh-root.is-narrow-panel .lssh-directory-count { margin-right: auto; }
+.lssh-root.is-narrow-panel .lssh-srv-search { order: 1; width: 100%; }
+.lssh-root.is-narrow-panel .lssh-first .lssh-dialog-foot .lssh-btn { padding: 0 10px; }
+.lssh-root.is-narrow-panel .lssh-drawer .lssh-srv-search { order: 0; width: auto; }
+.lssh-root.is-narrow-panel .lssh-files-col {
+  position: absolute;
+  inset: 50px auto 0 0;
+  max-width: 94%;
+  z-index: 12;
+  box-shadow: var(--lssh-shadow);
+}
+.lssh-root.is-narrow-panel .lssh-files-gutter { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lssh-root *, .lssh-root *::before, .lssh-root *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

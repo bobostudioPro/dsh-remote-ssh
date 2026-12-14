@@ -8,13 +8,15 @@
 
 import React, { createElement as e, useEffect, useState } from './react.js'
 import { Boundary, Icon, ToastProvider } from './ui.js'
+import { useAppearance } from './appearance.js'
 import appCss from './styles.css'
+import panelCss from './styles-panel.css'
 import xtermCss from '@xterm/xterm/css/xterm.css'
 import { App } from './app.js'
 import { report } from './api.js'
 
 const STYLE_ID = 'dsh-remote-ssh-style'
-const CSS = String(xtermCss || '') + '\n' + String(appCss || '')
+const CSS = String(xtermCss || '') + '\n' + String(appCss || '') + '\n' + panelCss
 
 export function injectStyles() {
   try {
@@ -40,14 +42,27 @@ function PanelIcon(props) {
 }
 
 export function PanelRoot({ ctx, standalone, popoutServerId }) {
+  const [mode] = useAppearance()
+  const root = React.useRef(null)
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const width = entry.contentRect.width
+      entry.target.classList.toggle('is-compact-panel', width < 760)
+      entry.target.classList.toggle('is-narrow-panel', width < 560)
+      setNarrow(width < 560)
+    })
+    observer.observe(root.current)
+    return () => observer.disconnect()
+  }, [])
   React.useEffect(() => {
     report('panel', standalone ? '独立窗口面板已渲染' : '主面板已渲染')
     return () => report('panel', standalone ? '独立窗口面板已卸载' : '主面板已卸载')
   }, [standalone])
   return e(
-    Boundary,
-    null,
-    e(ToastProvider, null, e(App, { ctx: ctx || null, standalone: !!standalone, popoutServerId: popoutServerId || null }))
+    'div',
+    { ref: root, className: 'lssh-root', 'data-mode': mode },
+    e(Boundary, null, e(ToastProvider, null, e(App, { narrow, ctx: ctx || null, standalone: !!standalone, popoutServerId: popoutServerId || null })))
   )
 }
 

@@ -20,6 +20,9 @@
     "icon.svg",
     "cordis.patch.yml",
     "docs/DESIGN.md",
+    "docs/first-connection.png",
+    "docs/servers.png",
+    "docs/workspace.png",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

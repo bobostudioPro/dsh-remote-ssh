@@ -8,14 +8,14 @@
 //     │    └─ Panel → TerminalPane | EditorPane
 //     ├─ QuickCommands（quick.list/save/delete，点击只填入终端不执行）
 //     ├─ TransfersDock（底部传输面板）
-//     └─ 状态条（快捷键提示 + 终端底色色卡 + 主题切换）
+//     └─ 状态条（快捷键提示 + 磁盘用量）
 // 远程文件浏览器不在这里：它由 app.js 作为左侧常驻面板渲染，点文件后通过 registerOpenFile 开本工作台的标签。
 
 import { createElement as e, Fragment, useCallback, useEffect, useMemo, useRef, useState } from './react.js'
 import { Badge, Btn, Empty, Field, Icon, IconBtn, Input, Spinner, Textarea, injectCss, useConfirm, useMenu } from './ui.js'
 import { baseNameRemote, errorText, report, rpc } from './api.js'
 import { TerminalPane, closeTerminalSession } from './terminal.js'
-import { MODE_LABELS, MODES, terminalTheme, useAppearance } from './appearance.js'
+import { terminalTheme, useAppearance } from './appearance.js'
 import { statusMeta } from './servers-page.js'
 import { EditorPane } from './editor.js'
 import { TransfersDock } from './transfers-ui.js'
@@ -60,7 +60,6 @@ injectCss(
     '.lssh-workbench-status{display:flex;align-items:center;gap:8px;flex:none;height:24px;padding:0 6px 0 10px;border-top:1px solid var(--lssh-line);background:var(--lssh-layer1);color:var(--lssh-text-2);font-size:11px;overflow:hidden;white-space:nowrap;}',
     '.lssh-workbench-status .lssh-status-hints{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;}',
     '.lssh-workbench-status .lssh-sep{opacity:.45;}',
-    '.lssh-workbench-status .lssh-status-swatch{width:10px;height:10px;border-radius:3px;border:1px solid var(--lssh-line-strong);flex:none;}',
     '.lssh-banner .lssh-banner-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}'
   ].join('\n')
 )
@@ -390,7 +389,7 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
   const [paneStatus, setPaneStatus] = useState({})
   const [renaming, setRenaming] = useState(null)
   // 外观：终端与编辑器共用（appearance.js 默认 dark，浅色应用里终端也不会变白）
-  const [appearanceMode, setAppearanceMode] = useAppearance()
+  const [appearanceMode] = useAppearance()
   // 每个面板里终端当前字号（状态条显示活动面板的）
   const [fontSizes, setFontSizes] = useState({})
 
@@ -428,19 +427,6 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
     const id = nextTabId()
     return { id, kind: 'term', title: '终端 ' + termCountRef.current, paneKey: id }
   }
-
-  // ── 外观（深色 / 浅色 / 跟随应用，终端 + 编辑器一起换）──────────────────────
-  const cycleAppearance = useCallback(() => {
-    const index = MODES.indexOf(appearanceMode)
-    const next = MODES[(index + 1) % MODES.length]
-    try {
-      setAppearanceMode(next)
-    } catch (error) {
-      report('workspace', '切换配色失败', { message: String((error && error.message) || error) })
-      return
-    }
-    report('workspace', '切换配色', { from: appearanceMode, to: next })
-  }, [appearanceMode, setAppearanceMode])
 
   // 终端字号变化（状态条显示活动面板的当前字号）
   const handleFontSize = useCallback((panelKey, size) => {
@@ -914,6 +900,16 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
   })()
   const activeTab = tabs.find((tab) => tab.id === activeTabId) || null
   const activeFontSize = activeKey && fontSizes[activeKey]
+  const tabStripRef = useRef(null)
+  useEffect(() => {
+    const strip = tabStripRef.current
+    const tab = strip?.querySelector('.is-active')
+    if (!tab) return
+    const bounds = strip.getBoundingClientRect()
+    const item = tab.getBoundingClientRect()
+    if (item.right > bounds.right) strip.scrollLeft += item.right - bounds.right
+    if (item.left < bounds.left) strip.scrollLeft -= bounds.left - item.left
+  }, [activeTabId])
   // follow 模式下宿主主题切换要重新取色（terminalTheme 在 follow 时会探测宿主 --lssh-bg）
   const [hostProbe, setHostProbe] = useState(0)
   useEffect(() => {
@@ -1005,7 +1001,7 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
       { className: 'lssh-tabbar' },
       e(
         'div',
-        { className: 'lssh-tabs' },
+        { className: 'lssh-tabs', ref: tabStripRef, role: 'tablist', 'aria-label': '工作区标签' },
         tabs.map((tab) => {
           const isActive = tab.id === activeTabId
           const phase = paneStatus[tab.id]
@@ -1015,6 +1011,15 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
               key: tab.id,
               className: 'lssh-tab' + (isActive ? ' is-active' : ''),
               role: 'tab',
+              tabIndex: 0,
+              'aria-selected': isActive,
+              onKeyDown: (event) => {
+                if (event.target !== event.currentTarget) return
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  activateTab(tab.id)
+                } else if (event.key === 'Delete') closeTab(tab.id)
+              },
               title: effectTitle(tab),
               onClick: () => activateTab(tab.id),
               onDoubleClick: () => setRenaming({ tabId: tab.id, value: tab.title }),
@@ -1131,7 +1136,7 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
           onToast
         })
       : null,
-    // 全工作台唯一的状态条：快捷键提示 + 主题切换（终端的提示行上移到这里，避免每个终端面板重复一条）
+    // 快捷键提示与磁盘用量
     e(
       'div',
       { className: 'lssh-workbench-status' },
@@ -1151,23 +1156,7 @@ export function Workspace({ server, state, onToast, registerOpenFile }) {
         active: !!isConnected,
         open: disksOpen,
         onClick: () => setDisksOpen((open) => !open)
-      }),
-      e('span', {
-        className: 'lssh-status-swatch',
-        title: '当前终端底色 ' + terminalBackground,
-        style: { background: terminalBackground }
-      }),
-      e(
-        Btn,
-        {
-          size: 'sm',
-          variant: 'ghost',
-          icon: 'eye',
-          title: '终端与编辑器配色（跟随应用=使用应用主题的亮暗）',
-          onClick: cycleAppearance
-        },
-        '主题：' + (MODE_LABELS[appearanceMode] || appearanceMode)
-      )
+      })
     ),
     quickOpen
       ? e(QuickCommands, {
